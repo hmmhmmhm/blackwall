@@ -128,7 +128,7 @@ def lane_components(profile, stock, lane):
             TIMER_COMPONENT: (boot.ROOT / 'tools' / TIMER_COMPONENT).read_bytes()}
 
 
-def prepare(root, lane, profile, components, original_boot, main):
+def prepare(root, lane, profile, components, original_boot, main, *, derive=lane_components):
     folder = root / lane
     folder.mkdir(mode=0o700)
     (folder / 'exports').mkdir(mode=0o700)
@@ -136,7 +136,7 @@ def prepare(root, lane, profile, components, original_boot, main):
     ref.mkdir(mode=0o700)
     scripts = folder / 'scripts'
     scripts.mkdir(mode=0o700)
-    for name, data in lane_components(profile, components, lane).items():
+    for name, data in derive(profile, components, lane).items():
         (scripts / name).write_bytes(data)
     assets = {'boot': folder / 'input-boot.bin', 'main': ref / 'main.bin'}
     for name, path in assets.items():
@@ -162,8 +162,8 @@ def lane_command(folder, profile):
     return command
 
 
-def audit(folder, profile, components, lane):
-    for name, data in lane_components(profile, components, lane).items():
+def audit(folder, profile, components, lane, *, derive=lane_components):
+    for name, data in derive(profile, components, lane).items():
         if (folder / 'scripts' / name).read_bytes() != data:
             raise ValueError(f'Generated component changed: {name}')
     pin = main_pin(profile, lane)
@@ -190,7 +190,10 @@ def audit(folder, profile, components, lane):
         if not boot.same(boot.read_json(out / name), record):
             raise ValueError(f'Native export differs from its log: {name}')
     native = records['boot-reset.json']
-    context = {row['label']: row for row in records['handoff-context.json']['contexts']}
+    context_rows = records['handoff-context.json']['contexts']
+    context = {row['label']: row for row in context_rows}
+    if len(context) != len(context_rows):
+        raise ValueError('Duplicate boot context')
     expected = {
         'boot-reset': (original_boot['reset'] & ~1, original_boot['address']),
         'stock-handoff': (dict(boot.BOOT_POINTS)['stock-handoff'], original_boot['address']),
@@ -237,7 +240,15 @@ def audit(folder, profile, components, lane):
     if rtc:
         boundary.append({'kind': 'rtc-guard', 'accesses': rtc})
     faults = {name: native[name] for name in ('cfsr', 'hfsr') if native[name]}
-    outcome = 'modeled-boundary' if boundary else ('cpu-fault' if faults else 'unknown-stop')
+    multiple_guard_hits = len(boundary) > 1 or any(
+        row.get('accesses', row.get('violations', 1)) > 1 for row in boundary
+    )
+    if boundary and (faults or multiple_guard_hits):
+        outcome = 'ambiguous-stop'
+    elif boundary:
+        outcome = 'modeled-boundary'
+    else:
+        outcome = 'cpu-fault' if faults else 'unknown-stop'
     frame = None
     if wire['completed']:
         if (boundary or faults or len(sequence) != 3 or timer['aborted'] or timer['halted']
@@ -266,7 +277,7 @@ def check_pair(stock, candidate):
         raise ValueError('Common observed boot contexts differ between the lanes')
 
 
-def compare(args):
+def compare(args, *, prepare_lane=prepare, audit_lane=audit, stream=True):
     profile, components = inputs()
     stock = read_pinned(args.stock_main, profile['assets']['main'])
     original_boot = read_pinned(args.boot, profile['assets']['boot'])
@@ -285,9 +296,9 @@ def compare(args):
     for lane, main in (('stock24', stock), ('faceclaw38', raw)):
         folder = root / lane
         try:
-            command = prepare(root, lane, profile, components, original_boot, main)
-            execute(command, folder, 'renode', timeout=profile['budgets']['docker_seconds'], stream=True)
-            report = audit(folder, profile, components, lane)
+            command = prepare_lane(root, lane, profile, components, original_boot, main)
+            execute(command, folder, 'renode', timeout=profile['budgets']['docker_seconds'], stream=stream)
+            report = audit_lane(folder, profile, components, lane)
             if reports:
                 check_pair(reports[0], report)
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
@@ -300,7 +311,7 @@ def compare(args):
     return 0 if len(reports) == 2 and reports[-1]['outcome'] in ('first-frame', 'modeled-boundary') else 1
 
 
-def cli():
+def cli(*, run_compare=compare, audit_lane=audit):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     run = parser.add_mutually_exclusive_group(required=True)
@@ -312,17 +323,17 @@ def cli():
     try:
         if args.audit:
             profile, components = inputs()
-            stock = audit(args.output.resolve() / 'stock24', profile, components, 'stock24')
+            stock = audit_lane(args.output.resolve() / 'stock24', profile, components, 'stock24')
             print(f"stock24: {stock['outcome']}")
             if stock['outcome'] != 'first-frame':
                 return 1
-            candidate = audit(args.output.resolve() / 'faceclaw38', profile, components, 'faceclaw38')
+            candidate = audit_lane(args.output.resolve() / 'faceclaw38', profile, components, 'faceclaw38')
             check_pair(stock, candidate)
             print(f"faceclaw38: {candidate['outcome']}")
             return 0 if candidate['outcome'] in ('first-frame', 'modeled-boundary') else 1
         if args.boot is None or args.stock_main is None:
             parser.error('--package requires --boot and --stock-main')
-        return compare(args)
+        return run_compare(args)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
         print(error, file=sys.stderr)
         return 1

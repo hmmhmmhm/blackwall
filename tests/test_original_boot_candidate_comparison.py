@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 import shutil
@@ -46,6 +47,53 @@ class RetainedCaptureTests(unittest.TestCase):
         comparison.check_pair(stock, candidate)
         self.assertTrue(candidate['handoff_observed'])
         self.assertEqual('modeled-boundary', candidate['outcome'])
+
+    def edit_native_record(self, lane, name, edit):
+        path = lane / 'exports' / name
+        record = comparison.boot.read_json(path)
+        edit(record)
+        comparison.boot.write_json(path, record)
+        log = lane / 'renode.log'
+        tag = comparison.RECORDS[name]
+        lines = log.read_text().splitlines()
+        matches = [i for i, line in enumerate(lines) if line.startswith(tag)]
+        self.assertEqual(1, len(matches))
+        lines[matches[0]] = tag + json.dumps(record)
+        log.write_text('\n'.join(lines) + '\n')
+
+    def test_duplicate_context_is_rejected_even_when_log_agrees(self):
+        lane = self.copy_candidate()
+        self.edit_native_record(lane, 'handoff-context.json',
+                                lambda record: record['contexts'].append(record['contexts'][0]))
+        with self.assertRaisesRegex(ValueError, 'Duplicate boot context'):
+            self.audit_candidate(lane)
+
+    def test_cpu_fault_and_guard_are_ambiguous(self):
+        lane = self.copy_candidate()
+        self.edit_native_record(lane, 'boot-reset.json', lambda record: record.update(cfsr=256))
+        result = self.audit_candidate(lane)
+        self.assertEqual('ambiguous-stop', result['outcome'])
+        self.assertEqual({'cfsr': 256}, result['cpu_faults'])
+        self.assertEqual(1, len(result['boundary']))
+
+    def test_multiple_guard_hits_are_ambiguous(self):
+        lane = self.copy_candidate()
+        self.edit_native_record(lane, 'boot-reset.json',
+                                lambda record: record['guards'][0].update(accesses=1))
+        result = self.audit_candidate(lane)
+        self.assertEqual('ambiguous-stop', result['outcome'])
+        self.assertEqual(2, len(result['boundary']))
+
+    def test_repeated_guard_without_access_history_is_ambiguous(self):
+        lane = self.copy_candidate()
+
+        def repeat_guard(record):
+            next(row for row in record['guards'] if row['accesses'])['accesses'] = 2
+
+        self.edit_native_record(lane, 'boot-reset.json', repeat_guard)
+        result = self.audit_candidate(lane)
+        self.assertEqual('ambiguous-stop', result['outcome'])
+        self.assertEqual(2, result['boundary'][0]['accesses'])
 
     def test_missing_guest_main_is_rejected(self):
         lane = self.copy_candidate()
