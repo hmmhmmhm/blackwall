@@ -64,6 +64,7 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0625 · imu-original-boot-scenario · done: Verified a virtual IMU input and matched no-input control after original stock boot from a prepared volume; see [the scenario](research/stock24-natural-imu-scenario.md). This does not change scope-v3 acceptance scores.
 - bw-0624 · post-screen-cli-scenario · done: Ran a fresh baseline, control, and touch comparison from a prepared stock volume in a clean checkout; see [the experiment](bootloader/post-screen-touch.md). This does not change scope-v3 acceptance scores.
 - bw-0622 · post-screen-touch-comparison · done: Verified a bounded stock 2.4 virtual touch and no-input pair after the first screen; see [the experiment](bootloader/post-screen-touch.md). This does not change scope-v3 acceptance scores.
 - bw-0623 · post-screen-report-hardening · done: Reaudited pinned components and timing, and restricted the private report to local resources.

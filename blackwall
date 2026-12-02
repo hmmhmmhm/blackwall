@@ -23,6 +23,7 @@ SCENARIOS = {
     'normal': 'Stock 2.4 bootloader -> main -> virtual touch and screen',
     'unknown-boot-marker': 'Expected rejection at the virtual boot metadata boundary',
     'post-screen-touch': 'Untouched stock baseline, matched no-input control, and post-screen virtual touch',
+    'imu-stock': 'Fresh stock boot, naturally ready IMU FIFO input, and matched no-input control',
 }
 
 
@@ -70,6 +71,8 @@ def inspect_volume(args):
 def report(args):
     if args.scenario == 'post-screen-touch' and (args.capture or args.scenario_file):
         raise ValueError('post-screen-touch requires a fresh pinned volume, not --capture or --scenario-file')
+    if args.scenario == 'imu-stock' and (args.capture or args.scenario_file):
+        raise ValueError('imu-stock requires a fresh pinned volume, not --capture or --scenario-file')
     if args.capture and (args.scenario or args.scenario_file or args.boot_image or args.main_image):
         raise ValueError('--capture cannot be combined with a new scenario or firmware input')
     if args.scenario and args.scenario_file:
@@ -80,6 +83,23 @@ def report(args):
     if output.exists() or output.is_relative_to(ROOT):
         raise ValueError('Output must be a new directory outside the repository')
     output.mkdir(mode=0o700, parents=True)
+    if args.scenario == 'imu-stock':
+        try:
+            profile_file = extract_volume(args.volume, output)
+            profile = json.loads(profile_file.read_text())
+            apply_images(output, profile, args.boot_image, args.main_image)
+            pinned_inputs(output, profile_file)
+            from run_original_boot_screen import write_json
+            write_json(profile_file, profile)
+            validate_post_screen_source(profile, output)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError,
+                KeyError, TypeError, AttributeError):
+            shutil.rmtree(output)
+            raise
+        status = run_imu_stock_report(output, profile_file)
+        if status == 0 and args.serve:
+            serve_report(output / 'run' / 'report', args.port)
+        return status
     if args.scenario == 'post-screen-touch' and not args.capture:
         try:
             profile_file = extract_volume(args.volume, output)
@@ -116,21 +136,25 @@ def report(args):
     if page.is_file():
         print('\nReport:', page, flush=True)
         if args.serve:
-            class Handler(http.server.SimpleHTTPRequestHandler):
-                def __init__(self, *a, **kw):
-                    super().__init__(*a, directory=str(page.parent), **kw)
-            try:
-                server = http.server.ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
-            except OSError as exc:
-                raise ValueError('Could not start local server: ' + str(exc)) from exc
-            print(f'Open http://127.0.0.1:{args.port}/ (Ctrl-C to stop)', flush=True)
-            try:
-                server.serve_forever()
-            except KeyboardInterrupt:
-                pass
-            finally:
-                server.server_close()
+            serve_report(page.parent, args.port)
     return result.returncode
+
+
+def serve_report(directory, port):
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **kw):
+            super().__init__(*a, directory=str(directory), **kw)
+    try:
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    except OSError as exc:
+        raise ValueError('Could not start local server: ' + str(exc)) from exc
+    print(f'Open http://127.0.0.1:{port}/ (Ctrl-C to stop)', flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 def validate_post_screen_source(profile, workspace):
@@ -204,6 +228,48 @@ def run_post_screen_report(args, workspace, profile_file):
             pass
         finally:
             server.server_close()
+    return 0
+
+
+def run_imu_stock_report(workspace, profile_file):
+    """Run both fresh original-boot lanes; retain every failed live capture."""
+    from imu_stock_scenario import execute, audit_pair
+    pair = workspace / 'run' / 'pair'
+    pair.mkdir(mode=0o700, parents=True)
+    input_result = execute(profile_file, workspace, pair / 'input', 'input')
+    if input_result.get('passed') is not True:
+        raise ValueError('Stock IMU input lane did not pass; first evidence was preserved')
+    control_result = execute(profile_file, workspace, pair / 'control', 'control')
+    if control_result.get('passed') is not True:
+        raise ValueError('Stock IMU control lane did not pass; pair evidence was preserved')
+    paired = audit_pair(pair / 'input' / 'capture', pair / 'control' / 'capture', pair / 'independent-audit',
+                        workspace=workspace)
+    if paired.get('passed') is not True:
+        raise ValueError('Independent stock IMU paired audit failed; pair evidence was preserved')
+    report = workspace / 'run' / 'report'
+    report.mkdir(mode=0o700)
+    checks = paired['checks']
+    rows = ''.join('<tr><th>' + key.replace('_', ' ') + '</th><td>' + ('PASS' if value else 'FAIL') + '</td></tr>'
+        for key, value in checks.items())
+    evidence = paired['input']['evidence']
+    before, after = evidence['before'], evidence['after']
+    document = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none">
+<title>Stock IMU scenario</title><style>body{font:16px system-ui;max-width:850px;margin:3rem auto;padding:0 1rem;color:#17212b}table{border-collapse:collapse;width:100%}th,td{padding:.55rem;border-bottom:1px solid #ccd3da;text-align:left}th{text-transform:capitalize}.pass{color:#116b3a}.note{color:#4a5866}</style></head><body>
+<h1>Stock IMU natural-consumption scenario</h1><p class="pass">Independent paired audit passed.</p>
+<p>Fresh stock 2.4 bootloader reset through the first complete virtual screen. Natural gate and FIFO readiness were checked again before any IMU enqueue in both lanes. The input lane enqueued ten 32-byte packets. The control lane enqueued none. Both observed twenty 5 ms slices.</p>
+<h2>Input lane evidence</h2><ul><li>Pre-input gate: ''' + str(before['gate']) + '''; FIFO ready: ''' + str(before['ready']) + '''; frame size: ''' + str(before['frame_bytes']) + ''' bytes; watermark: ''' + str(before['watermark']) + '''.</li>
+<li>Pre-input ring header: ''' + ', '.join(map(str,before['ring'])) + '''.</li><li>FIFO consumed: ''' + str(after['consumed']-before['consumed']) + ''' packets; remaining: ''' + str(after['packets']) + '''; GPIO38 rising edges: ''' + str(after['gpio_edges']-before['gpio_edges']) + '''.</li>
+<li>Virtual observation window: 100 ms; CPU and memory policy faults: 0; GPU rejections: ''' + str(after['gpu_rejections']) + '''.</li></ul>
+<h2>Paired checks</h2><table><tbody>''' + rows + '''</tbody></table>
+<p class="note">This is bounded virtual evidence for one stock 2.4 profile. It does not validate physical sensor timing, numerical sensor-fusion accuracy, or a physical device. Firmware and raw captures are retained privately alongside this report and are not embedded here.</p></body></html>'''
+    (report / 'index.html').write_text(document)
+    (report / 'paired-summary.json').write_text(json.dumps(dict(passed=True, execution_passed=paired['execution_passed'],
+        checks=checks, input_gate=before['gate'], input_ring=before['ring'],
+        input_consumed=after['consumed']-before['consumed'], control_consumed=paired['control']['evidence']['after']['consumed']-paired['control']['evidence']['before']['consumed'],
+        faults=0), indent=2) + '\n')
+    print('Output:', workspace, flush=True)
+    print('Report:', report / 'index.html', flush=True)
     return 0
 
 
