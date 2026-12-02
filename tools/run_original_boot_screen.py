@@ -16,6 +16,7 @@ import zlib
 from run_renode_m55_probe import execute
 
 ROOT=Path(__file__).resolve().parents[1]
+PRIVATE=Path.home()/'Library/Application Support/Blackwall'
 PROFILE=ROOT/'docs/data/original-boot-stock24-profile.json'
 COMPONENTS={'strict.cs','board.repl','probe.resc','run.py','input-delay.cs','screen-observer.cs'}
 BOOT_POINTS=[('boot-reset',0x432cb2),('boot-crt',0x432cd4),('boot-fpu',0x432cf0),('boot-c-init',0x432d14),('boot-data-init',0x432d34),('boot-main',0x41b862),('boot-init-dispatch',0x41fa08),('boot-board-init',0x430536),('boot-manager',0x42e650),('stock-handoff',0x42dfe8),('main-reset',0x5fbe3e)]

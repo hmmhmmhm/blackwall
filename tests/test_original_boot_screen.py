@@ -9,11 +9,14 @@ import unittest
 import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from run_original_boot_screen import assess, checked_asset, checked_path, valid_frame, decode_frame, scenario_component, validate_runtime, derive, PROFILE, render_preview
+from run_original_boot_screen import assess, checked_asset, checked_path, valid_frame, decode_frame, scenario_component, validate_runtime, derive, PROFILE, PRIVATE, render_preview
 
 FIXTURE=Path(__file__).parent/'fixtures/original-boot-screen-observation.json'
 
 class OriginalBootScreenTests(unittest.TestCase):
+    def test_private_root_keeps_shared_application_support_contract(self):
+        self.assertEqual(PRIVATE, Path.home()/'Library/Application Support/Blackwall')
+
     def fixture(self):return json.loads(FIXTURE.read_text())
     def passed(self,value):return all(assess(value).values())
     def test_real_record_shape(self):self.assertTrue(self.passed(self.fixture()))

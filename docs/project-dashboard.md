@@ -64,6 +64,7 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0629 · boot-runner-private-api · done: Restored the private-root export used by legacy boot tools; targeted imports and the simulator-venv test suite were verified.
 - bw-0628 · font-missing-shared-boot-diagnostic · done: Tested the existing invalid-font-header diagnostic in matched boot lanes; Faceclaw reached a GPIO27 model boundary. See [the diagnosis](research/original-boot-xip-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0627 · gpio156-common-boot-contract · done: Reaudited competing stops and verified a bounded virtual LOW input in both original-boot lanes; the candidate then reached a separate XIP model boundary. See [the comparison](research/original-boot-gpio156-comparison.md). This does not change scope-v3 acceptance scores.
 - bw-0626 · candidate-original-boot-comparison · done: Compared stock and a pinned Faceclaw candidate under the same original boot and model. The candidate reached its reset, then stopped at a modeled GPIO boundary before a screen; see [the diagnostic](research/original-boot-candidate-comparison.md). This does not change scope-v3 acceptance scores.
