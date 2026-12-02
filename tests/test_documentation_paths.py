@@ -7,13 +7,16 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
+EVIDENCE = DOCS / 'evidence'
 LINK = re.compile(r'\]\(([^\s)]+)(?=(?:\s+[^)]*)?\))')
 OLD_DOC = re.compile(r'docs/[a-z0-9-]+\.md')
 
 
 class DocumentationPathsTest(unittest.TestCase):
     def test_every_document_directory_has_a_readme(self):
-        missing = [str(p.relative_to(ROOT)) for p in [DOCS, *DOCS.rglob('*')] if p.is_dir() and not (p / 'README.md').is_file()]
+        missing = [str(p.relative_to(ROOT)) for p in [DOCS, *DOCS.rglob('*')]
+                   if p.is_dir() and (p == EVIDENCE or not p.is_relative_to(EVIDENCE))
+                   and not (p / 'README.md').is_file()]
         self.assertEqual(missing, [])
         self.assertEqual(list(DOCS.rglob('index.md')), [])
 
@@ -32,6 +35,9 @@ class DocumentationPathsTest(unittest.TestCase):
     def test_local_markdown_links_exist(self):
         missing = []
         for source in [ROOT / 'README.md', *DOCS.rglob('*.md'), *(ROOT / 'tools').rglob('README.md'), *(ROOT / 'web').rglob('README.md'), ROOT / 'licenses/README.md', ROOT / 'scenarios/README.md']:
+            # Preserved snapshots can retain links relative to their original locations.
+            if source.is_relative_to(EVIDENCE) and source != EVIDENCE / 'README.md':
+                continue
             for match in LINK.finditer(source.read_text(encoding='utf-8')):
                 value = match.group(1)
                 if (value.startswith(('#', '/', '<')) or re.match(r'^[A-Za-z][\w+.-]*:', value)

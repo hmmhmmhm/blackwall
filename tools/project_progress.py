@@ -194,7 +194,8 @@ def render(scope,score,rows,path_map=None):
     key_states=' · '.join(title+': '+labels[states.get(id,'pending')] for id,title in
         scope.get('dashboard_states',[('W6','Web device path (W6)'),('S6','Integrated main (S6)'),('D3','Integrated display (D3)')]))
     lines=['# Blackwall Functional Verification Dashboard','',
-        'See the [project entry document](../README.md) for the current research goal dashboard. The v3 100% below records completion of the earlier functional verification scope, not a new Goal or overall chipset precision.','',scope['objective'],'',
+        'This dashboard assesses recorded evidence in the environment where it was generated. It does not rerun emulator scenarios or establish current behavior on other machines. Historical completion records do not establish full chipset precision.','',
+        'See the [project entry document](../README.md) for the project overview.','',scope['objective'],'',
         f"**{scope.get('metric_label','Product acceptance criteria met')}: {score['percent']}% ({score['completed']}/{score['total']}) — scope v{score['version']}**",'',
         f"Operational requirements: {score['operational_completed']}/{score['operational_total']} (excluded from product progress).",'',
         'This percentage counts verified acceptance criteria; it does not estimate workload or remaining time. Partial and unverified criteria are excluded from the numerator.',

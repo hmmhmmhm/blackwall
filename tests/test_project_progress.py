@@ -126,6 +126,7 @@ class ProjectProgressTests(unittest.TestCase):
         self.scope['criteria']=[dict(id=id,group=id[0],title=id,status='done',evidence=[self.evidence]) for id in ['W6','S6','D3']]
         text=render(self.scope,evaluate(self.scope,self.root,self.private),[])
         self.assertIn('Integrated main (S6): Done',text)
+        self.assertIn('does not rerun emulator scenarios',text)
         self.assertNotIn('Full firmware boot and integrated screen output are incomplete',text)
 
     def test_emulator_scope_uses_its_own_key_states_and_coverage_label(self):

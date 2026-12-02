@@ -24,10 +24,10 @@ Explore firmware boot, display changes, and virtual hardware events in one place
 ## Getting started
 
 > This review snapshot preserves historical project documentation and evidence.
-> The [functional verification dashboard](docs/project-dashboard.md) records an
-> earlier assessment and should not be used as current completion status without
-> revalidating its evidence. The commands below have not been revalidated
-> end to end for this snapshot.
+> The [functional verification dashboard](docs/project-dashboard.md) assesses
+> recorded evidence and does not itself rerun emulator scenarios.
+> See the [clean main validation](docs/project/clean-main-validation-2026-12-02.md)
+> for the bounded stock 2.4 runs and remaining verification limits.
 
 > **Current support:** The stock 2.4 hardware model is included, its initial memory patterns are generated automatically, and the pinned Renode image is available as a public container. You must provide the two matching stock firmware files.
 >
