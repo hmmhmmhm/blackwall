@@ -68,7 +68,7 @@ Console.WriteLine({RECORD!r}+json.dumps(role_result))
     return files
 
 
-def prepare(root, lane, profile, components, original_boot, main):
+def prepare(root, lane, profile, components, original_boot, main, *, derive=derive):
     check_window(main, lane, original.main_pin(profile, lane))
     return original.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
@@ -93,7 +93,7 @@ def verify_role(result, native, pc, sample, role, output, contexts):
         raise ValueError('Original GPIO output value was not witnessed in guest SRAM')
 
 
-def audit(folder, profile, components, lane):
+def audit(folder, profile, components, lane, *, derive=derive):
     report = original.audit(folder, profile, components, lane, derive=derive)
     exports = folder / 'exports'
     pin = original.main_pin(profile, lane)
