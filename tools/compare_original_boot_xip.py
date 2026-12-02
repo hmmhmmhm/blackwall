@@ -114,8 +114,7 @@ def verify_diagnosis(diagnosis, native, boundary):
     ], 'manager_epilogue_observed': observed == expected, **diagnosis}
 
 
-def audit(folder, profile, components, lane, *, reference, allow_initial_observer=False):
-    derive_lane = derive
+def audit(folder, profile, components, lane, *, reference, allow_initial_observer=False, derive_lane=derive):
     if allow_initial_observer and lane == 'faceclaw38':
         # The first capture used this passive hook address. Verify its exact script
         # but still require the real epilogue PC for any epilogue claim.
