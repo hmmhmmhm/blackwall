@@ -1,0 +1,130 @@
+{
+  "results": [
+    {
+      "name": "faceclaw38",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "report_sha256": "b8490e8d3590f66ebfa598f0c39d8bd33b42b3f67c94e3e3a4a8d7feed59d1c3",
+      "classification": "execution-observed",
+      "main_entry": "observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 30605000000,
+      "first_detailed": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      },
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "touch": {
+        "accepted": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "tx_after": 19,
+        "display_detail": true,
+        "cadence_registers_time_unchanged": true,
+        "pc_unchanged": true,
+        "followup_timer": true,
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "attempted": true,
+        "reply_accepted": true,
+        "schedule_reply_accepted": true,
+        "clock_mode": 2,
+        "deadline_fired": true,
+        "released": true,
+        "start_ticks": 30000000000,
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "ready": true,
+        "display_timer": true,
+        "tx_before": 17,
+        "display_captures": 9
+      },
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 35809607680,
+        "free_after": 35817369600,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "glassly",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "report_sha256": "32a3e5f634b55662f55a645300d49d2374793d2b73183ef31277ca0105faed5b",
+      "classification": "execution-observed",
+      "main_entry": "observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 30605000000,
+      "first_detailed": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      },
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "touch": {
+        "clock_mode": 2,
+        "attempted": true,
+        "reply_accepted": true,
+        "tx_after": 19,
+        "cadence_registers_time_unchanged": true,
+        "tx_before": 17,
+        "accepted": true,
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "schedule_reply_accepted": true,
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "deadline_fired": true,
+        "start_ticks": 30000000000,
+        "released": true,
+        "display_timer": true,
+        "ready": true,
+        "display_detail": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "display_captures": 9,
+        "pc_unchanged": true,
+        "followup_timer": true,
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ]
+      },
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 36802715648,
+        "free_after": 36810522624,
+        "boot_copy_retained": false
+      }
+    }
+  ]
+}

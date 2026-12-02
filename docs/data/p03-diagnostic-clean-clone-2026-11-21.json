@@ -1,0 +1,29 @@
+{
+  "commit": "3252d7940d3acbc01ded9034e7b902a3dfcff188",
+  "method": "fresh local clone; retained virtual captures; no new ARM execution",
+  "suites": {
+    "test_generic*.py": 124,
+    "test_stock_main_frame.py": 9,
+    "test_frame_cli.py": 20,
+    "test_shared_board*.py": 16,
+    "test_package.py": 13,
+    "test_extract_main.py": 8,
+    "test_cfw_progress.py": 16
+  },
+  "changed_files_scanned": 478,
+  "pattern_findings": 0,
+  "retained_comparison": {
+    "conditions_match": true,
+    "different_pixels": 5147,
+    "status": "passed"
+  },
+  "free_space_before": 36665569280,
+  "free_space_after": 36664778752,
+  "free_space_delta": -790528,
+  "limits": [
+    "Local clone, not public checkout",
+    "No new firmware execution",
+    "Pattern scan is not an exhaustive privacy or license review",
+    "Existing base board provenance remains unresolved"
+  ]
+}

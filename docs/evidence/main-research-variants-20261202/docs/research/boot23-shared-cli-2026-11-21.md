@@ -1,0 +1,7 @@
+# Stock 2.3 boot and main on the shared board
+
+The extracted stock 2.3.2.14 boot image has its marker-read consumer at `0x42e572`, while the stock 2.4 fixture uses `0x42e582`. The shared board now selects the former only for the exact reviewed stock 2.3 boot SHA-256; unknown images retain the existing fixture and an unknown compatibility status. The modified board hash is checked. Other board families retain their existing fixture.
+
+Using the CLI and matching stock 2.3 boot and main images, the virtual boot and main resets were observed and the exact 30-second virtual input scenario produced a first detailed frame matching guest memory and the private prototype. A separate 10-second virtual stock 2.4 boot/main control observed main reset using the unchanged 2.4 marker fixture. [Structured results](../data/boot23-shared-cli-2026-11-21.json). Four boot-reporting, 16 shared-board and 105 generic tests passed. Six other board/entry smokes and two observer controls were rerun; [P02 review](../firmware/generic-cfw-p02-boot23-revalidation.md) records their limits.
+
+These are synthetic-device observations for exact image hashes, not proof of complete boot, physical compatibility or installation safety. The original package, models, reports and frames remain. Verified input copies and fills were removed; the extracted 2.3 boot copy can be regenerated from the retained, hash-checked package using `blackwall extract-boot`.

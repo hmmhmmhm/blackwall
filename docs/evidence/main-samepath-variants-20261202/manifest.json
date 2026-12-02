@@ -1,0 +1,45 @@
+{
+  "scope": "Historical document variants; bounded automated screen; originals retained",
+  "files": [
+    {
+      "source": "docs/research/absent-frame-resource-2026-11-21.md",
+      "sha256": "2f4e7db56d1313cf2de1fa7f40ffe7fb66f93ad2c20020f2e7cad68e3503f1c3"
+    },
+    {
+      "source": "docs/research/candidate-encoded-data-inventory-2026-11-21.md",
+      "sha256": "682056cfd92061cbaf7d23bae84337c96e61f16c0795c6c8bdd24c027e95bc79"
+    },
+    {
+      "source": "docs/research/current-no-handoff-control-2026-11-21.md",
+      "sha256": "91fd88c3dcb0744201e0a8281d9f12b1091a6d81a79bd3eff7f7b221af819e0d"
+    },
+    {
+      "source": "docs/research/first-frame-incomplete-conditions-2026-11-21.md",
+      "sha256": "2c9d8c89efeb44e804c2c7312ba66b21f489a1f1817f896c5a43f3f36b39d688"
+    },
+    {
+      "source": "docs/research/p03-diagnostic-clean-clone-2026-11-21.md",
+      "sha256": "c3771575852f79908d0554150192c3e26b8cadd14dc411554209edd56eda8db8"
+    },
+    {
+      "source": "docs/research/p03-encoded-fixture-provenance-2026-11-21.md",
+      "sha256": "873ff9373e97ecb8f2819714d0e7e94bc45b5d913a543c301e566ae1b35b4b3a"
+    },
+    {
+      "source": "docs/research/p03-full-candidate-pattern-review-2026-11-21.md",
+      "sha256": "1623048bb3147a82894efd2d0e54ccebaa21643f6c07eb4b4fa9844b8d1198cc"
+    },
+    {
+      "source": "docs/research/p03-review-branch-history-pattern-scan-2026-11-21.md",
+      "sha256": "a4cf34d007ce32291b5aef5837e66dd6f91624ae983082b367406e0c70c372eb"
+    },
+    {
+      "source": "docs/research/p07-frame-metadata-validation-2026-11-21.md",
+      "sha256": "e4314a9d3626154e117c34236fe39d08e6da227b27c2d4383a75f3890e70b9a5"
+    },
+    {
+      "source": "docs/research/report-untimed-uart-requests-2026-11-22.md",
+      "sha256": "dee274f1f88a8469ad861acdfb2ec73c5fe1cd265264212caac4f0143785f904"
+    }
+  ]
+}

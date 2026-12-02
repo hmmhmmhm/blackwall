@@ -1,0 +1,61 @@
+{
+  "model_files_sha256": {
+    "models/generic-main/shared-board-delta.json": "dd13fe83c390d3ee2812cf5dad34ff4b3263a9da827a8dab1c5f9a276c5bee43",
+    "tools/shared_board.py": "ed0fd51e42aafbb2034ab283216ffe7ea56c5584db9ab9ecd3a82a5348cb8162",
+    "tools/imu_bootstrap_diagnostic.py": "2c5cc9a9a51909292910ded295e760c57f6f13ee0d1a20416d559ddf901e06f5",
+    "tests/test_shared_board_assembly.py": "34e2b38fa8d7eec99ad7a5b774391acdcb14c9028fca870528b09fd9c199bcd6",
+    "tests/test_shared_board_preflight.py": "e4e3818ed37ca09e13e90b2878c4945a111c47c2b18cfc36366cc5d521defe5a",
+    "tests/test_imu_bootstrap_diagnostic.py": "3e3d3baa927a2f6b9a53b6dd6d04182f5b6bf28c02c46554523e98649240b0c6",
+    "docs/firmware/shared-experimental-board.md": "be354dadc3fd04a3db026690c7d22a03883f09f771ad05ba4425ad7f54f8c21f"
+  },
+  "marker_context_contract_log_sha256": "f46b1bcfe733e5a21c917b59877ae7801f68d2da55ee941574a3acc63289602b",
+  "marker_context_contract_script_sha256": "45c4afbbe38d936196d5fe0cf9b956e5e33b094462ee261922ae9acf88b838c5",
+  "marker_context_checks": 11,
+  "diagnostics": {
+    "current": {
+      "summary": {
+        "kind": "diagnostic-capture-only",
+        "boot_pass": false,
+        "sensor_acceptance": "unknown",
+        "execution_returncode": 2,
+        "capture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "report_sha256": "c1f7da85bb4c015fd8d743dbba66fa460ec3552f659965b0d35574e2fe5d664b",
+        "source_mode": "checkout",
+        "source_manifest_sha256": null,
+        "input_kind": "raw",
+        "input_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "stop_reason": "machine-stopped",
+        "model_sha256": {
+          "strict.cs": "8497294db0e5a780c96daa32ec82f974da5779b578ed2a3fd2657602d79fe93c",
+          "board.repl": "8dff0316413b0240a70694a5b55fff371935a3f32a63532e8c01c9df235764ef"
+        }
+      },
+      "summary_sha256": "fe8ac34d423e9763410cfde4ed609441fbb2d016b916ff5230ede7058f474b05",
+      "report_sha256": "c1f7da85bb4c015fd8d743dbba66fa460ec3552f659965b0d35574e2fe5d664b"
+    },
+    "historical": {
+      "summary": {
+        "kind": "diagnostic-capture-only",
+        "boot_pass": false,
+        "sensor_acceptance": "unknown",
+        "execution_returncode": 2,
+        "capture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "report_sha256": "d282769cd44d1d057a54fd04a13040dc98536e79c7445686cfc32e9434d4c0b5",
+        "source_mode": "historical-redacted-v2",
+        "source_manifest_sha256": "d45a91f8cab3c7b91d8f8aafbb33c405f76221c32b998148a58d7f601a37693a",
+        "input_kind": "raw",
+        "input_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "stop_reason": "machine-stopped",
+        "model_sha256": {
+          "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+          "board.repl": "8dff0316413b0240a70694a5b55fff371935a3f32a63532e8c01c9df235764ef"
+        }
+      },
+      "summary_sha256": "c4c524c11406a1a1ee97aba1c00e7562ea5b1b38a03516173f1665959ecd505d",
+      "report_sha256": "d282769cd44d1d057a54fd04a13040dc98536e79c7445686cfc32e9434d4c0b5"
+    }
+  },
+  "hardware_accessed": false
+}

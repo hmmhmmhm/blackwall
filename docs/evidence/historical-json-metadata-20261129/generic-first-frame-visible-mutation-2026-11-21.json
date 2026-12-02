@@ -1,0 +1,99 @@
+{
+  "comparison": {
+    "conditions_match": true,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5147,
+      "same_bytes": false
+    },
+    "left": {
+      "main_sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "right": {
+      "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "first_frame": {
+        "index": 3,
+        "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "limitations": [
+      "Matched recorded settings and packets do not establish instruction-identical execution.",
+      "First detailed frames are modeled device completions, not physical timing or compatibility."
+    ],
+    "expectation": {
+      "expected": "different",
+      "status": "passed"
+    }
+  },
+  "comparison_sha256": "42c4941cf90ffe97b6ddef1ad0d480500f11f658f27f7c0da69b496667639ff2",
+  "expected_equal_negative": "failed",
+  "tampered_guest_snapshot": "rejected",
+  "source_mutation_relation": "same bytes except four-byte call, identical appended code; reconstructed input hashes matched earlier recorded evidence",
+  "runtime_code_hook": "not used in these new runs; the same code path was observed in the prior bounded reference scenario",
+  "cleanup": [
+    {
+      "path": "generic-first-mutation-baseline-20261121-01/main.bin",
+      "sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd",
+      "bytes": 3829850
+    },
+    {
+      "path": "generic-first-mutation-baseline-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-first-mutation-baseline-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-mutation-baseline-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-mutation-input-20261121-01/baseline.bin",
+      "sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd",
+      "bytes": 3829850
+    },
+    {
+      "path": "generic-first-mutation-candidate-20261121-01/main.bin",
+      "sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "bytes": 3829850
+    },
+    {
+      "path": "generic-first-mutation-candidate-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-first-mutation-candidate-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-mutation-candidate-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-mutation-input-20261121-01/candidate.bin",
+      "sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "bytes": 3829850
+    }
+  ],
+  "free_before": 31263137792,
+  "free_after": 31286616064
+}

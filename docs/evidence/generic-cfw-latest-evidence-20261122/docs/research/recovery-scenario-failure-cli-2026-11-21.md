@@ -1,0 +1,7 @@
+# Recovery failures and exit status
+
+An interrupted capture with a requested touch scenario but no scenario result was previously reconstructed with an error in the report while `recover-main` returned `execution-observed` and exit 0. A captured generic error with otherwise valid execution fields could be misclassified in the same way. The collector now records missing selected touch output as `scenario-failure`, and treats an otherwise unclassified recorded error as `execution-error`. More specific pre-start, model, CPU, host-limit and frame classifications retain their priority.
+
+The failure was reproduced in a regression test. The actual CLI was then run against two temporary copies of a retained real virtual capture, with missing touch output and a diagnostic error injected into the copied observation. Both generated dashboards and returned exit 2 with the expected distinct classifications. The original observation was verified unchanged. [Evidence](../data/recovery-scenario-failure-cli-2026-11-21.json). These are fault-injected report recovery controls, not new firmware execution or physical-device results. The generic suite passed 119 tests.
+
+The runner change was checked against the previous exact source: only the two failure classification branches changed. [Scope comparison](../data/p02-recovery-failure-scope-2026-11-21.json). Previous P02 virtual captures retain their original code/runtime provenance.

@@ -1,0 +1,161 @@
+{
+  "scope": "P02 regression after direct main observer change",
+  "runs": [
+    {
+      "name": "p02-direct-observer-faceclaw38-main-20261120-01",
+      "report_sha256": "127434e93265408562d04d28a0b84314c4a3a9669279d77b1d509420effef127",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        }
+      },
+      "virtual_ticks": 1020582300
+    },
+    {
+      "name": "p02-direct-observer-faceclaw38-boot-20261120-01",
+      "report_sha256": "c60afae6a95936188c6568d295e6ab82255df31c6aa2ca5aca1aed573fb16b9e",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "main_reset_hits": 0,
+        "dropped_events": 0,
+        "context": null
+      },
+      "virtual_ticks": 1027900000
+    },
+    {
+      "name": "p02-direct-observer-stock23-main-20261120-01",
+      "report_sha256": "95532630d564bf278d82f07cad9901481edc23b17ce491cb9d9c4f2a628a3d37",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "context": {
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        },
+        "main_reset_hits": 1,
+        "dropped_events": 0
+      },
+      "virtual_ticks": 1026400000
+    },
+    {
+      "name": "p02-direct-observer-stock23-boot-20261120-01",
+      "report_sha256": "ae61b7a67a9886969e70a00ada1b25711c3ca6623961801b3ea23e05a6b6829d",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "main_reset_hits": 0,
+        "context": null,
+        "dropped_events": 0
+      },
+      "virtual_ticks": 1003784500
+    },
+    {
+      "name": "p02-direct-observer-stock24-main-20261120-01",
+      "report_sha256": "889a2341f5a6d1839e9dbcb5a7e116213781d884a0b4da6622870da8cb766ad1",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        }
+      },
+      "virtual_ticks": 1006283500
+    },
+    {
+      "name": "p02-direct-observer-stock24-boot-20261120-01",
+      "report_sha256": "c0dd88857e49df686f58b69c8913b53117ea55069cabf8df40a89b8b788efc03",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "context": null,
+        "dropped_events": 0,
+        "main_reset_hits": 0
+      },
+      "virtual_ticks": 1016600000
+    },
+    {
+      "name": "p02-direct-observer-stock24-boot-8s-1-20261120-01",
+      "report_sha256": "5a4dc794fddf950ebc74a00625ef7e90128d774dd9e676d88332b372c7c66deb",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": {
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1
+      },
+      "virtual_ticks": 8024013800
+    },
+    {
+      "name": "p02-direct-observer-stock24-boot-8s-0-20261120-01",
+      "report_sha256": "f7c8eebe42e97a0e491aeddf7fbbfc9460f8a50ad3956faa49cd9b17b78615ee",
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "entry_observation": null,
+      "virtual_ticks": 8098400000
+    }
+  ],
+  "observer_control": {
+    "conditions_match": true,
+    "observer_saw_main_reset": true,
+    "observer_off_main_pc_samples": [],
+    "exact_reset_witnessed_without_observer": false,
+    "interpretation": "Samples are asynchronous; a main-region PC is not an exact reset hit or proof of instruction-identical paths."
+  },
+  "observer_off_boot_uart_marker": true,
+  "limitations": [
+    "Observer-off reset is not directly observed; sampled limits and matching terminal state do not establish identical execution.",
+    "This is virtual execution; no full boot or physical compatibility claim."
+  ]
+}

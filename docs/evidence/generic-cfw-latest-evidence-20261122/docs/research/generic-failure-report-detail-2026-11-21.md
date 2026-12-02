@@ -1,0 +1,9 @@
+# Generic failure report detail
+
+> Historical research record from 2026-11-21. Behavior and test results describe that experiment and have not been reverified here. Original captures and generated dashboards are not included.
+
+Generic workbench reports now include recorded memory-policy violation counts, system-control violation counts, display rejection counts and display fault text when those fields contribute to a model fault. These are observations from the virtual model, not a claim about the physical faulting device or exact faulting instruction. Previously a failure containing only these records could be shown simply as `model-fault`. Reports also show the separately recorded user-supplied IMU base fixture identity in the Firmware panel without adding its file path.
+
+The 36 `test_generic_probe_workbench.py` tests passed, including bounded synthetic examples for the newly displayed fault fields and base-fixture identity. The workbench was also regenerated in temporary directories from two retained Faceclaw 38 reports: the actual diagnostic failure continued to show its IOM4 peer write, stop PC and IMU observation, and the separate frame report showed the explicit base-fixture hash. Neither run was re-executed. The generated temporary dashboards and test log were removed; the original reports remain.
+
+For an IOM4 model stop, the failure stage also shows available IMU model load state, bounded dispatcher/key counts and IREG address. When the report records one 375-byte guest request capture, it separately says that the request was captured and that sensor acceptance is unknown. Capture is not treated as device load or as proof of the failure cause. The retained Faceclaw 38 diagnostic report was regenerated into a temporary dashboard: it showed `loaded false`, zero feature bytes, the captured request and unknown acceptance together. Thirty-seven workbench tests passed after this addition; earlier counts refer to the preceding version.

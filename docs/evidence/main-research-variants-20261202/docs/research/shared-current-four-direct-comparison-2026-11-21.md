@@ -1,0 +1,7 @@
+# Four main-reset first-frame comparison
+
+Stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly raw main images each ran from main reset on the current shared experimental board with the explicit 30-second virtual input scenario. For stock and Faceclaw 39, these are fresh runs after the shared clock correction; Faceclaw 38 and Glassly use their separately recorded current-board runs. Every run observed main reset, accepted the stimulus and captured a first detailed frame matching a same-event guest-memory read. [Stock and Faceclaw 39](../data/shared-current-direct-stock39-2026-11-21.json); [Faceclaw 38 and Glassly](../data/shared-current-direct-face38-glassly-2026-11-21.json).
+
+The first-frame comparator verified matching recorded model, runtime, settings and stimulus packets for each comparison against stock. All three pairs had zero differences across 165,888 pixels. [Comparisons](../data/shared-current-four-direct-comparison-2026-11-21.json). This is one first-screen observation under synthetic input; it does not establish firmware equivalence, identical execution, physical timing, or behavior without the stimulus. The scenario changes functional CPU cadence and uses simulated GPIO and UART responses.
+
+Original inputs, captures and comparison reports remain; verified input copies and deterministic fill files from the fresh runs were removed with the guarded cleanup. This is partial P07/P08 evidence, not a complete gate or physical-device test.

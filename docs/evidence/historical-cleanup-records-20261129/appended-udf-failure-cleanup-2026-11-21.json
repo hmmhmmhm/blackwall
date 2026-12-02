@@ -1,0 +1,31 @@
+{
+  "removed": [
+    {
+      "name": "appended-udf-candidate-20261121-01.bin",
+      "bytes": 3829838,
+      "sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be"
+    },
+    {
+      "name": "main.bin",
+      "bytes": 3829838,
+      "sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be"
+    },
+    {
+      "name": "boot.bin",
+      "bytes": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "bytes": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "bytes": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    }
+  ],
+  "bytes": 11741609,
+  "reason": "Reproducible virtual inputs; original failure and reports retained."
+}

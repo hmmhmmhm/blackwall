@@ -1,0 +1,7 @@
+# Boot, IMU observation, and first frame in one virtual run
+
+The current CLI ran the retained stock 2.4 boot image and Faceclaw 39 main image on the shared experimental board with the optional IMU observer enabled. It observed boot reset before main reset, captured one 375-byte feature request, accepted the virtual touch and UART scenario at 30 seconds of virtual time, and recorded a first nonuniform modeled frame matching the same-event guest-memory read. The frame was the third modeled completion; the first completion was all zero. CPU fault flags and unhandled accesses were clear at the stop.
+
+The CLI required both main entry and a guest-backed frame, as well as a verified IMU capture; it returned success. The result uses synthetic device responses and a modified functional CPU cadence. It is not evidence of physical-device compatibility, complete boot, physical timing, or observer noninterference. [Recorded hashes and observations](../data/shared-boot-imu-first-frame-2026-11-21.json).
+
+After originals were verified, four duplicate inputs and deterministic fills were removed. Volume free space increased by 7,774,208 bytes during cleanup, subject to concurrent activity. Supplying the retained originals reconstructed the report and first frame and matched the IMU digest against the original report; no firmware was rerun during recovery. The original inputs, observations, screen and both reports remain local.

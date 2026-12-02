@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "stock": {
+      "comparison_sha256": "8b94f132175e9381d7881fef9b7ca16ab2b7d666d8b462919cc73ff7b211a48d",
+      "different_pixels": 5147,
+      "left_main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "right_main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "conditions_match": true
+    },
+    "faceclaw38": {
+      "comparison_sha256": "75420f042cbebcdd04b54a7d96c85be7c4f9fe1ef6eeb1fcbf65f38539404c3b",
+      "different_pixels": 5147,
+      "left_main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "right_main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "conditions_match": true
+    },
+    "faceclaw39": {
+      "comparison_sha256": "68e40869dbd990e071fbc1db10729cf98727ea62f1d01c4954203a8c4052c200",
+      "different_pixels": 5147,
+      "left_main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "right_main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "conditions_match": true
+    },
+    "glassly": {
+      "comparison_sha256": "cb3238c0f6a4f39a50ed01e8454f27febdf63bdd3f0fd51f7fb8d0ebbe9743e1",
+      "different_pixels": 5147,
+      "left_main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "right_main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "conditions_match": true
+    }
+  },
+  "comparison_commit": "70d0f4c0c935f0de7f3b279822994e748d93377c",
+  "hardware_accessed": false,
+  "negative_equal_expectation": {
+    "status": "failed",
+    "process_exit_code": 1,
+    "comparison_sha256": "bc3c77d94a9d05362fa99ac3b4560ab0bad64da23d41f2184983fd363c8eaa4b"
+  }
+}

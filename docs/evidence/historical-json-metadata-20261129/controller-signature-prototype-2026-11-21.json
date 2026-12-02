@@ -1,0 +1,380 @@
+{
+  "runs": [
+    {
+      "name": "controller-signature-stock-prototype-20261121-02",
+      "summary_sha256": "58f2ff5e68eb0000d703065df80c4782766e13f7abd360c1b7aafd1862597685",
+      "summary": {
+        "variant": "stock",
+        "input_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "strict_sha256": "ed979e3b087d6377f9dab8db05209e0cd1dd5f66b740781b8b7be9bc13b0feb8",
+        "replacement_counts": {
+          "FallPc": 1,
+          "RisePc": 1,
+          "HeaderPc": 2,
+          "PayloadPc": 1,
+          "IdlePc": 1,
+          "WritePc": 1,
+          "WriteConfirmPc": 1,
+          "ReplyWaitPc": 1,
+          "ApplicationIdlePc": 2,
+          "ApplicationReplyDrainPc": 3
+        },
+        "gpio": {
+          "last_pin": 156,
+          "reads": 5,
+          "last_pc": 4810380,
+          "touch_reads": 1
+        },
+        "xip": {
+          "reads": 2,
+          "last_pc": 4677940
+        },
+        "iom6": {
+          "flags": 35904,
+          "reads": 6
+        },
+        "controller_probe": {
+          "phase": "hci-Consumed",
+          "samples": 76,
+          "last_pc": 5249712
+        },
+        "controller": {
+          "last_read_pc": 5249712,
+          "peer_state": "Consumed",
+          "cs_high": true,
+          "replies": 2,
+          "local_version_commands": 0,
+          "cs_known": true,
+          "ready_level": 0,
+          "command_limit": 59,
+          "phase": "hci-Consumed",
+          "local_version_replies": 0,
+          "commands": 2
+        },
+        "stop_reason": "machine-stopped",
+        "faults": [
+          {
+            "name": "guard_mram_tail",
+            "address": 8380416,
+            "operation": "read",
+            "accesses": 1,
+            "value": 0
+          }
+        ],
+        "pc": 4500588,
+        "virtual_ticks": 11818700000,
+        "entry": {
+          "dropped_events": 0,
+          "main_reset_hits": 1,
+          "boot_context": {
+            "pc": 4402354,
+            "sp": 537393920,
+            "vector_table": 4259840,
+            "xpsr": 1090519040
+          },
+          "context": {
+            "pc": 6274622,
+            "sp": 537393920,
+            "vector_table": 4423680,
+            "xpsr": 1627389952
+          },
+          "boot_first": 1,
+          "main_first": 2,
+          "boot_reset_hits": 1
+        }
+      },
+      "board_sha256": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107",
+      "observation_sha256": "f18214c9730516ca3279f5869041e28616a20e8087543007327b830230e280c0"
+    },
+    {
+      "name": "controller-signature-mutant-prototype-20261121-02",
+      "summary_sha256": "e923d3471e273d1e2a50598cc4e2a3397bbc3a91774f9025c3aecd5ebce3cf20",
+      "summary": {
+        "variant": "mutant",
+        "input_sha256": "0495a1b00bb773905b306c678bfd73ddb12cd5ce031dd0de0700c0b548b5f603",
+        "strict_sha256": "ed979e3b087d6377f9dab8db05209e0cd1dd5f66b740781b8b7be9bc13b0feb8",
+        "replacement_counts": {
+          "FallPc": 1,
+          "RisePc": 1,
+          "HeaderPc": 2,
+          "PayloadPc": 1,
+          "IdlePc": 1,
+          "WritePc": 1,
+          "WriteConfirmPc": 1,
+          "ReplyWaitPc": 1,
+          "ApplicationIdlePc": 2,
+          "ApplicationReplyDrainPc": 3
+        },
+        "gpio": {
+          "last_pc": 4810380,
+          "touch_reads": 1,
+          "last_pin": 156,
+          "reads": 5
+        },
+        "xip": {
+          "last_pc": 4677940,
+          "reads": 2
+        },
+        "iom6": {
+          "flags": 35904,
+          "reads": 1
+        },
+        "controller_probe": {
+          "phase": "released",
+          "last_pc": 0,
+          "samples": 0
+        },
+        "controller": {
+          "command_limit": 59,
+          "replies": 0,
+          "cs_known": true,
+          "phase": "released",
+          "local_version_replies": 0,
+          "peer_state": "Queued",
+          "ready_level": 1,
+          "last_read_pc": 0,
+          "local_version_commands": 0,
+          "cs_high": true,
+          "commands": 0
+        },
+        "stop_reason": "machine-stopped",
+        "faults": [
+          {
+            "accesses": 1,
+            "operation": "read",
+            "name": "guard",
+            "address": 1073808400,
+            "value": 0
+          }
+        ],
+        "pc": 5250034,
+        "virtual_ticks": 11755000000,
+        "entry": {
+          "boot_first": 1,
+          "boot_reset_hits": 1,
+          "boot_context": {
+            "xpsr": 1090519040,
+            "pc": 4402354,
+            "vector_table": 4259840,
+            "sp": 537393920
+          },
+          "main_first": 2,
+          "dropped_events": 0,
+          "context": {
+            "xpsr": 1627389952,
+            "pc": 6274622,
+            "vector_table": 4423680,
+            "sp": 537393920
+          },
+          "main_reset_hits": 1
+        }
+      },
+      "board_sha256": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107",
+      "observation_sha256": "19b7f96a1423994d3811396cc42d07f2de7f80291f1bf1733b1ec32aa2bb486a"
+    },
+    {
+      "name": "controller-signature-cfw-prototype-20261121-02",
+      "summary_sha256": "ae7608941ba87e79d1730ec1f0b172fab606b260a7db1c79b2e933f85a28c0fe",
+      "summary": {
+        "variant": "cfw",
+        "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "strict_sha256": "ed979e3b087d6377f9dab8db05209e0cd1dd5f66b740781b8b7be9bc13b0feb8",
+        "replacement_counts": {
+          "FallPc": 1,
+          "RisePc": 1,
+          "HeaderPc": 2,
+          "PayloadPc": 1,
+          "IdlePc": 1,
+          "WritePc": 1,
+          "WriteConfirmPc": 1,
+          "ReplyWaitPc": 1,
+          "ApplicationIdlePc": 2,
+          "ApplicationReplyDrainPc": 3
+        },
+        "gpio": {
+          "reads": 5,
+          "last_pin": 156,
+          "touch_reads": 1,
+          "last_pc": 4761508
+        },
+        "xip": {
+          "reads": 2,
+          "last_pc": 4658188
+        },
+        "iom6": {
+          "reads": 120,
+          "flags": 35904
+        },
+        "controller_probe": {
+          "samples": 811,
+          "last_pc": 5020048,
+          "phase": "application-idle-no-rx"
+        },
+        "controller": {
+          "peer_state": "Complete",
+          "cs_high": true,
+          "phase": "application-idle-no-rx",
+          "commands": 59,
+          "command_limit": 59,
+          "replies": 60,
+          "ready_level": 0,
+          "cs_known": true,
+          "local_version_replies": 0,
+          "last_read_pc": 5020048,
+          "local_version_commands": 0
+        },
+        "stop_reason": "virtual-limit",
+        "faults": [],
+        "pc": 4511878,
+        "virtual_ticks": 15109600000,
+        "entry": {
+          "boot_reset_hits": 1,
+          "context": {
+            "xpsr": 1627389952,
+            "vector_table": 4423680,
+            "sp": 537393920,
+            "pc": 6298174
+          },
+          "main_first": 2,
+          "dropped_events": 0,
+          "boot_first": 1,
+          "main_reset_hits": 1,
+          "boot_context": {
+            "xpsr": 1090519040,
+            "vector_table": 4259840,
+            "sp": 537393920,
+            "pc": 4402354
+          }
+        }
+      },
+      "board_sha256": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107",
+      "observation_sha256": "15bbb8c1d86aa48722b0a4c222dc7f2e28158a180f12250b9615b56398a94563"
+    }
+  ],
+  "role_signatures": 10,
+  "signature_length": 12,
+  "reference_signature_uniqueness": "Each of ten signatures occurred once at an aligned offset in stock24, Faceclaw38, Faceclaw39 and Glassly-derived reference inputs.",
+  "control_equal_fields": [
+    "gpio_signature_probe",
+    "xip_signature_probe",
+    "iom6_signature_probe",
+    "unhandled_accesses",
+    "cpu_faults",
+    "lockup",
+    "memory_policy_violations",
+    "controller",
+    "display",
+    "system_control",
+    "rtc excluding date"
+  ],
+  "failed_initial_observation": "First stock run aborted observation reporting because diagnostic used an invalid system-bus path; log retained and excluded.",
+  "cleanup": {
+    "removed": [
+      {
+        "capture": "controller-signature-stock-prototype-20261121-01",
+        "name": "main.bin",
+        "bytes": 3700068,
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-01",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-02",
+        "name": "main.bin",
+        "bytes": 3700068,
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-02",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-02",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "controller-signature-stock-prototype-20261121-02",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      },
+      {
+        "capture": "controller-signature-mutant-prototype-20261121-02",
+        "name": "main.bin",
+        "bytes": 3700068,
+        "sha256": "0495a1b00bb773905b306c678bfd73ddb12cd5ce031dd0de0700c0b548b5f603"
+      },
+      {
+        "capture": "controller-signature-mutant-prototype-20261121-02",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "controller-signature-mutant-prototype-20261121-02",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "controller-signature-mutant-prototype-20261121-02",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      },
+      {
+        "capture": "controller-signature-cfw-prototype-20261121-02",
+        "name": "main.bin",
+        "bytes": 3831792,
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+      },
+      {
+        "capture": "controller-signature-cfw-prototype-20261121-02",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "controller-signature-cfw-prototype-20261121-02",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "controller-signature-cfw-prototype-20261121-02",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      }
+    ],
+    "free_before": 29268553728,
+    "free_after": 29299802112,
+    "originals_and_diagnostics_preserved": true
+  },
+  "limitations": [
+    "Signatures are unique only within the checked inputs; collisions in unknown firmware are unverified.",
+    "One altered-signature control is not exhaustive.",
+    "Selected field matches do not establish full noninterference or physical behavior.",
+    "Private prototype only; stock stopped at a later MRAM boundary."
+  ]
+}

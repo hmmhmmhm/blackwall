@@ -1,0 +1,7 @@
+# User-supplied SDK fixture comparison
+
+The user's retained ICM-45608 SDK archive was examined locally. Its six EDMP image headers were parsed from the archive and compared with the 375-byte feature fixture in the existing board model. None was an exact or contiguous match. The longest matching block found by the comparison was 76 bytes. This does not establish the fixture's origin, authorship, or redistribution rights; similar noncontiguous bytes do not prove that the SDK and the G2 firmware use the same image.
+
+The SDK archive includes a separate software license with restrictions and an exception for files carrying another license. The archive's terms are not evidence that the firmware-derived fixture can be distributed, and the BSD notice for the independently published dispatcher must not be extended to this different image merely because of similarity. No SDK image or license text was copied into the repository. The comparison manifest, source hashes, and archive remain in the private SDK review directory.
+
+The existing model and user-selected 375-byte override remain unchanged. Before publishing another copy of the fixture, its distribution basis still requires separate review. The generic workflow can also observe a candidate buffer from a user-supplied image for explicit use in a later virtual run; that experimental observation is not automatically applied and does not prove hardware compatibility. P03 remains unverified.

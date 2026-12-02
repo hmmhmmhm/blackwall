@@ -1,0 +1,40 @@
+{
+  "pre_start": {
+    "report_sha256": "9e17bc57b1c3a3e5e03291c63dc15a2d4478a14fad8b5a7c80e1bffba0f90345",
+    "stop_reason": "pre-start-failure",
+    "stage": "observer-setup",
+    "error": "'BlackwallExecutionObserver' object has no attribute 'CaptureCpuContext'",
+    "instructions_recorded": false,
+    "method": "isolated experiment retains the older observer while applying the other boot fixture patches"
+  },
+  "host_timeout": {
+    "stop_reason": "host-timeout",
+    "method": "actual owned local Python subprocess timeout",
+    "instructions_recorded": false
+  },
+  "machine_stop": {
+    "report_sha256": "f2225b9560be5752d3afc2873ea7b09a2004a06ae1819b2904dafe8d995665e8",
+    "stop_reason": "machine-stopped",
+    "classification": "model-fault",
+    "unhandled_accesses": [
+      {
+        "operation": "write",
+        "name": "guard",
+        "value": 8192,
+        "accesses": 1,
+        "address": 1073876996
+      }
+    ],
+    "instructions": 13789605,
+    "mutation_sha256": "0f8ac64583521a2389699b0972a5a719ccf22971f874d022c45a2f3c9e644361",
+    "limitation": "The guard stopped execution before the mutated instruction; mutation causality is not established."
+  },
+  "tests": {
+    "count": 112,
+    "result": "passed"
+  },
+  "limits": [
+    "Virtual fixtures only; no physical device test.",
+    "The local process timeout does not demonstrate a Docker timeout."
+  ]
+}

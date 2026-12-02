@@ -1,0 +1,48 @@
+{
+  "scope": "Local historical stock24-main board, reconstructed from tracked stock24 board by deleting or replacing listed line ranges. This preserves a placeholder board, not a tested runnable profile.",
+  "base_commit": "74780bc",
+  "base_path": "models/stock24/board.repl",
+  "base_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+  "result_sha256": "4859e097101531738d8212170b80d4df942f8f4abdb81bea85b42de1c3427936",
+  "edits": [
+    {
+      "start": 232,
+      "end": 234,
+      "replacement": [
+        "    halLowUpperWrites: false\n"
+      ]
+    },
+    {
+      "start": 374,
+      "end": 375,
+      "replacement": []
+    },
+    {
+      "start": 428,
+      "end": 432,
+      "replacement": []
+    },
+    {
+      "start": 460,
+      "end": 461,
+      "replacement": []
+    },
+    {
+      "start": 491,
+      "end": 492,
+      "replacement": []
+    },
+    {
+      "start": 530,
+      "end": 531,
+      "replacement": [
+        "    patchFeatureHex: \"__BLACKWALL_IMU_FIXTURE_REQUIRED__\"\n"
+      ]
+    },
+    {
+      "start": 576,
+      "end": 579,
+      "replacement": []
+    }
+  ]
+}

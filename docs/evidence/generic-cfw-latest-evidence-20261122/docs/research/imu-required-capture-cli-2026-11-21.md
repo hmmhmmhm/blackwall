@@ -1,0 +1,7 @@
+# Explicit IMU capture requirement
+
+`--observe-imu-feature` now reports a warning if a capture is absent or its saved size or digest cannot be verified. The optional `--require-imu-feature` makes that condition return exit status 1 after the report and dashboard are written. It requires an actual execution with the observer enabled. The default exploratory execution status is otherwise unchanged, and the captured bytes are never applied automatically.
+
+Two virtual stock 2.4 runs checked the CLI: at the one-second limit, no matching request was observed and the requirement returned 1; at the twelve-second limit, one request was captured and the requirement returned 0. The 375-byte output hash was checked against the report. Unit controls also tested a modified capture and a missing capture without the requirement. The generic suite passed 135 tests. [Results and cleanup](../data/imu-required-cli-2026-11-21.json).
+
+The P02 runtime and model were not changed. Removing the newly added CLI test from the updated workbench test file reconstructs its prior P02 SHA-256, so earlier P02 evidence remains applicable to the existing behavior; the new CLI behavior is covered separately above. The runs do not establish complete boot or physical-device compatibility. Duplicated input copies and fills were removed after original verification; reports and the unique observed output remain private.

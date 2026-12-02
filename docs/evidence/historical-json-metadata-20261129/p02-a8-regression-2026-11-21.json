@@ -1,0 +1,602 @@
+{
+  "cases": [
+    {
+      "name": "p02-a8-faceclaw38-main-on-1s-20261121-01",
+      "report_sha256": "25347a89bd9b2e19f73ee2435e62a04d7c537b65db89c1987fc8f3ad6e3df9d5",
+      "entry_observation": {
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "sp": 537393920
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "pc": 6404652,
+          "virtual_ticks": 38900000,
+          "elapsed_seconds": 0.123,
+          "instructions": 388752
+        },
+        {
+          "pc": 4432272,
+          "virtual_ticks": 737600000,
+          "elapsed_seconds": 1.142,
+          "instructions": 7376338
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-faceclaw38-boot-on-1s-20261121-01",
+      "report_sha256": "05eab8b53635ce06d9c0880f980bd407ce482893470d789aa0669271bcc0738a",
+      "entry_observation": {
+        "main_first": 0,
+        "context": null,
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_first": 1,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        }
+      },
+      "samples": [
+        {
+          "instructions": 429988,
+          "elapsed_seconds": 0.124,
+          "pc": 4399594,
+          "virtual_ticks": 43000000
+        },
+        {
+          "instructions": 4259895,
+          "elapsed_seconds": 1.143,
+          "pc": 66,
+          "virtual_ticks": 425900000
+        },
+        {
+          "instructions": 7358203,
+          "elapsed_seconds": 2.153,
+          "pc": 66,
+          "virtual_ticks": 735800000
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-stock23-main-on-1s-20261121-01",
+      "report_sha256": "78c5a75886549e7c7c828eff8797c3a2dae04d972d832023a0801acbde3bf899",
+      "entry_observation": {
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        },
+        "main_reset_hits": 1,
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "virtual_ticks": 29000000,
+          "elapsed_seconds": 0.124,
+          "pc": 6404656,
+          "instructions": 290340
+        },
+        {
+          "virtual_ticks": 606600000,
+          "elapsed_seconds": 1.137,
+          "pc": 4432262,
+          "instructions": 6066077
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-stock23-boot-on-1s-20261121-01",
+      "report_sha256": "755f068397051f527831a384b6727acec679d0db708b4f1b1e59514a5f59d0ac",
+      "entry_observation": {
+        "boot_first": 1,
+        "dropped_events": 0,
+        "main_first": 0,
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "context": null
+      },
+      "samples": [
+        {
+          "virtual_ticks": 32800000,
+          "elapsed_seconds": 0.132,
+          "pc": 4399594,
+          "instructions": 328000
+        },
+        {
+          "virtual_ticks": 302400000,
+          "elapsed_seconds": 1.151,
+          "pc": 66,
+          "instructions": 3024635
+        },
+        {
+          "virtual_ticks": 531200000,
+          "elapsed_seconds": 2.169,
+          "pc": 66,
+          "instructions": 5312000
+        },
+        {
+          "virtual_ticks": 939800000,
+          "elapsed_seconds": 3.193,
+          "pc": 66,
+          "instructions": 9398000
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-stock24-main-on-1s-20261121-01",
+      "report_sha256": "d1ae776f7e1829a0465ee33e17a45b87b50e2635f679aa5f1cf2dd8e661c2887",
+      "entry_observation": {
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920
+        },
+        "main_reset_hits": 1
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.123,
+          "instructions": 410132,
+          "virtual_ticks": 41000000,
+          "pc": 6404656
+        },
+        {
+          "elapsed_seconds": 1.154,
+          "instructions": 7333079,
+          "virtual_ticks": 733300000,
+          "pc": 4432272
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-stock24-boot-on-1s-20261121-01",
+      "report_sha256": "e0a3cacfdc38f252ab256273f9b16c1ad1c92ff7e450196711919147f7fb6935",
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_first": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "context": null,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        }
+      },
+      "samples": [
+        {
+          "virtual_ticks": 34600000,
+          "instructions": 345988,
+          "elapsed_seconds": 0.122,
+          "pc": 4399594
+        },
+        {
+          "virtual_ticks": 403300000,
+          "instructions": 4033000,
+          "elapsed_seconds": 1.134,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 695700000,
+          "instructions": 6957000,
+          "elapsed_seconds": 2.146,
+          "pc": 66
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-stock24-boot-on-8s-20261121-01",
+      "report_sha256": "b241be87da07b8d65bab8d62a2125c1ebdcc349b59fe75831ab3aaa0960bd073",
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        },
+        "main_first": 2,
+        "dropped_events": 0,
+        "boot_first": 1,
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "xpsr": 1627389952
+        }
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.136,
+          "pc": 4399586,
+          "instructions": 387996,
+          "virtual_ticks": 38800000
+        },
+        {
+          "elapsed_seconds": 1.165,
+          "pc": 66,
+          "instructions": 4082363,
+          "virtual_ticks": 408200000
+        },
+        {
+          "elapsed_seconds": 2.181,
+          "pc": 66,
+          "instructions": 7719000,
+          "virtual_ticks": 771900000
+        },
+        {
+          "elapsed_seconds": 3.2,
+          "pc": 66,
+          "instructions": 12602000,
+          "virtual_ticks": 1260200000
+        },
+        {
+          "elapsed_seconds": 4.237,
+          "pc": 66,
+          "instructions": 21165122,
+          "virtual_ticks": 2116500000
+        },
+        {
+          "elapsed_seconds": 5.263,
+          "pc": 66,
+          "instructions": 30213841,
+          "virtual_ticks": 3021300000
+        },
+        {
+          "elapsed_seconds": 6.298,
+          "pc": 64,
+          "instructions": 38976000,
+          "virtual_ticks": 3897600000
+        },
+        {
+          "elapsed_seconds": 7.326,
+          "pc": 4261642,
+          "instructions": 46464098,
+          "virtual_ticks": 4646400000
+        },
+        {
+          "elapsed_seconds": 8.349,
+          "pc": 4432262,
+          "instructions": 56180668,
+          "virtual_ticks": 5618000000
+        },
+        {
+          "elapsed_seconds": 9.369,
+          "pc": 66,
+          "instructions": 66745945,
+          "virtual_ticks": 6674500000
+        },
+        {
+          "elapsed_seconds": 10.4,
+          "pc": 66,
+          "instructions": 76121794,
+          "virtual_ticks": 7612100000
+        }
+      ]
+    },
+    {
+      "name": "p02-a8-stock24-boot-off-8s-20261121-01",
+      "report_sha256": "a99c5e85f543c5f4cf09aabeb8abca861b82519c093c9048d1e0933cd1132895",
+      "entry_observation": null,
+      "samples": [
+        {
+          "instructions": 379000,
+          "virtual_ticks": 37900000,
+          "elapsed_seconds": 0.121,
+          "pc": 4399590
+        },
+        {
+          "instructions": 4259000,
+          "virtual_ticks": 425900000,
+          "elapsed_seconds": 1.13,
+          "pc": 66
+        },
+        {
+          "instructions": 8052995,
+          "virtual_ticks": 805300000,
+          "elapsed_seconds": 2.14,
+          "pc": 66
+        },
+        {
+          "instructions": 13905010,
+          "virtual_ticks": 1390500000,
+          "elapsed_seconds": 3.177,
+          "pc": 4281916
+        },
+        {
+          "instructions": 23169172,
+          "virtual_ticks": 2316900000,
+          "elapsed_seconds": 4.187,
+          "pc": 66
+        },
+        {
+          "instructions": 31846000,
+          "virtual_ticks": 3184600000,
+          "elapsed_seconds": 5.194,
+          "pc": 64
+        },
+        {
+          "instructions": 40221738,
+          "virtual_ticks": 4022100000,
+          "elapsed_seconds": 6.199,
+          "pc": 66
+        },
+        {
+          "instructions": 47891000,
+          "virtual_ticks": 4789100000,
+          "elapsed_seconds": 7.202,
+          "pc": 66
+        },
+        {
+          "instructions": 57851000,
+          "virtual_ticks": 5785100000,
+          "elapsed_seconds": 8.208,
+          "pc": 4432256
+        },
+        {
+          "instructions": 68154000,
+          "virtual_ticks": 6815400000,
+          "elapsed_seconds": 9.211,
+          "pc": 66
+        },
+        {
+          "instructions": 76683000,
+          "virtual_ticks": 7668300000,
+          "elapsed_seconds": 10.214,
+          "pc": 64
+        }
+      ]
+    }
+  ],
+  "tests": 75,
+  "generic_main_probe_sha256": "46abd7647d40c75b51b07b9caf636bdfeec1a5fed83fa69ed6d1a6b0fbd231a8",
+  "runtime_sha256": "4738726250966b442d5a20caf61d0bd25e3164709f0ca024186a84b05efa5b06",
+  "cleanup": [
+    {
+      "path": "p02-a8-faceclaw38-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-faceclaw38-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-faceclaw38-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-faceclaw38-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-faceclaw38-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-a8-faceclaw38-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-faceclaw38-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-stock23-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-stock23-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-stock23-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-stock23-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-stock23-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-a8-stock23-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-stock23-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-stock24-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-stock24-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-stock24-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-stock24-boot-on-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-a8-stock24-boot-off-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-a8-stock24-boot-off-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-a8-stock24-boot-off-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-a8-stock24-boot-off-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-device-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-device-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-device-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-device-20261121-02/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-device-20261121-02/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-device-20261121-02/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-device-20261121-03/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-device-20261121-03/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-device-20261121-03/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-device-20261121-04/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-device-20261121-04/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-device-20261121-04/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-device-20261121-05/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-device-20261121-05/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-device-20261121-05/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before": 32988327936,
+  "free_after": 33089929216
+}

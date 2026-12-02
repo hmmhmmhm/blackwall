@@ -1,0 +1,128 @@
+{
+  "scope": "P02 regression after optional model selection",
+  "runs": [
+    {
+      "name": "p02-recheck-faceclaw38-main-1s-obs-1-20261120-01",
+      "report_sha256": "2b46a8870a694dc93c8cca508a5e85a19641e7950472f5889cf738c203a81c3b",
+      "stop_reason": "virtual-limit",
+      "instructions": 10195000,
+      "virtual_ticks": 1019500000,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": null
+    },
+    {
+      "name": "p02-recheck-faceclaw38-boot-1s-obs-1-20261120-01",
+      "report_sha256": "7f8faff72e1e3c4474dac29fdd3e47fca1d3c772b47316a475964140599ba70c",
+      "stop_reason": "virtual-limit",
+      "instructions": 10129437,
+      "virtual_ticks": 1012943700,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": 0
+    },
+    {
+      "name": "p02-recheck-stock23-main-1s-obs-1-20261120-01",
+      "report_sha256": "770abd6e531970d3ee8fb80d1d33b9d063efecc9a8379a3d8e7d36ed0de2b048",
+      "stop_reason": "virtual-limit",
+      "instructions": 10200000,
+      "virtual_ticks": 1020000000,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": null
+    },
+    {
+      "name": "p02-recheck-stock23-boot-1s-obs-1-20261120-01",
+      "report_sha256": "7573d56cdc3be474cc3c3814e4e8937d9cb9d3e2f93eb75005161a1842ba1153",
+      "stop_reason": "virtual-limit",
+      "instructions": 10336947,
+      "virtual_ticks": 1033694700,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": 0
+    },
+    {
+      "name": "p02-recheck-stock24-main-1s-obs-1-20261120-01",
+      "report_sha256": "8d94968ed0cfe196a17a8bb4d4ad5e92d296dc32bd38e827ba415e5fa6107342",
+      "stop_reason": "virtual-limit",
+      "instructions": 10369000,
+      "virtual_ticks": 1036900000,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": null
+    },
+    {
+      "name": "p02-recheck-stock24-boot-1s-obs-1-20261120-01",
+      "report_sha256": "8f9399f26dc91f96dfc01d439e2e1f403b08dd983ddf1c89e30d86f297b8f292",
+      "stop_reason": "virtual-limit",
+      "instructions": 10466000,
+      "virtual_ticks": 1046600000,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": 0
+    },
+    {
+      "name": "p02-recheck-stock24-boot-8s-obs-1-20261120-01",
+      "report_sha256": "a7098a22759d3a5ca0c8678a0bd37efdd37da280a720388a81b9ce04eca71b6d",
+      "stop_reason": "virtual-limit",
+      "instructions": 80627000,
+      "virtual_ticks": 8062700000,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": 1
+    },
+    {
+      "name": "p02-recheck-stock24-boot-8s-obs-0-20261120-01",
+      "report_sha256": "9df65c75dbc35cc1e8750950feea4f1a3d59d608ebadf9430344347f79e35ee4",
+      "stop_reason": "virtual-limit",
+      "instructions": 80910672,
+      "virtual_ticks": 8091067200,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_count": 0,
+      "main_reset_hits": null
+    }
+  ],
+  "observer_control": {
+    "conditions_match": true,
+    "observer_saw_main_reset": true,
+    "observer_off_main_pc_samples": [
+      {
+        "elapsed_seconds": 7.176,
+        "pc": 4432262,
+        "virtual_ticks": 5531200000,
+        "instructions": 55312000
+      }
+    ],
+    "exact_reset_witnessed_without_observer": false,
+    "interpretation": "Samples are asynchronous; a main-region PC is not an exact reset hit or proof of instruction-identical paths."
+  },
+  "limitations": [
+    "Sampled virtual limits and PC observations do not prove instruction-identical execution.",
+    "Boot-reset smoke runs do not establish full boot, display or physical compatibility."
+  ],
+  "failure_classification": "Regression tests plus prior retained P02 failure evidence; no hardware access."
+}

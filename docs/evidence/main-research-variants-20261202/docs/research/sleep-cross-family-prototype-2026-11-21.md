@@ -1,0 +1,9 @@
+# Experimental cross-family normal-sleep fixture
+
+A private experimental model extends the earlier MSPI0 signature fixture with a normal-sleep flush signature. The existing base-register, sleep value and prior power-control-read conditions are retained. The 16-byte sequence occurs once in each of the inspected stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly images. This matching is not proof that arbitrary firmware is compatible.
+
+With the identical model and board, original stock progressed past the previously blocked flush read and stopped on the retention write `0x22` to `0xe001e300` at PC `0x4956e2`. Faceclaw 39 reached the 15-second virtual observation limit without a recorded unsupported access. The retention write still requires its existing image-specific store and caller addresses and must not simply be allowed. Neither run establishes a stock first screen or complete boot.
+
+Two isolated peripheral tests each passed 25 checks. The MSPI0 test independently mutated each of its 18 signature bytes; the normal-sleep test mutated each of its 16 signature bytes. They also checked relevant preconditions and rejection. These are host-invoked model tests, not guest execution of the mutated binaries. The earlier modified-stock run stopped at a different access and remains inconclusive. Both models retain the existing exact-PC path, which bypasses the new signature, and guest-code-read observer side effects remain unverified. No production model or CLI changed.
+
+Private run sources, logs and the isolated tests remain in the simulator directory. Verified duplicate image and reproducible fill copies were removed. The measured free-space delta was 15,683,584 bytes, potentially affected by other filesystem activity. See [structured results](../data/sleep-cross-family-prototype-2026-11-21.json).

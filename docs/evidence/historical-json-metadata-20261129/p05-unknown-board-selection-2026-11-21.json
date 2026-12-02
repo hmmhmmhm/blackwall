@@ -1,0 +1,25 @@
+{
+  "modified_candidate_sha256": "502d58dd12506bc151071633b23bcecff0588e500129004fc2cb7b4b88194bb4",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "preflight": {
+    "default": {
+      "exit_code": 0,
+      "board": "faceclaw38",
+      "board_selection": "explicit",
+      "compatibility": "unknown",
+      "executed": false
+    },
+    "auto": {
+      "exit_code": 2,
+      "requires_explicit_board": true
+    },
+    "shared-experimental": {
+      "exit_code": 0,
+      "board": "shared-experimental",
+      "board_selection": "explicit",
+      "compatibility": "unknown",
+      "executed": false
+    }
+  },
+  "scope": "No firmware execution or physical compatibility test; temporary candidate removed."
+}

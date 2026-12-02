@@ -1,0 +1,22 @@
+[
+  {
+    "suite": "test_generic_boot_fix.py",
+    "exit_code": 0,
+    "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.014s\n\nOK\n"
+  },
+  {
+    "suite": "test_observer_control_audit.py",
+    "exit_code": 0,
+    "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "suite": "test_generic_main_probe.py",
+    "exit_code": 0,
+    "output": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 1.315s\n\nOK\n"
+  },
+  {
+    "suite": "test_board_anchor_audit.py",
+    "exit_code": 0,
+    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.073s\n\nOK\n"
+  }
+]

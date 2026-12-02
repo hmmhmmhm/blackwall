@@ -1,0 +1,51 @@
+{
+  "local_review_commit": "121cd3c128388792a834d90024f6fe97d6e6467c",
+  "public_origin_commit": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "source": "fresh local clone; macOS ARM64 host with Docker; not public-checkout verification",
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+  "report_sha256": "a2b0b8cbaaf2ffcc36e28c7b92b77b9bd31b7eb7796761b15f5e8021f1fbdd80",
+  "manifest_sha256": "51e8b6b1ec462b15d39887d724f67b022c6ad466842bc346d3067251c666df3b",
+  "stop_reason": "virtual-limit",
+  "virtual_ticks": 30605000000,
+  "entry_observation": {
+    "boot_first": 1,
+    "boot_reset_hits": 1,
+    "boot_context": {
+      "sp": 537393920,
+      "pc": 4402354,
+      "vector_table": 4259840,
+      "xpsr": 1090519040
+    },
+    "main_first": 2,
+    "main_reset_hits": 1,
+    "context": {
+      "sp": 537393920,
+      "pc": 6298174,
+      "vector_table": 4423680,
+      "xpsr": 1627389952
+    },
+    "dropped_events": 0
+  },
+  "first_detailed": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 35636420608,
+    "free_before": 35628515328,
+    "removed_files": 4
+  },
+  "generic_tests_passed": 112
+}

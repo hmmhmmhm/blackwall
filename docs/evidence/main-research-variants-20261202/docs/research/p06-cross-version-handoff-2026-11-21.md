@@ -1,0 +1,9 @@
+# Stock 2.3.2.14 boot with stock 2.4 main
+
+The exact retained stock 2.3.2.14 boot image (`22a2b98e606b4d296e957a3a8b600a2158497638d79485c817c2025536329ba7`) and stock 2.4 main (`df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a`) were used unmodified on `shared-experimental`. The exact-boot selector chose the previously reviewed 2.3 marker-consumer model at `0x42e572`, not the 2.4 model used in the earlier failed mismatch. The selected board SHA-256 was `fe5882e58b5428f6a1b03cc30373b30dd3d698aa6859ca74981bdd148e076d5f`.
+
+The virtual run observed boot reset followed by main reset, with no dropped entry observations; the boot PC/SP/VTOR were `0x432ca2` / `0x2007fb00` / `0x410000`, and the main PC/SP/VTOR were `0x5fbe3e` / `0x2007fb00` / `0x438000`. It stopped at the 12-second virtual limit with no reported unhandled accesses, CPU fault flags or memory-policy violations. Report SHA-256: `9cd23ae2d776e3e095683a1597dfd31e4bfff86953768247c4980eb1d65389e4`. No display stimulus was requested and no first frame was claimed.
+
+This cross-version input did **not** yield a rejection; observed main entry is evidence of a virtual transition, not a direct trace of every handoff decision or proof of physical compatibility. The earlier stock 2.3.0.24 package carries a different boot hash (`52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b`) and was not used for this run. The separate [invalid-SP guest rejection control](../bootloader/boot-vector-and-restore-boundaries.md) remains bounded historical evidence, not a version-mismatch rejection. A mismatched pair that is demonstrably rejected at the guest decision remains unverified.
+
+Four verified reproducible copies were removed with `clean-capture`; it recorded 7,778,304 additional free bytes, potentially affected by concurrent activity. Original input images and the report remain. No physical device was accessed.

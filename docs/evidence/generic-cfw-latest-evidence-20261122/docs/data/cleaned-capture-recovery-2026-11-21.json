@@ -1,0 +1,22 @@
+{
+  "original_report_sha256": "1965b31208d9d47bde69b1943bcca198a6fdfab756f01623e1102d972ca8de07",
+  "recovered_report_sha256": "b3e415b51a7728a4f6ae7d94f95ba209b7721d893849c4b906a61684afc6ec99",
+  "source_manifest_sha256": "2bc9c80550051e80533034db7f6727b2b7933ecc5c81cd3c57d742f5f50c2690",
+  "verified_cleaned_inputs": [
+    "boot.bin",
+    "itcm-fill.bin",
+    "main.bin",
+    "sram-fill.bin"
+  ],
+  "first_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "same_frame": true,
+  "classification": "execution-observed",
+  "cli_exit": 0,
+  "generic_tests": 132,
+  "cleanup_tests": 6,
+  "limits": [
+    "Reconstructs retained observations; no new firmware execution.",
+    "Hash checks are not authenticity proofs.",
+    "A completed cleanup journal and matching original inputs are required."
+  ]
+}

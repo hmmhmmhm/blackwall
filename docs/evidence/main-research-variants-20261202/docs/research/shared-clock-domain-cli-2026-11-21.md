@@ -1,0 +1,9 @@
+# Shared-board MSPI1 clock-domain integration
+
+The [virtual clock-domain experiment](stock23-mspi1-clock-domain-2026-11-21.md) found that an MSPI0-only clock change incorrectly aborted an active modeled MSPI1 transfer. The opt-in shared-board assembler now retains the global clock epoch and adds a separate MSPI1 epoch that changes only for mask `0x3e0`. The MSPI1 PIO tracks that epoch; changes to its own clock still abort a pending transfer. The frozen stock components and other board profiles were not modified. The assembler verifies the base, delta and resulting model hashes, and rejects unexpected source layouts.
+
+The assembled CLI model passed the existing isolated eight-check transfer test and 30 further clock-domain checks, including own-clock disable and change-then-restore. These invoke the modeled completion method directly and do not establish physical timing. Sixteen shared-board Python tests and 105 generic tests passed.
+
+Using the CLI and the same assembled model, stock 2.3, stock 2.4 and Faceclaw 39 each observed boot and main reset and produced a first detailed 576 × 288 frame matching the corresponding guest-memory snapshot in the exact 30-second virtual input scenario. The frames matched those from their respective prior prototype or shared-board runs. No unhandled access or CPU fault was recorded. The 2.3 case used the 2.4 boot fixture as a virtual cross-version experiment. [Evidence](../data/shared-clock-domain-cli-2026-11-21.json).
+
+These are finite virtual checks, not physical validation or general firmware compatibility. Faceclaw 38 and Glassly were subsequently rerun on the new model; see [their separate regression](shared-clock-face38-glassly-regression-2026-11-21.md). User-supplied images, reports, models and frames remain; the three runs' verified duplicate images and deterministic fill files were removed with individual cleanup records.

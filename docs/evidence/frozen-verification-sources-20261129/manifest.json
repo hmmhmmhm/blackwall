@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "file": "verify_cpu_normal_sleep.py",
+      "sha256": "19bfc7fb931b8e1b93ac42f9da79a6c5caa4a4199828d53f378dac4aec2632db",
+      "local_occurrences_in_reviewed_group": 79
+    },
+    {
+      "file": "verify_iom_shared_bank.py",
+      "sha256": "9eafcc6ea3e3dd303c8030b3a6e0a130a4ce98c5d4d2ae007ca8c16672e1f9c5",
+      "local_occurrences_in_reviewed_group": 71
+    },
+    {
+      "file": "verify_iom_register_probe.py",
+      "sha256": "f52f4e0a1810cbf569da80e2ee44cad89da773509576a195f805d876ae7829db",
+      "local_occurrences_in_reviewed_group": 70
+    },
+    {
+      "file": "verify_gpio_role_input.py",
+      "sha256": "cbaaf319513f900632591bcb2d466c413e96b440da51090a304469c0f0f48e11",
+      "local_occurrences_in_reviewed_group": 70
+    },
+    {
+      "file": "verify_dcache_address.py",
+      "sha256": "45f7f8b267ab01d274a6bb2e3215f6af0f896e52ade42af6dfde0b2942a2db1c",
+      "local_occurrences_in_reviewed_group": 70
+    },
+    {
+      "file": "verify_adc_constant_scan.py",
+      "sha256": "ef90fe4f5a1cde2efb5d054614e006810665761670ff93d93a28f9eeb73efb15",
+      "local_occurrences_in_reviewed_group": 70
+    },
+    {
+      "file": "verify_imu_gaf_parameters.py",
+      "sha256": "955e02b3ec673779798f896ec8336f13da3ed2b67bb706ed131cfd113e2fe9d6",
+      "local_occurrences_in_reviewed_group": 62
+    },
+    {
+      "file": "verify_imu_gaf_ondemand.py",
+      "sha256": "6a45787a3d55df38e5cc2bc9ef119985ee61823eacd047f8f4c8958073e4a9a0",
+      "local_occurrences_in_reviewed_group": 39
+    },
+    {
+      "file": "verify_imu_ireg.py",
+      "sha256": "6efde931e70942b74e2c1766b422964ffe2f1d5e615bdc6ca549ac75ed69f7e5",
+      "local_occurrences_in_reviewed_group": 22
+    }
+  ]
+}

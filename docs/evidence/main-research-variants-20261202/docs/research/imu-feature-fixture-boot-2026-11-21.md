@@ -1,0 +1,5 @@
+# Explicit IMU fixture from boot reset to first screen
+
+A virtual run used the stock 2.4 boot and main images, the shared experimental board and an explicitly supplied IMU feature fixture matching the existing board data. Boot reset and main reset were observed in that order with matching reset contexts. At the modeled 30-second virtual touch/UART scenario, the first detailed frame matched a separate guest-memory capture. The CLI's main-entry and frame requirements passed, and the dashboard contains the selected fixture identity and hash. [Evidence](../data/imu-feature-fixture-boot-2026-11-21.json).
+
+The run starts at bootloader reset, not Boot ROM, and uses synthetic peripherals. It does not establish physical compatibility or general support for other IMU fixture contents. The temporary feature input was generated from the existing board data and removed after checking its bytes. Verified duplicate boot/main copies and fill files were cleaned; original images, board and report remain private.

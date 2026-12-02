@@ -1,0 +1,57 @@
+{
+  "comparison": {
+    "same_model": true,
+    "left": {
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "source_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "offset": 0,
+      "board": "shared-experimental",
+      "status": "execution-observed",
+      "instructions": 203808693,
+      "virtual_ticks": 30605000000,
+      "display_detail_reported": true,
+      "frame_observed": true,
+      "main_entry": "observed",
+      "boot_entry": "observed",
+      "reset_context": "verified"
+    },
+    "right": {
+      "sha256": "c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae",
+      "source_sha256": "c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae",
+      "offset": 0,
+      "board": "shared-experimental",
+      "status": "cpu-lockup",
+      "instructions": 51818647,
+      "virtual_ticks": 5922000000,
+      "display_detail_reported": false,
+      "frame_observed": false,
+      "main_entry": "observed",
+      "boot_entry": "observed",
+      "reset_context": "verified"
+    }
+  },
+  "comparison_sha256": "1497cd1567b80e5f0bcc46f0dae1fe435d1fdb20096b5b650ef7aad7d913a333",
+  "failure_report_sha256": "cb5dd6e4498977a3697b5f1d77c49e9d0ce9f1e491286b3f19a1f15be637d824",
+  "entry_observation": {
+    "main_reset_hits": 1,
+    "main_first": 2,
+    "dropped_events": 0,
+    "context": {
+      "vector_table": 4423680,
+      "xpsr": 1627389952,
+      "pc": 6298174,
+      "sp": 537393920
+    },
+    "boot_first": 1,
+    "boot_context": {
+      "vector_table": 4259840,
+      "xpsr": 1090519040,
+      "pc": 4402354,
+      "sp": 537393920
+    },
+    "boot_reset_hits": 1
+  },
+  "dashboard_failure": "cpu-lockup \u00b7 observed stop PC 0xeffffffe \u00b7 CFSR 0x10001 \u00b7 HFSR 0x40000000 \u00b7 Device touch scenario: Startup did not reach the requested virtual limit",
+  "cli_exit_code": 2,
+  "hardware_accessed": false
+}

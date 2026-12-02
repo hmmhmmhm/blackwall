@@ -1,0 +1,7 @@
+# Current package input and report smoke tests
+
+The current CLI read the retained stock 2.4 and Faceclaw 38 packages, extracted their main and boot components during preflight, and returned package, main and boot hashes matching the earlier four-package audit. Both preflights reported `executed: false` and compatibility `unknown`. Separately, each package's extracted main image ran from main reset for a one-second virtual smoke test on the shared experimental board; the entry requirement passed, fault registers were zero and the retained report included the expected package and main hashes. [Structured evidence](../data/p04-current-package-smoke-2026-11-22.json).
+
+These short direct-main runs do not establish complete boot, display output, package authenticity or physical compatibility. They do not use the package bootloader for execution. Faceclaw 39 and Glassly raw main images remain available and were validated separately. Their packages were not located in the initially checked paths, but were subsequently found and revalidated; see [the follow-up](p04-current-custom-package-smoke-2026-11-22.md). P04 remains unverified pending full claim review and P03.
+
+After the runs, source-verified duplicate capture inputs were removed with `clean-capture`; original packages, observations and reports remain. Cleanup reported free-space changes of 6,496,256 and 7,622,656 bytes respectively, which can include concurrent activity. No physical hardware was accessed.

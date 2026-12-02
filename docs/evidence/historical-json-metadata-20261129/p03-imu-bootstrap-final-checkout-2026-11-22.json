@@ -1,0 +1,18 @@
+{
+  "kind": "diagnostic-capture-only",
+  "boot_pass": false,
+  "sensor_acceptance": "unknown",
+  "execution_returncode": 2,
+  "capture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+  "report_sha256": "ecb1b645aa1e08416bc7189dec3c76e75cc0f628a79b9e8e54e6ffc3deee8234",
+  "source_mode": "checkout",
+  "source_manifest_sha256": null,
+  "input_kind": "package",
+  "input_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "stop_reason": "machine-stopped",
+  "model_sha256": {
+    "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+    "board.repl": "8dff0316413b0240a70694a5b55fff371935a3f32a63532e8c01c9df235764ef"
+  }
+}

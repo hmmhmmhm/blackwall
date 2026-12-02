@@ -1,0 +1,10 @@
+check('nominal-reload',0<=t.Timer0Counter<=12 and t.Status&1 and not t.Timer0IRQ.IsSet)
+w(0x60,0x20000001)
+check('channel0-IRQ',t.Timer0IRQ.IsSet and not t.IRQ.IsSet and b.ReadDoubleWord(0xe000e208)&8)
+w(0x6c,0x20000000)
+check('shared-pending-both',t.Timer0IRQ.IsSet and t.IRQ.IsSet and t.Status==0x20000001)
+w(0x68,1)
+check('clear0-preserves14',not t.Timer0IRQ.IsSet and t.IRQ.IsSet and t.Status==0x20000000)
+w(0x68,0x20000000)
+check('clear14-independent',not t.IRQ.IsSet and t.Status==0)
+w(0x200,0x120);held=t.Timer0Counter

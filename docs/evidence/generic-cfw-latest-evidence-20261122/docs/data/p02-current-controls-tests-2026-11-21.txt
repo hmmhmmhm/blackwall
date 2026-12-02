@@ -1,0 +1,3 @@
+Command: python3 -m unittest discover -s tests -p test_generic* -q
+Ran 112 tests in 1.709s
+OK

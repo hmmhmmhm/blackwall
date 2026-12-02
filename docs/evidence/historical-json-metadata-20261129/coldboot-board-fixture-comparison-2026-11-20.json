@@ -1,0 +1,126 @@
+{
+  "scope": "same virtual boot/main inputs with distinct board and power fixtures",
+  "results": [
+    {
+      "case": "stock24-default",
+      "report_sha256": "cb91c7443238c31158728e003cd44f24cbfe8d51bd780728add55c03fa439924",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "stock24",
+      "cold_boot": false,
+      "shared_iom": false,
+      "virtual_ticks": 10884900000,
+      "stop_reason": "machine-stopped",
+      "main_reset_hits": 1,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [
+        {
+          "name": "guard",
+          "operation": "read",
+          "address": 1073808404,
+          "accesses": 1,
+          "value": 0
+        }
+      ],
+      "display": {
+        "draws": 0,
+        "captures": 0,
+        "fault": "",
+        "nonzero": 0,
+        "has_detail": false,
+        "rejections": 0
+      }
+    },
+    {
+      "case": "family-default",
+      "report_sha256": "d03ee11c21ef55899749f9c2933673ffdac7047ae065f5e5852c624748710c01",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "cold_boot": false,
+      "shared_iom": false,
+      "virtual_ticks": 1379000000,
+      "stop_reason": "machine-stopped",
+      "main_reset_hits": 0,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [
+        {
+          "operation": "write",
+          "name": "guard",
+          "address": 1073876996,
+          "value": 8192,
+          "accesses": 1
+        }
+      ],
+      "display": {
+        "rejections": 0,
+        "draws": 0,
+        "captures": 0,
+        "nonzero": 0,
+        "fault": "",
+        "has_detail": false
+      }
+    },
+    {
+      "case": "family-coldboot-shared-12s",
+      "report_sha256": "1664138f916ba6215d7541ec84a5d719e6629f0ddd262f2899857295f50b504c",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "cold_boot": true,
+      "shared_iom": true,
+      "virtual_ticks": 12051193700,
+      "stop_reason": "virtual-limit",
+      "main_reset_hits": 1,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "display": {
+        "captures": 0,
+        "draws": 0,
+        "nonzero": 0,
+        "fault": "",
+        "has_detail": false,
+        "rejections": 0
+      }
+    },
+    {
+      "case": "family-coldboot-shared-20s",
+      "report_sha256": "886f83f97f56d50995c2e026a2f58296a8ed34b0742a905bf0890a3c42043aa0",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "cold_boot": true,
+      "shared_iom": true,
+      "virtual_ticks": 20039900000,
+      "stop_reason": "virtual-limit",
+      "main_reset_hits": 1,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "display": {
+        "rejections": 0,
+        "nonzero": 0,
+        "has_detail": false,
+        "fault": "",
+        "captures": 0,
+        "draws": 0
+      }
+    }
+  ],
+  "limits": [
+    "Different board and power models mean observations are not comparable as physical-hardware tests.",
+    "Reaching a virtual target and main reset does not prove full boot or frame output.",
+    "No physical hardware modified."
+  ]
+}

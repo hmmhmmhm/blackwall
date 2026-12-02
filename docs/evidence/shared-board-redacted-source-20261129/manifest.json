@@ -1,0 +1,27 @@
+{
+  "scope": "Redacted historical source, intentionally not executable; original unreviewed anchor bytes omitted",
+  "files": [
+    {
+      "original_relative_path": "tools/shared_board_preflight.py",
+      "redacted_file": "tools/shared_board_preflight.py.txt",
+      "sha256": "679ce4e8de429d7521b0a9e0406caac8ec483904fec627bc5d3d7c6e424ab267",
+      "omitted_anchor_occurrences": {
+        "mspi0-retention-read": 1,
+        "normal-sleep-flush": 1,
+        "retention-store": 1,
+        "retention-return": 1
+      }
+    },
+    {
+      "original_relative_path": "tests/test_shared_board_preflight.py",
+      "redacted_file": "tests/test_shared_board_preflight.py.txt",
+      "sha256": "99d010982f4c5cd71cb6903437d5dfc0840f00867c19f32e3928e3f577d679c4",
+      "omitted_anchor_occurrences": {
+        "mspi0-retention-read": 2,
+        "normal-sleep-flush": 0,
+        "retention-store": 2,
+        "retention-return": 2
+      }
+    }
+  ]
+}

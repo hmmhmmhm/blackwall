@@ -1,0 +1,7 @@
+# CPU stop context in command-line failure diagnostics
+
+The retained direct-entry UDF control stopped with a CPU lockup before its scheduled virtual touch. The command correctly identified `cpu-lockup`, but its only detail described the later unattempted touch. The command-line diagnostic now places valid observed stop PC, CFSR and HFSR before that scenario detail. It does not identify the stop PC as the faulting instruction or change the recorded observation and classification.
+
+A focused test first reproduced the missing stop context, then passed after the change; another test rejects boolean, negative and out-of-range register values from the displayed context, and a CPU-fault test preserves an existing diagnostic. The generic host test selection passed 162 tests. Reprocessing the retained UDF observation confirmed that its command-line exception contains the observed stop context before the touch consequence. This reprocessing did not execute guest firmware or access hardware.
+
+Independent review confirmed the change runs after observation classification and report writing, leaving recorded guest results and statuses unchanged. It also identified a separate pre-existing gap: malformed `cpu_faults` values may be truth-tested by classification even when they are not valid 32-bit registers. The new formatting guard does not repair that classification boundary; it needs a separate fix and negative controls.

@@ -1,0 +1,53 @@
+{
+  "scope": "Historical records with unmatched selected protocol values omitted; not independent verification",
+  "files": [
+    {
+      "original_relative_path": "docs/data/generic-touch-scenario-2026-11-21.json",
+      "redacted_file": "generic-touch-scenario-2026-11-21.json",
+      "sha256": "dcd0d9eaf7f8f41a06b0539213b35103a9ceb3889539167658ffb73853ce3784",
+      "omitted_values": 6,
+      "omitted_by_field": {
+        "schedule_reply_bytes": 1,
+        "requests": 2,
+        "followup_requests": 2,
+        "reply_bytes": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/current-direct-imu-four-matrix-2026-11-21.json",
+      "redacted_file": "current-direct-imu-four-matrix-2026-11-21.json",
+      "sha256": "cc1b455c2c306f54a8c108582eb629aec05fe50e0c427e69ea614dca17aa8583",
+      "omitted_values": 24,
+      "omitted_by_field": {
+        "requests": 8,
+        "schedule_reply_bytes": 4,
+        "reply_bytes": 4,
+        "followup_requests": 8
+      }
+    },
+    {
+      "original_relative_path": "docs/data/shared-current-direct-face38-glassly-2026-11-21.json",
+      "redacted_file": "shared-current-direct-face38-glassly-2026-11-21.json",
+      "sha256": "59ccc2ff443f9e31169dc7206999cbd2ce3357ff0b44bc079f81e68402095f4f",
+      "omitted_values": 12,
+      "omitted_by_field": {
+        "followup_requests": 4,
+        "schedule_reply_bytes": 2,
+        "requests": 4,
+        "reply_bytes": 2
+      }
+    },
+    {
+      "original_relative_path": "docs/data/shared-current-direct-stock39-2026-11-21.json",
+      "redacted_file": "shared-current-direct-stock39-2026-11-21.json",
+      "sha256": "b68f7b883e96d2f2f635ef270bab97d87afb77bada09e9eaec1c9dd4ce183921",
+      "omitted_values": 12,
+      "omitted_by_field": {
+        "requests": 4,
+        "followup_requests": 4,
+        "schedule_reply_bytes": 2,
+        "reply_bytes": 2
+      }
+    }
+  ]
+}

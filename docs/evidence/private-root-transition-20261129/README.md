@@ -1,0 +1,9 @@
+# Historical explicit private-root transition
+
+This directory preserves eleven local working-tree files: five recovery-related tools, five bootloader research documents, and one private-root test. The local tools require an explicit `--private-root`; the corresponding historical documents show that option. The current top-level tools in this review checkout differ and do not expose the same interface. The copies here record a local development state and do not change those tools.
+
+`manifest.json` records each original repository-relative path and the SHA-256 digest of its byte-exact snapshot. The source files were checked for Python syntax, but the snapshots are not a complete source tree and have not been run or integration tested. Their imports, inputs, environment, and historical relative documentation links may require files outside this directory. Do not treat them as a self-contained recovery procedure.
+
+The documents report historical virtual experiments and their original acceptance assessments. Those results were not independently reproduced in this retention step and do not establish physical-device behavior, installation safety, or current project status. The local originals remain in place.
+
+On 2026-11-29, the full local working tree passed six tests in `tests/test_boot_private_root_cli.py` using `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p test_boot_private_root_cli.py -v`. The ten CLI source files exercised by the test matched the snapshots in this directory and the related [tracked code variants](../tracked-code-variants-20261129/README.md) immediately after the run. The test used temporary synthetic files and did not run the simulator or access a physical device. It does not validate all dependencies or establish that these snapshots alone are runnable.

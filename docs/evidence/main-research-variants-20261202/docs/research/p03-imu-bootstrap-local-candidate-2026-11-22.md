@@ -1,0 +1,9 @@
+# Local candidate with current-source IMU bootstrap
+
+The current-source synthetic-zero IMU diagnostic, recovery controls, tests, guide and bounded experiment records were integrated into local review commit `398231c53b6704cf062bf85b8857626f774d64f3`. This follows `bb28e5b` in the isolated review repository. No remote was changed.
+
+A disposable `git clone --no-local` checked out that exact commit with no object alternates. Before redaction, 9 bootstrap, 17 shared-board, 25 recovery, 57 generic-probe and 54 workbench tests passed. All three board feature fields were then redacted in that disposable clone, and the candidate's own diagnostic ran against a stock 2.4 package without a base fixture or historical source argument. It captured the known 375-byte request; the underlying runner recorded its expected IOM4 model stop, not a successful boot. [Input, model, report and capture hashes](../data/p03-imu-bootstrap-candidate-2026-11-22.json).
+
+The clone and its temporary source were removed. After source verification, three reproducible input/fill copies were removed from the private capture; its report and captured bytes and the original package remain. The cleanup journal recorded 7,544,832 bytes more free space, potentially including concurrent activity. No physical device was accessed.
+
+This independently copies local Git objects but does not verify a published remote checkout. The candidate still contains the existing fixture and its origin and redistribution basis are unresolved. Existing public history, source and license review, a public checkout, and host coverage remain separate P03 conditions. The diagnostic success is capture-only; the prior separate boot-to-frame test and its conditions are documented in [the implementation record](p03-current-source-imu-bootstrap-2026-11-22.md).

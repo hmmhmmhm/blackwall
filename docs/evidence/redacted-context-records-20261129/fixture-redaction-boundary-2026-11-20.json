@@ -1,0 +1,41 @@
+{
+  "scope": "virtual stock24 direct-main controls, not physical operations",
+  "runs": [
+    {
+      "run": "fixture-redaction-stock24-main-20261120-01",
+      "board_sha256": "935f3e0e28a48240cda1fde842d87b67a5dab76ad8032f4fe4fa20f578b8b297",
+      "observation_exists": false,
+      "pre_start_failure": "local-version profile requires runtime connection"
+    },
+    {
+      "run": "fixture-redaction-stock24-main-20261120-02",
+      "board_sha256": "00e7bb3dbe0f072e0cd1c6c9bfb325f74e5b4c5e417ea70a6509970ed222fa7a",
+      "observation_exists": false,
+      "pre_start_failure": "runtime link requires event profile"
+    },
+    {
+      "run": "fixture-redaction-stock24-main-20261120-03",
+      "board_sha256": "838120769ef22254f7f47558c24b9680bc2baa109a247fab1d07b28e89aa471c",
+      "observation_exists": true,
+      "stop_reason": "machine-stopped",
+      "virtual_ticks": 7058800000,
+      "main_reset_hits": 1,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled": [
+        {
+          "name": "guard",
+          "operation": "read",
+          "address": 1073808400
+        }
+      ],
+      "display_captures": 0,
+      "controller_commands": 22,
+      "controller_replies": 23
+    }
+  ],
+  "interpretation": "Removing AES and dependent startup/connection fixtures requires model changes; the stripped fixture reached main reset but stopped at an unsupported access before a frame. This control does not prove fixture data is personal.",
+  "policy": "The original user-specific policy discussion is omitted; privacy and redistribution remain subject to review."
+}

@@ -1,0 +1,109 @@
+{
+  "report_sha256": "5fddb90802203a9852ac8f7fdb1a402c3577f02e2319f90ceb51dff077b0ec52",
+  "firmware_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+    "board.repl": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107"
+  },
+  "rtc": {
+    "date": "2000-01-01T00:00:30.57",
+    "last_error": "none",
+    "commits": 1,
+    "writes": 5
+  },
+  "controller": {
+    "local_version_commands": 1,
+    "cs_known": true,
+    "local_version_replies": 1,
+    "command_limit": 59,
+    "ready_level": 0,
+    "last_read_pc": 5020048,
+    "peer_state": "Complete",
+    "replies": 60,
+    "phase": "application-idle-no-rx",
+    "commands": 59,
+    "cs_high": true
+  },
+  "entry": {
+    "boot_first": 1,
+    "boot_context": {
+      "vector_table": 4259840,
+      "pc": 4402354,
+      "xpsr": 1090519040,
+      "sp": 537393920
+    },
+    "context": {
+      "vector_table": 4423680,
+      "pc": 6298174,
+      "xpsr": 1627389952,
+      "sp": 537393920
+    },
+    "boot_reset_hits": 1,
+    "main_first": 2,
+    "dropped_events": 0,
+    "main_reset_hits": 1
+  },
+  "virtual_ticks": 30687300000,
+  "first_frame": {
+    "FirstPacked": {
+      "index": 1,
+      "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+      "size": 165888,
+      "minimum": 0,
+      "maximum": 0,
+      "same_event_guest_match": true
+    },
+    "FirstDetailed": {
+      "index": 3,
+      "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "size": 165888,
+      "minimum": 0,
+      "maximum": 7,
+      "same_event_guest_match": true
+    }
+  },
+  "scenario": {
+    "pc_unchanged": true,
+    "ready": true,
+    "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+    "attempted": true,
+    "tx_before": 16,
+    "followup_requests": [
+      "01801200100001067701090701000008000400000000000000c98c",
+      "01801300080002c08a0201010000000000c890"
+    ],
+    "start_ticks": 30082300000,
+    "tx_after": 18,
+    "clock_mode": 2,
+    "schedule_reply_accepted": true,
+    "released": true,
+    "followup_timer": true,
+    "cadence_registers_time_unchanged": true,
+    "requests": [
+      "01801000100001c60e0109070100000800030000000200010007cd",
+      "01801100140001c7720109080100000c00010000000100000000000000bd01"
+    ],
+    "accepted": true,
+    "display_captures": 9,
+    "display_timer": true,
+    "schedule_reply_bytes": "0180130001000003db02c181",
+    "deadline_fired": true,
+    "display_detail": true,
+    "reply_accepted": true
+  },
+  "unhandled_accesses": [],
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 31220232192,
+    "free_before": 31212335104,
+    "removed_files": 4
+  },
+  "p02_source_review": "Reconstructing the previous file by restoring the cold-boot controller preflight guard exactly matched the prior P02 source SHA-256; default-profile execution path is unchanged.",
+  "regression_tests_passed": 84,
+  "limits": [
+    "Single virtual run with explicit RTC, virtual controller replies, touch and functional CPU cadence.",
+    "Timing and controller compatibility are not physical validation."
+  ]
+}

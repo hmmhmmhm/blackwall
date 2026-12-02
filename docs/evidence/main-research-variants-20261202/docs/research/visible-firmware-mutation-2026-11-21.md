@@ -1,0 +1,9 @@
+# Guest-executed visible firmware mutation
+
+Two reference-layout Faceclaw-derived candidates had identical length and identical appended Thumb code. Their only binary difference was the four-byte `BL` at `0x4c494e`: the baseline called the original color packer, while the candidate called appended code at `0x7df048`. LLVM assembled the branch and appended code, and Capstone decoded the destination and instructions. The appended code keeps the RGB channels equal while masking their high bits. This is a virtual diagnostic mutation, not a product firmware feature.
+
+Both candidates ran from the same stock 2.4 boot fixture with the same recorded model, virtual touch and UART response settings. Both produced SRAM-verified 576×288 guest frames. The candidate's original call site and appended function were each observed 62 times in the declared order. The frame comparison found 5,155 differing pixels out of 165,888; 5,091 changed from intensity 13 to 6. Pixel values and complete comparison are recorded in [the evidence](../data/visible-firmware-mutation-2026-11-21.json). These are final captured frames, not a trace of every intermediate draw.
+
+The first candidate's right shift created non-grayscale colors and the GPU model rejected it. That failure was retained separately. A first attempt to assemble a bit-clear immediate also failed because the operand was not encodable; the accepted grayscale mask was assembled and decoded before execution. Address observations were previously exported before virtual touch, missing later execution. The runtime now refreshes those observations at the touch-scenario end; 71 frame tests passed. The frame difference was observed, not a predeclared exact pixel oracle.
+
+The scenario is a bounded virtual comparison with modeled peripherals. It is not proof of physical compatibility, general firmware support, or completion of P08.

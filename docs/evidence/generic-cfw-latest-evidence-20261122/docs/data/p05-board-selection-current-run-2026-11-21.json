@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "mode": "default",
+      "board": "faceclaw38",
+      "board_selection": "default",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c"
+      },
+      "probe_sha256": "ba1f50bac7f8f4db9897db79df22184b1588b0bf8ea43986595c0c8c53817feb",
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "report_sha256": "dddaecdff5aae4eaebee1059c75a994e9b4370cfc7cc5c2c11075be16680dd70",
+      "stop_reason": "virtual-limit",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 37178507264,
+        "free_after": 37186256896,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "mode": "explicit",
+      "board": "faceclaw38",
+      "board_selection": "explicit",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c"
+      },
+      "probe_sha256": "ba1f50bac7f8f4db9897db79df22184b1588b0bf8ea43986595c0c8c53817feb",
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "report_sha256": "43ded0d898d71d9427c3ec6b056f5176641239636eeafb4657d52cf325f8d9e0",
+      "stop_reason": "virtual-limit",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 37171671040,
+        "free_after": 37179432960,
+        "boot_copy_retained": false
+      }
+    }
+  ],
+  "limitation": "Same selected model and inputs; not instruction-identical traces or compatibility proof."
+}

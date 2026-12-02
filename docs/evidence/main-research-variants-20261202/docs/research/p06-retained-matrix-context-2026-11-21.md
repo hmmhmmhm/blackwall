@@ -1,0 +1,5 @@
+# Retained four-image boot entry contexts
+
+The four boot-reset rows in the existing first-frame matrix were independently reprocessed from their retained reports. Each report hash matches the matrix, and stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly each recorded boot reset before main reset without dropped observer events. Boot PC/SP/VTOR matched the supplied boot vectors, and main PC/SP/VTOR matched the supplied main vectors. Image, model, runtime and report hashes and both contexts remain in the [structured comparison](../data/p06-retained-matrix-context-2026-11-21.json).
+
+These are existing virtual runs, not four new firmware executions. The scenarios used modeled peripherals and explicit touch/UART stimulus; a reset context is not a complete boot, physical compatibility or proof of observer noninterference. The retained matrix shows positive paths only and does not establish rejection of a version-mismatched image at the guest handoff decision. P06 remains unverified and its prerequisite gates remain open.

@@ -1,0 +1,7 @@
+# Current main-reset and IMU first-frame matrix
+
+Stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly-derived main images were run from main reset with the current shared experimental board, IMU observer, and the explicitly selected 30-second virtual touch/UART scenario. Every run observed main reset, captured one IMU feature request, and recorded a first nonuniform frame matching same-event guest memory. All reached the virtual limit with no recorded CPU fault or unhandled access; the detailed frame hashes match. [Input, model, scenario, result and cleanup evidence](../data/current-direct-imu-four-matrix-2026-11-21.json).
+
+These runs complement the [current boot-reset matrix](current-boot-imu-four-matrix-2026-11-21.md). The Faceclaw 39 direct and boot captures have equal detailed-frame bytes, but the comparator correctly marks the equality expectation `incomparable` because the entry and boot settings differ. Equal frames do not prove identical guest state, complete boot, observer noninterference, or physical behavior. The scenario uses synthetic device input and modified functional cadence.
+
+Original inputs and resulting reports and frames remain local. Each completed run's duplicate input and deterministic fills were removed after verifying the corresponding original; cleanup journals and volume-free-space readings are recorded in the evidence. This supplies current matrix evidence but does not complete P03–P08 or change their fixed dependencies.

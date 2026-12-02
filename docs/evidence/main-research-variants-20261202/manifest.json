@@ -1,0 +1,853 @@
+{
+  "scope": "Historical document variants; bounded automated screen; originals retained",
+  "files": [
+    {
+      "source": "docs/firmware/generic-cfw-p02-acceptance.md",
+      "sha256": "e00948d063d023b51b97e6efe59c1be4ff15086fb8324d255fc1dde6c4198f90"
+    },
+    {
+      "source": "docs/firmware/generic-cfw-p02-boot-identity-revalidation.md",
+      "sha256": "ac0cfa278d93c348db75c212010c7bba42cad0e4bbf4b660da957f20975d8df7"
+    },
+    {
+      "source": "docs/firmware/generic-cfw-p02-shared-board-revalidation.md",
+      "sha256": "d7ddcbc92303e3401d55d1ae389c887ec030f3b52b1d35442309a834158426fa"
+    },
+    {
+      "source": "docs/firmware/generic-cfw-p02-shared-report-revalidation.md",
+      "sha256": "eff6b2ec77691139c6292ded8e46ff926efdd013be3e3690786615f39fe50b2b"
+    },
+    {
+      "source": "docs/firmware/shared-experimental-board.md",
+      "sha256": "be354dadc3fd04a3db026690c7d22a03883f09f771ad05ba4425ad7f54f8c21f"
+    },
+    {
+      "source": "docs/getting-started/redacted-source-diagnostic.md",
+      "sha256": "6b9affcd526f030527685a6c4cee31f84f03c60656a35c39bef1f8bd55696042"
+    },
+    {
+      "source": "docs/research/appended-code-execution-frame-2026-11-20.md",
+      "sha256": "b33f54125ccef0c726913e18fb6c7d0a370edbd6ccc928f1ae4330fcc73d848e"
+    },
+    {
+      "source": "docs/research/appended-code-return-frame-2026-11-20.md",
+      "sha256": "fbfa8f857e833049f04e2444fcd2be2b41f417ef0cde51cd597f7322ccac46c0"
+    },
+    {
+      "source": "docs/research/appended-reference-frame-2026-11-20.md",
+      "sha256": "c355e5961751dcea8c3edda43acaf54f679ec1a725117387b999e838897d9ba1"
+    },
+    {
+      "source": "docs/research/appended-udf-failure-2026-11-21.md",
+      "sha256": "aede8bee14868b042f2b1e81f57678e611b675d85e8ddcfea85a4d3aebdb6217"
+    },
+    {
+      "source": "docs/research/auto-observed-fixture-mutant-cycle-2026-11-21.md",
+      "sha256": "7d0ce620137adce817992b2158776cade90af8ffedcca482b881dfef2f331de9"
+    },
+    {
+      "source": "docs/research/board-anchor-input-integrity-2026-11-21.md",
+      "sha256": "4d0e81fb77fad04f3d9c3b97644b77581ae3feb8a3b2f315ff16eb513d3ff734"
+    },
+    {
+      "source": "docs/research/board-anchor-preflight-2026-11-20.md",
+      "sha256": "499ef966b69e52640e39627fc6d5f42ed76c1e21609642390e841839bea5c121"
+    },
+    {
+      "source": "docs/research/board-fingerprint-real-input-2026-11-21.md",
+      "sha256": "d3a2b77b4b8058369758dbedc3303cac39f0197ce265d71ada1ac38c5dd519ef"
+    },
+    {
+      "source": "docs/research/boot-fixture-identity-report-2026-11-21.md",
+      "sha256": "fd3b100f9d61025d5f7db8f3143cde21d8cb2e2ec9a8cf1ec74509b4d01e31f5"
+    },
+    {
+      "source": "docs/research/boot23-shared-cli-2026-11-21.md",
+      "sha256": "5a91c4de413b4f181e25d5fb570222021fc6c71fdfd444aa86671496fce09f1c"
+    },
+    {
+      "source": "docs/research/cfw-display-anchor-comparison-2026-11-20.md",
+      "sha256": "8537f9ea6a92335cf5e6be37c8c3f296d02193d4203c6de597f972f5e8ca208f"
+    },
+    {
+      "source": "docs/research/cfw-main-reset-frame-observer-2026-11-20.md",
+      "sha256": "644b180bdb4635ca449b1467144b6055d8add85c4651d25efdbd06242124761c"
+    },
+    {
+      "source": "docs/research/coldboot-30s-cfw-matrix-2026-11-21.md",
+      "sha256": "b2c39692e0fef806cd0ca92ed2513c426e3b5cdbe0019fe789f2dbed48ac0331"
+    },
+    {
+      "source": "docs/research/coldboot-rtc-profile-2026-11-21.md",
+      "sha256": "f38f156b250de98617f570a77767be4bf29d0da526110a4bee65d925ecb38f66"
+    },
+    {
+      "source": "docs/research/comparison-shared-contrast-preview-2026-11-21.md",
+      "sha256": "57cbbabedee60bed9d835e211140b13d086709f973e5e02ba09117489ddf2546"
+    },
+    {
+      "source": "docs/research/controller-signature-prototype-2026-11-21.md",
+      "sha256": "e85d30f722d919606b0fc0dded39c8d2d4a95802794c2d88fadfe244356c6784"
+    },
+    {
+      "source": "docs/research/cross-family-anchor-relocation-2026-11-21.md",
+      "sha256": "82166c19d6bb676f8e1a5c6accb9d0bd433b478e2be9bf794141650799b52200"
+    },
+    {
+      "source": "docs/research/current-boot-imu-four-matrix-2026-11-21.md",
+      "sha256": "ed6ccd477ef68b00f1ff57814af0d6000479fef0583fc6cf17fb84a5163f2a78"
+    },
+    {
+      "source": "docs/research/current-direct-imu-four-matrix-2026-11-21.md",
+      "sha256": "887be374569d2be494d8179016d734b5ef8cc3242fc004ebcb8f8832c717175f"
+    },
+    {
+      "source": "docs/research/current-imu-udf-negative-2026-11-21.md",
+      "sha256": "c3bbc3c769d043cd077079b82b2f590fc5c8f93d43c038860dafa9f2895eec0c"
+    },
+    {
+      "source": "docs/research/current-imu-visible-change-2026-11-21.md",
+      "sha256": "66265db3bae3fab830d37585acb20d06ea6697c36bc8971c6067ae446049cd6d"
+    },
+    {
+      "source": "docs/research/current-overlay-checkout-2026-11-21.md",
+      "sha256": "ae4055f06f3897c9cc18fb9668a25d8ade119d487cf5ff0768a322862fd0a2f4"
+    },
+    {
+      "source": "docs/research/deterministic-input-timer-prototype-2026-11-21.md",
+      "sha256": "7c338db83fd06652ecbe40aab167d364f3c0bbb07784bbdcf667a073109f582f"
+    },
+    {
+      "source": "docs/research/faceclaw-boot-fingerprint-frame-2026-11-21.md",
+      "sha256": "5a5152bf29c709548d999253ba09c09cb4ffd98655b9eba78ba0b94990d2d36e"
+    },
+    {
+      "source": "docs/research/faceclaw-fingerprint-frame-2026-11-21.md",
+      "sha256": "a7532426c5ebf024332e1df24605d27bc00d693afde698ccf7b23a4eccf74c81"
+    },
+    {
+      "source": "docs/research/faceclaw-raw-bootstrap-frame-2026-11-21.md",
+      "sha256": "6a495d6761a9350f407b4997ad1fc7e793b6dacd29e4d1b2054cc7adadeb818a"
+    },
+    {
+      "source": "docs/research/faceclaw38-boot-frame-2026-11-20.md",
+      "sha256": "7df324780959cb23b233456ce8a441ec75ef5bacf0acc64e9fb92b03d01c4cb0"
+    },
+    {
+      "source": "docs/research/faceclaw38-frame-reproduction-2026-11-20.md",
+      "sha256": "49ac43ccd96eaa03c732b9d181a617704b4eb17e4ecc6b1b07ff1811b071b76c"
+    },
+    {
+      "source": "docs/research/faceclaw39-candidate-frame-2026-11-21.md",
+      "sha256": "23e3918926eb01ba4118eb11ff40c00a74634251eda69ef97b2df37250b85b52"
+    },
+    {
+      "source": "docs/research/faceclaw39-frame-experiment-2026-11-20.md",
+      "sha256": "64401ebabca7a8231bb98af7e5e2b7cb725d14e8139c061bc14fd2efac88dddd"
+    },
+    {
+      "source": "docs/research/first-frame-observer-control-2026-11-21.md",
+      "sha256": "6a0fd5f45281506f0ba50ee4267499a0664d6ea42be5302d73308725d65790dd"
+    },
+    {
+      "source": "docs/research/four-input-frame-evidence-audit-2026-11-20.md",
+      "sha256": "812e2969311ef3889670d32014ed1e972b3836346ca8e5798ecf99cb669227b1"
+    },
+    {
+      "source": "docs/research/frame-difference-visualization-2026-11-21.md",
+      "sha256": "cbfe9695e8397c356f23343fcc9070398b43f4f5fbe455b40d7d2af0a1713a81"
+    },
+    {
+      "source": "docs/research/frame-entry-validation-live-2026-11-21.md",
+      "sha256": "e67b8024b8a790a75adc47de1156ca2fdfebc3291c0fea5ff5b0991b580eacd3"
+    },
+    {
+      "source": "docs/research/frame-prefix-input-2026-11-21.md",
+      "sha256": "b5f25aaa9267f6530344efe8714e45ab1a0302393a2d95463969772d3c678480"
+    },
+    {
+      "source": "docs/research/generic-a8-contrast-preview-2026-11-21.md",
+      "sha256": "e3e5251d35a78d4f9601d91e591db3d035ccb924a801bd80be44e34c31e17a2a"
+    },
+    {
+      "source": "docs/research/generic-boot23-mismatch-2026-11-21.md",
+      "sha256": "202676fe77899033ab0052c06a01fdceb8244ae7a65566da72fa3cebed8b49e5"
+    },
+    {
+      "source": "docs/research/generic-comparison-guest-uart-2026-11-21.md",
+      "sha256": "f0696ce7f448c527bc90b8926f85e743335dbb4007432a9eec1aa6a3ec1d49a1"
+    },
+    {
+      "source": "docs/research/generic-device-touch-screen-2026-11-21.md",
+      "sha256": "2774ffd03a33c2a05ad24281e1a1463f1d3c1ab6e21e271c91c445f7d98f67cb"
+    },
+    {
+      "source": "docs/research/generic-display-anchor-scan-2026-11-21.md",
+      "sha256": "494ca5a4e1661765770af2c2442b0714fe2dae5cd3d7a8a4645c412bf39db0c7"
+    },
+    {
+      "source": "docs/research/generic-dual-entry-observer-2026-11-21.md",
+      "sha256": "0051c950ddad3cc695b81ec1f915765d78e3e7fe299e128cdbb4fd8ca14c74cb"
+    },
+    {
+      "source": "docs/research/generic-failure-priority-2026-11-21.md",
+      "sha256": "f8e1d6af7a5e56bc47f2116950c6838ad2775acc7d7c3bd2016bc763dfa2f494"
+    },
+    {
+      "source": "docs/research/generic-failure-report-detail-2026-11-21.md",
+      "sha256": "ddb19846f84f76e7a78fbcfc0915a4d111a197021ab5242a402da1e21de3eac3"
+    },
+    {
+      "source": "docs/research/generic-first-amd64-translation-2026-11-21.md",
+      "sha256": "f5c3174e93ad1d289b3ddf3994c852472045c95d55a260d5140b17ffb8c7a7da"
+    },
+    {
+      "source": "docs/research/generic-first-frame-boundary-2026-11-21.md",
+      "sha256": "032a5e182edbb690767b1ee8a99b49737b8982467d47ee5c1092ce2d46b2ab8d"
+    },
+    {
+      "source": "docs/research/generic-first-frame-visible-mutation-2026-11-21.md",
+      "sha256": "a5d5c4869e941cb7c418c3c72d0ea74dea7f5f92e26adec3633e5f19e198e7a8"
+    },
+    {
+      "source": "docs/research/generic-four-image-dual-entry-2026-11-21.md",
+      "sha256": "65f7956e9e749ce99e262164a20307deb3d1658ed49b873577a13ffc032f81b4"
+    },
+    {
+      "source": "docs/research/generic-input-bounded-read-2026-11-21.md",
+      "sha256": "a8fc0f78bc274ac88960a7f56f473ca27068e47ae53133375ccd9c2b0b413b3a"
+    },
+    {
+      "source": "docs/research/generic-input-preflight-audit-2026-11-20.md",
+      "sha256": "aba89e241ea786be8f3bea9e24b5acc5ce92e13f33bccf11830a730bbe4f82cb"
+    },
+    {
+      "source": "docs/research/generic-input-readiness-2026-11-21.md",
+      "sha256": "1605e48ffdbb44f1ccf4b32ec02a7d10097599d1f4b6baaf993397eff658728f"
+    },
+    {
+      "source": "docs/research/generic-main-probe-2026-11-20.md",
+      "sha256": "eabad57677430d9b944896c5327daa9792a3ee3107c9907dad0eb9f3dabc2bd7"
+    },
+    {
+      "source": "docs/research/generic-no-handoff-2026-11-21.md",
+      "sha256": "06567adf92725f25c61764f07df4ebf72437bd8cd4a1d297f2ddd8e083201365"
+    },
+    {
+      "source": "docs/research/generic-observed-timer-events-2026-11-21.md",
+      "sha256": "1a1f0c87e1e217e4cabe0398584d90ee1bd8796c145d38625f42a9fa24e19d43"
+    },
+    {
+      "source": "docs/research/generic-observer-matrix-2026-11-20.md",
+      "sha256": "26c811134a74f6268d32bba6bc5f9f196f8882379afbe7421f3198ef8d765cfa"
+    },
+    {
+      "source": "docs/research/generic-timer-browser-check-2026-11-21.md",
+      "sha256": "7f3dcf5e25a3f42c4d25177ffae0e8d51df6eb29f8a0096a9fa9e57d64f801e8"
+    },
+    {
+      "source": "docs/research/generic-touch-four-image-matrix-2026-11-21.md",
+      "sha256": "b8898097142e06505d442baec2723c197fe7faca98f5a91f976fb2877770dfe3"
+    },
+    {
+      "source": "docs/research/generic-udf-failure-control-2026-11-20.md",
+      "sha256": "7ddc4677ec738d6b96b0eaef2e1697e7c79742d9addb031fcbf38eff1151d3ef"
+    },
+    {
+      "source": "docs/research/glassly-display-profile-review-2026-11-20.md",
+      "sha256": "903de8b51912e076e28a881fa1739bdf42b472b259a839bf6879ffbbc072dbb6"
+    },
+    {
+      "source": "docs/research/gpio-signature-prototype-2026-11-21.md",
+      "sha256": "b592519d2c157f6fa71703562bdbab661fd04c24ba5be27849acf02371a482c0"
+    },
+    {
+      "source": "docs/research/imu-base-bootstrap-diagnostic-2026-11-21.md",
+      "sha256": "f8d2f8733c3f85712a2e19e1f676f7cec899eeb8f9ca00981460915dd9264f45"
+    },
+    {
+      "source": "docs/research/imu-fault-snapshot-prototype-2026-11-21.md",
+      "sha256": "4d113e8a457707ef2b521b7e2754338f0ad8abb5f010761a2b405b53d53cc86d"
+    },
+    {
+      "source": "docs/research/imu-feature-fixture-boot-2026-11-21.md",
+      "sha256": "07d5843a6c44efef59a282617551e9c81ca26822afd826b92e8f5ad4d4e2fa4b"
+    },
+    {
+      "source": "docs/research/imu-feature-matched-firmware-mutation-2026-11-21.md",
+      "sha256": "082cab50bb862dbc0406510c02256ef1dcce088bc048e0f4eb9e28855bcfd3dd"
+    },
+    {
+      "source": "docs/research/imu-feature-origin-cross-family-2026-11-21.md",
+      "sha256": "14b6ce832c61a2c30eab59ede9d975bcd244044320e9150cd9f623337e263def"
+    },
+    {
+      "source": "docs/research/imu-feature-single-byte-control-2026-11-21.md",
+      "sha256": "a1792e4548c0e477cc121d0b434c979fc0424eeca61cf038df80ee853da0ced9"
+    },
+    {
+      "source": "docs/research/imu-fixture-layout-assessment-2026-11-21.md",
+      "sha256": "92483fbbf530426814123a415cd3274bc6e82ba6f45c3bab120cf630c1b6b1db"
+    },
+    {
+      "source": "docs/research/imu-fixture-off-screen-2026-11-21.md",
+      "sha256": "4432fc6ad2924c82e5faa3e1811fe851e12ea13f6f29749908a09990e3f68fb6"
+    },
+    {
+      "source": "docs/research/imu-guest-buffer-faceclaw39-2026-11-21.md",
+      "sha256": "73b8eee25fb11334ee56c6b692506db7a50956ac117043da7b4227dc0f3a1d7d"
+    },
+    {
+      "source": "docs/research/imu-guest-buffer-observer-prototype-2026-11-21.md",
+      "sha256": "4850b3c062a4c65a0fce655d44f3d2547551c2ce4c0cf68d197b8b6ca65056b0"
+    },
+    {
+      "source": "docs/research/imu-loader-auto-select-prototype-2026-11-21.md",
+      "sha256": "069ffac926ea8974ebf2dd93ecf13571515fcc2ad7c2a5a913a8394fa8916fae"
+    },
+    {
+      "source": "docs/research/imu-optional-observer-integration-2026-11-21.md",
+      "sha256": "b88e94493960e4a6ac8e5c39401b7dd58818e8c422cfd43d0f4d036e87ba176d"
+    },
+    {
+      "source": "docs/research/imu-redacted-template-validator-2026-11-21.md",
+      "sha256": "4a6307a3c40e3d5754090f6b066e2e33b7fd6094dee495efcd42b98e215b47d3"
+    },
+    {
+      "source": "docs/research/independent-raster-command-control-2026-11-20.md",
+      "sha256": "f179a7f7a10a3d02ba1fbecd68d2b8509b0169cb2a68b56599ecc0908296baff"
+    },
+    {
+      "source": "docs/research/integrated-clean-23024-boot-frame-2026-11-22.md",
+      "sha256": "488aea37e1f5a6118a924fcbcce0a357dce69201dcfee889a4c4e602efbc0453"
+    },
+    {
+      "source": "docs/research/integrated-clean-boot-udf-control-2026-11-22.md",
+      "sha256": "202bf490acbf6457bd7c37299de3779876495acb722feccff0774ad9673ff6ea"
+    },
+    {
+      "source": "docs/research/integrated-clean-four-boot-frames-2026-11-22.md",
+      "sha256": "715a1673202ba5916b86219c9ec8bdbebe676be612211583351f19f282c84319"
+    },
+    {
+      "source": "docs/research/integrated-clean-four-mutation-comparisons-2026-11-22.md",
+      "sha256": "8d5e883a4ded864cccd1538ba4109a191bfc5df946c33b7c1b5027aa83f0fb6d"
+    },
+    {
+      "source": "docs/research/integrated-clean-four-package-frames-2026-11-22.md",
+      "sha256": "37449c664b0cc728ce3ea4f5c3408638db58860452cfd8c7533e98afddd0a3a2"
+    },
+    {
+      "source": "docs/research/integrated-local-clean-checkout-2026-11-22.md",
+      "sha256": "ca37948bd66fb4b14d60cdbaec1237827a64ad62a585aa57fa2046f4e0a7e49d"
+    },
+    {
+      "source": "docs/research/interrupted-capture-report-recovery-2026-11-21.md",
+      "sha256": "4a2a1325b2c07da2cfffec1c7053dd30be74dcbef28d55adb2ebc92c00e28bfd"
+    },
+    {
+      "source": "docs/research/iom6-peer-fixture-2026-11-21.md",
+      "sha256": "5a586097f4a4734a0ed0174351166b5e0c2f13d15e8187609c3f989a637f1cc7"
+    },
+    {
+      "source": "docs/research/iom6-signature-prototype-2026-11-21.md",
+      "sha256": "8168d8594587679c91430c155c8369ccce800f92bc08f32bbcf18f9345786dda"
+    },
+    {
+      "source": "docs/research/legacy-boot-explicit-root-2026-11-21.md",
+      "sha256": "92692aea768e1d30bc60b70501e9f605ab7145cf673070bc7425a8c2b7858ac9"
+    },
+    {
+      "source": "docs/research/local-candidate-clean-checkout-2026-11-21.md",
+      "sha256": "6f2364a1c276f868b61ea10af0a3661e10c139ae0344da64cd66ee3f0d050bfb"
+    },
+    {
+      "source": "docs/research/local-review-update-2026-11-21.md",
+      "sha256": "fead37ee48dcc7befb13102312a3a51f19693ffb01042a4ce9577ab594bda58b"
+    },
+    {
+      "source": "docs/research/marker-preflight-live-report-2026-11-21.md",
+      "sha256": "547b1ff6a133a37e073556e3c11a08163cbbdce12143aa5c10faf49bc9d66592"
+    },
+    {
+      "source": "docs/research/marker-signature-prototype-2026-11-21.md",
+      "sha256": "f6d9a97a8448af3bd1fa970e90ad7f5a76e99a1f67fa6792aa592b58f9355cbb"
+    },
+    {
+      "source": "docs/research/mspi0-cross-family-prototype-2026-11-21.md",
+      "sha256": "0a383f7c08fc1deec76099506206e20e0e73eae5d2d492d16371184723afa6c2"
+    },
+    {
+      "source": "docs/research/mspi0-stock-fixture-2026-11-21.md",
+      "sha256": "81af58d0630f0c1f211834adb4338afadadfc8fea5875494ce736b413601061d"
+    },
+    {
+      "source": "docs/research/mutated-imu-cleaned-reproduction-2026-11-21.md",
+      "sha256": "3df76de9911e3adc25263fa82796c256ac950976b41fe8599eba35a0baab0d55"
+    },
+    {
+      "source": "docs/research/p02-a8-regression-2026-11-21.md",
+      "sha256": "0f1a1303150fbfe3379de7f2f2790aa76fb7d169f9bd31978aed3aeb8bb22c0e"
+    },
+    {
+      "source": "docs/research/p02-coldboot-rtc-regression-2026-11-21.md",
+      "sha256": "a0dd5df6bc8f17e85ed6e9781dec010c5b793628b6e6a2df318e8a9ff404da33"
+    },
+    {
+      "source": "docs/research/p02-context-report-regression-2026-11-20.md",
+      "sha256": "e666893036effdd4b61bc07585e62c875dd6ad9434dd1986a80723423846e8cf"
+    },
+    {
+      "source": "docs/research/p03-acceptance-crosswalk-2026-11-21.md",
+      "sha256": "970589ea9dc77b3e8ea0c545aa2ca2827e40c9c96192e4c48b867b4f6a8ad02a"
+    },
+    {
+      "source": "docs/research/p03-anonymous-image-2026-11-21.md",
+      "sha256": "d9753669509d11286121fcedd3dbccf24afafd0026bc348b589d515a457734cb"
+    },
+    {
+      "source": "docs/research/p03-candidate-history-scan-2026-11-21.md",
+      "sha256": "f24e536a42a3d97dd85c770ac300448fcc360528b3f20567d0ed0da9a921c061"
+    },
+    {
+      "source": "docs/research/p03-current-checkout-2026-11-21.md",
+      "sha256": "abc1a8864142bbc985be089bacaeed2da12e5362d8969a3946a7c4b25c4df847"
+    },
+    {
+      "source": "docs/research/p03-current-fixture-clean-clone-2026-11-21.md",
+      "sha256": "41fb3d53a29decdc7718269e12c0b5e7a87f7027c4cb97d6c2671d41ae71f454"
+    },
+    {
+      "source": "docs/research/p03-current-observer-review-2026-11-21.md",
+      "sha256": "e391e6863cf8aeb1268cb9361fb20e071ad204d1a813c77341b012c3bab25349"
+    },
+    {
+      "source": "docs/research/p03-current-package-clean-checkout-2026-11-21.md",
+      "sha256": "58523d3f638e53714afcf2526108dc2c5869df045fa2deb1813146dcb443e702"
+    },
+    {
+      "source": "docs/research/p03-current-redacted-candidate-2026-11-21.md",
+      "sha256": "a236b4bdbfa4c86602b3efe37cff9693301ea1ca9d23c3c256481bd1703b1257"
+    },
+    {
+      "source": "docs/research/p03-current-redacted-test-audit-2026-11-22.md",
+      "sha256": "cf6babee96c6a8efd7d4920c656c668bb43d357b24e03277cadf17c672a173ff"
+    },
+    {
+      "source": "docs/research/p03-dedup-review-candidate-2026-11-21.md",
+      "sha256": "55647cc4844d88ac932f94c406bedc7b4c695bc9528b2a8bd6ebfe926e68f191"
+    },
+    {
+      "source": "docs/research/p03-default-board-candidate-2026-11-21.md",
+      "sha256": "66effcef907bb825dbaa2f9c4a3d5e8b0d67dbf7d86cf57edcd600dc23d87b36"
+    },
+    {
+      "source": "docs/research/p03-fallback-archive-boot-frame-2026-11-21.md",
+      "sha256": "d270815415f4f60049d07ca82341623b3e87231ea356347028f00cb95ad77c31"
+    },
+    {
+      "source": "docs/research/p03-fallback-custom-frame-2026-11-21.md",
+      "sha256": "bd24d2e503b610cd7c772ddc6f531f792466301c22525fe72fc47c1b4dd91417"
+    },
+    {
+      "source": "docs/research/p03-fallback-review-candidate-2026-11-21.md",
+      "sha256": "0c6246809c2d1b55d3d96735be6fea1e4a605c871e5c58ac60e95859d960c721"
+    },
+    {
+      "source": "docs/research/p03-first-screen-review-sync-2026-11-21.md",
+      "sha256": "be00d1f9da2cab07dc425cccb3a376df62466d3f862f99079e5e8594d26f0fd3"
+    },
+    {
+      "source": "docs/research/p03-git-review-candidate-2026-11-21.md",
+      "sha256": "43a32b93bb2df1c38d6a7a6ffddf31d02cfd7f7a3d661ce6013cce876d83bcc8"
+    },
+    {
+      "source": "docs/research/p03-imu-bootstrap-local-candidate-2026-11-22.md",
+      "sha256": "f0298300ca467319be8b32bd74768d496028039a5ef23133f653410cab0d1db4"
+    },
+    {
+      "source": "docs/research/p03-imu-bootstrap-two-cfw-2026-11-22.md",
+      "sha256": "f4e62e38b957e6378880b26ed0040a2bcd1236f4c8ed114f142a797cf66a6448"
+    },
+    {
+      "source": "docs/research/p03-imu-observer-overlay-2026-11-21.md",
+      "sha256": "67ecea9edf57b0299357c2124173792e93bd84e57b9709e96fa500959a5e2c17"
+    },
+    {
+      "source": "docs/research/p03-integrated-candidate-2026-11-21.md",
+      "sha256": "73a8760f767e101e51ab838a78646c3dcd8c6174dbf0bab8ff0cc6f2a1bf191b"
+    },
+    {
+      "source": "docs/research/p03-latest-clean-review-2026-11-21.md",
+      "sha256": "594227fe77370f4be7633558614725947c1f5a3ee8544b260b605e20c99ee871"
+    },
+    {
+      "source": "docs/research/p03-latest-development-overlay-2026-11-20.md",
+      "sha256": "58ee5849794867ec4459a953ee65e9128281c75079c95c6176f617891e444c63"
+    },
+    {
+      "source": "docs/research/p03-linux-current-shared-frame-2026-11-21.md",
+      "sha256": "85acad854991b23e6b74685f6c114ef003a2367eacca530ce05caa28ae07ca16"
+    },
+    {
+      "source": "docs/research/p03-linux-frame-2026-11-21.md",
+      "sha256": "5a6b4324237d3f4912e4d645a9eef4ddd9ccfe25b2b8971c3d53a152ce2773da"
+    },
+    {
+      "source": "docs/research/p03-linux-userspace-2026-11-21.md",
+      "sha256": "f99a37b801fbf2d38ab7d58ef868b2985834d35ae1ae3eb17631a2486d85a8e7"
+    },
+    {
+      "source": "docs/research/p03-local-candidate-default-boot-frame-2026-11-22.md",
+      "sha256": "138a2ac4654f9d6e3d51318116ccf11ffc58c5a4766fbb151ddb912b6532f3e2"
+    },
+    {
+      "source": "docs/research/p03-local-commit-clean-clone-2026-11-21.md",
+      "sha256": "0e282182b69669ea810cbb4832d85529f503ec46420d28657c189c1bb8876b16"
+    },
+    {
+      "source": "docs/research/p03-local-commit-frame-2026-11-20.md",
+      "sha256": "2f6bbccb7c5304423e36d98f743999861791044e23760e725f0726c5a9502c32"
+    },
+    {
+      "source": "docs/research/p03-local-review-commit-2026-11-20.md",
+      "sha256": "1b25596215b5c4839465352e7b9fa5d19d602ecc96bd5c4b139b24fbde0bc341"
+    },
+    {
+      "source": "docs/research/p03-model-provenance-review-2026-11-21.md",
+      "sha256": "5e82253f5ee74cdd763f94c9a42c56fed61aae8cb6843c89e463aade41a66419"
+    },
+    {
+      "source": "docs/research/p03-public-clean-faceclaw38-2026-11-21.md",
+      "sha256": "5e0d5c8ab8f0f044ffd50fea324f75cb7bf209a94c2eb0aa5bc9d14df41f2706"
+    },
+    {
+      "source": "docs/research/p03-recovery-clean-clone-2026-11-21.md",
+      "sha256": "315f6c5c690227455b963e6db98b12c6bac8f51e269dd8ab9ea2d81faaa2fdb2"
+    },
+    {
+      "source": "docs/research/p03-redacted-capture-suite-2026-11-22.md",
+      "sha256": "bd4c2c0eb798922e524b51266c101fd2e06a71535347f33e7e52f1b3f411b754"
+    },
+    {
+      "source": "docs/research/p03-redacted-imu-prototype-2026-11-21.md",
+      "sha256": "67833643ba7bd5a662b24a9d5e0c5696f506e9ea6e562c2c3f7b05ca0d586392"
+    },
+    {
+      "source": "docs/research/p03-review-range-scan-2026-11-21.md",
+      "sha256": "f61ed99fe8780cd840069c5fa4cfa862ee50ce82d834c920fe20cc03fcfa2540"
+    },
+    {
+      "source": "docs/research/p03-same-revision-capture-suite-2026-11-22.md",
+      "sha256": "5ed19245edb4c4488d99448da59fb3a4273e3f13c35b4cd177509c51b47eb337"
+    },
+    {
+      "source": "docs/research/p03-shared-board-clean-checkout-2026-11-21.md",
+      "sha256": "52ba54bfe5651dd5b41548a7bd2c388e48fe94c5a7d8ea34d4974cfbd6c7d74f"
+    },
+    {
+      "source": "docs/research/p03-squashed-review-validation-2026-11-21.md",
+      "sha256": "10d8cfee63aba4897da2b0bbd7163578ad74e6b42c6f30a39f5478174b76cf87"
+    },
+    {
+      "source": "docs/research/p03-staged-provenance-review-2026-11-21.md",
+      "sha256": "1254b534f57652c9628977a2f83005262a274a0f95abde1fd84bc212d4e705ab"
+    },
+    {
+      "source": "docs/research/p03-upstream-license-reference-2026-11-21.md",
+      "sha256": "b6dd4ea0cdbaee799c9e347129f9eee78fdfa3c8cb2a8ed6a11f41cb64a212f8"
+    },
+    {
+      "source": "docs/research/p03-user-sdk-fixture-review-2026-11-21.md",
+      "sha256": "f4e5df449ce3df3c567656ea348844919602505ac67502816595ee9945452cc2"
+    },
+    {
+      "source": "docs/research/p04-boundary-git-review-sync-2026-11-21.md",
+      "sha256": "531e0e63598329603d8b9d4824a977e8cee1f208785933db3c007c24794b4796"
+    },
+    {
+      "source": "docs/research/p04-current-custom-package-smoke-2026-11-22.md",
+      "sha256": "6e4e9747dcf673978766e33e996a5ac50d895f8912c7dd6ba0f14f48454abc9e"
+    },
+    {
+      "source": "docs/research/p04-current-package-smoke-2026-11-22.md",
+      "sha256": "93a3ba74fbd43abc4d51490020034f550e9d37ea2c0074e3207365aa6c9349fb"
+    },
+    {
+      "source": "docs/research/p04-custom-firmware-origin-2026-11-21.md",
+      "sha256": "4cb1068c20f98d4a060a2d6ff8696ed7f9e5ad331676eeb4e4111a52fedcc1e6"
+    },
+    {
+      "source": "docs/research/p04-fixed-commit-clone-frame-2026-11-21.md",
+      "sha256": "10719402b7fd9410c549a825eee19bf555023684b741ba17e56da041d30a1860"
+    },
+    {
+      "source": "docs/research/p04-input-regression-current-2026-11-21.md",
+      "sha256": "f40b8e7a67fddc7cf15fe82d7b5e1901fd1186351df75e803b7916f4cb1508ed"
+    },
+    {
+      "source": "docs/research/p04-matrix-identity-crosscheck-2026-11-21.md",
+      "sha256": "b0a8dde0e3f733e50b1859296c2e6e60177c71a1c0646e17cc58965852ebeb5c"
+    },
+    {
+      "source": "docs/research/p04-post-recovery-input-check-2026-11-21.md",
+      "sha256": "8a794e5401bd822eb7b7eb6d2392ea6e65818104f17e8a1ab33f1edb614898d1"
+    },
+    {
+      "source": "docs/research/p04-retention-metadata-input-audit-2026-11-21.md",
+      "sha256": "83b0642a02cce91c8d0e2791f5eaa5ae138a5821d6c55fbade371a3fc79a7eb5"
+    },
+    {
+      "source": "docs/research/p05-current-board-preflight-2026-11-21.md",
+      "sha256": "8073e14bb785faa842e54194c659370cb24ff699271bdcf72f413a423446ccae"
+    },
+    {
+      "source": "docs/research/p05-diagnostic-review-sync-2026-11-21.md",
+      "sha256": "7aabfa097e070938f01b6305b84c1168c25c6b529791367a89bacdcd83ffc4e5"
+    },
+    {
+      "source": "docs/research/p05-main-marker-pc-bypass-2026-11-22.md",
+      "sha256": "8469a5668991547b2b52030ca776dba74ec4773bbfb06a9429698e842396c4f3"
+    },
+    {
+      "source": "docs/research/p05-retention-off-control-2026-11-22.md",
+      "sha256": "2752437b24bea373e043e34190ad00fff2ff78ffe8778077bed8aac483941b5e"
+    },
+    {
+      "source": "docs/research/p06-cross-version-handoff-2026-11-21.md",
+      "sha256": "11d81d44abf2c9e6e174c1b727622528779e53ee3c68649f6bab78a2b122a71d"
+    },
+    {
+      "source": "docs/research/p06-current-reprocessed-boot-2026-11-21.md",
+      "sha256": "6e14d08643fbb2533d2c8d40cec79daeb153b37acd993b6ff22cdd6417e896f4"
+    },
+    {
+      "source": "docs/research/p06-face38-direct-observer-control-2026-11-22.md",
+      "sha256": "63e14f450716a7dab83598b5f1c943d02c9c85b954d6a78ce4baa603aeb6b029"
+    },
+    {
+      "source": "docs/research/p06-faceclaw38-package-boot-23024-2026-11-22.md",
+      "sha256": "a76360b919344da9f48f45e9fd2afc91051dd2d3f72c3e54dd3739405918a1fe"
+    },
+    {
+      "source": "docs/research/p06-guest-rejection-retained-2026-11-21.md",
+      "sha256": "42d6c9fb0dc7e33532b23f323fa0442e3f20a6945e25e4b141d6a1db4c207af1"
+    },
+    {
+      "source": "docs/research/p06-observer-first-frame-comparison-2026-11-21.md",
+      "sha256": "9dc123070d8c0315186fb79d3784c33c289db3254102afc98222b2a732deda3f"
+    },
+    {
+      "source": "docs/research/p06-own-package-boot-two-cfw-2026-11-22.md",
+      "sha256": "f74b70697762d1d4e37471ae3ea57977bfac242c2d736c512641775b559ec87f"
+    },
+    {
+      "source": "docs/research/p06-retained-matrix-context-2026-11-21.md",
+      "sha256": "864015d4c862f6631eaa07d3e6a6e96d5df2436001c7e1edea00afdd7a255e4d"
+    },
+    {
+      "source": "docs/research/p06-stock23024-boot-stock24-main-2026-11-22.md",
+      "sha256": "a4b182466c244b1764c7ccc59a3141a7452279f0e770369e53aff9fc7048e175"
+    },
+    {
+      "source": "docs/research/p07-frame-fix-review-branch-2026-11-21.md",
+      "sha256": "cfeb92e2b677abe05860b40af14ea25aef7bd3b9d8fe3e6beeb2ef5585e78806"
+    },
+    {
+      "source": "docs/research/p07-instrumented-no-frame-control-2026-11-21.md",
+      "sha256": "bd3e85321a81fe2e545a8f8d0e295d50af04cf86e346c6c21dd55c434464d089"
+    },
+    {
+      "source": "docs/research/p07-running-main-no-frame-2026-11-21.md",
+      "sha256": "0f6f68ef78a48b8e206b29db2bd909c6b96688dd974ce25c1eb948db07614ce7"
+    },
+    {
+      "source": "docs/research/p08-cfw-touch-anchor-audit-2026-11-22.md",
+      "sha256": "1467f2ff010cb6dfde57d3161864c6ad8dae564b8797c0f9090a747b8aba13b1"
+    },
+    {
+      "source": "docs/research/p08-current-direct-five-input-matrix-2026-11-21.md",
+      "sha256": "acb3d976be7286cd0989e3bcec09268350632e1973cb4b56ec9bf1db66372bb0"
+    },
+    {
+      "source": "docs/research/p08-current-direct-udf-failure-2026-11-22.md",
+      "sha256": "2c52becab1987a78ba59aea82de8a9bda1cfc6e005f1cf6f59fa94c25330d0b6"
+    },
+    {
+      "source": "docs/research/p08-direct-current-mutation-2026-11-21.md",
+      "sha256": "172696bc66a0f985fd4a5c73daeba7163eb61307d9833e98054b8d2a20b3c2ef"
+    },
+    {
+      "source": "docs/research/p08-generic-touch-integration-gap-2026-11-22.md",
+      "sha256": "cd70b45cca8c98a9035924c2decf45bf36c4844823337534b7abc4f26316f035"
+    },
+    {
+      "source": "docs/research/p09-execution-cleanup-error-preservation-2026-11-22.md",
+      "sha256": "c8dcb5540524b6ff7a589693220bc6447bffd898f7cc2ae71663eed2394ef24e"
+    },
+    {
+      "source": "docs/research/package-capture-recovery-2026-11-21.md",
+      "sha256": "7ad577f1b2ac2df1672f31e06a05c36f7ea19e79b815cdb6ab643b86eea682a6"
+    },
+    {
+      "source": "docs/research/parented-local-review-candidate-2026-11-21.md",
+      "sha256": "293528eaefd6d5bc2ac918da2fb6f2d666567157f7469101d488f5f2bfe36c79"
+    },
+    {
+      "source": "docs/research/precise-visible-mutation-2026-11-21.md",
+      "sha256": "858484e7e79c72ae7ab19e6b5718413717e4fa49e78f0fec14cb1591a2790c07"
+    },
+    {
+      "source": "docs/research/probe-required-frame-2026-11-21.md",
+      "sha256": "bda2be705652e35403af4477d8427fa0c51ee3565cdc82599f79fc56389eba9a"
+    },
+    {
+      "source": "docs/research/public-clean-checkout-2026-11-20.md",
+      "sha256": "9247ed3817fa89fd4b0b73847705902af956691346deb34d118db876a2cc0eac"
+    },
+    {
+      "source": "docs/research/public-fixture-provenance-audit-2026-11-20.md",
+      "sha256": "55576766b54f30fe7f0d52f62f90f31e6a46d662931320b500583f2af1163aca"
+    },
+    {
+      "source": "docs/research/redacted-source-guide-e2e-2026-11-21.md",
+      "sha256": "04f57548f8a7e426e75c6628e57ddb5616bb3df9932bc28a898e20d960123b82"
+    },
+    {
+      "source": "docs/research/redacted-source-test-runner-2026-11-21.md",
+      "sha256": "476e8f42e93d36f85226796251195fd1f091b2f32a03f30f0ea935221eb0df22"
+    },
+    {
+      "source": "docs/research/reference-family-candidate-frame-2026-11-20.md",
+      "sha256": "6d8ae5f905733e0128902054d031679d593b1916caf0a4eda25df42b08d14b99"
+    },
+    {
+      "source": "docs/research/reference-visible-frame-2026-11-21.md",
+      "sha256": "bd563cb119b7f38f35978ef4efb3f94c0eb62f932670a84211375b348577e02a"
+    },
+    {
+      "source": "docs/research/registry-manifest-recheck-2026-11-21.md",
+      "sha256": "35c9f0811bc2809cb16084688a17d7959ae1f82b4f5576e49bdbf5a4ba363c6c"
+    },
+    {
+      "source": "docs/research/renode-lockup-fault-2026-11-21.md",
+      "sha256": "11999c59d47aa2fb6027adb38c60ddbadf594a5690c737769444e28c32a21375"
+    },
+    {
+      "source": "docs/research/renode-public-image-check-2026-11-20.md",
+      "sha256": "42dc334596d3211f8a7ecb9d99d5bb32f8636a34e74dcdacff37ce26b4558310"
+    },
+    {
+      "source": "docs/research/retention-cross-family-screen-2026-11-21.md",
+      "sha256": "31a8149f9188dd80a2ccd7868e44da2e593bfb801834fab0a1e50c9a3982ca41"
+    },
+    {
+      "source": "docs/research/rtc-fault-report-2026-11-21.md",
+      "sha256": "691904b4439edd28200e4da72e72ee12dcee707a41c9855b67fafc8f9a51a833"
+    },
+    {
+      "source": "docs/research/shared-board-main-reset-regression-2026-11-21.md",
+      "sha256": "8a8ea6329a4dbb681fa2d70e283b5ee47f83ffe9158b5a79ab8b6ba9d44419b1"
+    },
+    {
+      "source": "docs/research/shared-board-report-browser-review-2026-11-21.md",
+      "sha256": "4e08b43a143944e38669fa2a651c119255db07e410942fa169a735275272fae4"
+    },
+    {
+      "source": "docs/research/shared-board-report-integration-2026-11-21.md",
+      "sha256": "212861181c5b3003278651a0d3a93498b99da6343aa2d88702d418a5d98a562e"
+    },
+    {
+      "source": "docs/research/shared-board-retention-call-preflight-2026-11-21.md",
+      "sha256": "516bdcdf1d552878d705c950a7b8c0455049c1e74708ffe6714624425a724376"
+    },
+    {
+      "source": "docs/research/shared-board-signature-preflight-2026-11-21.md",
+      "sha256": "17855dd5961a5d78a02c8686f16a8f1e4302c985f609f997d914390796c97322"
+    },
+    {
+      "source": "docs/research/shared-boot-imu-first-frame-2026-11-21.md",
+      "sha256": "1ebbc97e63673ea35059bcfb532c9ae72b7cbfde40d449d48ef8a3dfececac00"
+    },
+    {
+      "source": "docs/research/shared-clock-domain-cli-2026-11-21.md",
+      "sha256": "181ae7519c990063d910e2da74dc63ba5bdc2c41c0cc3774055fe594da53958e"
+    },
+    {
+      "source": "docs/research/shared-current-four-direct-comparison-2026-11-21.md",
+      "sha256": "f90477db4bbe5f1f255e622268f71b32b4c6d089fc4c1745c6e05a4db9e7842b"
+    },
+    {
+      "source": "docs/research/shared-current-visible-mutation-2026-11-21.md",
+      "sha256": "ec0436deab6264d4404ab906b242738057cb6f4f33a1dec3755c4b2f0fd3461b"
+    },
+    {
+      "source": "docs/research/shared-custom-visible-frame-2026-11-21.md",
+      "sha256": "204c1e1500389052d3bb5d39d2872221e048c0d861218a7756e5277b685015ea"
+    },
+    {
+      "source": "docs/research/shared-family-faceclaw38-glassly-2026-11-21.md",
+      "sha256": "94a0192de18befec368e4225ee94deca0015463765ec5b5cc02f968cc5853c29"
+    },
+    {
+      "source": "docs/research/shared-stock23-nor-boundary-2026-11-21.md",
+      "sha256": "3f146531b7d618cf5a7fbb5c5ec05ea5bc7c0b6092d947d4ab50275ab98883f0"
+    },
+    {
+      "source": "docs/research/shared-udf-failure-diagnostics-2026-11-21.md",
+      "sha256": "0097a7324fd14222800822d1cfc9015bb9e66b66fc940c80a9754699a3747a51"
+    },
+    {
+      "source": "docs/research/shared-visible-mutation-pc-observation-2026-11-21.md",
+      "sha256": "4ef0393234814c2ab8d0b4495296f6699a4e07d9d3a164f99d84504d56b5f5f2"
+    },
+    {
+      "source": "docs/research/sleep-cross-family-prototype-2026-11-21.md",
+      "sha256": "d030129308837757de85540877a0e76f8f586d2c0c145af6857fc76294f909b8"
+    },
+    {
+      "source": "docs/research/sleep-stock-fixture-2026-11-21.md",
+      "sha256": "cb5b53960bd9ba5cf0261d32e66948e9a19b2ada1ac3a4ea066cd0edc28ddfe3"
+    },
+    {
+      "source": "docs/research/startup-halt-investigation-2026-11-21.md",
+      "sha256": "d5b21fd03cd65d10f3f37e7eac980559169c9f4cfffda7a040b53683b857c5a4"
+    },
+    {
+      "source": "docs/research/stock-direct-frame-reaudit-2026-11-20.md",
+      "sha256": "6a2668fa2031890991e1f5d92c1e1ec8439527dd124f92d0dac9f99f57eee8d4"
+    },
+    {
+      "source": "docs/research/stock-main-board-dedup-2026-11-21.md",
+      "sha256": "78868849f53d88b75cdb7283677f523fe18514471006f936ac45a1a82c605282"
+    },
+    {
+      "source": "docs/research/stock-main-whitespace-revalidation-2026-11-21.md",
+      "sha256": "d9ddc1ac99c67a4304ca803edda5e089a22f083a01ec44148c8254524196ade5"
+    },
+    {
+      "source": "docs/research/stock23-mspi1-clock-domain-2026-11-21.md",
+      "sha256": "0c36a6fd9440850ddee3f26d7feca36fe83f848057a392b293cd3d9ba5c502d2"
+    },
+    {
+      "source": "docs/research/storage-safe-cleanup-2026-11-21.md",
+      "sha256": "8c37c98e58fd69bdaf19591b308d0af058760da2e775ef7775f9f74bc73cc144"
+    },
+    {
+      "source": "docs/research/two-feature-peer-prototype-2026-11-21.md",
+      "sha256": "c857e8a35c4a1bb3a15c447ef82a6aabfabe06ee2a748df6f099b30bfb1c7ca2"
+    },
+    {
+      "source": "docs/research/upstream-gpl-license-texts-2026-11-21.md",
+      "sha256": "713425afd8b1e94b41d850be1fa94b9fa40cd0eca0d87afe0a232964489b75c6"
+    },
+    {
+      "source": "docs/research/visible-firmware-mutation-2026-11-21.md",
+      "sha256": "502f0d6a01fa551a13b8729dbe9bebb1ff4d6356064082292a9e505b47a7b7c1"
+    },
+    {
+      "source": "docs/research/xip-signature-prototype-2026-11-21.md",
+      "sha256": "01cd38ec895400521871e1825d675bb5c6aa8b606d0d30658088d4d38e7ef253"
+    }
+  ]
+}

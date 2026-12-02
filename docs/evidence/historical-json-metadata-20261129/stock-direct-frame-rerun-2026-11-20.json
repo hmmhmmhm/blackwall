@@ -1,0 +1,19 @@
+{
+  "scenario": "stock24 direct main reset, virtual input and virtual peer",
+  "new_arm_execution": true,
+  "execution_audit_passed": true,
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "frame_bytes": 165888,
+  "guest_sram_offset": 1219040,
+  "frames_observed": 5,
+  "post_screen_virtual_ms": 100.561,
+  "task_wait_resumed": true,
+  "audit_sha256": "acaa9f32bc6495513b7adc744662ccde2a5b0c43ef13363987d8ecd995111cd9",
+  "limitations": [
+    "Exact reset PC was not independently observed by this historical scenario.",
+    "Virtual peer, input, sensor bootstrap and reference GPU are modeled.",
+    "Private source fixture is not a public generic execution path.",
+    "No physical hardware, boot ROM, or stock bootloader execution."
+  ]
+}

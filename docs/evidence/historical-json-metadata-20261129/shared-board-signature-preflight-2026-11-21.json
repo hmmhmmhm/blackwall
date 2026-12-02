@@ -1,0 +1,202 @@
+{
+  "stock24": {
+    "executed": false,
+    "compatibility": "unknown",
+    "signatures": [
+      {
+        "name": "mspi0-retention-read",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4e92dc"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "normal-sleep-flush",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44e16e"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-store",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4956e2"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-return",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44df60"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "limitations": [
+      "Only four selected static signatures are inspected; other model assumptions are not covered.",
+      "Matching bytes do not prove execution path, ABI, hardware behavior, or boot compatibility.",
+      "Existing fixed-PC paths may not require matching signatures."
+    ],
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "source_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "offset": 0
+  },
+  "faceclaw38": {
+    "executed": false,
+    "compatibility": "unknown",
+    "signatures": [
+      {
+        "name": "mspi0-retention-read",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4dbf08"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "normal-sleep-flush",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d87e"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-store",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4897fa"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-return",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d670"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "limitations": [
+      "Only four selected static signatures are inspected; other model assumptions are not covered.",
+      "Matching bytes do not prove execution path, ABI, hardware behavior, or boot compatibility.",
+      "Existing fixed-PC paths may not require matching signatures."
+    ],
+    "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "source_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "offset": 0
+  },
+  "faceclaw39": {
+    "executed": false,
+    "compatibility": "unknown",
+    "signatures": [
+      {
+        "name": "mspi0-retention-read",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4dbf08"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "normal-sleep-flush",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d87e"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-store",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4897fa"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-return",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d670"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "limitations": [
+      "Only four selected static signatures are inspected; other model assumptions are not covered.",
+      "Matching bytes do not prove execution path, ABI, hardware behavior, or boot compatibility.",
+      "Existing fixed-PC paths may not require matching signatures."
+    ],
+    "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "source_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "offset": 0
+  },
+  "glassly": {
+    "executed": false,
+    "compatibility": "unknown",
+    "signatures": [
+      {
+        "name": "mspi0-retention-read",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4dbf08"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "normal-sleep-flush",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d87e"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-store",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4897fa"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-return",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d670"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "limitations": [
+      "Only four selected static signatures are inspected; other model assumptions are not covered.",
+      "Matching bytes do not prove execution path, ABI, hardware behavior, or boot compatibility.",
+      "Existing fixed-PC paths may not require matching signatures."
+    ],
+    "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+    "source_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+    "offset": 0
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "5eec29f261ee1b0ffd82591690d6db96554c95e3659a2e59ec9e6b4312538213",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "comparison": {
+    "conditions_match": true,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5147,
+      "same_bytes": false
+    },
+    "stimulus_start_ticks": {
+      "left": 30000000000,
+      "right": 30000000000
+    },
+    "left": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "right": {
+      "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "first_frame": {
+        "index": 3,
+        "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "limitations": [
+      "Matched recorded settings and packets do not establish instruction-identical execution.",
+      "First detailed frames are modeled device completions, not physical timing or compatibility."
+    ],
+    "expectation": {
+      "expected": "different",
+      "status": "passed"
+    }
+  },
+  "negative_equal_expectation": {
+    "expected": "equal",
+    "status": "failed"
+  },
+  "entry": {
+    "dropped_events": 0,
+    "main_first": 2,
+    "boot_context": {
+      "xpsr": 1090519040,
+      "sp": 537393920,
+      "pc": 4402354,
+      "vector_table": 4259840
+    },
+    "boot_reset_hits": 1,
+    "main_reset_hits": 1,
+    "context": {
+      "xpsr": 1627389952,
+      "sp": 537393920,
+      "pc": 6298174,
+      "vector_table": 4423680
+    },
+    "boot_first": 1
+  },
+  "preflight": {
+    "executed": false,
+    "compatibility": "unknown",
+    "signatures": [
+      {
+        "name": "mspi0-retention-read",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4dbf08"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "normal-sleep-flush",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d87e"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-store",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4897fa"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-return",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d670"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "retention_call": {
+      "status": "target-matches-store-function",
+      "target": "0x4897c4",
+      "expected_target": "0x4897c4"
+    },
+    "limitations": [
+      "Only four selected static signatures are inspected; other model assumptions are not covered.",
+      "Matching bytes do not prove execution path, ABI, hardware behavior, or boot compatibility.",
+      "Existing fixed-PC paths may not require matching signatures."
+    ],
+    "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+    "source_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+    "offset": 0
+  },
+  "limitations": [
+    "This is a reconstructible virtual mutation, not an arbitrary firmware compatibility claim.",
+    "No custom call-site observation was performed during these runs.",
+    "Matching recorded conditions and input timing do not prove identical internal state.",
+    "No physical hardware was accessed."
+  ]
+}

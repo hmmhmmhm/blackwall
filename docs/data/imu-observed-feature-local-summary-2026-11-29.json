@@ -1,0 +1,31 @@
+{
+  "scope": "Historical local virtual-run records; raw captures, paths and input hashes omitted. Not rerun; the exact alteration mechanism for these captures is not independently established.",
+  "files": 50,
+  "release_content_matches": 47,
+  "one_byte_variants": 3,
+  "variant_reports": {
+    "count": 3,
+    "same_recorded_input_sha256": true,
+    "stop_reason": "machine-stopped",
+    "imu_loaded": false,
+    "feature_bytes_reported": 240,
+    "recorded_fixture_source": "board-default",
+    "recorded_fixture_hash_matches_public_release": true,
+    "retained_board_fixture_hash_matches_public_release": true
+  },
+  "limits": [
+    "A byte-content match does not establish capture chain of custody.",
+    "One-byte difference does not establish how the variant was made or its rights.",
+    "Report values are historical observations, not independently rerun results.",
+    "Matching the recorded input fixture and retained board to the public release does not establish how the different observed bytes arose.",
+    "A separate local mutation record is consistent with the input and observed feature hashes, but its two report hashes do not match these three reports; the exact execution linkage remains unproven.",
+    "The reconstruction used locally retained input bytes and a recorded offset; source provenance and future input availability are not established."
+  ],
+  "related_local_mutation_record": {
+    "describes_intentional_one_byte_mutation": true,
+    "candidate_main_hash_matches_three_reports": true,
+    "candidate_fixture_hash_and_difference_offset_match_observed_files": true,
+    "three_report_hashes_match_the_two_recorded_reports": false,
+    "candidate_main_reconstructed_in_memory_and_hash_matches": true
+  }
+}

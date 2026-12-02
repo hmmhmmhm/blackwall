@@ -1,6 +1,14 @@
 # Blackwall Functional Verification Dashboard
 
-See the [project entry document](../README.md) for the current research goal dashboard. The v3 100% below records completion of the earlier functional verification scope, not a new Goal or overall chipset precision.
+> **Historical snapshot:** The acceptance and stage tables below record an earlier
+> scope-v3 assessment. Their evidence has not been revalidated for this review
+> checkout, so their percentages and `Done` labels are not current completion
+> claims. A later local working-tree assessment flagged E05, E06, E11, E12,
+> E16, and M3 for review because evidence changed or was missing; that
+> environment-specific assessment has not been independently reproduced here.
+> Reassess the evidence before using either assessment as current project status.
+
+See the [project entry document](../README.md) for the project overview. The v3 assessment below records an earlier functional verification scope, not a new goal or overall chipset precision.
 
 Complete a G2 hardware emulator and development tools for functional verification that can execute original stock, Faceclaw, and new CFW candidates and reproduce and compare screen, input, sensor, communication, storage, reset, and failure behavior.
 

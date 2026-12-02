@@ -1,0 +1,7 @@
+# Current shared-board visible mutation
+
+A previously reviewed diagnostic mutation was reconstructed from the retained Faceclaw 38 main image: the call at `0x4c494e` was redirected to appended grayscale-masking code. The input bytes and resulting candidate SHA-256 matched the prior experiment. This image was used only as a virtual emulator input.
+
+Using the current shared experimental board, the candidate executed from the supplied stock 2.4 boot reset, observed boot then main reset, and produced a first detailed frame matching a same-event guest-memory capture after the explicit 30-second synthetic input. Its model, runtime, recorded settings and stimulus packets matched the retained original Faceclaw 38 control on the same current board. The comparator found 5,147 of 165,888 pixels different; the `different` expectation passed and the deliberately wrong `equal` expectation failed. [Evidence](../data/shared-current-visible-mutation-2026-11-21.json).
+
+This run did not instrument the modified call site, so the observation alone does not establish the exact modified instruction path, full execution equivalence or physical compatibility. The scenario uses modeled GPIO and UART responses and changes functional CPU cadence. The original main and boot inputs, source captures, frame images, comparison reports and cleanup records remain local. The candidate and generated duplicate inputs were removed only after byte-for-byte regeneration and hash checks.

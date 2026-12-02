@@ -1,0 +1,6 @@
+check('secondary-compare',t.Counter==9 and t.Status==0x20000000 and t.IRQ.IsSet)
+g.WriteDoubleWord(0x7068,0x20000000)
+blocked('byte-width',lambda:g.ReadByte(0x73c0))
+blocked('status-write',lambda:g.WriteDoubleWord(0x7064,0))
+g.Reset()
+check('owner-reset',t.Control==t.Counter==t.Compare0==t.Compare1==t.Enable==t.Status==t.Reads==t.Writes==0 and t.GlobalEnable==0xffff and not t.IRQ.IsSet)

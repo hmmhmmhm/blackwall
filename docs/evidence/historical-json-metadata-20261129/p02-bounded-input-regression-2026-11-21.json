@@ -1,0 +1,760 @@
+{
+  "scope": "P02 revalidation after bounded input reads and CLI assertions",
+  "generic_main_probe_sha256": "69a3677c673ba78829168bf138494ed58a96767d57c651d49357380fe3b0bcb5",
+  "runs": [
+    {
+      "name": "p02-bounded-faceclaw38-main-on-1s-20261121-01",
+      "report_sha256": "db4d22cde3de505efd2673b72d71c90f5cc947155baea69e9710622b11489b48",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1024898900,
+      "entry_observation": {
+        "main_first": 1,
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1090519040
+        }
+      },
+      "uart_markers": [
+        {
+          "module": 0,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 1,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 2,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 3,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        }
+      ],
+      "samples": [
+        {
+          "elapsed_seconds": 0.119,
+          "pc": 6404656,
+          "instructions": 473524,
+          "virtual_ticks": 47300000
+        },
+        {
+          "elapsed_seconds": 1.126,
+          "pc": 4432184,
+          "instructions": 6244977,
+          "virtual_ticks": 624400000
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-faceclaw38-boot-on-1s-20261121-01",
+      "report_sha256": "57bd0e604ad940ef52941e345f20fb0e9defd3e46143141c3bce55ebd64ce8a4",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1001900000,
+      "entry_observation": {
+        "boot_first": 1,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        },
+        "boot_reset_hits": 1,
+        "main_first": 0,
+        "dropped_events": 0,
+        "context": null
+      },
+      "uart_markers": [
+        {
+          "go_to_app": false,
+          "captured_bytes": 0,
+          "capture_truncated": false,
+          "module": 0
+        },
+        {
+          "go_to_app": false,
+          "captured_bytes": 0,
+          "capture_truncated": false,
+          "module": 1
+        },
+        {
+          "go_to_app": false,
+          "captured_bytes": 0,
+          "capture_truncated": false,
+          "module": 2
+        },
+        {
+          "go_to_app": false,
+          "captured_bytes": 0,
+          "capture_truncated": false,
+          "module": 3
+        }
+      ],
+      "samples": [
+        {
+          "pc": 4399594,
+          "elapsed_seconds": 0.127,
+          "virtual_ticks": 36800000,
+          "instructions": 368000
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 1.162,
+          "virtual_ticks": 357800000,
+          "instructions": 3578329
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 2.181,
+          "virtual_ticks": 632100000,
+          "instructions": 6321000
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "boot.bin",
+          "size": 149773,
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-stock23-main-on-1s-20261121-01",
+      "report_sha256": "8092efc9d5f92d8efe806fb3737ba5f9efef4741e984da6692269e094aac07f9",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1021813100,
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0,
+        "main_first": 1
+      },
+      "uart_markers": [
+        {
+          "go_to_app": false,
+          "module": 0,
+          "captured_bytes": 0,
+          "capture_truncated": false
+        },
+        {
+          "go_to_app": false,
+          "module": 1,
+          "captured_bytes": 0,
+          "capture_truncated": false
+        },
+        {
+          "go_to_app": false,
+          "module": 2,
+          "captured_bytes": 0,
+          "capture_truncated": false
+        },
+        {
+          "go_to_app": false,
+          "module": 3,
+          "captured_bytes": 0,
+          "capture_truncated": false
+        }
+      ],
+      "samples": [
+        {
+          "pc": 6404648,
+          "instructions": 435188,
+          "virtual_ticks": 43500000,
+          "elapsed_seconds": 0.126
+        },
+        {
+          "pc": 4432272,
+          "instructions": 7715789,
+          "virtual_ticks": 771500000,
+          "elapsed_seconds": 1.133
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-stock23-boot-on-1s-20261121-01",
+      "report_sha256": "9831c231ec8fb3559acdd48a7e1d447cb84ee993521c92a431356b164e2af41d",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1060344700,
+      "entry_observation": {
+        "dropped_events": 0,
+        "boot_first": 1,
+        "main_first": 0,
+        "boot_reset_hits": 1,
+        "context": null,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        }
+      },
+      "uart_markers": [
+        {
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 0,
+          "capture_truncated": false
+        },
+        {
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 1,
+          "capture_truncated": false
+        },
+        {
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 2,
+          "capture_truncated": false
+        },
+        {
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 3,
+          "capture_truncated": false
+        }
+      ],
+      "samples": [
+        {
+          "instructions": 405744,
+          "elapsed_seconds": 0.12,
+          "virtual_ticks": 40600000,
+          "pc": 4399594
+        },
+        {
+          "instructions": 4067000,
+          "elapsed_seconds": 1.134,
+          "virtual_ticks": 406700000,
+          "pc": 66
+        },
+        {
+          "instructions": 7869733,
+          "elapsed_seconds": 2.141,
+          "virtual_ticks": 786900000,
+          "pc": 64
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "boot.bin",
+          "size": 149773,
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-stock24-main-on-1s-20261121-01",
+      "report_sha256": "af0368116c824cbcac30c536650a6aeb555f3df9c68387eb477b775404233117",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1018354900,
+      "entry_observation": {
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680
+        },
+        "main_reset_hits": 1
+      },
+      "uart_markers": [
+        {
+          "module": 0,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 1,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 2,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 3,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        }
+      ],
+      "samples": [
+        {
+          "instructions": 498532,
+          "elapsed_seconds": 0.136,
+          "virtual_ticks": 49800000,
+          "pc": 6404656
+        },
+        {
+          "instructions": 7325950,
+          "elapsed_seconds": 1.165,
+          "virtual_ticks": 732500000,
+          "pc": 4432272
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-stock24-boot-on-1s-20261121-01",
+      "report_sha256": "626347dabc2bb4398736cb285dd4d3a42105c930d93e9f6a332074a9f28ba760",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1022600000,
+      "entry_observation": {
+        "boot_first": 1,
+        "main_first": 0,
+        "context": null,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        },
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0
+      },
+      "uart_markers": [
+        {
+          "module": 0,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 1,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 2,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        },
+        {
+          "module": 3,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "capture_truncated": false
+        }
+      ],
+      "samples": [
+        {
+          "instructions": 376112,
+          "pc": 4399594,
+          "elapsed_seconds": 0.121,
+          "virtual_ticks": 37600000
+        },
+        {
+          "instructions": 4272000,
+          "pc": 66,
+          "elapsed_seconds": 1.144,
+          "virtual_ticks": 427200000
+        },
+        {
+          "instructions": 8018000,
+          "pc": 66,
+          "elapsed_seconds": 2.181,
+          "virtual_ticks": 801800000
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "boot.bin",
+          "size": 149773,
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-stock24-boot-on-8s-20261121-01",
+      "report_sha256": "f03c7e14cb3b47711f8c747187bc45504e43081fe73957db8990fb53458c54a3",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 8074800000,
+      "entry_observation": {
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "main_first": 2,
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_context": {
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4259840
+        }
+      },
+      "uart_markers": [
+        {
+          "capture_truncated": false,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 0
+        },
+        {
+          "capture_truncated": false,
+          "captured_bytes": 2133,
+          "go_to_app": true,
+          "module": 1
+        },
+        {
+          "capture_truncated": false,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 2
+        },
+        {
+          "capture_truncated": false,
+          "captured_bytes": 0,
+          "go_to_app": false,
+          "module": 3
+        }
+      ],
+      "samples": [
+        {
+          "instructions": 401552,
+          "pc": 4399586,
+          "virtual_ticks": 40100000,
+          "elapsed_seconds": 0.123
+        },
+        {
+          "instructions": 4207781,
+          "pc": 66,
+          "virtual_ticks": 420700000,
+          "elapsed_seconds": 1.138
+        },
+        {
+          "instructions": 8144745,
+          "pc": 66,
+          "virtual_ticks": 814400000,
+          "elapsed_seconds": 2.146
+        },
+        {
+          "instructions": 16016538,
+          "pc": 66,
+          "virtual_ticks": 1601600000,
+          "elapsed_seconds": 3.154
+        },
+        {
+          "instructions": 26760000,
+          "pc": 64,
+          "virtual_ticks": 2676000000,
+          "elapsed_seconds": 4.164
+        },
+        {
+          "instructions": 36301000,
+          "pc": 66,
+          "virtual_ticks": 3630100000,
+          "elapsed_seconds": 5.188
+        },
+        {
+          "instructions": 45478999,
+          "pc": 66,
+          "virtual_ticks": 4547800000,
+          "elapsed_seconds": 6.206
+        },
+        {
+          "instructions": 56261000,
+          "pc": 4432272,
+          "virtual_ticks": 5626100000,
+          "elapsed_seconds": 7.22
+        },
+        {
+          "instructions": 68171117,
+          "pc": 66,
+          "virtual_ticks": 6817100000,
+          "elapsed_seconds": 8.23
+        },
+        {
+          "instructions": 77227792,
+          "pc": 66,
+          "virtual_ticks": 7722700000,
+          "elapsed_seconds": 9.25
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "boot.bin",
+          "size": 149773,
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    },
+    {
+      "name": "p02-bounded-stock24-boot-off-8s-20261121-01",
+      "report_sha256": "942fc6bc2c11bf217b87eef2caa0337fdd758a50ee4386b6d39f8d296f9c0000",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 8007200000,
+      "entry_observation": null,
+      "uart_markers": [
+        {
+          "go_to_app": false,
+          "module": 0,
+          "capture_truncated": false,
+          "captured_bytes": 0
+        },
+        {
+          "go_to_app": true,
+          "module": 1,
+          "capture_truncated": false,
+          "captured_bytes": 2133
+        },
+        {
+          "go_to_app": false,
+          "module": 2,
+          "capture_truncated": false,
+          "captured_bytes": 0
+        },
+        {
+          "go_to_app": false,
+          "module": 3,
+          "capture_truncated": false,
+          "captured_bytes": 0
+        }
+      ],
+      "samples": [
+        {
+          "instructions": 572704,
+          "virtual_ticks": 57300000,
+          "pc": 4399590,
+          "elapsed_seconds": 0.127
+        },
+        {
+          "instructions": 5371000,
+          "virtual_ticks": 537100000,
+          "pc": 66,
+          "elapsed_seconds": 1.16
+        },
+        {
+          "instructions": 10031000,
+          "virtual_ticks": 1003100000,
+          "pc": 66,
+          "elapsed_seconds": 2.175
+        },
+        {
+          "instructions": 14121499,
+          "virtual_ticks": 1412100000,
+          "pc": 4281912,
+          "elapsed_seconds": 3.194
+        },
+        {
+          "instructions": 18639000,
+          "virtual_ticks": 1863900000,
+          "pc": 66,
+          "elapsed_seconds": 4.22
+        },
+        {
+          "instructions": 23541992,
+          "virtual_ticks": 2354100000,
+          "pc": 66,
+          "elapsed_seconds": 5.246
+        },
+        {
+          "instructions": 28255564,
+          "virtual_ticks": 2825529000,
+          "pc": 4327212,
+          "elapsed_seconds": 6.272
+        },
+        {
+          "instructions": 34174719,
+          "virtual_ticks": 3417400000,
+          "pc": 66,
+          "elapsed_seconds": 7.306
+        },
+        {
+          "instructions": 45238127,
+          "virtual_ticks": 4523800000,
+          "pc": 66,
+          "elapsed_seconds": 8.341
+        },
+        {
+          "instructions": 57868778,
+          "virtual_ticks": 5786800000,
+          "pc": 4432272,
+          "elapsed_seconds": 9.346
+        },
+        {
+          "instructions": 70622000,
+          "virtual_ticks": 7062200000,
+          "pc": 66,
+          "elapsed_seconds": 10.361
+        }
+      ],
+      "removed": [
+        {
+          "name": "main.bin",
+          "size": 3831792,
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+        },
+        {
+          "name": "boot.bin",
+          "size": 149773,
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        {
+          "name": "sram-fill.bin",
+          "size": 3670016,
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+        },
+        {
+          "name": "itcm-fill.bin",
+          "size": 262144,
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+        }
+      ]
+    }
+  ],
+  "tests": 73,
+  "physical_hardware_accessed": false
+}

@@ -1,0 +1,40 @@
+{
+  "reviewed_preflight": {
+    "marker_consumer_pc": "0x42e582",
+    "assumption": "stock 2.4 bootloader-specific; other revisions are unverified",
+    "image_review": "exact-reviewed-image",
+    "compatibility": "unknown"
+  },
+  "unreviewed_boot_sha256": "468e9f9dfebfa2288773a7fcd2c02cf5b27827adc8d45080e05c0603350f5b1b",
+  "unreviewed_fixture": {
+    "marker_consumer_pc": "0x42e582",
+    "assumption": "stock 2.4 bootloader-specific; other revisions are unverified",
+    "image_review": "unreviewed-image",
+    "compatibility": "unknown"
+  },
+  "unreviewed_execution": {
+    "stop_reason": "virtual-limit",
+    "entry_observation": {
+      "main_reset_hits": 0,
+      "main_first": 0,
+      "boot_first": 1,
+      "boot_reset_hits": 1,
+      "context": null,
+      "dropped_events": 0,
+      "boot_context": {
+        "pc": 4402354,
+        "vector_table": 4259840,
+        "sp": 537393920,
+        "xpsr": 1090519040
+      }
+    },
+    "unhandled_accesses": [],
+    "virtual_ticks": 1004407100
+  },
+  "dashboard_identity_verified": true,
+  "limits": [
+    "The unreviewed image is a one-byte virtual modification, not a distinct real bootloader revision.",
+    "One-second sampling does not establish handoff or full boot.",
+    "The review field identifies an exact hash, not compatibility."
+  ]
+}

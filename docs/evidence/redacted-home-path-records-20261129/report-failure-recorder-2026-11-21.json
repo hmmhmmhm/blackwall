@@ -1,0 +1,31 @@
+{
+  "root_cause": "Generic report treated recorder name as device and discarded operations outside read/write; detailed failure was not placed in visible generic stages.",
+  "reports": [
+    {
+      "report": "<OMITTED_HOME_PATH>",
+      "data_sha256": "c1531967b07de50f027d0d1fa47fd6bbb7b14310276f673d80a542dcf84bea43",
+      "failure": "model-fault · recorded read 0x400602b0 · recorder guard_iom7_tail · stop PC 0x4e92dc",
+      "browser": "headless Chrome rendered stopped state and failure text"
+    },
+    {
+      "report": "<OMITTED_HOME_PATH>",
+      "data_sha256": "a014df1a74070e1c3f0ccaa1fe1ae060791ac3c966e2a4a6a74f363ad4b28a5b",
+      "failure": "model-fault · recorded spi-peer-word-mismatch 0x4005610c · recorder iom6 · stop PC 0x582660",
+      "browser": "headless Chrome rendered stopped state and failure text"
+    }
+  ],
+  "tests": {
+    "count": 26,
+    "status": "passed",
+    "private_output_sha256": "<OMITTED_PRIVATE_DIGEST>"
+  },
+  "controls": [
+    "Both originally failing regression assertions passed after correction.",
+    "The first headless check used an incorrect expected recorder for the GPIO example; a corrected check used the actual retained MSPI0 observation."
+  ],
+  "limits": [
+    "Reports reuse recorded observations; no firmware was rerun.",
+    "Browser checks verified rendered DOM text, not visual layout on every viewport.",
+    "Recorder names do not identify the physical peripheral."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "observed_on": "2026-11-29",
+  "scope": "Independent bounded byte-pattern scan of files in three local Git commit trees for five listed regex families, 20 MiB per file. Does not search a user-specific serial, other token formats, visual content, metadata, history outside these trees, or distribution rights.",
+  "patterns": [
+    "private-key-header",
+    "github-token-shape",
+    "aws-access-key-shape",
+    "mac-address-shape",
+    "absolute-user-home-path"
+  ],
+  "unique_blobs_scanned": 2160,
+  "skipped_over_limit": 0,
+  "trees": [
+    {
+      "commit": "e038eed9e48c1956795369854e568e08d96bdcbd",
+      "regular_files": 2152,
+      "flagged_files": 0
+    },
+    {
+      "commit": "396527d551c58fbea4eef29a1df2d4cf5ba704ac",
+      "regular_files": 2155,
+      "flagged_files": 0
+    },
+    {
+      "commit": "e6ab1907342b89956406cb940aaa8d9dc8db4ab4",
+      "regular_files": 2156,
+      "flagged_files": 0
+    }
+  ],
+  "limits": [
+    "The screen is limited to the named pattern families and three exact commit trees.",
+    "It does not inspect image pixels, user-specific serials, all metadata, other history, provenance or redistribution rights.",
+    "Zero matches are not an approval to publish."
+  ]
+}

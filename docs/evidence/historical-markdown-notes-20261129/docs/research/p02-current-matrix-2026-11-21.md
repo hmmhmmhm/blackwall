@@ -1,0 +1,7 @@
+# Current P02 board and observer recheck
+
+With the current runtime, a Faceclaw 39 main image was run on the Faceclaw 38, stock 2.3 and stock 2.4 experimental board profiles from main reset and, separately, from the stock 2.4 bootloader reset. All six one-second virtual runs reached their requested limits without collected CPU faults or unhandled accesses. The boot-reset runs did not reach main reset in this short interval; this is not a claim of complete boot or physical compatibility.
+
+Two matched stock 2.4-board boot runs reached eight virtual seconds with the entry observer enabled and disabled. The enabled observer recorded boot followed by main reset. An asynchronously sampled PC in the disabled run fell within the main image; it does not prove the exact reset or an instruction-identical execution. The recorded configurations matched under the observer comparison contract. [Run summaries](../data/p02-current-matrix-2026-11-21.json) include hashes and separate cleanup measurements; 112 generic tests passed.
+
+After each run, the existing guarded cleanup verified the canonical input and removed reproducible copied images and fill files. Original images, capture reports and dashboards remain. The P02 gate remains unverified until all of its current evidence, including startup-failure and API-contract controls, is reviewed together and a new claim is recorded; old evidence hashes have not been replaced merely because these checks passed.

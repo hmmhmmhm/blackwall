@@ -1,0 +1,20 @@
+{
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "candidate_sha256": "c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae",
+  "changed_byte_offset": 1874495,
+  "reset_pc": "0x601a3e",
+  "candidate_reset_instruction": "udf #6",
+  "same_model": true,
+  "baseline_status": "execution-observed",
+  "candidate_status": "cpu-fault",
+  "candidate_cpu_faults": {
+    "cfsr": 65537,
+    "hfsr": 1073741824
+  },
+  "baseline_cpu_faults": {
+    "cfsr": 0,
+    "hfsr": 0
+  },
+  "virtual_only": true,
+  "note": "Controlled intentional reset fault; no statement about arbitrary firmware compatibility or normal boot."
+}

@@ -1,0 +1,788 @@
+{
+  "runs": [
+    {
+      "name": "precise-cli-final-face39-20261121-01",
+      "report_sha256": "d508767ef0b56e0b722964efd12c4745b552dd03dbfbffe48686179365409ff0",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "timer_sha256": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d",
+      "timer": {
+        "fired": true,
+        "target_ticks": 30000000000,
+        "ready": true,
+        "fired_ticks": 30000000000
+      },
+      "scenario": {
+        "start_ticks": 30000000000,
+        "display_detail": true,
+        "released": true,
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "clock_mode": 2,
+        "attempted": true,
+        "display_captures": 9,
+        "reply_accepted": true,
+        "tx_after": 18,
+        "display_timer": true,
+        "tx_before": 16,
+        "pc_unchanged": true,
+        "schedule_reply_bytes": "0180130001000003db02c181",
+        "ready": true,
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "schedule_reply_accepted": true,
+        "accepted": true,
+        "followup_timer": true,
+        "cadence_registers_time_unchanged": true,
+        "deadline_fired": true
+      },
+      "entry": {
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "boot_reset_hits": 1,
+        "main_reset_hits": 1,
+        "boot_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1627389952
+        },
+        "main_first": 2
+      },
+      "faults": [],
+      "stop_reason": "virtual-limit",
+      "frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      }
+    },
+    {
+      "name": "precise-cli-final-face38-20261121-01",
+      "report_sha256": "ef4511a68f735e251362bd15e9bd515eeabf67f9b8173a08b4e3d452c75ecc35",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "timer_sha256": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d",
+      "timer": {
+        "fired_ticks": 30000000000,
+        "fired": true,
+        "target_ticks": 30000000000,
+        "ready": true
+      },
+      "scenario": {
+        "accepted": true,
+        "reply_accepted": true,
+        "schedule_reply_bytes": "0180130001000003db02c181",
+        "attempted": true,
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "tx_after": 18,
+        "start_ticks": 30000000000,
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "display_detail": true,
+        "cadence_registers_time_unchanged": true,
+        "tx_before": 16,
+        "released": true,
+        "display_captures": 9,
+        "followup_timer": true,
+        "schedule_reply_accepted": true,
+        "ready": true,
+        "pc_unchanged": true,
+        "display_timer": true,
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "clock_mode": 2,
+        "deadline_fired": true
+      },
+      "entry": {
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840
+        },
+        "boot_first": 1,
+        "main_first": 2,
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680
+        },
+        "main_reset_hits": 1
+      },
+      "faults": [],
+      "stop_reason": "virtual-limit",
+      "frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      }
+    },
+    {
+      "name": "precise-cli-timeout-20261121-02",
+      "report_sha256": "690cc64f1ed2d4bd397b73931db9d06c8d7a04852914c39d189683558f389a83",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "timer_sha256": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d",
+      "timer": {
+        "target_ticks": 120000000000,
+        "fired_ticks": 0,
+        "fired": false,
+        "ready": false
+      },
+      "scenario": {
+        "error": "Startup did not reach the requested virtual limit",
+        "attempted": false
+      },
+      "entry": {
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920
+        },
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "boot_first": 1,
+        "context": null
+      },
+      "faults": [],
+      "stop_reason": "host-limit",
+      "frame": null
+    },
+    {
+      "name": "precise-cli-unready-20261121-02",
+      "report_sha256": "f0c184b1812b73fa6179b454b75701e2512e7507fe89977aa2ce854968fb861b",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "timer_sha256": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d",
+      "timer": {
+        "fired": true,
+        "target_ticks": 1000000000,
+        "ready": true,
+        "fired_ticks": 1000000000
+      },
+      "scenario": {
+        "error": "Virtual touch or UART is not ready",
+        "attempted": false,
+        "tx_before": 0,
+        "ready": false
+      },
+      "entry": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "main_first": 1
+      },
+      "faults": [],
+      "stop_reason": "virtual-limit",
+      "frame": null
+    },
+    {
+      "name": "precise-cli-model-fault-20261121-01",
+      "report_sha256": "2ce540b1b58d624e8b16ed23051e0c3cedcf6fde92cfec96e259777665a22b1d",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "timer_sha256": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d",
+      "timer": {
+        "fired": false,
+        "target_ticks": 30000000000,
+        "ready": false,
+        "fired_ticks": 0
+      },
+      "scenario": {
+        "attempted": false,
+        "error": "Startup did not reach the requested virtual limit"
+      },
+      "entry": {
+        "main_first": 2,
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1627389952
+        },
+        "boot_reset_hits": 1
+      },
+      "faults": [
+        {
+          "name": "rtc",
+          "accesses": 1,
+          "address": 1073760288,
+          "value": 8448,
+          "operation": "write",
+          "error": "counter-low-precondition"
+        }
+      ],
+      "stop_reason": "machine-stopped",
+      "frame": null
+    }
+  ],
+  "comparison_sha256": "705856ce4e840aeafa74317f9bc75df992f6b3d0ca2e69ad62b4deaffceaceaf",
+  "comparison": {
+    "conditions_match": true,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 0,
+      "same_bytes": true
+    },
+    "stimulus_start_ticks": {
+      "left": 30000000000,
+      "right": 30000000000
+    },
+    "left": {
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "right": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "limitations": [
+      "Matched recorded settings and packets do not establish instruction-identical execution.",
+      "First detailed frames are modeled device completions, not physical timing or compatibility."
+    ],
+    "expectation": {
+      "expected": "equal",
+      "status": "passed"
+    }
+  },
+  "p02_recheck": [
+    {
+      "name": "p02-precise-recheck-faceclaw38-main-1-1s-20261121-01",
+      "exit": 0,
+      "hash": "a852849ae428401174feff6db3c3fa0384504006220f4e809f6d2f6c417f4560",
+      "entry": {
+        "main_first": 1,
+        "context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 3,
+          "free_before": 28825382912,
+          "free_after": 28833140736,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-faceclaw38-boot-1-1s-20261121-01",
+      "exit": 0,
+      "hash": "0d17c65e0b4502448e870b223759adb2eb87a8611ab1b8b002cb601bbdd17964",
+      "entry": {
+        "main_reset_hits": 0,
+        "boot_reset_hits": 1,
+        "context": null,
+        "dropped_events": 0,
+        "boot_first": 1,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "sp": 537393920
+        },
+        "main_first": 0
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 28693671936,
+          "free_after": 28701589504,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-stock23-main-1-1s-20261121-01",
+      "exit": 0,
+      "hash": "600e44ced567054f1c5d72fa4dd1d71826b28ef5af817902c0947d9afc25791a",
+      "entry": {
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "main_reset_hits": 1
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 3,
+          "free_before": 28691668992,
+          "free_after": 28699418624,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-stock23-boot-1-1s-20261121-01",
+      "exit": 0,
+      "hash": "c33d3c3fed128be49d7af0419b4bb07664c04bf6244b801635063c32433230b1",
+      "entry": {
+        "main_first": 0,
+        "context": null,
+        "boot_first": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0,
+        "dropped_events": 0
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 28618330112,
+          "free_after": 28626239488,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-stock24-main-1-1s-20261121-01",
+      "exit": 0,
+      "hash": "a24e1ea2b49c2f9c2fca43b39c5e331297b9794356fd9a3ab13083367d0b1d23",
+      "entry": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 3,
+          "free_before": 28674052096,
+          "free_after": 28681809920,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-stock24-boot-1-1s-20261121-01",
+      "exit": 0,
+      "hash": "370d7abbfc97891a844667314c9cb6e72972ffeed9eec2ec09f4cc761ca82d03",
+      "entry": {
+        "context": null,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        },
+        "boot_first": 1,
+        "main_first": 0,
+        "main_reset_hits": 0,
+        "dropped_events": 0,
+        "boot_reset_hits": 1
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 28669267968,
+          "free_after": 28677169152,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-stock24-boot-1-8s-20261121-01",
+      "exit": 0,
+      "hash": "52745e520809926da750819f57ec09d6a23136ccc695ce92ea018b155d803b65",
+      "entry": {
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "main_first": 2,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        },
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "xpsr": 1627389952
+        }
+      },
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 28563619840,
+          "free_after": 28571508736,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "name": "p02-precise-recheck-stock24-boot-0-8s-20261121-01",
+      "exit": 0,
+      "hash": "46bf4ce07ab5ea773773acc950611bd951fe84e2260332e0a3588c1383652c08",
+      "entry": null,
+      "stop_reason": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "cleanup": {
+        "exit": 0,
+        "value": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 28554948608,
+          "free_after": 28562595840,
+          "boot_copy_retained": false
+        }
+      }
+    }
+  ],
+  "p04_audit": {
+    "inputs": {
+      "stock": {
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "size": 3700068,
+        "stack": 537393920,
+        "reset": 6274623
+      },
+      "faceclaw38": {
+        "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "size": 3829832,
+        "stack": 537393920,
+        "reset": 6298175
+      },
+      "faceclaw39": {
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "size": 3831792,
+        "stack": 537393920,
+        "reset": 6298175
+      },
+      "glassly": {
+        "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+        "size": 3892608,
+        "stack": 537393920,
+        "reset": 6298175
+      }
+    },
+    "negative_controls": [
+      {
+        "case": "changed-image-pinned-frame",
+        "rejected": true,
+        "exit_code": 2,
+        "output_created": false
+      },
+      {
+        "case": "truncated-main",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "unaligned-stack",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "non-thumb-reset",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "reset-outside-image",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "oversized-main",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "boot-reset-outside-mapping",
+        "rejected": true,
+        "exit_code": 2
+      }
+    ],
+    "scope": "preflight only; no firmware execution or physical compatibility established",
+    "prefix": {
+      "offset": 160,
+      "source_sha256": "8f82f19728251dabe52145694e616011d02d8a66a887046fdadb6c70b4ddd4d4",
+      "payload_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe"
+    },
+    "changed_candidate": {
+      "sha256": "502d58dd12506bc151071633b23bcecff0588e500129004fc2cb7b4b88194bb4",
+      "compatibility": "unknown",
+      "executed": false
+    }
+  },
+  "tests_passed": 120,
+  "timer_tamper_rejected": true,
+  "cleanup": [
+    {
+      "name": "precise-cli-face39-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28771409920,
+        "free_after": 28779286528,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-face38-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28779298816,
+        "free_after": 28787195904,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-timeout-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28797575168,
+        "free_after": 28805332992,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-timeout-20261121-02",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28805451776,
+        "free_after": 28813254656,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-unready-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 28813254656,
+        "free_after": 28821000192,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-unready-20261121-02",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 28820987904,
+        "free_after": 28828741632,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-final-face39-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28828733440,
+        "free_after": 28836634624,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-final-face38-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28836634624,
+        "free_after": 28844548096,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "precise-cli-model-fault-20261121-01",
+      "exit": 0,
+      "result": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 28844535808,
+        "free_after": 28852432896,
+        "boot_copy_retained": false
+      }
+    }
+  ],
+  "limitations": [
+    "Concurrent fault at precisely the timer firing boundary has not been physically forced in a dedicated test.",
+    "Two CFW variants with explicit modeled input and board fixtures; not a physical compatibility test.",
+    "Equal input times, packets and model hashes do not prove identical CPU or device state.",
+    "Public repository and native Windows/Linux execution remain unverified."
+  ],
+  "package_preflights": {
+    "stock": {
+      "main": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    "faceclaw": {
+      "main": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b"
+    }
+  }
+}

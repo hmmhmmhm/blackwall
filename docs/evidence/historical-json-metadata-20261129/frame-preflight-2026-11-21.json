@@ -1,0 +1,41 @@
+{
+  "scope": "offline static frame preflight using supplied images",
+  "family": {
+    "executed": false,
+    "compatibility": "unknown",
+    "variant": "reference-candidate",
+    "checks": "reviewed fixture static checks; container not tested",
+    "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "input": {
+      "source_sha256": "9e74f786f9d513674618ee1a97c94bdb01ab7c7e7b1d724a3f91265b9afa4fad",
+      "payload_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "source_size": 3829992,
+      "payload_size": 3829832,
+      "offset": 160
+    },
+    "model_sha256": {
+      "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+      "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c",
+      "probe.resc": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f"
+    }
+  },
+  "stock": {
+    "executed": false,
+    "compatibility": "unknown",
+    "variant": "stock24",
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "input": null,
+    "checks": "input hashes and stock boot profile only"
+  },
+  "negative": {
+    "returncode": 2,
+    "classification": "parser anchor mismatch"
+  },
+  "docker_available_in_path": false,
+  "tests": "65 passed",
+  "limits": [
+    "Static checks only; no emulator or firmware execution.",
+    "Synthetic prefix does not validate package format.",
+    "Compatibility remains unknown."
+  ]
+}

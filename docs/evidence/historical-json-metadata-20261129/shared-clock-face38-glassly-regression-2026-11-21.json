@@ -1,0 +1,82 @@
+{
+  "runs": {
+    "face38": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "first_frame_matches_prior": true,
+      "guest_frame_match": true,
+      "input_start_ticks": 30000000000,
+      "virtual_ticks": 30605000000,
+      "entry": {
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "boot_context": {
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4259840
+        },
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "main_first": 2
+      },
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      }
+    },
+    "glassly": {
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "first_frame_matches_prior": true,
+      "guest_frame_match": true,
+      "input_start_ticks": 30000000000,
+      "virtual_ticks": 30605000000,
+      "entry": {
+        "context": {
+          "xpsr": 1627389952,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "main_reset_hits": 1,
+        "boot_first": 1,
+        "main_first": 2,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        },
+        "dropped_events": 0,
+        "boot_reset_hits": 1
+      },
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      }
+    }
+  },
+  "limits": [
+    "Exact first-frame match does not establish identical full execution or physical hardware behavior.",
+    "The boot fixture and input are synthetic virtual assumptions."
+  ]
+}

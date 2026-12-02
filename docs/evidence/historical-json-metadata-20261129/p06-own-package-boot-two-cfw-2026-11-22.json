@@ -1,0 +1,74 @@
+{
+  "cases": {
+    "faceclaw39": {
+      "package_sha256": "2a31417f04cec16ecd4e4c3e575d89ce77fb3c5386b47cdb49b9753aaefb1c32",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+      "entry_observation": {
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402334,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "main_first": 2,
+        "context": {
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1627389952
+        },
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1
+      },
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "first_detailed_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "frame_matches_guest_memory": true,
+      "scenario": "synthetic touch/UART after 30 virtual seconds",
+      "report_sha256": "060426063f22418bc675a5c513d5722156557fa74e5fba13726897e6bdafa9ea"
+    },
+    "glassly": {
+      "package_sha256": "e6040ddfdebeb662f830aa974f45ff673491eeeabdab5c08a64d4c6be8907d1b",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "context": {
+          "vector_table": 4423680,
+          "xpsr": 1627389952,
+          "pc": 6298174,
+          "sp": 537393920
+        },
+        "boot_context": {
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402334,
+          "sp": 537393920
+        },
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "boot_first": 1
+      },
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "first_detailed_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "frame_matches_guest_memory": true,
+      "scenario": "synthetic touch/UART after 30 virtual seconds",
+      "report_sha256": "3eb9de635ddc29f35d94b607850046b88fc8216997e80a3e0471220d2e757281"
+    }
+  },
+  "compatibility": "unknown",
+  "hardware_accessed": false
+}

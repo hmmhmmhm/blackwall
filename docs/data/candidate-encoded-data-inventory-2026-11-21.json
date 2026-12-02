@@ -1,0 +1,60 @@
+{
+  "candidate": "39e65b3296b4a41adf679408e05357fa9b2ee92c",
+  "public_base": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "changed_files": 492,
+  "patterns": "hex >=128 characters; C hexadecimal byte arrays >=32 elements; base64 >=256 characters",
+  "matches": [
+    {
+      "path": "models/generic-main/shared-board-delta.json",
+      "line": 184,
+      "kind": "c-byte-array",
+      "encoded_length": 159,
+      "sha256": "45926934b719a1395eb14619332a8e87499834c02b16537319a247b7524598f0",
+      "same_path_in_public_base": false
+    },
+    {
+      "path": "models/generic-main/shared-board-delta.json",
+      "line": 184,
+      "kind": "c-byte-array",
+      "encoded_length": 159,
+      "sha256": "c7b69bcc110a1d1b4eba009863c3d2722281b7b656a9c47ad030a93464b899bb",
+      "same_path_in_public_base": false
+    },
+    {
+      "path": "models/generic-main/shared-board-delta.json",
+      "line": 184,
+      "kind": "c-byte-array",
+      "encoded_length": 159,
+      "sha256": "f493389242f608af68002fab764cc218db8a51381a43ec42937ef016434d2b52",
+      "same_path_in_public_base": false
+    },
+    {
+      "path": "models/generic-main/shared-board-delta.json",
+      "line": 184,
+      "kind": "c-byte-array",
+      "encoded_length": 159,
+      "sha256": "b75327b05be7b2b308c4133975f023c40a02d73244865255ee30b968c56b2372",
+      "same_path_in_public_base": false
+    },
+    {
+      "path": "models/generic-main/shared-board-delta.json",
+      "line": 184,
+      "kind": "c-byte-array",
+      "encoded_length": 159,
+      "sha256": "8095817605f8312998cbb57012899a8dcd0367753da9a26db6c1c13e0af65da7",
+      "same_path_in_public_base": false
+    },
+    {
+      "path": "models/generic-main/shared-board-delta.json",
+      "line": 184,
+      "kind": "c-byte-array",
+      "encoded_length": 159,
+      "sha256": "1cdfd54d65faf2fc1c28383204bb5933e50066a02cba903299ec5d3afe931db8",
+      "same_path_in_public_base": false
+    }
+  ],
+  "limits": [
+    "Not an exhaustive encoding, provenance, privacy, or copyright audit.",
+    "Baseboard data unchanged by candidate is outside the changed-file-only scope."
+  ]
+}

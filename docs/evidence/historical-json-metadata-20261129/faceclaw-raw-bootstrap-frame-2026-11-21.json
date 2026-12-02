@@ -1,0 +1,28 @@
+{
+  "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "diagnostic_report_sha256": "db92d32889b251ac257d87c500210fe95bfb60f12e9d6632e8a1acbb8d7f07a0",
+  "explicit_base_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+  "run_report_sha256": "c212ca3fee4a4e7beaf1b6ee8e37d33329a30e64cce8dd7929840365d9cc160f",
+  "first_detailed": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "main_reset_hits": 1,
+  "virtual_ticks": 30605000000,
+  "stop_reason": "virtual-limit",
+  "cpu_faults": {
+    "hfsr": 0,
+    "cfsr": 0
+  },
+  "unhandled_accesses": 0,
+  "touch_accepted": true,
+  "limitations": [
+    "Direct main reset, no bootloader or physical device.",
+    "Synthetic device stimulus and functional model; full boot and hardware compatibility not established.",
+    "The report records the explicit base hash and user-supplied source without recording the file path."
+  ]
+}

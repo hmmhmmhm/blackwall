@@ -1,0 +1,15 @@
+{
+  "input_difference_keys": [
+    "entry_observer"
+  ],
+  "scenario_equal": true,
+  "scenario_sha256": "00d53fa05eb0a6480400d06a74ab38c0368f8ffff5502f4c7a6dbf13032e62f5",
+  "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "frame_bytes": 165888,
+  "frames_equal": true,
+  "on_report_sha256": "d54ab77b710373f2f18672166eb51a03a9fbb85260e8cac35269019742f3a23b",
+  "off_report_sha256": "69b65a023878284665c6989876ab225306f3238a7672131e7fa2329bf1352f76",
+  "on_boot_main_order_observed": true,
+  "scope": "recorded settings and selected output only; not proof of instruction-identical execution or physical behavior",
+  "off_reset_observation": "observer-disabled"
+}

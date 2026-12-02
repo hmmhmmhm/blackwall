@@ -1,0 +1,206 @@
+{
+  "scope": "generic boot and main reset observer with P02 regression",
+  "demonstration_report_sha256": "cd1873df6d44808723e823522983d732347e4c01c2cfb4cbc4104000ed94d165",
+  "demonstration_entry": {
+    "main_first": 2,
+    "boot_first": 1,
+    "boot_context": {
+      "pc": 4402354,
+      "xpsr": 1090519040,
+      "sp": 537393920,
+      "vector_table": 4259840
+    },
+    "context": {
+      "pc": 6298174,
+      "xpsr": 1627389952,
+      "sp": 537393920,
+      "vector_table": 4423680
+    },
+    "main_reset_hits": 1,
+    "dropped_events": 0,
+    "boot_reset_hits": 1
+  },
+  "cases": [
+    {
+      "capture": "p02-dual-entry-faceclaw38-boot-1-obs-1-20261121-01",
+      "report_sha256": "875b96ba526a3473aabb15528852462c7bc17d8301b2cf31e8b5166144f790e8",
+      "board": "faceclaw38",
+      "entry": "boot-reset",
+      "observer": true,
+      "virtual_seconds": 1,
+      "boot_entry": "observed",
+      "main_entry": "not-observed",
+      "observations": {
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "context": null,
+        "main_reset_hits": 0,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_first": 0
+      }
+    },
+    {
+      "capture": "p02-dual-entry-faceclaw38-main-1-obs-1-20261121-01",
+      "report_sha256": "a6df7a5df72cc3946a9023b00001d9cd15129a0adca3102a41dbc4ebe68d907c",
+      "board": "faceclaw38",
+      "entry": "main-reset",
+      "observer": true,
+      "virtual_seconds": 1,
+      "boot_entry": "not-applicable",
+      "main_entry": "observed",
+      "observations": {
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "sp": 537393920
+        },
+        "main_first": 1
+      }
+    },
+    {
+      "capture": "p02-dual-entry-stock23-boot-1-obs-1-20261121-01",
+      "report_sha256": "604894eacb2f780a852d7d7a3177c4003250abb72db0f876f788ee2855779c94",
+      "board": "stock23",
+      "entry": "boot-reset",
+      "observer": true,
+      "virtual_seconds": 1,
+      "boot_entry": "observed",
+      "main_entry": "not-observed",
+      "observations": {
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        },
+        "context": null
+      }
+    },
+    {
+      "capture": "p02-dual-entry-stock23-main-1-obs-1-20261121-01",
+      "report_sha256": "ff2ceba521e06de5f149fadc7563e15eeb2d2f45ad652ad01d05fe9b66618131",
+      "board": "stock23",
+      "entry": "main-reset",
+      "observer": true,
+      "virtual_seconds": 1,
+      "boot_entry": "not-applicable",
+      "main_entry": "observed",
+      "observations": {
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "sp": 537393920
+        },
+        "main_reset_hits": 1,
+        "main_first": 1
+      }
+    },
+    {
+      "capture": "p02-dual-entry-stock24-boot-1-obs-1-20261121-01",
+      "report_sha256": "2d40c4b12a017dda76d64449b0fabb250a8452689ad1366fbd555e23d6ddf903",
+      "board": "stock24",
+      "entry": "boot-reset",
+      "observer": true,
+      "virtual_seconds": 1,
+      "boot_entry": "observed",
+      "main_entry": "not-observed",
+      "observations": {
+        "context": null,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        },
+        "main_reset_hits": 0,
+        "boot_first": 1,
+        "main_first": 0,
+        "dropped_events": 0
+      }
+    },
+    {
+      "capture": "p02-dual-entry-stock24-boot-8-obs-0-20261121-01",
+      "report_sha256": "e812e59ef05e9b323e885225ff031311da3b2bd47a039f4ef329943146fec2af",
+      "board": "stock24",
+      "entry": "boot-reset",
+      "observer": false,
+      "virtual_seconds": 8,
+      "boot_entry": "observer-disabled",
+      "main_entry": "observer-disabled",
+      "observations": null
+    },
+    {
+      "capture": "p02-dual-entry-stock24-boot-8-obs-1-20261121-01",
+      "report_sha256": "8505f9891309a87c18925376e8e5c71c27b0e85f66370d799457ac6b7a9d0b6f",
+      "board": "stock24",
+      "entry": "boot-reset",
+      "observer": true,
+      "virtual_seconds": 8,
+      "boot_entry": "observed",
+      "main_entry": "observed",
+      "observations": {
+        "boot_context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354
+        },
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "boot_first": 1,
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "main_reset_hits": 1,
+        "dropped_events": 0
+      }
+    },
+    {
+      "capture": "p02-dual-entry-stock24-main-1-obs-1-20261121-01",
+      "report_sha256": "e699e2feb028968154a1012a00842b9ce3200434561081c3ff59e420e4532ad6",
+      "board": "stock24",
+      "entry": "main-reset",
+      "observer": true,
+      "virtual_seconds": 1,
+      "boot_entry": "not-applicable",
+      "main_entry": "observed",
+      "observations": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        }
+      }
+    }
+  ],
+  "runner_sha256": "7e96ce3a7da01112dab51330646a9374157baa321a3e9d13f03ec6aee7eb0064",
+  "runtime_sha256": "0eeafd9ab5f2e9871bc512fc807942031321909fc6f769fce3d373da73e53f75",
+  "limits": [
+    "Observer-disabled sample does not prove exact reset or instruction-identical behavior.",
+    "Bounded virtual fixtures, no frame or physical compatibility claim."
+  ]
+}

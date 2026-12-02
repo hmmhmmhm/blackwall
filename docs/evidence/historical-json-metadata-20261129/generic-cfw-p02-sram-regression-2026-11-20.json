@@ -1,0 +1,158 @@
+{
+  "scope": "P02 observer regression after generic SRAM checkpoint change",
+  "runtime_sha256": "b23caf3989542e52ab9b89a49c41606c5cd718d9af33a8201026ff843eda752f",
+  "runner_sha256": "7383308a2eba8c47f36b02dee58c60070e398096d15866ae6841c7940e88b1a4",
+  "six_cases": [
+    {
+      "board": "faceclaw38",
+      "mode": "main",
+      "report_sha256": "b10d50696adb5be237f01e7ed688f73af532c13ef3f725f7b2c9b66eaafce583",
+      "instructions": 10264000,
+      "virtual_ticks": 1026400000,
+      "entry": {
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6298174
+        }
+      }
+    },
+    {
+      "board": "faceclaw38",
+      "mode": "boot",
+      "report_sha256": "928055d3fc27592bf053b15c874e25a6d1c1a1292b5cfed968029bf83e433a27",
+      "instructions": 10383175,
+      "virtual_ticks": 1038317500,
+      "entry": {
+        "context": null,
+        "main_reset_hits": 0,
+        "dropped_events": 0
+      }
+    },
+    {
+      "board": "stock23",
+      "mode": "main",
+      "report_sha256": "e2b8e685e0ede0450d2e0e66068c15b45f159cdb4d722102a19298d3c8f293fa",
+      "instructions": 10084839,
+      "virtual_ticks": 1008483900,
+      "entry": {
+        "main_reset_hits": 1,
+        "context": {
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        },
+        "dropped_events": 0
+      }
+    },
+    {
+      "board": "stock23",
+      "mode": "boot",
+      "report_sha256": "cec1fb08f52d0263136d68b26516bdde4383419da75e4714f32244fdc3c71875",
+      "instructions": 10334907,
+      "virtual_ticks": 1033490700,
+      "entry": {
+        "main_reset_hits": 0,
+        "dropped_events": 0,
+        "context": null
+      }
+    },
+    {
+      "board": "stock24",
+      "mode": "main",
+      "report_sha256": "785684cfd5483f3f9b621d8139e73b5a494d28e59fc0bace79e29218d0293a53",
+      "instructions": 10018065,
+      "virtual_ticks": 1001806500,
+      "entry": {
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "sp": 537393920
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1
+      }
+    },
+    {
+      "board": "stock24",
+      "mode": "boot",
+      "report_sha256": "84dd3d2149a340ec9ba2969dd169630707f1e762c159c620c3a4483a42a05d1a",
+      "instructions": 10775295,
+      "virtual_ticks": 1077529500,
+      "entry": {
+        "dropped_events": 0,
+        "context": null,
+        "main_reset_hits": 0
+      }
+    }
+  ],
+  "observer_controls": [
+    {
+      "observer": true,
+      "report_sha256": "33c31194f49ffe7ac3e8f08adf3a375c728c67e03ac7d00adbb8033f20607668",
+      "instructions": 80895576,
+      "virtual_ticks": 8089557600,
+      "entry": {
+        "main_reset_hits": 1,
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "dropped_events": 0
+      },
+      "uart_marker": true,
+      "samples_in_main": 0
+    },
+    {
+      "observer": false,
+      "report_sha256": "a1df4554be24e49eaf0c7f2873df32e4f34c3f71d1cf92e72f3ee7a4d751e892",
+      "instructions": 80547396,
+      "virtual_ticks": 8054739600,
+      "entry": null,
+      "uart_marker": true,
+      "samples_in_main": 0
+    }
+  ],
+  "longer_observer_on_negative": {
+    "report_sha256": "cb91c7443238c31158728e003cd44f24cbfe8d51bd780728add55c03fa439924",
+    "stop_reason": "machine-stopped",
+    "entry": {
+      "context": {
+        "sp": 537393920,
+        "xpsr": 1627389952,
+        "pc": 6298174,
+        "vector_table": 4423680
+      },
+      "main_reset_hits": 1,
+      "dropped_events": 0
+    },
+    "unhandled_accesses": [
+      {
+        "name": "guard",
+        "operation": "read",
+        "address": 1073808404,
+        "accesses": 1,
+        "value": 0
+      }
+    ],
+    "cpu_faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    }
+  },
+  "tests": "10 generic observer, 35 generic input and 12 report tests passed",
+  "limits": [
+    "One-second cases are bounded smoke tests, not full boot or screen tests.",
+    "Latest observer-off eight-second run did not sample main PC; it only captured the UART marker. Earlier P02 baseline had a main-range sample, under its earlier runtime hash.",
+    "The 12-second observer-on run stopped at an unhandled guard read after observed main entry; it is not a passing 12-second control.",
+    "New generic frame snapshot capture did not trigger in these no-frame runs.",
+    "Virtual execution only."
+  ]
+}

@@ -6,7 +6,7 @@ Work bw-0165. Overall product completion remains 13/29 (44.8%). Web installation
 
 TIMER at `0x40008000` and STIMER at `0x40008800` are separate blocks. Public Apollo510 SVD and CMSIS header confirmed Timer14 CTRL/COUNTER/CMP0/CMP1/MODE addresses `0x400083C0..3D0`, GLOBEN bit 14, INTEN/STAT/CLR/SET bits 28/29, and IRQ81. The 38 checks in `inspect_timer14_contract.py` also compare source hashes, Git blobs, ARM C compile offsets, and original main's first CTRL14 read/disable code.
 
-The reused engine is `AmbiqApollo4_Timer.cs` (MIT) from Renode infrastructure commit `066a7f13c052215632d469c995c89aea37c573b1`. Original source/license and hashes are preserved outside Git in `simulator/timer14-research-01`. `timer14_engine_source.py` checks hashes and adapts CLOCK 9 bits, TMODE position, trigger width, reset, and nominal LFRC for Apollo510. Wrapper `renode-timer14.cs` exposes only required Timer14 functions.
+The reused engine is `AmbiqApollo4_Timer.cs` (MIT) from Renode infrastructure commit `066a7f13c052215632d469c995c89aea37c573b1`. The original source and license are retained in `docs/evidence/renode-timer-input/`. `timer14_engine_source.py` checks hashes and adapts CLOCK 9 bits, TMODE position, trigger width, reset, and nominal LFRC for Apollo510. Wrapper `renode-timer14.cs` exposes only required Timer14 functions.
 
 Supported scope is EDGE function, XT 32768 Hz or nominal LFRC 900 Hz, continuous counter with CMP0=FFFFFFFF, nonzero CMP1, enable/disable/global gate/clear, and selected interrupt status/W1C/W1S. Disabled counter load is also used in mock tests. Other timers, output/PWM, triggers, finite primary periods, and DMA remain strict. Time does not advance by counting CPU register reads.
 

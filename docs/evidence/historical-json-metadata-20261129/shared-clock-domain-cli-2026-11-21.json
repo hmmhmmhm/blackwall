@@ -1,0 +1,172 @@
+{
+  "runs": {
+    "stock23": {
+      "main_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "first_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "input_ticks": 30000000000,
+      "virtual_ticks": 30605000000,
+      "entry": {
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "main_first": 2,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        },
+        "context": {
+          "xpsr": 1627389952,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        }
+      },
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "first_frame_matches_prior": true
+    },
+    "stock24": {
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "first_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "input_ticks": 30000000000,
+      "virtual_ticks": 30605000000,
+      "entry": {
+        "context": {
+          "pc": 6274622,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1627389952
+        },
+        "dropped_events": 0,
+        "main_first": 2,
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "boot_reset_hits": 1,
+        "main_reset_hits": 1,
+        "boot_first": 1
+      },
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "first_frame_matches_prior": true
+    },
+    "cfw39": {
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "model_sha256": {
+        "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "first_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "input_ticks": 30000000000,
+      "virtual_ticks": 30605000000,
+      "entry": {
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "boot_first": 1,
+        "main_first": 2,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1627389952
+        }
+      },
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "first_frame_matches_prior": true
+    }
+  },
+  "unit_tests": {
+    "fixed": {
+      "count": 8,
+      "checks": [
+        "power-on",
+        "clock-enable",
+        "start-id",
+        "mspi0-enable",
+        "other-module-change-preserves-transfer",
+        "restart-id",
+        "mspi1-selection-change",
+        "own-clock-change-aborts"
+      ],
+      "passed": true
+    },
+    "extra": {
+      "count": 30,
+      "checks": [
+        "power-on",
+        "enable",
+        "id-start",
+        "other-valid-672309",
+        "other-preserved-672309",
+        "enable",
+        "id-start",
+        "other-valid-672303",
+        "other-preserved-672303",
+        "enable",
+        "id-start",
+        "other-valid-672305",
+        "other-preserved-672305",
+        "enable",
+        "id-start",
+        "other-valid-672307",
+        "other-preserved-672307",
+        "enable",
+        "id-start",
+        "unchanged-clock",
+        "unchanged-preserved",
+        "enable",
+        "id-start",
+        "disable-own",
+        "disabled-aborts",
+        "enable",
+        "id-start",
+        "own-away",
+        "own-return",
+        "changed-back-aborts"
+      ],
+      "passed": true
+    }
+  },
+  "limits": [
+    "Runs use stock 2.4 boot fixture, synthetic devices and input; stock23 pairing is virtual only.",
+    "No physical behavior or complete boot is asserted.",
+    "Only selected conditions and frame bytes were compared; observer noninterference is not established."
+  ]
+}

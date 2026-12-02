@@ -1,0 +1,67 @@
+{
+  "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+  "diagnostic_points": [
+    {
+      "label": "diagnostic-call",
+      "hits": 422,
+      "first": 3,
+      "address": 4999502
+    },
+    {
+      "label": "diagnostic-target",
+      "hits": 422,
+      "first": 4,
+      "address": 8253512
+    }
+  ],
+  "observer_dropped_events": 0,
+  "diagnostic_runtime_sha256": "9017a414d9ed6cb44723c99f2190e0a57c6816cdf00ba387a579ef88b73f366f",
+  "control_runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+  "model_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "control_model_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "touch_scenario_equal": true,
+  "first_frame_equal": true,
+  "outcomes_equal": {
+    "stop_reason": true,
+    "pc": true,
+    "cpu_faults": true,
+    "unhandled_accesses": true,
+    "memory_policy_violations": true
+  },
+  "first_frame": {
+    "index": 3,
+    "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "capture_cleanup": {
+    "event": "finished",
+    "removed_files": 4,
+    "free_before": 37074194432,
+    "free_after": 37082107904,
+    "boot_copy_retained": false
+  },
+  "candidate_cleanup": {
+    "status": "removed",
+    "sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+    "free_before": 37082107904,
+    "free_after": 37085929472,
+    "free_delta": 3821568
+  },
+  "limits": [
+    "PC hooks are observational and may affect execution; matching outputs do not prove noninterference.",
+    "Model and scenario are virtual, not physical compatibility."
+  ],
+  "conditions_except_diagnostic_runtime_match": true,
+  "runtime_change_matches_declared_hooks": true,
+  "off_report_sha256": "ecf55204e1af9ffccd677c0db4856d7fcaeab3f52ed7ab49bedcd94ca47f2299",
+  "on_report_sha256": "1545c3397932bdba4846589df2f68aecef679747158cf9a18ce37523d8a2b91d"
+}

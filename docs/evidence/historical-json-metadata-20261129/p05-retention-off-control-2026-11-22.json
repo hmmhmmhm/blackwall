@@ -1,0 +1,81 @@
+{
+  "cases": {
+    "stock-boot": {
+      "baseline_report_sha256": "9d05609d379796376d4a09559af1158c0b0f9ae675cf9d75a96c5516d2f2fe35",
+      "off_report_sha256": "6ff67f644fabbd4be9ffa3a358569b09d1deed588bf938e60480b9a991c52e5a",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "entry": "boot-reset",
+      "virtual_ticks": 3995500000,
+      "stop_pc": 4309538,
+      "guard": {
+        "accesses": 1,
+        "address": 1073876996,
+        "operation": "write",
+        "name": "guard",
+        "value": 1024
+      },
+      "entry_observation": {
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0,
+        "context": null,
+        "main_first": 0,
+        "boot_first": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        }
+      },
+      "baseline_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "off_cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "runtime_sha256": {
+        "on": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+        "off": "521644e0ebeb9c4df14ad347c2b81bdb326498b0e9273aa07e23367c7aaac6bc"
+      },
+      "other_component_hashes_equal": true
+    },
+    "face38-direct": {
+      "baseline_report_sha256": "d3d6c1027d8308afd7776431f21a7766e26dfad853ff7fe8fed5f84ac914e863",
+      "off_report_sha256": "f267354b70dafd38e0dd6b9dd9919e5d166e082cbf645132af88b2d66255f4e9",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "entry": "main-reset",
+      "virtual_ticks": 4205200000,
+      "stop_pc": 4755542,
+      "guard": {
+        "address": 1073876996,
+        "operation": "write",
+        "accesses": 1,
+        "name": "guard",
+        "value": 1024
+      },
+      "entry_observation": {
+        "main_first": 1,
+        "context": {
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1090519040
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1
+      },
+      "baseline_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "off_cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "runtime_sha256": {
+        "on": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+        "off": "521644e0ebeb9c4df14ad347c2b81bdb326498b0e9273aa07e23367c7aaac6bc"
+      },
+      "other_component_hashes_equal": true
+    }
+  },
+  "runtime_change": "remove retention attachment only",
+  "hardware_accessed": false
+}

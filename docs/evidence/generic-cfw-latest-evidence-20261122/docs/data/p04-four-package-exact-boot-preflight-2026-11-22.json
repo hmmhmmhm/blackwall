@@ -1,0 +1,47 @@
+{
+  "cases": {
+    "stock24": {
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "marker_pc": "0x42e582",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+      "compatibility": "unknown",
+      "executed": false
+    },
+    "faceclaw38": {
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "marker_pc": "0x42e56e",
+      "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+      "compatibility": "unknown",
+      "executed": false
+    },
+    "faceclaw39": {
+      "package_sha256": "2a31417f04cec16ecd4e4c3e575d89ce77fb3c5386b47cdb49b9753aaefb1c32",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "marker_pc": "0x42e56e",
+      "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+      "compatibility": "unknown",
+      "executed": false
+    },
+    "glassly": {
+      "package_sha256": "e6040ddfdebeb662f830aa974f45ff673491eeeabdab5c08a64d4c6be8907d1b",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "marker_pc": "0x42e56e",
+      "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+      "compatibility": "unknown",
+      "executed": false
+    }
+  },
+  "source_sha256": {
+    "blackwall": "3e4a220e06ba736f1ef6cf8249ac575b14aedb0b95e36f93fc6b9f8a4c1cd4ed",
+    "tools/generic_main_probe.py": "3a3a347de6efb5599295fd8fa32b6676875710aeb8713b9962168e76f0846beb",
+    "tools/shared_board.py": "7920c99658bd0b0fc084082142a84d0efaec498bb1f6ed45c0ec3842ab6f3701",
+    "tools/extract_evenota_main.py": "cbb44546146d997d418c4fdb58a4d0a174fa6af455d3cbabdae3a06042b32685"
+  },
+  "hardware_accessed": false
+}

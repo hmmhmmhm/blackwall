@@ -1,0 +1,11 @@
+# P02 and P04 revalidation after cleanup error handling
+
+Independent source review compared the prior reviewed local revision `52d307b659786f523a756e303384a4e35940f2cc` with the current files. The generic probe change adds cleanup-error details to execution failure records; the workbench change presents them. The shared executor now retains the primary process failure when cleanup also fails and classifies cleanup-only failure separately. The guest runtime, observer and board models did not change in this delta. Moving nonzero-exit and output processing before cleanup is an execution-wrapper change, not a new guest model.
+
+All eight prior P02 matrix and observer-control process journals were checked and say `removed`; their recorded cleanup events were `finished`. Their original execution evidence is reused under its previously documented bounds, including the observer-off sample limitation. No claim of instruction-exact noninterference or physical validation is added.
+
+The current wrapper also ran the Faceclaw 38 package in a one-second virtual boot-reset smoke. It reached the virtual limit with 10,093,367 observed instructions, zero reported CPU fault registers, no recorded unhandled accesses, and a process journal marked `removed`. [Hashes and observations](../data/p02-cleanup-final-smoke-2026-11-22.json). This smoke is not a complete boot or screen test. After verification, four source-matched input/fill copies were removed; the original package, report and evidence remain. Free space rose 7,892,992 bytes, potentially including concurrent filesystem activity.
+
+The execution, recovery, generic probe and workbench suites passed 13, 9, 57 and 52 tests; the boot fixture, boot fix and package CLI suites additionally passed 6, 28 and 5. Failure injection covered timeout with cleanup failure, cleanup-only timeout, pre-start marker, a nonzero process exit, unrelated caller exceptions and dashboard presentation. No actual Docker cleanup failure was induced.
+
+The four existing stock/Faceclaw/Glassly package preflights were rerun and matched their prior package, main, boot and marker identities; compatibility remained unknown and no firmware was executed by these preflights. P04 retains its independent P03 public-checkout prerequisite. No physical hardware was accessed.

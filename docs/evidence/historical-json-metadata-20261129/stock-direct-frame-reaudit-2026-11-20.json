@@ -1,0 +1,22 @@
+{
+  "scope": "retained stock24 direct main reset first-screen audit",
+  "new_arm_execution": false,
+  "new_audit_passed": true,
+  "prior_audit_initial_attempt": "failed: synthetic SRAM and ITCM fills had been removed",
+  "synthetic_fills": "temporarily recreated with exact recorded hashes, then removed",
+  "input_main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "initial_sp": 537393920,
+  "reset_vector": 6274623,
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "frame_bytes": 165888,
+  "nonzero_pixels": 5553,
+  "guest_sram_offset": 1219040,
+  "capture_sram": "exports/boot-before-sram.bin",
+  "audit_sha256": "7f9d58e3fadafd0025392473a54e9fcfc75571e3712d50f442d31a522757bf51",
+  "limits": [
+    "Main reset selected in execution recipe; no independent reset entry observer in this historical capture.",
+    "Virtual peer, touch/UART, cold sensor and reference GPU model are scenario fixtures.",
+    "No physical device or full boot ROM execution.",
+    "Prior scenario uses private inputs and is not yet a generic public command."
+  ]
+}

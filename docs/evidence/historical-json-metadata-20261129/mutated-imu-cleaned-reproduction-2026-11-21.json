@@ -1,0 +1,18 @@
+{
+  "candidate_main_sha256": "ccbad411279605c17e341615e5359572f08d43ac21bee34f79cc8d1896153782",
+  "recovered_match_report_sha256": "db835af978f58478feabe53a40b69df9789a4d7fd4ddafe7d4f7764877d0bbcd",
+  "recovered_failure_report_sha256": "661a732bddcb37d0c92b594aeb298dc0f63d50ebb9159684c001f6a8709fc23f",
+  "comparison_sha256": "8e2d11056e2bca4139b4100f17afc6803d6300b77736af2a222458f5a97f51ad",
+  "matched_classification": "execution-observed",
+  "failure_classification": "model-fault",
+  "failure_feature_bytes": 240,
+  "same_first_frame": true,
+  "different_pixels": 0,
+  "reconstructed_input_cleanup_free_before": 35171065856,
+  "reconstructed_input_cleanup_free_after": 35174744064,
+  "reconstructed_input_cleanup_delta": 3678208,
+  "limits": [
+    "This recreates the single-byte experimental input and reports from retained observations, not a fresh firmware execution.",
+    "Neither physical hardware nor a separate custom firmware release was tested."
+  ]
+}

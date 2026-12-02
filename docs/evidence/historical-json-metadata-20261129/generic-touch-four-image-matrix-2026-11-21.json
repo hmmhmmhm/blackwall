@@ -1,0 +1,323 @@
+{
+  "cases": [
+    {
+      "variant": "stock24",
+      "entry": "main",
+      "directory": "generic-touch-matrix-stock24-main-20261121-01",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": null,
+      "board": "stock24",
+      "model_sha256": {
+        "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "controller_profile": "fixture-default",
+      "rtc_profile": "fixture-default",
+      "stock24_cold_boot": false,
+      "shared_iom": false,
+      "report_sha256": "da9bcee8581b07df02ac5072e95295e1b3a84cb1298b6426fffa5f4797518f3f",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "3f45f8e27aa2f30964c3cea4414764d4d288e5f1d3b10f2a8ed6b04a244c384e",
+      "frame_min": 0,
+      "frame_max": 55,
+      "frame_captures": 6,
+      "frame_guest_match": true,
+      "boot_first": null,
+      "main_first": 1,
+      "dashboard_packets": 6
+    },
+    {
+      "variant": "stock24",
+      "entry": "boot",
+      "directory": "generic-touch-matrix-stock24-boot-20261121-01",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "stock24",
+      "model_sha256": {
+        "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "controller_profile": "fixture-default",
+      "rtc_profile": "fixture-default",
+      "stock24_cold_boot": false,
+      "shared_iom": false,
+      "report_sha256": "ffd2f5e9374b434a1bc1027fe39ccb7d65559be87c925650b80b9581eec71623",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "cb9e16f7cd3223eadac7bd96c00efa50899345a8e60d44405c639646ae5660eb",
+      "frame_min": 0,
+      "frame_max": 54,
+      "frame_captures": 6,
+      "frame_guest_match": true,
+      "boot_first": 1,
+      "main_first": 2,
+      "dashboard_packets": 6
+    },
+    {
+      "variant": "faceclaw38",
+      "entry": "main",
+      "directory": "generic-touch-matrix-faceclaw38-main-20261121-01",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": null,
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "456733a1adb087c9e3851f6d37c7b721a444e5facf36676769d0c736ae6a5fb1",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "controller_profile": "startup-version",
+      "rtc_profile": "independent-weekday",
+      "stock24_cold_boot": false,
+      "shared_iom": false,
+      "report_sha256": "c1f78226dc2e24bc2ee552954ad5bfb553522c6ad86576df65444a78dc4277cb",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "4cbd6a494179f20e1c4090b70571251e0b38e81dbd6afae8c48f7e8757f8fd66",
+      "frame_min": 0,
+      "frame_max": 127,
+      "frame_captures": 9,
+      "frame_guest_match": true,
+      "boot_first": null,
+      "main_first": 1,
+      "dashboard_packets": 6
+    },
+    {
+      "variant": "faceclaw38",
+      "entry": "boot",
+      "directory": "generic-touch-matrix-faceclaw38-boot-20261121-01",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+      },
+      "controller_profile": "fixture-default",
+      "rtc_profile": "fixture-default",
+      "stock24_cold_boot": true,
+      "shared_iom": true,
+      "report_sha256": "8619bd750e203314d9210e1ac0ec97a0352736678693a1ee7e02e5cf05f42768",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "4cbd6a494179f20e1c4090b70571251e0b38e81dbd6afae8c48f7e8757f8fd66",
+      "frame_min": 0,
+      "frame_max": 127,
+      "frame_captures": 9,
+      "frame_guest_match": true,
+      "boot_first": 1,
+      "main_first": 2,
+      "dashboard_packets": 7
+    },
+    {
+      "variant": "glassly",
+      "entry": "main",
+      "directory": "generic-touch-matrix-glassly-main-20261121-01",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": null,
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "456733a1adb087c9e3851f6d37c7b721a444e5facf36676769d0c736ae6a5fb1",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "controller_profile": "startup-version",
+      "rtc_profile": "independent-weekday",
+      "stock24_cold_boot": false,
+      "shared_iom": false,
+      "report_sha256": "ab90e7afde942cf121f2d79c326101b394396c9813915cc6e22220b3b3058688",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11",
+      "frame_min": 0,
+      "frame_max": 128,
+      "frame_captures": 9,
+      "frame_guest_match": true,
+      "boot_first": null,
+      "main_first": 1,
+      "dashboard_packets": 6
+    },
+    {
+      "variant": "glassly",
+      "entry": "boot",
+      "directory": "generic-touch-matrix-glassly-boot-20261121-01",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+      },
+      "controller_profile": "fixture-default",
+      "rtc_profile": "fixture-default",
+      "stock24_cold_boot": true,
+      "shared_iom": true,
+      "report_sha256": "c5acaf1b92c68dbd9229ed75e4398e0a627f38d31cf8564d4c095eb38de6c22c",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "4cbd6a494179f20e1c4090b70571251e0b38e81dbd6afae8c48f7e8757f8fd66",
+      "frame_min": 0,
+      "frame_max": 127,
+      "frame_captures": 9,
+      "frame_guest_match": true,
+      "boot_first": 1,
+      "main_first": 2,
+      "dashboard_packets": 6
+    },
+    {
+      "variant": "faceclaw39",
+      "entry": "main",
+      "directory": "generic-touch-integrated-20261121-02",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": null,
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "456733a1adb087c9e3851f6d37c7b721a444e5facf36676769d0c736ae6a5fb1",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "controller_profile": "startup-version",
+      "rtc_profile": "independent-weekday",
+      "stock24_cold_boot": false,
+      "shared_iom": false,
+      "report_sha256": "32e49cafb1a920298e76535c8decc7080553ee58281bb5fe25441654e652cf8e",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "4cbd6a494179f20e1c4090b70571251e0b38e81dbd6afae8c48f7e8757f8fd66",
+      "frame_min": 0,
+      "frame_max": 127,
+      "frame_captures": 9,
+      "frame_guest_match": true,
+      "boot_first": null,
+      "main_first": 1,
+      "dashboard_packets": 6
+    },
+    {
+      "variant": "faceclaw39",
+      "entry": "boot",
+      "directory": "generic-touch-integrated-boot-20261121-01",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+      },
+      "controller_profile": "fixture-default",
+      "rtc_profile": "fixture-default",
+      "stock24_cold_boot": true,
+      "shared_iom": true,
+      "report_sha256": "e8090b890e4bb39542e5990c73e861d3ec9c612972d5fc74963998881680a7e7",
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "frame_sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11",
+      "frame_min": 0,
+      "frame_max": 128,
+      "frame_captures": 9,
+      "frame_guest_match": true,
+      "boot_first": 1,
+      "main_first": 2,
+      "dashboard_packets": 6
+    }
+  ],
+  "reused_faceclaw39_cases": true,
+  "capture_boundary": "Final paused capture after up to 500 ms; not established as first frame.",
+  "cleanup": [
+    {
+      "path": "generic-touch-matrix-stock24-main-20261121-01/main.bin",
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "bytes": 3700068
+    },
+    {
+      "path": "generic-touch-matrix-stock24-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-matrix-stock24-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-matrix-stock24-boot-20261121-01/main.bin",
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "bytes": 3700068
+    },
+    {
+      "path": "generic-touch-matrix-stock24-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-touch-matrix-stock24-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-matrix-stock24-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-main-20261121-01/main.bin",
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "bytes": 3829832
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-boot-20261121-01/main.bin",
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "bytes": 3829832
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-matrix-faceclaw38-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-matrix-glassly-main-20261121-01/main.bin",
+      "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "bytes": 3892608
+    },
+    {
+      "path": "generic-touch-matrix-glassly-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-matrix-glassly-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-matrix-glassly-boot-20261121-01/main.bin",
+      "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "bytes": 3892608
+    },
+    {
+      "path": "generic-touch-matrix-glassly-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-touch-matrix-glassly-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-matrix-glassly-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before": 31810744320,
+  "free_after": 31857598464
+}

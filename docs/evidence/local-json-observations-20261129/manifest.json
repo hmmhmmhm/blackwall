@@ -1,0 +1,55 @@
+{
+  "scope": "Historical local JSON records; not independently rerun",
+  "files": [
+    {
+      "original_relative_path": "docs/data/generic-cfw-p02-evidence.json",
+      "sha256": "fd831ed1bb82bf949bb061c1741c83220468ca5d3878c10fca19cbc0d8d99932",
+      "bytes": 1518
+    },
+    {
+      "original_relative_path": "docs/data/generic-main-entry-audit-2026-11-20.json",
+      "sha256": "65ff5a2719c5f8f693eca55b846cec62885611063038603bff0ddd721d214366",
+      "bytes": 535
+    },
+    {
+      "original_relative_path": "docs/data/glassly-auto-selection-tests-2026-11-21.json",
+      "sha256": "0688cd28fc16ad89796f18eb94b2c6006ef5433e1b60ebeb0d3d93102fc59ec7",
+      "bytes": 846
+    },
+    {
+      "original_relative_path": "docs/data/p02-auto-selection-test-output-2026-11-21.json",
+      "sha256": "33706e8c4037dc12e22189d151f7dee0df6806faf91de470c3430238a14516f1",
+      "bytes": 648
+    },
+    {
+      "original_relative_path": "docs/data/p02-current-failure-controls-2026-11-21.json",
+      "sha256": "3007ad357f98e01af40fa5c484dd2543501af6de6d4b2afed34659497db5f9b1",
+      "bytes": 1053
+    },
+    {
+      "original_relative_path": "docs/data/p03-dedup-review-candidate-2026-11-21.json",
+      "sha256": "79a0bf0a1350006fd6fe8fce3e730bd3989aa6c5a1ff99bbd64f73090aa41010",
+      "bytes": 737
+    },
+    {
+      "original_relative_path": "docs/data/p04-recovery-current-tests-2026-11-21.json",
+      "sha256": "32fd84deefff7c27f1c0148b1daf62195c65b4e14eaa887ef33745b82b9d5a59",
+      "bytes": 546
+    },
+    {
+      "original_relative_path": "docs/data/reference-audit-tests-2026-11-21.json",
+      "sha256": "7246a8fcd31fb834e3faf364cc237366c44dc956e3e35df4cdb0d21ce4c06eec",
+      "bytes": 846
+    },
+    {
+      "original_relative_path": "docs/data/startup-cpu-fault-classification-2026-11-20.json",
+      "sha256": "3dd28c39fb0a70ca2749140911c93786e53e776dc0a3e2ff104ae178c2eb48c3",
+      "bytes": 955
+    },
+    {
+      "original_relative_path": "docs/data/stock-frame-failure-dashboard-2026-11-20.json",
+      "sha256": "f54396d89592bd5b62bf7ca6424ade738dda0bb1e476d66f153c7e37334831e0",
+      "bytes": 656
+    }
+  ]
+}

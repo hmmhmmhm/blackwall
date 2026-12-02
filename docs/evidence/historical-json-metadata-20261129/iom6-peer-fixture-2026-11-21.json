@@ -1,0 +1,136 @@
+{
+  "original_mismatch": {
+    "variant": "stock",
+    "input_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "strict_sha256": "94fe6b0cbeb2ac327fe55e9c1e6f05d29fdfa1d88872fc398ee658c7f10526a9",
+    "gpio": {
+      "last_pin": 156,
+      "reads": 5,
+      "touch_reads": 1,
+      "last_pc": 4810380
+    },
+    "xip": {
+      "reads": 2,
+      "last_pc": 4677940
+    },
+    "iom6": {
+      "reads": 10,
+      "flags": 35904
+    },
+    "controller_probe": {
+      "samples": 99,
+      "phase": "hci-WriteHeaderReady",
+      "last_pc": 5248644
+    },
+    "marker": {
+      "reads": 4,
+      "startup_reads": 1,
+      "setter_reads": 2,
+      "last_pc": 4732766
+    },
+    "stop_reason": "machine-stopped",
+    "faults": [
+      {
+        "value": 251755775,
+        "accesses": 1,
+        "operation": "spi-peer-word-mismatch",
+        "address": 1074094348,
+        "name": "iom6"
+      }
+    ],
+    "pc": 5776992,
+    "virtual_ticks": 12162900000,
+    "entry": {
+      "main_reset_hits": 1,
+      "boot_context": {
+        "sp": 537393920,
+        "vector_table": 4259840,
+        "xpsr": 1090519040,
+        "pc": 4402354
+      },
+      "boot_first": 1,
+      "dropped_events": 0,
+      "context": {
+        "sp": 537393920,
+        "vector_table": 4423680,
+        "xpsr": 1627389952,
+        "pc": 6274622
+      },
+      "boot_reset_hits": 1,
+      "main_first": 2
+    }
+  },
+  "stock_fixture_result": {
+    "marker_signature_probe": {
+      "reads": 4,
+      "startup_reads": 1,
+      "last_pc": 4732766,
+      "setter_reads": 2
+    },
+    "controller": {
+      "replies": 60,
+      "cs_known": true,
+      "local_version_commands": 0,
+      "phase": "application-idle-no-rx",
+      "local_version_replies": 0,
+      "commands": 59,
+      "ready_level": 0,
+      "command_limit": 59,
+      "peer_state": "Complete",
+      "cs_high": true,
+      "last_read_pc": 5099988
+    },
+    "unhandled_accesses": [
+      {
+        "operation": "read",
+        "address": 1074135728,
+        "name": "guard_iom7_tail",
+        "value": 0,
+        "accesses": 1
+      }
+    ],
+    "stop_reason": "machine-stopped",
+    "pc": 5149404,
+    "virtual_ticks": 12451800000,
+    "display": {
+      "draws": 0,
+      "fault": "",
+      "captures": 0,
+      "rejections": 0,
+      "nonzero": 0,
+      "has_detail": false
+    },
+    "entry_observation": {
+      "main_first": 2,
+      "main_reset_hits": 1,
+      "dropped_events": 0,
+      "boot_context": {
+        "vector_table": 4259840,
+        "xpsr": 1090519040,
+        "pc": 4402354,
+        "sp": 537393920
+      },
+      "boot_first": 1,
+      "context": {
+        "vector_table": 4423680,
+        "xpsr": 1627389952,
+        "pc": 6274622,
+        "sp": 537393920
+      },
+      "boot_reset_hits": 1
+    },
+    "board_sha256": "a7ff7cd6667f9b2ae1a28ecbfd38a95526c39425c606af790fae15724f313bb6"
+  },
+  "stock_fixture_model_sha256": "94fe6b0cbeb2ac327fe55e9c1e6f05d29fdfa1d88872fc398ee658c7f10526a9",
+  "stock_fixture_board_sha256": "a7ff7cd6667f9b2ae1a28ecbfd38a95526c39425c606af790fae15724f313bb6",
+  "stock_reference_board_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+  "negative_profile": "7b rejected during platform creation, before guest execution; log retained",
+  "changed_fixture": "second vendor command byte 7d to 7c; all other board text unchanged",
+  "caveats": [
+    "Board is a synthetic peer profile, not proof of physical controller behavior.",
+    "Strict model includes experimental instruction signatures, not production ready.",
+    "No screen captured; next failure is an MSPI0 CQFLAGS read reported by guard_iom7_tail."
+  ],
+  "cleanup": "iom6-peer-fixture-cleanup-2026-11-21.json",
+  "address_correction": "0x400602b0 is MSPI0 CQFLAGS; guard_iom7_tail is a guard name, not the peripheral identity."
+}

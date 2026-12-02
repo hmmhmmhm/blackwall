@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "file": "advance-1us.py",
+      "microseconds": 1,
+      "sha256": "e0184f3c830b1c2adb93482a352c8b4e7c37cceb12631bf1ef5b597cd0e65c38",
+      "local_occurrences_in_reviewed_group": 76
+    },
+    {
+      "file": "advance-5us.py",
+      "microseconds": 5,
+      "sha256": "4b7977b81ab95534cb5e1ab63161bc8f9ee48ed77be0136f415ff2df281b0d47",
+      "local_occurrences_in_reviewed_group": 190
+    },
+    {
+      "file": "advance-8us.py",
+      "microseconds": 8,
+      "sha256": "3be392fa9478ecaf99d21bc4b93b507797a64f1cfd2a2ad246c76fb974d85cf5",
+      "local_occurrences_in_reviewed_group": 3
+    },
+    {
+      "file": "advance-10us.py",
+      "microseconds": 10,
+      "sha256": "193288e735149f01ae744e0fa707fe81fc56249ed5f7ceb0707aea9505a44d31",
+      "local_occurrences_in_reviewed_group": 809
+    },
+    {
+      "file": "advance-20us.py",
+      "microseconds": 20,
+      "sha256": "e4c6436d4fa8294c607d2a7e53451c88975bf58f420ce5ef17e3ac02655a31e6",
+      "local_occurrences_in_reviewed_group": 66
+    },
+    {
+      "file": "advance-50us.py",
+      "microseconds": 50,
+      "sha256": "4221db1b644e9fc05769f6630e987a77cb2453517d1fadee05168b19ef5f6dcd",
+      "local_occurrences_in_reviewed_group": 8
+    },
+    {
+      "file": "advance-89us.py",
+      "microseconds": 89,
+      "sha256": "e871f533ec2aaf1f76ddef89062d1451fdc692461cb9f2654316197ca92ad2d1",
+      "local_occurrences_in_reviewed_group": 11
+    },
+    {
+      "file": "advance-99us.py",
+      "microseconds": 99,
+      "sha256": "544c40d0b9bdafd053e03ac79e05363728c30d283a9a5bec786a664315cedcab",
+      "local_occurrences_in_reviewed_group": 13
+    },
+    {
+      "file": "advance-200us.py",
+      "microseconds": 200,
+      "sha256": "afd52ddd3558b32b327a7b6d2a384d8f8866bd41f79c408f4f777a2dc3fb6583",
+      "local_occurrences_in_reviewed_group": 16
+    },
+    {
+      "file": "advance-249us.py",
+      "microseconds": 249,
+      "sha256": "c6abd143108fb54a76d4c88caa0ae9a5d39f15007809ef09490cf737d0a816dd",
+      "local_occurrences_in_reviewed_group": 18
+    },
+    {
+      "file": "advance-251us.py",
+      "microseconds": 251,
+      "sha256": "81452f15f4fe4f50041f348d974cf1fc8755e10e5a8e0b829a6858b0acba463c",
+      "local_occurrences_in_reviewed_group": 4
+    },
+    {
+      "file": "advance-750us.py",
+      "microseconds": 750,
+      "sha256": "4611675c832cdc55814fe756d7ad0715d930443d02368c129d5808f7661e7b1c",
+      "local_occurrences_in_reviewed_group": 4
+    },
+    {
+      "file": "advance-1000us.py",
+      "microseconds": 1000,
+      "sha256": "e1ede8fa385579e6f6225a9b643896982487e9a2270775332a113e851ce643c0",
+      "local_occurrences_in_reviewed_group": 15
+    },
+    {
+      "file": "advance-1500us.py",
+      "microseconds": 1500,
+      "sha256": "61dfe15b954601b9538b6d37a02feece2547d4aa6ca06adcc71b126db3a5973d",
+      "local_occurrences_in_reviewed_group": 6
+    },
+    {
+      "file": "advance-1000000us.py",
+      "microseconds": 1000000,
+      "sha256": "153fdba262ef697689c6c147642d16d670b654ec8b04a111c192a0f26cd0b11c",
+      "local_occurrences_in_reviewed_group": 24
+    }
+  ]
+}

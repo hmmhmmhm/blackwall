@@ -1,0 +1,82 @@
+{
+  "scope": "P02 regression after generic NVIC lockup integration",
+  "runner_sha256": "ba891084cab6eb9c1d03ca3bfd05dc7de9b80b3724ea94cf40ab99756ce5ed15",
+  "runtime_sha256": "b99e751ecc6fb3fc85fbafc5cf3646975951bff255d3072910091e4e559f30f4",
+  "cases": [
+    {
+      "capture": "p02-generic-lockup-faceclaw38-boot-1-obs-1-20261121-01",
+      "sha256": "21abea74abee1c70148836fc07a10f8b08da4a54853ff1bc09ec4b4247f665bb",
+      "board": "faceclaw38",
+      "entry": "boot-reset",
+      "observer": true,
+      "seconds": 1,
+      "main_reset_hits": 0
+    },
+    {
+      "capture": "p02-generic-lockup-faceclaw38-main-1-obs-1-20261121-01",
+      "sha256": "3952613edaf9d5a1e2f660bb74e8cb902ff7ab0a6da7d6029784bde362d8019b",
+      "board": "faceclaw38",
+      "entry": "main-reset",
+      "observer": true,
+      "seconds": 1,
+      "main_reset_hits": 1
+    },
+    {
+      "capture": "p02-generic-lockup-stock23-boot-1-obs-1-20261121-01",
+      "sha256": "dc5191f36ab177b69fd82fea4c3a8b0db347d44b18cbaecbb247f9b7fb210fcc",
+      "board": "stock23",
+      "entry": "boot-reset",
+      "observer": true,
+      "seconds": 1,
+      "main_reset_hits": 0
+    },
+    {
+      "capture": "p02-generic-lockup-stock23-main-1-obs-1-20261121-01",
+      "sha256": "fab201380a21a9d08640e512ece2e26dc858c35413f64361ea395f7b08a0db22",
+      "board": "stock23",
+      "entry": "main-reset",
+      "observer": true,
+      "seconds": 1,
+      "main_reset_hits": 1
+    },
+    {
+      "capture": "p02-generic-lockup-stock24-boot-1-obs-1-20261121-01",
+      "sha256": "a92ef0c4c1d025c56173ed23af85eb23d5c9323723d4e6bea150cec8c433ccd2",
+      "board": "stock24",
+      "entry": "boot-reset",
+      "observer": true,
+      "seconds": 1,
+      "main_reset_hits": 0
+    },
+    {
+      "capture": "p02-generic-lockup-stock24-boot-8-obs-0-20261121-01",
+      "sha256": "23802059920922ed3d09eb03a7f8b0f35c42fe3ef005902448aa9ad8e3c4219e",
+      "board": "stock24",
+      "entry": "boot-reset",
+      "observer": false,
+      "seconds": 8,
+      "main_reset_hits": null
+    },
+    {
+      "capture": "p02-generic-lockup-stock24-boot-8-obs-1-20261121-01",
+      "sha256": "a23f2c372ec45a6388b98178899ff3805eb5def1e19d1b2c9d77b0d3539152bf",
+      "board": "stock24",
+      "entry": "boot-reset",
+      "observer": true,
+      "seconds": 8,
+      "main_reset_hits": 1
+    },
+    {
+      "capture": "p02-generic-lockup-stock24-main-1-obs-1-20261121-01",
+      "sha256": "49582edeaf2aa75b1ab97aef8677434e6ccdc6ce3aec5a0157a170d0bb9bbe05",
+      "board": "stock24",
+      "entry": "main-reset",
+      "observer": true,
+      "seconds": 1,
+      "main_reset_hits": 1
+    }
+  ],
+  "limits": [
+    "Asynchronous samples; no proof of observer noninterference or physical behavior."
+  ]
+}

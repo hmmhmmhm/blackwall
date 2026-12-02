@@ -1,0 +1,21 @@
+{
+  "scope": "Historical source variants; bounded automated screen; originals retained",
+  "files": [
+    {
+      "source": "tests/test_frame_workbench.py",
+      "sha256": "0a75f72b7de6a0c08a11355bd9a7c780e200697d9df8a0c1a13a8a863157b91b"
+    },
+    {
+      "source": "tests/test_generic_first_frame.py",
+      "sha256": "c615ffd528de51d6bda0bfb7cbb0e0c6c2e700a98eee225bdbb49f693cd6322e"
+    },
+    {
+      "source": "tools/frame_workbench.py",
+      "sha256": "6437562e26e8375f202f1eee80f22da407b04e43daa9482df05272fddb540415"
+    },
+    {
+      "source": "tools/generic_first_frame.py",
+      "sha256": "e19244bba0f3a2076f577973e546dac0a20e7e0ba1dc8c02ccd552a388e89404"
+    }
+  ]
+}

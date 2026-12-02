@@ -1,0 +1,5 @@
+# Shared-board inspection in execution reports
+
+A `shared-experimental` run now performs the selected static signature and retention-call inspection before execution and records the result in `report.json`. The candidate main and source hashes must match the earlier inspected input, or the run stops before execution. The generic HTML report contains the full input record; the workbench firmware data includes the selected signatures and call assessment, explicitly with compatibility `unknown` and inspection `executed: false`. A static finding does not block execution or establish compatibility.
+
+A Faceclaw 39 boot-reset CLI run reached the 30-second virtual input scenario, produced a guest-SRAM-matched frame and recorded the expected static observations in the report and workbench data. The generated data and renderer source were inspected; browser interaction or visual presentation was not tested. [Evidence](../data/shared-board-report-integration-2026-11-21.json). Copied main, boot and deterministic fills were removed after verification; report, model, logs and frame remain. Related tests passed: 15 shared-board and 103 generic.

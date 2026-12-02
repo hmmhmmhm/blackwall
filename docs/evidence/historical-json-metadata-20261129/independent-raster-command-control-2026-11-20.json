@@ -1,0 +1,17 @@
+{
+  "scope": "one original ARM-generated glyph command list from a synthetic function-call experiment",
+  "word_count": 42,
+  "list_record_sha256": "0cfdb95cf5fc65bbd74254084ecce908930cbb62a4f906b8f4cf5f5ffbc0c21b",
+  "guest_frame_sha256": "ecc69935b005fe56648bbbb6871978fc420fba312d223f453bca12cd77b7df20",
+  "independent_frame_sha256": "ecc69935b005fe56648bbbb6871978fc420fba312d223f453bca12cd77b7df20",
+  "frame_bytes": 2048,
+  "nonzero_bytes": 38,
+  "equal_bytes": 2048,
+  "unmapped_reads": 0,
+  "draws": 1,
+  "limitations": [
+    "One synthetic caller and one glyph, not natural boot or a full user interface.",
+    "Equal output does not establish physical GPU behavior or coverage of other commands.",
+    "The raster test is host-side; it does not write pixels back to the guest."
+  ]
+}

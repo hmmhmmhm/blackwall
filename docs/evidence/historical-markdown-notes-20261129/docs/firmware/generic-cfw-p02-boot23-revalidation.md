@@ -1,0 +1,5 @@
+# P02 revalidation after stock 2.3 boot selection
+
+The shared board now chooses a relocated marker consumer only for the exact stock 2.3.2.14 boot SHA-256. Other boot inputs and all other board profiles keep their existing selection behavior. Observer setup, collection and failure classification were not changed. The [earlier real failure controls](../data/p02-current-failure-controls-2026-11-21.json) retain their earlier runner provenance; their timeout was a local process rather than Docker.
+
+The current runner passed 105 generic tests and reran six existing board/entry one-second virtual smokes and two eight-second observer controls without recorded faults. The longer controls both recorded the pre-handoff UART marker; only the observer-on run directly recorded main reset. The short boot runs did not reach main reset. [Matrix](../data/p02-boot23-shared-regression-2026-11-21.json), [test output](../data/p02-boot23-current-tests-2026-11-21.txt). These results do not establish instruction-identical execution or physical compatibility.

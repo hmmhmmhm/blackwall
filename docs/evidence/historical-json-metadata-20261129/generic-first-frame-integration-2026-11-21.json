@@ -1,0 +1,241 @@
+{
+  "positive": {
+    "report_sha256": "3681615112127f72cbc73d4bae742c0d66184033ed29db1042e65fafb8a9971e",
+    "entry": {
+      "boot_first": 1,
+      "main_first": 2,
+      "context": {
+        "sp": 537393920,
+        "pc": 6298174,
+        "vector_table": 4423680,
+        "xpsr": 1627389952
+      },
+      "main_reset_hits": 1,
+      "boot_context": {
+        "sp": 537393920,
+        "pc": 4402354,
+        "vector_table": 4259840,
+        "xpsr": 1090519040
+      },
+      "dropped_events": 0,
+      "boot_reset_hits": 1
+    },
+    "first": {
+      "FirstPacked": {
+        "index": 1,
+        "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 0,
+        "same_event_guest_match": true
+      },
+      "FirstDetailed": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "packing_batches": [
+      1,
+      1,
+      1
+    ],
+    "model_sha256": {
+      "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+      "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+    },
+    "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+    "dashboard_passed": true
+  },
+  "negative": {
+    "report_sha256": "8b7ca3aa837be2621dd70ecd48957a094f822eea0fc7b3221ebb1a399d882208",
+    "error": "Virtual touch or UART is not ready"
+  },
+  "cleanup": [
+    {
+      "path": "p02-first-faceclaw38-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-faceclaw38-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-faceclaw38-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-faceclaw38-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-faceclaw38-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-first-faceclaw38-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-faceclaw38-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-stock23-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-stock23-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-stock23-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-stock23-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-stock23-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-first-stock23-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-stock23-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-stock24-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-stock24-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-stock24-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-stock24-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-stock24-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-first-stock24-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-stock24-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-stock24-boot-on-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-stock24-boot-on-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-first-stock24-boot-on-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-stock24-boot-on-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-first-stock24-boot-off-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-first-stock24-boot-off-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-first-stock24-boot-off-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-first-stock24-boot-off-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-integrated-boot-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-first-integrated-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-first-integrated-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-integrated-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-not-ready-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-first-not-ready-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-not-ready-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before": 31593611264,
+  "free_after": 31672123392
+}

@@ -1,0 +1,31 @@
+{
+  "removed": [
+    {
+      "name": "appended-executed-candidate-20261120-01.bin",
+      "bytes": 3829838,
+      "sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a"
+    },
+    {
+      "name": "main.bin",
+      "bytes": 3829838,
+      "sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a"
+    },
+    {
+      "name": "boot.bin",
+      "bytes": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "bytes": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "bytes": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    }
+  ],
+  "bytes": 11741609,
+  "reason": "Verified reproducible input copies; source and reports retained."
+}

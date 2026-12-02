@@ -8,7 +8,7 @@ The `advertisingInitializationHex` option was added to the event peer in `renode
 
 The GPIO reset hypothesis, IOM transfer engine, existing key DB, and OTA marker models were unchanged. The new option defaults off. Original main PC, branches, and returns were not forced and firmware bytes were not patched. This model supplies explicit virtual responses to verified host requests; it is not execution of actual EM9305 firmware or reproduction of radio behavior.
 
-`prepare_advertising_candidate.py` checks original main, full SRAM, and previous analysis fixture hashes and creates a private plan. Address, device name, manufacturer payload, and AES test input remain outside Git. An explicit 120-second observation limit and [post-stop SRAM collection](../../research/paused-observation-snapshot.md) were used, but the guest actually stopped earlier at an unsupported request.
+`prepare_advertising_candidate.py` checks original main, full SRAM, and previous analysis fixture hashes and creates a private plan. The repository board model contains an encoded advertising fixture with a mock marker. The marker does not prove that all fixture bytes are non-identifying or establish redistribution rights. See the [fixture provenance review](../../research/p03-encoded-fixture-provenance-2026-11-21.md); actual device identifiers and secrets must remain private. An explicit 120-second observation limit and [post-stop SRAM collection](../../research/paused-observation-snapshot.md) were used, but the guest actually stopped earlier at an unsupported request.
 
 ## Natural execution results
 

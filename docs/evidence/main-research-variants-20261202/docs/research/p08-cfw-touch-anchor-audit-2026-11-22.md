@@ -1,0 +1,7 @@
+# Touch-consumer anchors in Faceclaw-derived images
+
+Six source checks from the retained Faceclaw 38 active-HUD scroll profile were compared against exact main images from the locally retained Faceclaw 39-derived and Glassly-derived packages. All six instruction windows matched at the same main-image offsets. The original instructions are only two or four bytes long, so each was also checked with eight bytes of surrounding context on each side. Every resulting 18- or 20-byte context occurred once at a two-byte-aligned address in each of the three supplied images. [Main hashes, addresses and hit counts](../data/p08-cfw-touch-anchor-audit-2026-11-22.json).
+
+The reference source profile and the three main image SHA-256 values were checked locally. Faceclaw 39 and Glassly inputs are locally patched package builds, not independently reproduced upstream binaries. Static matching identifies candidate observation sites only; it does not establish that these functions execute, that the remaining task/stack/data contracts match, or that the generic model can deliver the later input.
+
+The previous native scroll test and generic first-frame capture use different model components, as recorded in [the integration gap](p08-generic-touch-integration-gap-2026-11-22.md). Before an input/no-input experiment on either candidate, verify its remaining callback, task and stack anchors and implement a compatible opt-in virtual input path with separately validated guest-backed frames. No guest was executed and no physical hardware was accessed for this static comparison.

@@ -1,0 +1,9 @@
+# P02/P04 revalidation after opt-in IMU bootstrap
+
+Independent review compared the integrated candidate `398231c` with its parent `bb28e5b`. The bootstrap model and capture behavior require an explicit diagnostic option. The normal guest runtime and board inputs were not changed. Recovery and workbench gained diagnostic-specific handling, while the normal-path host tests remain covered. The independent candidate checkout passed 9 bootstrap, 17 shared-board, 25 recovery, 57 generic-probe and 54 workbench tests.
+
+Eight current normal-path preflights reconstructing the previously recorded three-board, two-entry and observer-control configurations matched the prior model, runtime and probe hashes. [Eight configurations](../data/p02-bootstrap-model-preflight-2026-11-22.json). This is a static identity comparison, not eight new guest runs. The prior execution results remain historical evidence with their original observer-off limitations; no instruction-exact noninterference is claimed.
+
+Four current package preflights matched the previous package, main and boot hashes, composed board hashes and boot marker selections. [Results](../data/p04-bootstrap-package-preflight-2026-11-22.json). Package extraction and bounded image parsing did not change. Preflight does not execute firmware, prove compatibility or establish independently reproducible upstream builds. The original malformed-input and provenance boundaries remain; P04 still depends on P03.
+
+The new capture-only diagnostic is independently bounded and does not claim boot success. Its exit-2 validator recognizes a recorded IOM4 peer write, but the presence of that observation does not by itself prove it was the sole or first failure if other faults co-occur. Mixed-failure ordering needs separate verification; this is not evidence of a normal-path regression. No physical hardware was accessed.

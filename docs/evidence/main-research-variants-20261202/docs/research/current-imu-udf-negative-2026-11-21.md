@@ -1,0 +1,7 @@
+# Current virtual CPU-lockup regression control
+
+The known Faceclaw 38-derived virtual UDF candidate was reconstructed from the retained package and matched its recorded SHA-256. Under the current shared-board boot, IMU observer, and 30-second virtual input configuration, boot and main reset were observed before a CPU lockup. The CLI returned a failure, the dashboard identified the lockup and observed fault registers, and neither an IMU capture nor a frame was claimed. The input scenario did not start because execution stopped before its scheduled time.
+
+`compare-main` recorded the same declared model settings for the unmodified Faceclaw 38 control and this candidate, and distinguished `execution-observed` from `cpu-lockup`. After verified duplicate inputs and fills were removed, recovery retained the lockup classification and dashboard and returned failure. [Evidence](../data/current-imu-udf-negative-2026-11-21.json). The displayed stop PC is a sampled state, not proof of the exact faulting instruction.
+
+This is an intentionally corrupted virtual input, not a physical compatibility or recovery test. It supplements the current changed-screen control and contributes partial P08/P09 evidence; it does not complete those gates. The original package, observations, reports and comparisons remain local; reproducible temporary candidate and reference copies were removed after hash verification.

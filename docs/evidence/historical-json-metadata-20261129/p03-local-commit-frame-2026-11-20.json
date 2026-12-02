@@ -1,0 +1,59 @@
+{
+  "scope": "fresh local commit checkout reproduced boot-to-frame and appended code return",
+  "commit": "5e05ee711ad57f92319b05f2bec0ef92205743da",
+  "main_sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "entry": [
+    {
+      "label": "boot-reset",
+      "context": {
+        "sp": 537393920,
+        "pc": 4402354,
+        "vtor": 4259840
+      },
+      "hits": 1,
+      "first": 1
+    },
+    {
+      "label": "main-reset",
+      "context": {
+        "sp": 537393920,
+        "pc": 6298174,
+        "vtor": 4423680
+      },
+      "hits": 1,
+      "first": 2
+    }
+  ],
+  "custom_pc_observations": {
+    "start": {
+      "label": "custom-start",
+      "address": 8253512,
+      "hits": 1,
+      "first": 3
+    },
+    "end": {
+      "label": "custom-end",
+      "address": 6298224,
+      "hits": 1,
+      "first": 4
+    },
+    "ordered": true
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "witness_sha256": "189dd2bd5bd2361d9a4a80efb6a3f712bf619f54ddf1a2b8d7a066005494339e",
+  "model_sha256": {
+    "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+    "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c",
+    "probe.resc": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f"
+  },
+  "runtime_sha256": "359c44429a5bca2c97f1a8244c3692cfcd512dc231e52eb2bb2f7f2084e0dc5d",
+  "limits": [
+    "Local commit is not published.",
+    "macOS ARM64 and cached container; virtual touch and UART.",
+    "One checked reference-layout candidate, not arbitrary firmware compatibility."
+  ]
+}

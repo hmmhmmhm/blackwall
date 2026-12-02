@@ -1,0 +1,132 @@
+{
+  "records": [
+    {
+      "original_path": "docs/firmware/generic-cfw-p02-boot23-revalidation.md",
+      "sha256": "e9d202605f5744656ca077acb39a238f5e728db12210835de436371f751cb593"
+    },
+    {
+      "original_path": "docs/research/auto-board-first-frame-2026-11-21.md",
+      "sha256": "6e419e0dd20319952ed0746a14874f383038fef4eaaeb0fc80f89ddbd51eccff"
+    },
+    {
+      "original_path": "docs/research/coldboot-controller-version-2026-11-21.md",
+      "sha256": "47aef351c0eee83c2e38fcbe55be446d9bfef04a075ce08fff36a1edc16f5af8"
+    },
+    {
+      "original_path": "docs/research/default-board-selection-2026-11-21.md",
+      "sha256": "a5555868a7d151b1bab0c6569cf2a45c79c64f9a5c8a99f009624279a803bbcc"
+    },
+    {
+      "original_path": "docs/research/environment-renode-smoke-2026-11-21.md",
+      "sha256": "ed37ef7397817ee44474cf2fc2709341912a5ef432ef13d696913e3b4649ee39"
+    },
+    {
+      "original_path": "docs/research/first-frame-incomplete-conditions-2026-11-21.md",
+      "sha256": "2c9d8c89efeb44e804c2c7312ba66b21f489a1f1817f896c5a43f3f36b39d688"
+    },
+    {
+      "original_path": "docs/research/first-frame-stimulus-timing-audit-2026-11-21.md",
+      "sha256": "6b6e4b82ef333f4da3995384e0d4544eb0b549f48713a053fd942254fb7c9245"
+    },
+    {
+      "original_path": "docs/research/frame-comparison-expectations-2026-11-21.md",
+      "sha256": "fcb90c456ffd79b1cc0468e1a87d2d97a5b013c628a84f24399da28e9fe32e77"
+    },
+    {
+      "original_path": "docs/research/frame-entry-validation-2026-11-21.md",
+      "sha256": "53f57f3ca94767f072766ee97a2f6927ea9672dafd9344f24cf0759fc0a8eab5"
+    },
+    {
+      "original_path": "docs/research/frame-failure-entry-provenance-2026-11-21.md",
+      "sha256": "b4da2379ca110c18cd420cd2ead3a48226c6df11b7147755295aeef6be3b4b1e"
+    },
+    {
+      "original_path": "docs/research/frame-failure-observation-provenance-2026-11-21.md",
+      "sha256": "92855d728b460359061dbb5ee4dfa9cc5a690e605ec573743d0187488fe0aec7"
+    },
+    {
+      "original_path": "docs/research/generic-first-frame-integration-2026-11-21.md",
+      "sha256": "3621f32811ce3162d8256da6a96d283281b4b3b169c0c4e0898ef2f859279017"
+    },
+    {
+      "original_path": "docs/research/generic-host-limit-report-2026-11-21.md",
+      "sha256": "7ffe41266671bd55452db02d0dc00a5494f402250c4de0e38eef29152cb8c164"
+    },
+    {
+      "original_path": "docs/research/generic-lockup-matched-comparison-2026-11-21.md",
+      "sha256": "a74b2d22d9563d1c0b4e26ff724e97499c44d996eea062e0686dc0d72fc42a6b"
+    },
+    {
+      "original_path": "docs/research/generic-lockup-regression-2026-11-21.md",
+      "sha256": "6008c8acea49ccf99ca4aa74e64878609206070b7a5812d42b04227db462ca7d"
+    },
+    {
+      "original_path": "docs/research/generic-reset-context-report-audit-2026-11-20.md",
+      "sha256": "d1ca576d4adb01284b27b8ecb9d89b4f1a1e68a47bc77f7b0deb511e4d60d08b"
+    },
+    {
+      "original_path": "docs/research/malformed-observation-report-2026-11-21.md",
+      "sha256": "fdf20e046cb246f3a79e7415fbfa6dba3864b83f2a703766036499cf0c430749"
+    },
+    {
+      "original_path": "docs/research/p02-bounded-input-regression-2026-11-21.md",
+      "sha256": "f203c86f590b3d63cf0df0efa14aa2b0c607c7fae0b728702a9ecc8fa2e648ae"
+    },
+    {
+      "original_path": "docs/research/p02-current-matrix-2026-11-21.md",
+      "sha256": "a3c5fac5cfe081ae97f52a6f10423341124222ece2c86efd65795c96fa8bafd3"
+    },
+    {
+      "original_path": "docs/research/p07-frame-metadata-validation-2026-11-21.md",
+      "sha256": "e4314a9d3626154e117c34236fe39d08e6da227b27c2d4383a75f3890e70b9a5"
+    },
+    {
+      "original_path": "docs/research/precise-stock24-board-boundary-2026-11-21.md",
+      "sha256": "908e3a5f285faa0d08a59c64cd9cb726afd55663d143ab4202ba1e7f476fad4e"
+    },
+    {
+      "original_path": "docs/research/primary-failure-preservation-2026-11-21.md",
+      "sha256": "4153a1a524645e1de478fa9b8af16840eac8e5d74ead47c66ce83f4d9126ac2f"
+    },
+    {
+      "original_path": "docs/research/probe-required-main-entry-2026-11-21.md",
+      "sha256": "9aae2e156899cae50d9583f04532e4391771f62cccf305fa9f19968e7f8f878c"
+    },
+    {
+      "original_path": "docs/research/selected-container-diagnostics-2026-11-20.md",
+      "sha256": "6214f3e58cdb04d6a93066cf81dd8374803fbd77d719b3060c419b337bbd0252"
+    },
+    {
+      "original_path": "docs/research/shared-clock-face38-glassly-regression-2026-11-21.md",
+      "sha256": "22b6c3e5165785fefdd2a3141a1672bcf8113339754029b71619ab75434c11e7"
+    },
+    {
+      "original_path": "docs/research/frame-comparison-responsive-2026-11-21.md",
+      "sha256": "a114d6a2723866ac868c76aba6089dbf5c75ab5d6f7191167555f1ab0f8dff25"
+    },
+    {
+      "original_path": "docs/research/frame-preflight-2026-11-21.md",
+      "sha256": "1c622777bd953974120573dd9b3f64a3c821718b709062b0ca2fd3a7be98e4a8"
+    },
+    {
+      "original_path": "docs/research/generic-screen-activation-dependency-2026-11-21.md",
+      "sha256": "4b3905c9fc43dcda7d6a7b48c3e71b2c5300bd7be6424506d9f4d819f79e1d97"
+    },
+    {
+      "original_path": "docs/research/generic-touch-scenario-2026-11-21.md",
+      "sha256": "c14adcddea5334ff4def27168473a7b7b6a9120f29cc39d3967cc4e497d89ca3"
+    },
+    {
+      "original_path": "docs/research/p03-latest-review-sync-2026-11-21.md",
+      "sha256": "de31d5c2a9ad3c787c4e9c8abf29be72f734e9f2125fcbd8c3652346915effce"
+    },
+    {
+      "original_path": "docs/research/shared-current-direct-face38-glassly-2026-11-21.md",
+      "sha256": "fc20f39bef2d4a2fbabc40f01086f00496efa222c3b573d8a5c17a94809d83c8"
+    },
+    {
+      "original_path": "docs/research/virtual-boot-negative-controls-2026-11-20.md",
+      "sha256": "2311f395225d36b8e18fe94ea03e1fe08e11088fc8ef71ff52b6ee5a471873fa"
+    }
+  ]
+}

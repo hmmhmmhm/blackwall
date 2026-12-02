@@ -1,0 +1,99 @@
+{
+  "audit": {
+    "inputs": {
+      "stock": {
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "size": 3700068,
+        "stack": 537393920,
+        "reset": 6274623
+      },
+      "faceclaw38": {
+        "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "size": 3829832,
+        "stack": 537393920,
+        "reset": 6298175
+      },
+      "faceclaw39": {
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "size": 3831792,
+        "stack": 537393920,
+        "reset": 6298175
+      },
+      "glassly": {
+        "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+        "size": 3892608,
+        "stack": 537393920,
+        "reset": 6298175
+      }
+    },
+    "negative_controls": [
+      {
+        "case": "changed-image-pinned-frame",
+        "rejected": true,
+        "exit_code": 2,
+        "output_created": false
+      },
+      {
+        "case": "truncated-main",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "unaligned-stack",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "non-thumb-reset",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "reset-outside-image",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "oversized-main",
+        "rejected": true,
+        "exit_code": 2
+      },
+      {
+        "case": "boot-reset-outside-mapping",
+        "rejected": true,
+        "exit_code": 2
+      }
+    ],
+    "scope": "preflight only; no firmware execution or physical compatibility established",
+    "prefix": {
+      "offset": 160,
+      "source_sha256": "8f82f19728251dabe52145694e616011d02d8a66a887046fdadb6c70b4ddd4d4",
+      "payload_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe"
+    },
+    "changed_candidate": {
+      "sha256": "502d58dd12506bc151071633b23bcecff0588e500129004fc2cb7b4b88194bb4",
+      "compatibility": "unknown",
+      "executed": false
+    }
+  },
+  "packages": {
+    "stock24": {
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "component_sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+      "raw_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_raw_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    "faceclaw38": {
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "component_sha256": "fb175ae3c1cb701a9917ae66d20d98843f9bc677dcdfc832e5e6416ad5839f36",
+      "raw_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_raw_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b"
+    }
+  },
+  "tests": {
+    "generic_main_probe": 41,
+    "extract_main": 8,
+    "package": 13,
+    "cleanup": 6
+  }
+}

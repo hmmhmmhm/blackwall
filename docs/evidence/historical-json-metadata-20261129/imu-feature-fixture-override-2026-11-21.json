@@ -1,0 +1,50 @@
+{
+  "match": {
+    "report_sha256": "7b7a2f4b9e28f6a6973609ee66996c70570a8ad2e844e2eb31af1bb75ffc7f60",
+    "fixture": {
+      "source": "user-supplied",
+      "size": 375,
+      "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "compatibility": "unknown"
+    },
+    "first_detailed": {
+      "index": 3,
+      "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "size": 165888,
+      "minimum": 0,
+      "maximum": 7,
+      "same_event_guest_match": true
+    },
+    "virtual_ticks": 30605000000,
+    "cli_exit": 0
+  },
+  "mismatch": {
+    "report_sha256": "ee7a2b356ff02680a9b00cefd5260d9c7dbe59a7266c67a8682ddc2129194988",
+    "fixture": {
+      "source": "user-supplied",
+      "size": 375,
+      "sha256": "ceb0cc08a8a2c4dab94e4c3c644004ff490ef70b3fa439a316b4192a88ede631",
+      "compatibility": "unknown"
+    },
+    "virtual_ticks": 7917700000,
+    "unhandled_accesses": [
+      {
+        "accesses": 1,
+        "value": 4,
+        "address": 1074086176,
+        "operation": "peer-write",
+        "name": "iom4"
+      }
+    ],
+    "cli_exit": 2
+  },
+  "generic_tests_passed": 129,
+  "temporary_fixture_cleanup_free_before": 35385942016,
+  "temporary_fixture_cleanup_free_after": 35385937920,
+  "temporary_fixture_cleanup_delta": -4096,
+  "limitations": [
+    "Fixture is model input, not evidence of physical compatibility.",
+    "Only the supplied matching stock fixture and single-byte mismatch were run; other firmware fixtures are untested.",
+    "Output board contains feature bytes; keep captures private."
+  ]
+}

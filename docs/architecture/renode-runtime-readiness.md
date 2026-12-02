@@ -30,3 +30,27 @@ python3 tools/audit_renode_register_layout.py \
 ```
 
 The output folder must be a new path. C files containing original headers and objects remain outside Git. Results are retained in `Blackwall/simulator/renode-layout-audit-01/`. Next was investigating runtime startup and behavior/IRQ/clock differences for matching register locations. Migration to Renode was not yet decided, and actual glasses were not accessed.
+
+## Restore the local native app from the retained image
+
+The native app copy can be recreated from the retained Apple Silicon DMG. Its
+SHA-256 must be `63b1fb691207f503cea937e4ec8fad3e068a517d0abac3c24c0206c62f6c4d12`.
+A local `ditto` restoration was checked against the previous app's paths, file
+hashes, symlink targets, modes, and flags. This check did not establish that the
+native runtime starts successfully.
+
+If the app copy has been removed, and the retained DMG is available under the
+Blackwall simulator directory, restore it with:
+
+```sh
+bw_native="$HOME/Library/Application Support/Blackwall/simulator/renode-1.17.0"
+shasum -a 256 "$bw_native/renode-1.17.0.osx-arm64-portable.dmg"
+mkdir -p "$bw_native/mounted-release"
+hdiutil attach -readonly -nobrowse -mountpoint "$bw_native/mounted-release" \
+  "$bw_native/renode-1.17.0.osx-arm64-portable.dmg"
+ditto "$bw_native/mounted-release/Renode.app" "$bw_native/Renode.app"
+hdiutil detach "$bw_native/mounted-release"
+```
+
+Check the digest before attaching the image. Do not run the `ditto` command if
+the digest differs or if an existing app copy contains work that must be kept.

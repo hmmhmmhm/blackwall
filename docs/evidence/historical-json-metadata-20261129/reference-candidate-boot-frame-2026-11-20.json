@@ -1,0 +1,56 @@
+{
+  "scope": "modified reference-family candidate, virtual boot reset to guest frame",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "main_sha256": "763400f5c0f10c4de7d7ea761d9f09356841aba808d1f5d148b09df76d1a88e2",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "changed_bytes": {
+    "address": "0x7d21c6",
+    "from": "00bf",
+    "to": "c046",
+    "executed": "not observed"
+  },
+  "scenario": "stimulus-driven-boot-reset",
+  "entry": {
+    "boot-reset": {
+      "context": {
+        "pc": 4402354,
+        "vtor": 4259840,
+        "sp": 537393920
+      },
+      "label": "boot-reset",
+      "hits": 1,
+      "first": 1
+    },
+    "main-reset": {
+      "context": {
+        "pc": 6298174,
+        "vtor": 4423680,
+        "sp": 537393920
+      },
+      "label": "main-reset",
+      "hits": 1,
+      "first": 2
+    }
+  },
+  "startup_checkpoint": {
+    "held": true,
+    "instructions": 131321171,
+    "pc": 5375086,
+    "virtual_ticks": 13132117100,
+    "host_wait_seconds": 52,
+    "hfsr": 0,
+    "paused_before_host": true,
+    "cfsr": 0
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "direct_main_same_frame_sha256": true,
+  "limits": [
+    "Stock bootloader and changed main paired only in emulation; this is not physical compatibility evidence.",
+    "Scenario uses a shared-IOM fixture and virtual touch and UART responses.",
+    "The modified address itself was not observed executing; this does not demonstrate a changed behavior.",
+    "Does not establish generic support for arbitrary firmware."
+  ]
+}

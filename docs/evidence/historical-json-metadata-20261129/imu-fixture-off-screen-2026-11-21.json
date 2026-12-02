@@ -1,0 +1,66 @@
+{
+  "comparison": "retained baseline versus new IMU-dependent chain disabled",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "runtime_equal": true,
+  "strict_equal": true,
+  "disabled_fields": [
+    "gafOnDemandControl",
+    "gafOnDemandMicroseconds",
+    "gafParametersHex",
+    "gafConfiguration",
+    "gafClockVariationByte",
+    "patchDispatcherHex",
+    "patchFeatureHex",
+    "b2sParameters",
+    "womConfigurationHex",
+    "powerSaveTimeHex"
+  ],
+  "baseline": {
+    "report_sha256": "d33004b71113baec059023a73c9b591afcc68587d5cba6d1633baddb298869f8",
+    "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+    "virtual_ticks": 30605000000,
+    "first_detailed": {
+      "index": 3,
+      "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "size": 165888,
+      "minimum": 0,
+      "maximum": 7,
+      "same_event_guest_match": true
+    }
+  },
+  "disabled": {
+    "report_sha256": "ff2c54a50755127c15c7a5d377ccb2f9a60b6a5cba7c42a3607af79dc577fedc",
+    "board_sha256": "0d5623558a9ea0dd125b3fa6c6b208c3e3fd919dfa4aec4b93283361a934d769",
+    "stop_reason": "machine-stopped",
+    "virtual_ticks": 7904000000,
+    "pc": "0x58236c",
+    "unhandled_accesses": [
+      {
+        "value": 3,
+        "operation": "peer-write",
+        "address": 1074086176,
+        "name": "iom4",
+        "accesses": 1
+      }
+    ],
+    "main_reset_hits": 1,
+    "first_detailed": null,
+    "scenario": {
+      "attempted": false,
+      "error": "Startup did not reach the requested virtual limit"
+    }
+  },
+  "preliminary_failure": {
+    "report_sha256": "b8d54fe0c0dc76ae84c74a299e4fb72a27bd70e642443aec5091849fd123716d",
+    "reason": "Model construction rejected WOM configuration without the B2S stage; no guest execution."
+  },
+  "cleanup": [
+    "See capture cleanup record",
+    "See capture cleanup record"
+  ],
+  "limits": [
+    "Ten dependent configuration fields were disabled, not just the 375-byte payload.",
+    "Virtual model only; no physical sensor or installation conclusion.",
+    "Main-reset entry, not bootloader or ROM boot."
+  ]
+}

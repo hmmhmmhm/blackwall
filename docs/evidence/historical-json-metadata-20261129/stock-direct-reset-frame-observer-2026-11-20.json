@@ -1,0 +1,21 @@
+{
+  "scope": "stock24 direct main reset and stimulus-driven first screen in same virtual execution",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "model_sha256": "45f01e572d6076b1d14b982e44937e7bde45b35fc981de4f7208f23dc7b67598",
+  "main_reset_address": 6274622,
+  "main_reset_hits": 1,
+  "first_sequence": 1,
+  "observer_dropped_events": 0,
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "frame_bytes": 165888,
+  "guest_sram_offset": 1219040,
+  "frames_observed": 5,
+  "audit_sha256": "d72a970e7b21a6b4137817c3076b150f22fa2795d693ffe681ee599ba447520d",
+  "limits": [
+    "Reset observation establishes instruction-address hit, not PC/SP/VTOR context.",
+    "Comparison run has same input and model and first-frame hash; sampled runs do not prove instruction-identical execution.",
+    "Virtual peer, sensor bootstrap and display fixture; no physical compatibility or boot-ROM claim.",
+    "Private stock scenario, not yet generic public runner."
+  ],
+  "run_plan_description_note": "The captured plan describes the post-screen edit only; the saved runtime hash and source include the reset observer too. Subsequent plan generation states both edits."
+}

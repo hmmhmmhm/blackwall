@@ -141,6 +141,7 @@ def build(capture, audit, dest, custom=None):
     model = dict(scenario=custom['name'] if custom else result['scenario'], passed=result.get('passed') is True and all(c.get('passed') is True for c in checks),
         execution_passed=result.get('execution_passed') is True, boundary=result['boundary_kind'],
         virtual_us=observed.get('virtual_ticks', 0) // 1000, points=points, replies=replies, requests=requests, timed=timed,
+        untimed_packets=[f"{r['channel']} TX / time unavailable: {r['data']} (identifier {r['identifier']})" for r in requests],
         checks=checks, device_events=device_events, failure=wire.get('error'), firmware_events=firmware_events, uart_tx=uart_tx, trace_quality=trace_quality, identity=result.get('identity', {}),
         limitations=result.get('semantic_validation', {}).get('unresolved_differences', []),
         screen=(exports/'complete-screen.png').exists(), enhanced=(exports/'contrast-preview.png').exists(), screenshot='screen.png', frames=[dict(time_us=f['ticks']//1000,raw=f'frame-{i:02d}.png',enhanced=f'frame-{i:02d}-enhanced.png') for i,f in enumerate(history)])

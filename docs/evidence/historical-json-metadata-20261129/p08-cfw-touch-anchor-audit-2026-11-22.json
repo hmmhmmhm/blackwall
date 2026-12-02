@@ -1,0 +1,144 @@
+{
+  "main_sha256": {
+    "faceclaw38": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "faceclaw39": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "glassly": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe"
+  },
+  "load_address": "0x438000",
+  "checks": [
+    {
+      "address": "0x4667ac",
+      "window_bytes": 2,
+      "context_bytes": 18,
+      "images": {
+        "faceclaw38": {
+          "same_offset": true,
+          "short_aligned_hits": 2781,
+          "context_aligned_hits": 1
+        },
+        "faceclaw39": {
+          "same_offset": true,
+          "short_aligned_hits": 2779,
+          "context_aligned_hits": 1
+        },
+        "glassly": {
+          "same_offset": true,
+          "short_aligned_hits": 2792,
+          "context_aligned_hits": 1
+        }
+      }
+    },
+    {
+      "address": "0x4697ec",
+      "window_bytes": 4,
+      "context_bytes": 20,
+      "images": {
+        "faceclaw38": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        },
+        "faceclaw39": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        },
+        "glassly": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        }
+      }
+    },
+    {
+      "address": "0x445f76",
+      "window_bytes": 2,
+      "context_bytes": 18,
+      "images": {
+        "faceclaw38": {
+          "same_offset": true,
+          "short_aligned_hits": 2698,
+          "context_aligned_hits": 1
+        },
+        "faceclaw39": {
+          "same_offset": true,
+          "short_aligned_hits": 2704,
+          "context_aligned_hits": 1
+        },
+        "glassly": {
+          "same_offset": true,
+          "short_aligned_hits": 2724,
+          "context_aligned_hits": 1
+        }
+      }
+    },
+    {
+      "address": "0x46938c",
+      "window_bytes": 2,
+      "context_bytes": 18,
+      "images": {
+        "faceclaw38": {
+          "same_offset": true,
+          "short_aligned_hits": 200,
+          "context_aligned_hits": 1
+        },
+        "faceclaw39": {
+          "same_offset": true,
+          "short_aligned_hits": 200,
+          "context_aligned_hits": 1
+        },
+        "glassly": {
+          "same_offset": true,
+          "short_aligned_hits": 201,
+          "context_aligned_hits": 1
+        }
+      }
+    },
+    {
+      "address": "0x4693e4",
+      "window_bytes": 4,
+      "context_bytes": 20,
+      "images": {
+        "faceclaw38": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        },
+        "faceclaw39": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        },
+        "glassly": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        }
+      }
+    },
+    {
+      "address": "0x4ada2c",
+      "window_bytes": 4,
+      "context_bytes": 20,
+      "images": {
+        "faceclaw38": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        },
+        "faceclaw39": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        },
+        "glassly": {
+          "same_offset": true,
+          "short_aligned_hits": 1,
+          "context_aligned_hits": 1
+        }
+      }
+    }
+  ],
+  "scope": "static selected windows, not execution or ABI proof",
+  "physical_hardware_accessed": false
+}

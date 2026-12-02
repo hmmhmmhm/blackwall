@@ -1,0 +1,382 @@
+{
+  "runs": [
+    {
+      "name": "stock24",
+      "exit_code": 0,
+      "stderr": "",
+      "report_sha256": "7e14185e674ed77537f887016862ab1760c7625941a7cfbdd04b837b9bff036c",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "model_sha256": {
+        "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "runtime_sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6274622,
+          "sp": 537393920
+        },
+        "dropped_events": 0
+      },
+      "imu_capture": {
+        "status": "captured",
+        "compatibility": "unknown",
+        "matches": 1,
+        "size": 375,
+        "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "guest_address": 536882320,
+        "provenance": "guest-request-at-observed-call"
+      },
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario": {
+        "display_detail": true,
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "cadence_registers_time_unchanged": true,
+        "reply_accepted": true,
+        "released": true,
+        "tx_after": 19,
+        "ready": true,
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "schedule_reply_accepted": true,
+        "display_timer": true,
+        "pc_unchanged": true,
+        "clock_mode": 2,
+        "start_ticks": 30000000000,
+        "attempted": true,
+        "accepted": true,
+        "followup_timer": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "deadline_fired": true,
+        "display_captures": 6,
+        "tx_before": 17
+      },
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34561679360,
+        "free_after": 34569035776,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "faceclaw38",
+      "exit_code": 0,
+      "stderr": "",
+      "report_sha256": "1e7c9ac1151822f323c6e9bd90fc73350f1ae743feeb8d00ed8faada3b3bff78",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "model_sha256": {
+        "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "runtime_sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        }
+      },
+      "imu_capture": {
+        "status": "captured",
+        "compatibility": "unknown",
+        "matches": 1,
+        "size": 375,
+        "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "guest_address": 536874912,
+        "provenance": "guest-request-at-observed-call"
+      },
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario": {
+        "deadline_fired": true,
+        "schedule_reply_accepted": true,
+        "display_timer": true,
+        "display_captures": 9,
+        "attempted": true,
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "tx_after": 19,
+        "ready": true,
+        "followup_timer": true,
+        "reply_accepted": true,
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "accepted": true,
+        "pc_unchanged": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "released": true,
+        "display_detail": true,
+        "start_ticks": 30000000000,
+        "cadence_registers_time_unchanged": true,
+        "tx_before": 17,
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "clock_mode": 2
+      },
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34551668736,
+        "free_after": 34559602688,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "faceclaw39",
+      "exit_code": 0,
+      "stderr": "",
+      "report_sha256": "228f82285a632b3221e5e04e04ba516ef54fe4d0b3ef07f1429ee087b915acbf",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "model_sha256": {
+        "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "runtime_sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+      "entry_observation": {
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920
+        },
+        "main_reset_hits": 1
+      },
+      "imu_capture": {
+        "status": "captured",
+        "compatibility": "unknown",
+        "matches": 1,
+        "size": 375,
+        "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "guest_address": 536874912,
+        "provenance": "guest-request-at-observed-call"
+      },
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario": {
+        "attempted": true,
+        "cadence_registers_time_unchanged": true,
+        "released": true,
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "pc_unchanged": true,
+        "display_timer": true,
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "tx_before": 17,
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "clock_mode": 2,
+        "display_detail": true,
+        "tx_after": 19,
+        "deadline_fired": true,
+        "accepted": true,
+        "schedule_reply_accepted": true,
+        "reply_accepted": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "ready": true,
+        "display_captures": 9,
+        "followup_timer": true,
+        "start_ticks": 30000000000
+      },
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34533769216,
+        "free_after": 34541514752,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "glassly",
+      "exit_code": 0,
+      "stderr": "",
+      "report_sha256": "463f7685a8de9e07455550c0631164c8170d83b2251cee38f9f4f09ea96003e2",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "model_sha256": {
+        "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "runtime_sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        }
+      },
+      "imu_capture": {
+        "status": "captured",
+        "compatibility": "unknown",
+        "matches": 1,
+        "size": 375,
+        "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "guest_address": 536874912,
+        "provenance": "guest-request-at-observed-call"
+      },
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario": {
+        "attempted": true,
+        "followup_timer": true,
+        "cadence_registers_time_unchanged": true,
+        "display_detail": true,
+        "schedule_reply_accepted": true,
+        "tx_before": 17,
+        "released": true,
+        "deadline_fired": true,
+        "clock_mode": 2,
+        "display_timer": true,
+        "display_captures": 9,
+        "reply_accepted": true,
+        "pc_unchanged": true,
+        "ready": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "tx_after": 19,
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "accepted": true,
+        "start_ticks": 30000000000
+      },
+      "stop_reason": "virtual-limit",
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34535493632,
+        "free_after": 34543304704,
+        "boot_copy_retained": false
+      }
+    }
+  ],
+  "scope": "virtual main reset, IMU observer, synthetic touch/UART, first guest-backed frame",
+  "entry_path_comparison": {
+    "sha256": "3737663dc69f422691c9bef4d9864c3ec9dced9482f904ecc1a952896a282275",
+    "conditions_match": false,
+    "different_pixels": 0,
+    "expectation": {
+      "expected": "equal",
+      "status": "incomparable"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m55"
+    nvic: nvic
+    PerformanceInMips: 1
+nvic: IRQControllers.NVIC @ sysbus 0xe000e000
+    -> cpu@0
+flash: Memory.MappedMemory @ sysbus 0x10000
+    size: 0x1000
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x1000
+guard: Miscellaneous.BlackwallG2StartupFixture @ sysbus 0x40001000
+    baseAddress: 0x40001000
+    timer14: timer14
+    size: 0x23000
+
+timer14: Miscellaneous.BlackwallTimer14 @ none
+    profile: "nominal-xt-lfrc"
+    timer0Profile: "nominal-hfrc96-upcount"
+    Timer0IRQ -> nvic@67
+    IRQ -> nvic@81

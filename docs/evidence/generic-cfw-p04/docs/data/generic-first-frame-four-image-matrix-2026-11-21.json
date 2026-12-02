@@ -1,0 +1,434 @@
+{
+  "cases": [
+    {
+      "variant": "stock24",
+      "entry": "main",
+      "report_sha256": "7f6d5fe4a2f41806d86a6ca4ae78bf060603b1dff74d47f8b9da08ff4abc3f0e",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": null,
+      "board": "stock24",
+      "model_sha256": {
+        "strict.cs": "22a4dc171a6ef4c1e2edfaba67d1f15535a88f007ce82a572a85c9f77ed11c4a",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-matrix-stock24-main-20261121-01"
+    },
+    {
+      "variant": "stock24",
+      "entry": "boot",
+      "report_sha256": "f96449bec918d8d0f607d494645e51733c901bc6326eb7068b3e2654e3b7abf2",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "stock24",
+      "model_sha256": {
+        "strict.cs": "22a4dc171a6ef4c1e2edfaba67d1f15535a88f007ce82a572a85c9f77ed11c4a",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-matrix-stock24-boot-20261121-01"
+    },
+    {
+      "variant": "faceclaw38",
+      "entry": "main",
+      "report_sha256": "e10e666819341724658f37e9feff8c61b0cae6177d7f49e80ff859dd2b326fc6",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": null,
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "6e313b2b52fc1b84be8b0db1424fa6fcac7754eafb45967f6d745bc3554b8406",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-matrix-faceclaw38-main-20261121-01"
+    },
+    {
+      "variant": "faceclaw38",
+      "entry": "boot",
+      "report_sha256": "2d2419a984c82875b6064f0a7851be21f7191f33272ddb8b1e56fe9d653ad98f",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 7,
+      "report_directory": "generic-first-matrix-faceclaw38-boot-20261121-01"
+    },
+    {
+      "variant": "faceclaw39",
+      "entry": "main",
+      "report_sha256": "f64ed57f6ab44712a0af89e7a5c5493426e22ebd1e312f02a63b84361cb89d19",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": null,
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "6e313b2b52fc1b84be8b0db1424fa6fcac7754eafb45967f6d745bc3554b8406",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-matrix-faceclaw39-main-20261121-01"
+    },
+    {
+      "variant": "faceclaw39",
+      "entry": "boot",
+      "report_sha256": "3681615112127f72cbc73d4bae742c0d66184033ed29db1042e65fafb8a9971e",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-integrated-boot-20261121-01"
+    },
+    {
+      "variant": "glassly",
+      "entry": "main",
+      "report_sha256": "b5537fccf4f675e82175fbee745a97dc0bcd57a5bd36cbd19be50009547ee143",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": null,
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "6e313b2b52fc1b84be8b0db1424fa6fcac7754eafb45967f6d745bc3554b8406",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-matrix-glassly-main-20261121-01"
+    },
+    {
+      "variant": "glassly",
+      "entry": "boot",
+      "report_sha256": "6db2f472a2d2b5c3078576316098ce6e93ed13c87476f12366d63082ae93cacd",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c"
+      },
+      "scenario_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "first": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "packing_batches": [
+        1,
+        1,
+        1
+      ],
+      "packets": 6,
+      "report_directory": "generic-first-matrix-glassly-boot-20261121-01"
+    }
+  ],
+  "reused_case": "faceclaw39 boot",
+  "cleanup": [
+    {
+      "path": "generic-first-matrix-stock24-main-20261121-01/main.bin",
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "bytes": 3700068
+    },
+    {
+      "path": "generic-first-matrix-stock24-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-stock24-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-matrix-stock24-boot-20261121-01/main.bin",
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "bytes": 3700068
+    },
+    {
+      "path": "generic-first-matrix-stock24-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-first-matrix-stock24-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-stock24-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-main-20261121-01/main.bin",
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "bytes": 3829832
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-boot-20261121-01/main.bin",
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "bytes": 3829832
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-faceclaw38-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-matrix-faceclaw39-main-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-first-matrix-faceclaw39-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-faceclaw39-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-matrix-glassly-main-20261121-01/main.bin",
+      "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "bytes": 3892608
+    },
+    {
+      "path": "generic-first-matrix-glassly-main-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-glassly-main-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-first-matrix-glassly-boot-20261121-01/main.bin",
+      "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "bytes": 3892608
+    },
+    {
+      "path": "generic-first-matrix-glassly-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-first-matrix-glassly-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-first-matrix-glassly-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before": 31532490752,
+  "free_after": 31587024896,
+  "scope": "Modeled completion boundary, virtual touch/UART and functional cadence; not physical device validation."
+}

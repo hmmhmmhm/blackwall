@@ -1,0 +1,42 @@
+{
+  "scope": "Faceclaw EVENOTA main with separately supplied stock24 boot in virtual frame scenario",
+  "package": {
+    "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+    "component_sha256": "fb175ae3c1cb701a9917ae66d20d98843f9bc677dcdfc832e5e6416ad5839f36",
+    "raw_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f"
+  },
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "scenario": "stimulus-driven-boot-reset",
+  "entry": {
+    "boot-reset": {
+      "hits": 1,
+      "label": "boot-reset",
+      "context": {
+        "sp": 537393920,
+        "pc": 4402354,
+        "vtor": 4259840
+      },
+      "first": 1
+    },
+    "main-reset": {
+      "hits": 1,
+      "label": "main-reset",
+      "context": {
+        "sp": 537393920,
+        "pc": 6298174,
+        "vtor": 4423680
+      },
+      "first": 2
+    }
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "bundle_boot_control": "Supplying --package-boot was rejected because the bundled boot did not match the reviewed stock24 boot; no output was created.",
+  "limits": [
+    "Virtual pairing of different firmware versions; no physical compatibility claim.",
+    "Virtual touch and UART stimuli and shared-IOM fixture.",
+    "No physical device access."
+  ]
+}

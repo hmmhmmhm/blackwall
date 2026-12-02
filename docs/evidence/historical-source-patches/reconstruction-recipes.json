@@ -1,0 +1,558 @@
+{
+  "format": "line-edits-v1",
+  "files": [
+    {
+      "source": "tools/verify_iom_main.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "b85c62fbd494f41169e98bdf8a14154d949b088bbd41a175d18c24ee184f8a7d",
+      "result_sha256": "8f6e185cc61219bfab996c1ef5b30f581f8d534e59516f1172f5d2dc5e76bad5",
+      "edits": [
+        {
+          "start": 13,
+          "end": 16,
+          "replacement": []
+        }
+      ]
+    },
+    {
+      "source": "tools/verify_uart1_adapter.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "db22f9cf6dfafa7fcb2170b6ba78c3f54dee17f17207699ce31572f54f9f2f44",
+      "result_sha256": "d8dbc0acbb33750a679bcec83d2154045a9159fa074b6a1bfb53703ce11d2b11",
+      "edits": [
+        {
+          "start": 131,
+          "end": 187,
+          "replacement": []
+        },
+        {
+          "start": 188,
+          "end": 190,
+          "replacement": [
+            "    p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);a=p.parse_args();o=a.output.resolve();o.mkdir(mode=0o700)\n",
+            "    shutil.copy2(ROOT/'tools/renode-strict-mmio.cs',o/'strict.cs');(o/'test.py').write_text(DRIVER);(o/'probe.resc').write_text('include @/work/strict.cs\\nmach create \"uart1-unit\"\\ninclude @/work/test.py\\nquit\\n')\n"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tools/verify_mspi1_page_program.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "43aba644cb37341f01c99c82cf05499859ee71f4ecc0af8630496ff4edbaae9e",
+      "result_sha256": "7f1b1979229cd2eb63aad1a9d8b36e238e109a8ba769429f7bc1f34d86c8e179",
+      "edits": [
+        {
+          "start": 17,
+          "end": 18,
+          "replacement": [
+            "    for flag in ['disabled', 'read-only', 'protected', 'stuck', 'reset-pending', 'reset-wire', 'abort-wire', 'no-four-byte', 'streaming']:\n"
+          ]
+        },
+        {
+          "start": 55,
+          "end": 83,
+          "replacement": []
+        }
+      ]
+    },
+    {
+      "source": "tools/run_renode_main_probe.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "eb08cf9a5f298137914b6fb31d6df84beda30dc69f4235cb41b3358a5cd367e9",
+      "result_sha256": "bdb4b0e802ed6a14bf9b95b3c9138f1e0bd63f4c0d459031207271fb8afbeff3",
+      "edits": [
+        {
+          "start": 10,
+          "end": 11,
+          "replacement": []
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "replacement": []
+        },
+        {
+          "start": 76,
+          "end": 84,
+          "replacement": []
+        },
+        {
+          "start": 92,
+          "end": 93,
+          "replacement": [
+            "    parser.add_argument('--iom-modules',default='2',help='Explicit IOM2/4/5/7 instances; bounded CQ, DMA unsupported')\n"
+          ]
+        },
+        {
+          "start": 97,
+          "end": 101,
+          "replacement": []
+        },
+        {
+          "start": 234,
+          "end": 235,
+          "replacement": []
+        },
+        {
+          "start": 248,
+          "end": 249,
+          "replacement": [
+            "    for name in ['run_renode_main_probe.py','pinned_main.py','revalidate_research_assets.py','run_renode_m55_probe.py','iom_main_adapter.py','iom_engine_source.py']:\n"
+          ]
+        },
+        {
+          "start": 265,
+          "end": 270,
+          "replacement": []
+        },
+        {
+          "start": 271,
+          "end": 272,
+          "replacement": [
+            "    if args.power_mode is not None or args.reset_latch is not None or args.startup_controls or args.gpio_config_storage or args.adc_calibration_control:\n"
+          ]
+        },
+        {
+          "start": 392,
+          "end": 396,
+          "replacement": []
+        },
+        {
+          "start": 482,
+          "end": 483,
+          "replacement": [
+            "    adc_info_zero=[dict(name=item['name'],word_reads=[int(m['sysbus.'+item['name']].AdcInfo.Reads[i]) for i in range(5)],valid_calibration=False,hardware_verified=False,profile='explicit-zero-fallback') for item in guards if hasattr(m['sysbus.'+item['name']],'AdcInfo') and m['sysbus.'+item['name']].AdcInfo is not None],\n"
+          ]
+        },
+        {
+          "start": 493,
+          "end": 496,
+          "replacement": []
+        },
+        {
+          "start": 557,
+          "end": 566,
+          "replacement": [
+            "    information=[dict(name=item['name'],source=str(m['sysbus.'+item['name']].ShadowInfo1),\n",
+            "        metadata=str(m['sysbus.'+item['name']].Info1Metadata),\n",
+            "        shadow_reads=int(m['sysbus.'+item['name']].ShadowReads),\n",
+            "        tracker_reads=int(m['sysbus.'+item['name']].TrackerReads),\n",
+            "        revision_reads=int(m['sysbus.'+item['name']].TrimRevisionReads),\n",
+            "        ft1_reads=int(m['sysbus.'+item['name']].Ft1Reads),\n",
+            "        valid_calibration=bool(m['sysbus.'+item['name']].ValidCalibration)) for item in guards\n",
+            "        if hasattr(m['sysbus.'+item['name']], 'ShadowInfo1') and\n",
+            "        (m['sysbus.'+item['name']].ShadowInfo1 != 'none' or m['sysbus.'+item['name']].Info1Metadata != 'none')],\n"
+          ]
+        },
+        {
+          "start": 624,
+          "end": 626,
+          "replacement": []
+        },
+        {
+          "start": 635,
+          "end": 640,
+          "replacement": []
+        },
+        {
+          "start": 774,
+          "end": 793,
+          "replacement": []
+        },
+        {
+          "start": 803,
+          "end": 806,
+          "replacement": []
+        },
+        {
+          "start": 816,
+          "end": 821,
+          "replacement": []
+        },
+        {
+          "start": 864,
+          "end": 866,
+          "replacement": []
+        },
+        {
+          "start": 884,
+          "end": 892,
+          "replacement": []
+        }
+      ]
+    },
+    {
+      "source": "tools/inspect_builtin_font_glyphs.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "cf5c3e9347366be0d815f4bb226d8648ba3ef4bc368b0ce77b37eeeebc4c697d",
+      "result_sha256": "d741d61fef7fafac5e52c1cc926629d94331177ce8eedf6b3464d0a94ea22029",
+      "edits": [
+        {
+          "start": 25,
+          "end": 26,
+          "replacement": []
+        },
+        {
+          "start": 27,
+          "end": 30,
+          "replacement": [
+            "    if a.bitmap_contract:\n",
+            "        bitmap_contract(a.simulator,a.output)\n"
+          ]
+        },
+        {
+          "start": 138,
+          "end": 139,
+          "replacement": [
+            "def bitmap_contract(simulator,output):\n"
+          ]
+        },
+        {
+          "start": 140,
+          "end": 141,
+          "replacement": [
+            "    from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_HOOK_CODE\n"
+          ]
+        },
+        {
+          "start": 169,
+          "end": 172,
+          "replacement": []
+        },
+        {
+          "start": 178,
+          "end": 180,
+          "replacement": [
+            "        writes=[];executed=set();reads=[]\n"
+          ]
+        },
+        {
+          "start": 185,
+          "end": 199,
+          "replacement": [
+            "        u.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,access)\n",
+            "        u.hook_add(UC_HOOK_CODE,lambda cpu,address,size,unused:executed.add(address))\n",
+            "        def call(fn,args):\n"
+          ]
+        },
+        {
+          "start": 204,
+          "end": 207,
+          "replacement": []
+        },
+        {
+          "start": 221,
+          "end": 222,
+          "replacement": [
+            "            glyph_rows=[]\n"
+          ]
+        },
+        {
+          "start": 225,
+          "end": 227,
+          "replacement": [
+            "                u.mem_write(WORK+0x1000,struct.pack('<I',address))\n",
+            "                found=call(font[0],[address,WORK+0x1000,character,0])\n"
+          ]
+        },
+        {
+          "start": 228,
+          "end": 231,
+          "replacement": [
+            "                if not found:continue\n"
+          ]
+        },
+        {
+          "start": 232,
+          "end": 235,
+          "replacement": []
+        },
+        {
+          "start": 241,
+          "end": 254,
+          "replacement": []
+        },
+        {
+          "start": 259,
+          "end": 260,
+          "replacement": [
+            "                    result=call(font[1],[WORK+0x1000,WORK+0x1800,0,0])\n"
+          ]
+        },
+        {
+          "start": 264,
+          "end": 265,
+          "replacement": [
+            "                    check(case+':write-ownership',all(data_address<=a and a+n<=data_address+width*height or WORK+0xfc00<=a and a+n<=WORK+0xff00 for a,n in writes))\n"
+          ]
+        },
+        {
+          "start": 267,
+          "end": 270,
+          "replacement": []
+        },
+        {
+          "start": 276,
+          "end": 305,
+          "replacement": [
+            "            fonts.append(dict(address=address_hex,descriptor_callback=hex(font[0]),bitmap_callback=hex(font[1]),release_callback=font[2],stride_handler=hex(handlers),stride_callback=hex(stride_callback),glyphs=glyph_rows))\n",
+            "        check(case+':five-fonts',len(fonts)==5);cases.append(dict(case=case,fonts=fonts))\n"
+          ]
+        },
+        {
+          "start": 310,
+          "end": 311,
+          "replacement": [
+            "    result=dict(passed=True,count=len(checks),checks=checks,cases=cases,source_hashes=pins,bitmap_calls=2*sum(len(f['glyphs']) for c in cases for f in c['fonts']),preview=dict(path='glyph-sheet.png',sha256=digest(output/'glyph-sheet.png'),columns=[32,65,87,103,0x3b1,0x410,0x1f600]),original_ARM_callbacks=True,synthetic_function_arguments=True,opcode_replaced=False,hardware_accessed=False,full_main_rendered=False,scope='Original descriptor and bitmap callbacks using original initialized stride dispatch, explicit resolved_font and caller-owned buffers; no natural renderer path or display submission')\n"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tools/inspect_iom4_command.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "c1becad0c171873267361af01fbbb581996c0bb26c0c8602e3aa96f1ecd7d6aa",
+      "result_sha256": "78283ceecbb56f9e262b3391047778562e70d69f01453699e2d29d855a349499",
+      "edits": [
+        {
+          "start": 196,
+          "end": 277,
+          "replacement": []
+        },
+        {
+          "start": 281,
+          "end": 282,
+          "replacement": []
+        },
+        {
+          "start": 286,
+          "end": 298,
+          "replacement": []
+        }
+      ]
+    },
+    {
+      "source": "tools/verify_boot_nor_erase.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "05f926e8c7eaf9bd13905b41a2b596034392501f6769b0aef2b8d2f8c8e28dbd",
+      "result_sha256": "0e2a707fa58299b1ab3d652afc6a2d318d9f0e7e587da582dbd590a203a4d326",
+      "edits": [
+        {
+          "start": 7,
+          "end": 10,
+          "replacement": []
+        },
+        {
+          "start": 16,
+          "end": 25,
+          "replacement": [
+            "def verify(s):\n",
+            "    root=s/'boot-nor-erase-native-01'\n"
+          ]
+        },
+        {
+          "start": 36,
+          "end": 37,
+          "replacement": []
+        },
+        {
+          "start": 43,
+          "end": 44,
+          "replacement": [
+            "        original_main=all(sha(p/'main.bin')==MAIN_LAYOUT['stock_current'][3] for p in caps.values()),\n"
+          ]
+        },
+        {
+          "start": 62,
+          "end": 63,
+          "replacement": [
+            "        original_source_lineage=all(m['source_capture_sha256']==sha(s/'runtime-kv-commit-native-01/stock24/capture-files.json') for m in meta.values()),\n"
+          ]
+        },
+        {
+          "start": 68,
+          "end": 71,
+          "replacement": [
+            "        normal_boot_hold=all(reports[name]['held'] and reports[name]['pc']==0x5542c6\n",
+            "            and reports[name]['erase_starts']==reports[name]['erase_completions']==136\n",
+            "            and reports[name]['program_starts']==reports[name]['program_completions']==270\n"
+          ]
+        },
+        {
+          "start": 82,
+          "end": 83,
+          "replacement": [
+            "        normal_sram_mismatch_preserved=healthy_diff==270,\n"
+          ]
+        },
+        {
+          "start": 86,
+          "end": 87,
+          "replacement": [
+            "            and fault_config['12']==0x6c and fault_config['8']==0x1fc1000 and native['fault']['pc']==0x4e8a46,\n"
+          ]
+        },
+        {
+          "start": 97,
+          "end": 117,
+          "replacement": []
+        },
+        {
+          "start": 118,
+          "end": 122,
+          "replacement": [
+            "    return dict(passed=True,checks=checks,native_erase_timeout_returns=True,non_ff_preserved=True,\n",
+            "        fresh_formatter_reached_original_hold=True,observer_fault_sram_exact=True,\n",
+            "        observer_normal_sram_exact=False,observer_normal_sram_differences=healthy_diff,\n",
+            "        observer_neutrality_unproven=True,native_images=1,e08_complete=False,full_boot_complete=False,\n"
+          ]
+        },
+        {
+          "start": 123,
+          "end": 128,
+          "replacement": []
+        },
+        {
+          "start": 131,
+          "end": 133,
+          "replacement": [
+            "    p=argparse.ArgumentParser(description=__doc__);p.add_argument('simulator',type=Path);p.add_argument('output',type=Path);a=p.parse_args()\n"
+          ]
+        },
+        {
+          "start": 134,
+          "end": 140,
+          "replacement": [
+            "    a.output.mkdir(mode=0o700,parents=True);report=verify(a.simulator)\n"
+          ]
+        },
+        {
+          "start": 141,
+          "end": 143,
+          "replacement": [
+            "    print(json.dumps(dict(passed=True,checks=len(report['checks']),observer_normal_sram_exact=False)))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tools/inspect_nor_error_propagation.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "e8a77bfb6232d1e17f5d1c3cf279e160678f634ccab40d897c8f8ea6388ff0c4",
+      "result_sha256": "054c430c43d2c6c8120b2b2832f1df8286b2e8c2e017a1c866b3bd8e0bda994a",
+      "edits": [
+        {
+          "start": 140,
+          "end": 229,
+          "replacement": []
+        },
+        {
+          "start": 230,
+          "end": 232,
+          "replacement": [
+            "    p=argparse.ArgumentParser(description=__doc__);p.add_argument('simulator',type=Path);p.add_argument('output',type=Path);a=p.parse_args()\n"
+          ]
+        },
+        {
+          "start": 233,
+          "end": 235,
+          "replacement": [
+            "    cases=[inspect_case(a.simulator/'runtime-kv-commit-native-01'/n) for n in ('stock24','stock23','cfw')]\n"
+          ]
+        },
+        {
+          "start": 239,
+          "end": 240,
+          "replacement": []
+        }
+      ]
+    },
+    {
+      "source": "tools/probe_gaf_frozen_core.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "55257814eb274078a87c6f223931cc828c59598fa209499670166f7d8a44a001",
+      "result_sha256": "4155e2557387b74709993f49fdcd6323a4d541f28d5cb45b0a7ecceaef7b1917",
+      "edits": [
+        {
+          "start": 14,
+          "end": 26,
+          "replacement": []
+        },
+        {
+          "start": 96,
+          "end": 97,
+          "replacement": [
+            "def build(s,out,case,observe,budget_ms):\n"
+          ]
+        },
+        {
+          "start": 98,
+          "end": 101,
+          "replacement": [
+            "    before=(out/'strict.cs').read_text();model=compose_frozen(before);(out/'strict.cs').write_text(model)\n"
+          ]
+        },
+        {
+          "start": 109,
+          "end": 110,
+          "replacement": []
+        },
+        {
+          "start": 135,
+          "end": 141,
+          "replacement": []
+        },
+        {
+          "start": 151,
+          "end": 152,
+          "replacement": []
+        },
+        {
+          "start": 160,
+          "end": 161,
+          "replacement": []
+        },
+        {
+          "start": 171,
+          "end": 173,
+          "replacement": [
+            "    p.add_argument('--virtual-budget-ms',type=int,default=30000);a=p.parse_args()\n"
+          ]
+        },
+        {
+          "start": 174,
+          "end": 175,
+          "replacement": [
+            "    build(a.simulator,a.output,a.case,a.observe,a.virtual_budget_ms)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tools/dcache_address_models.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "6947de8d4812c0b29b3e56c9873ac5259833caa6787d79272cd83251589a33f5",
+      "result_sha256": "734e22be260a8e7e494d8a2cd77cd78b620de032788d2b28175a466b1ab27dee",
+      "edits": [
+        {
+          "start": 18,
+          "end": 33,
+          "replacement": []
+        }
+      ]
+    },
+    {
+      "source": "tools/setup_simulator.py",
+      "base_commit": "8f6f606fb4a803bb0b2b7696cd916d3bef3fcaf3",
+      "base_sha256": "7b4ce84ee24f4997c1ae6fcb3c0dcd3185848b4298e34e2a6b50f59248167ea6",
+      "result_sha256": "f0a6265f18a89b7aaf66c7f026f4d69badb298ef1dd0003f96d471c95a394327",
+      "edits": [
+        {
+          "start": 26,
+          "end": 28,
+          "replacement": []
+        }
+      ]
+    }
+  ]
+}

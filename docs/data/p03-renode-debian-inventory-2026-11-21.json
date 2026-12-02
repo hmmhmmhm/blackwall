@@ -1,0 +1,749 @@
+{
+  "image": "sha256:e840c2b9a83dbf9be060047839aaaf6d434e7d4c52635191319afc14f4217649",
+  "network": "none",
+  "query": "dpkg-query -W",
+  "packages": [
+    {
+      "binary": "adduser",
+      "version": "3.134",
+      "architecture": "all",
+      "source": "adduser",
+      "source_version": "3.134",
+      "copyright_sha256": "b143053a4862ab354831487b5f8bd31dc9ffdc589d15de9d9c764332a0209796"
+    },
+    {
+      "binary": "apt",
+      "version": "2.6.2",
+      "architecture": "arm64",
+      "source": "apt",
+      "source_version": "2.6.2",
+      "copyright_sha256": "b4701305243d8d746f4acaafe15d94f946251b05691bd6917fef41dd15e9ee12"
+    },
+    {
+      "binary": "base-files",
+      "version": "12.4+deb12u15",
+      "architecture": "arm64",
+      "source": "base-files",
+      "source_version": "12.4+deb12u15",
+      "copyright_sha256": "fd7e4aae7e7b05f217bcf2d02322825c360e66c52c4c2f1b28d784d6297a1c23"
+    },
+    {
+      "binary": "base-passwd",
+      "version": "3.6.1",
+      "architecture": "arm64",
+      "source": "base-passwd",
+      "source_version": "3.6.1",
+      "copyright_sha256": "0f1cde79bd80a75f9029ae9a8c252b642223027ef36f6989c63a8230aae576a7"
+    },
+    {
+      "binary": "bash",
+      "version": "5.2.15-2+b13",
+      "architecture": "arm64",
+      "source": "bash",
+      "source_version": "5.2.15-2",
+      "copyright_sha256": "06319d84c3e5ed096036f6a9310a030c7e84e50dff2b8a6792285c83ec0ada73"
+    },
+    {
+      "binary": "bsdutils",
+      "version": "1:2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "ca-certificates",
+      "version": "20250419~deb12u2",
+      "architecture": "all",
+      "source": "ca-certificates",
+      "source_version": "20250419~deb12u2",
+      "copyright_sha256": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c"
+    },
+    {
+      "binary": "coreutils",
+      "version": "9.1-1",
+      "architecture": "arm64",
+      "source": "coreutils",
+      "source_version": "9.1-1",
+      "copyright_sha256": "24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6"
+    },
+    {
+      "binary": "dash",
+      "version": "0.5.12-2",
+      "architecture": "arm64",
+      "source": "dash",
+      "source_version": "0.5.12-2",
+      "copyright_sha256": "d98c53f281321baad38164aa9ae6e368a9253be6ec51bd26a759b5e72b326f4a"
+    },
+    {
+      "binary": "debconf",
+      "version": "1.5.82",
+      "architecture": "all",
+      "source": "debconf",
+      "source_version": "1.5.82",
+      "copyright_sha256": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7"
+    },
+    {
+      "binary": "debian-archive-keyring",
+      "version": "2023.3+deb12u2",
+      "architecture": "all",
+      "source": "debian-archive-keyring",
+      "source_version": "2023.3+deb12u2",
+      "copyright_sha256": "b32aecaae84643700a33bc9ee83fa9b36938d35aa7b61b5042092eca77ddb732"
+    },
+    {
+      "binary": "debianutils",
+      "version": "5.7-0.5~deb12u1",
+      "architecture": "arm64",
+      "source": "debianutils",
+      "source_version": "5.7-0.5~deb12u1",
+      "copyright_sha256": "fd2d797e208bcfb713510e47a89867191180943e1167d44c2acd8ff1b88e5c10"
+    },
+    {
+      "binary": "diffutils",
+      "version": "1:3.8-4",
+      "architecture": "arm64",
+      "source": "diffutils",
+      "source_version": "1:3.8-4",
+      "copyright_sha256": "8654d7cc7cdae1f31bb67a3ce5bf35d512c0bdfffd071df757edc54153cc7930"
+    },
+    {
+      "binary": "dpkg",
+      "version": "1.21.23",
+      "architecture": "arm64",
+      "source": "dpkg",
+      "source_version": "1.21.23",
+      "copyright_sha256": "7442bdadcd44e818fddd786057db07639cc68225c389c7c240d3bb3984b05173"
+    },
+    {
+      "binary": "e2fsprogs",
+      "version": "1.47.0-2+b2",
+      "architecture": "arm64",
+      "source": "e2fsprogs",
+      "source_version": "1.47.0-2",
+      "copyright_sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+    },
+    {
+      "binary": "findutils",
+      "version": "4.9.0-4",
+      "architecture": "arm64",
+      "source": "findutils",
+      "source_version": "4.9.0-4",
+      "copyright_sha256": "8fbcc77ed31f480a85654e9b6d1d25cbb95b62e9dc5159ae1565bca684c3e1dc"
+    },
+    {
+      "binary": "gcc-12-base:arm64",
+      "version": "12.2.0-14+deb12u1",
+      "architecture": "arm64",
+      "source": "gcc-12",
+      "source_version": "12.2.0-14+deb12u1",
+      "copyright_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+    },
+    {
+      "binary": "gpgv",
+      "version": "2.2.40-1.1+deb12u2",
+      "architecture": "arm64",
+      "source": "gnupg2",
+      "source_version": "2.2.40-1.1+deb12u2",
+      "copyright_sha256": "84dab06b5c1baf3a7a45c3cdc5f98fb121234e98fdd6266c3f773d54fcdc4f54"
+    },
+    {
+      "binary": "grep",
+      "version": "3.8-5",
+      "architecture": "arm64",
+      "source": "grep",
+      "source_version": "3.8-5",
+      "copyright_sha256": "42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3"
+    },
+    {
+      "binary": "gzip",
+      "version": "1.12-1",
+      "architecture": "arm64",
+      "source": "gzip",
+      "source_version": "1.12-1",
+      "copyright_sha256": "1ca5dd5098fe2e1c0f0d05196f5b3da8b414a807702e6ca8b536eb5fd3059130"
+    },
+    {
+      "binary": "hostname",
+      "version": "3.23+nmu1",
+      "architecture": "arm64",
+      "source": "hostname",
+      "source_version": "3.23+nmu1",
+      "copyright_sha256": "94189fc5a9a7b7224d96e1a0cfdfe9be0df2018b04bf21d591627ab96b30cad1"
+    },
+    {
+      "binary": "init-system-helpers",
+      "version": "1.65.2+deb12u1",
+      "architecture": "all",
+      "source": "init-system-helpers",
+      "source_version": "1.65.2+deb12u1",
+      "copyright_sha256": "7534601cc4fa513804d16490359f5831e7b6a1212da3bbf948bebdd4c8799783"
+    },
+    {
+      "binary": "libacl1:arm64",
+      "version": "2.3.1-3",
+      "architecture": "arm64",
+      "source": "acl",
+      "source_version": "2.3.1-3",
+      "copyright_sha256": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2"
+    },
+    {
+      "binary": "libapt-pkg6.0:arm64",
+      "version": "2.6.2",
+      "architecture": "arm64",
+      "source": "apt",
+      "source_version": "2.6.2",
+      "copyright_sha256": "b4701305243d8d746f4acaafe15d94f946251b05691bd6917fef41dd15e9ee12"
+    },
+    {
+      "binary": "libattr1:arm64",
+      "version": "1:2.5.1-4",
+      "architecture": "arm64",
+      "source": "attr",
+      "source_version": "1:2.5.1-4",
+      "copyright_sha256": "0cbec745d85ea775450b2d54fac55277197f429e52d611f72852ed420450620e"
+    },
+    {
+      "binary": "libaudit-common",
+      "version": "1:3.0.9-1",
+      "architecture": "all",
+      "source": "audit",
+      "source_version": "1:3.0.9-1",
+      "copyright_sha256": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc"
+    },
+    {
+      "binary": "libaudit1:arm64",
+      "version": "1:3.0.9-1",
+      "architecture": "arm64",
+      "source": "audit",
+      "source_version": "1:3.0.9-1",
+      "copyright_sha256": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc"
+    },
+    {
+      "binary": "libblkid1:arm64",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "libbz2-1.0:arm64",
+      "version": "1.0.8-5+b1",
+      "architecture": "arm64",
+      "source": "bzip2",
+      "source_version": "1.0.8-5",
+      "copyright_sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+    },
+    {
+      "binary": "libc-bin",
+      "version": "2.36-9+deb12u14",
+      "architecture": "arm64",
+      "source": "glibc",
+      "source_version": "2.36-9+deb12u14",
+      "copyright_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+    },
+    {
+      "binary": "libc6:arm64",
+      "version": "2.36-9+deb12u14",
+      "architecture": "arm64",
+      "source": "glibc",
+      "source_version": "2.36-9+deb12u14",
+      "copyright_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+    },
+    {
+      "binary": "libcap-ng0:arm64",
+      "version": "0.8.3-1+b3",
+      "architecture": "arm64",
+      "source": "libcap-ng",
+      "source_version": "0.8.3-1",
+      "copyright_sha256": "49b5db19990a3e3cc1a9ed716aed231f6f3c1c217e58f62ae4dc2818c6d3e9cc"
+    },
+    {
+      "binary": "libcap2:arm64",
+      "version": "1:2.66-4+deb12u3+b1",
+      "architecture": "arm64",
+      "source": "libcap2",
+      "source_version": "1:2.66-4+deb12u3",
+      "copyright_sha256": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54"
+    },
+    {
+      "binary": "libcom-err2:arm64",
+      "version": "1.47.0-2+b2",
+      "architecture": "arm64",
+      "source": "e2fsprogs",
+      "source_version": "1.47.0-2",
+      "copyright_sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+    },
+    {
+      "binary": "libcrypt1:arm64",
+      "version": "1:4.4.33-2",
+      "architecture": "arm64",
+      "source": "libxcrypt",
+      "source_version": "1:4.4.33-2",
+      "copyright_sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+    },
+    {
+      "binary": "libdb5.3:arm64",
+      "version": "5.3.28+dfsg2-1",
+      "architecture": "arm64",
+      "source": "db5.3",
+      "source_version": "5.3.28+dfsg2-1",
+      "copyright_sha256": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26"
+    },
+    {
+      "binary": "libdebconfclient0:arm64",
+      "version": "0.270",
+      "architecture": "arm64",
+      "source": "cdebconf",
+      "source_version": "0.270",
+      "copyright_sha256": "cf63099896d1c0f6529c41b8d95738e6fea342ffba609187d339c4f38ce36ecc"
+    },
+    {
+      "binary": "libext2fs2:arm64",
+      "version": "1.47.0-2+b2",
+      "architecture": "arm64",
+      "source": "e2fsprogs",
+      "source_version": "1.47.0-2",
+      "copyright_sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+    },
+    {
+      "binary": "libffi8:arm64",
+      "version": "3.4.4-1",
+      "architecture": "arm64",
+      "source": "libffi",
+      "source_version": "3.4.4-1",
+      "copyright_sha256": "f83d2ecba1ea4d99957e81c50bebbd076a128194288a3ec22cc8ccdb77c43087"
+    },
+    {
+      "binary": "libgcc-s1:arm64",
+      "version": "12.2.0-14+deb12u1",
+      "architecture": "arm64",
+      "source": "gcc-12",
+      "source_version": "12.2.0-14+deb12u1",
+      "copyright_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+    },
+    {
+      "binary": "libgcrypt20:arm64",
+      "version": "1.10.1-3+deb12u1",
+      "architecture": "arm64",
+      "source": "libgcrypt20",
+      "source_version": "1.10.1-3+deb12u1",
+      "copyright_sha256": "95db2f9da663f2bfe2aabe9c72fce9d6c9ae767b912f397d7823f50bd55a1a7d"
+    },
+    {
+      "binary": "libgmp10:arm64",
+      "version": "2:6.2.1+dfsg1-1.1",
+      "architecture": "arm64",
+      "source": "gmp",
+      "source_version": "2:6.2.1+dfsg1-1.1",
+      "copyright_sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+    },
+    {
+      "binary": "libgnutls30:arm64",
+      "version": "3.7.9-2+deb12u7",
+      "architecture": "arm64",
+      "source": "gnutls28",
+      "source_version": "3.7.9-2+deb12u7",
+      "copyright_sha256": "bb7e5c24b3e27bbba5671dd710d159a0066833bda4caa1d55d8027ffed539337"
+    },
+    {
+      "binary": "libgpg-error0:arm64",
+      "version": "1.46-1",
+      "architecture": "arm64",
+      "source": "libgpg-error",
+      "source_version": "1.46-1",
+      "copyright_sha256": "8760fd36efa1d7186f8769d4e76a3e678045b94d54465bf6f2db5eb871c7c27f"
+    },
+    {
+      "binary": "libhogweed6:arm64",
+      "version": "3.8.1-2",
+      "architecture": "arm64",
+      "source": "nettle",
+      "source_version": "3.8.1-2",
+      "copyright_sha256": "ca2ca597320220c00ef6dc0fe5d0d82025548d6d4ba80e85615eb691f9021f93"
+    },
+    {
+      "binary": "libicu72:arm64",
+      "version": "72.1-3+deb12u1",
+      "architecture": "arm64",
+      "source": "icu",
+      "source_version": "72.1-3+deb12u1",
+      "copyright_sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68"
+    },
+    {
+      "binary": "libidn2-0:arm64",
+      "version": "2.3.3-1+b1",
+      "architecture": "arm64",
+      "source": "libidn2",
+      "source_version": "2.3.3-1",
+      "copyright_sha256": "41702469f28e8ff406345e3d1dd0c741f11bdfca319264f67036efd6aaa79e4b"
+    },
+    {
+      "binary": "liblz4-1:arm64",
+      "version": "1.9.4-1",
+      "architecture": "arm64",
+      "source": "lz4",
+      "source_version": "1.9.4-1",
+      "copyright_sha256": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40"
+    },
+    {
+      "binary": "liblzma5:arm64",
+      "version": "5.4.1-1+deb12u2",
+      "architecture": "arm64",
+      "source": "xz-utils",
+      "source_version": "5.4.1-1+deb12u2",
+      "copyright_sha256": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8"
+    },
+    {
+      "binary": "libmd0:arm64",
+      "version": "1.0.4-2",
+      "architecture": "arm64",
+      "source": "libmd",
+      "source_version": "1.0.4-2",
+      "copyright_sha256": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6"
+    },
+    {
+      "binary": "libmount1:arm64",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "libnettle8:arm64",
+      "version": "3.8.1-2",
+      "architecture": "arm64",
+      "source": "nettle",
+      "source_version": "3.8.1-2",
+      "copyright_sha256": "ca2ca597320220c00ef6dc0fe5d0d82025548d6d4ba80e85615eb691f9021f93"
+    },
+    {
+      "binary": "libp11-kit0:arm64",
+      "version": "0.24.1-2",
+      "architecture": "arm64",
+      "source": "p11-kit",
+      "source_version": "0.24.1-2",
+      "copyright_sha256": "ed139379f7c874f0ee75f3ddcc2e01091dd828d84ee1a0bdff6a1c5673ee6e58"
+    },
+    {
+      "binary": "libpam-modules:arm64",
+      "version": "1.5.2-6+deb12u2",
+      "architecture": "arm64",
+      "source": "pam",
+      "source_version": "1.5.2-6+deb12u2",
+      "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+    },
+    {
+      "binary": "libpam-modules-bin",
+      "version": "1.5.2-6+deb12u2",
+      "architecture": "arm64",
+      "source": "pam",
+      "source_version": "1.5.2-6+deb12u2",
+      "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+    },
+    {
+      "binary": "libpam-runtime",
+      "version": "1.5.2-6+deb12u2",
+      "architecture": "all",
+      "source": "pam",
+      "source_version": "1.5.2-6+deb12u2",
+      "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+    },
+    {
+      "binary": "libpam0g:arm64",
+      "version": "1.5.2-6+deb12u2",
+      "architecture": "arm64",
+      "source": "pam",
+      "source_version": "1.5.2-6+deb12u2",
+      "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce"
+    },
+    {
+      "binary": "libpcre2-8-0:arm64",
+      "version": "10.42-1+deb12u2",
+      "architecture": "arm64",
+      "source": "pcre2",
+      "source_version": "10.42-1+deb12u2",
+      "copyright_sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38"
+    },
+    {
+      "binary": "libseccomp2:arm64",
+      "version": "2.5.4-1+deb12u1",
+      "architecture": "arm64",
+      "source": "libseccomp",
+      "source_version": "2.5.4-1+deb12u1",
+      "copyright_sha256": "6da0653a365b80ab31478dbfe9e7c358e80d58b6d2b52b4e16b4dbb42d7d9f5c"
+    },
+    {
+      "binary": "libselinux1:arm64",
+      "version": "3.4-1+b6",
+      "architecture": "arm64",
+      "source": "libselinux",
+      "source_version": "3.4-1",
+      "copyright_sha256": "641806738b0c6a3d03168c2649e6b94205198bb66cd557e6bae3a20b71c9bb0b"
+    },
+    {
+      "binary": "libsemanage-common",
+      "version": "3.4-1",
+      "architecture": "all",
+      "source": "libsemanage",
+      "source_version": "3.4-1",
+      "copyright_sha256": "e00e6a86c598f9e24ced0180a70a5f2f2e45e133d93adf2b17ce8a06ce4b1b51"
+    },
+    {
+      "binary": "libsemanage2:arm64",
+      "version": "3.4-1+b5",
+      "architecture": "arm64",
+      "source": "libsemanage",
+      "source_version": "3.4-1",
+      "copyright_sha256": "e00e6a86c598f9e24ced0180a70a5f2f2e45e133d93adf2b17ce8a06ce4b1b51"
+    },
+    {
+      "binary": "libsepol2:arm64",
+      "version": "3.4-2.1",
+      "architecture": "arm64",
+      "source": "libsepol",
+      "source_version": "3.4-2.1",
+      "copyright_sha256": "78d2a34606a0302057ec499a3b3c07bcbc43ca334064ce4c80891a0f69c8f6c6"
+    },
+    {
+      "binary": "libsmartcols1:arm64",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "libss2:arm64",
+      "version": "1.47.0-2+b2",
+      "architecture": "arm64",
+      "source": "e2fsprogs",
+      "source_version": "1.47.0-2",
+      "copyright_sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+    },
+    {
+      "binary": "libssl3:arm64",
+      "version": "3.0.22-1~deb12u2",
+      "architecture": "arm64",
+      "source": "openssl",
+      "source_version": "3.0.22-1~deb12u2",
+      "copyright_sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    {
+      "binary": "libstdc++6:arm64",
+      "version": "12.2.0-14+deb12u1",
+      "architecture": "arm64",
+      "source": "gcc-12",
+      "source_version": "12.2.0-14+deb12u1",
+      "copyright_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+    },
+    {
+      "binary": "libsystemd0:arm64",
+      "version": "252.39-1~deb12u2",
+      "architecture": "arm64",
+      "source": "systemd",
+      "source_version": "252.39-1~deb12u2",
+      "copyright_sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3"
+    },
+    {
+      "binary": "libtasn1-6:arm64",
+      "version": "4.19.0-2+deb12u1",
+      "architecture": "arm64",
+      "source": "libtasn1-6",
+      "source_version": "4.19.0-2+deb12u1",
+      "copyright_sha256": "572ad60ad184d8f52c6dc66d83a61a68f137db560b3452ce00588c9ecf128a65"
+    },
+    {
+      "binary": "libtinfo6:arm64",
+      "version": "6.4-4",
+      "architecture": "arm64",
+      "source": "ncurses",
+      "source_version": "6.4-4",
+      "copyright_sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+    },
+    {
+      "binary": "libudev1:arm64",
+      "version": "252.39-1~deb12u2",
+      "architecture": "arm64",
+      "source": "systemd",
+      "source_version": "252.39-1~deb12u2",
+      "copyright_sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3"
+    },
+    {
+      "binary": "libunistring2:arm64",
+      "version": "1.0-2",
+      "architecture": "arm64",
+      "source": "libunistring",
+      "source_version": "1.0-2",
+      "copyright_sha256": "0035f89e5317f3cec389383e8727788521b0fde3e75cea881fa0e92e1d48cb57"
+    },
+    {
+      "binary": "libuuid1:arm64",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "libxxhash0:arm64",
+      "version": "0.8.1-1",
+      "architecture": "arm64",
+      "source": "xxhash",
+      "source_version": "0.8.1-1",
+      "copyright_sha256": "a123c93b07e781919ae996276ac02bb1c8b19dfde88176cd1240ab277c14a4ce"
+    },
+    {
+      "binary": "libzstd1:arm64",
+      "version": "1.5.4+dfsg2-5",
+      "architecture": "arm64",
+      "source": "libzstd",
+      "source_version": "1.5.4+dfsg2-5",
+      "copyright_sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49"
+    },
+    {
+      "binary": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "architecture": "arm64",
+      "source": "shadow",
+      "source_version": "1:4.13+dfsg1-1+deb12u2",
+      "copyright_sha256": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5"
+    },
+    {
+      "binary": "logsave",
+      "version": "1.47.0-2+b2",
+      "architecture": "arm64",
+      "source": "e2fsprogs",
+      "source_version": "1.47.0-2",
+      "copyright_sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db"
+    },
+    {
+      "binary": "mawk",
+      "version": "1.3.4.20200120-3.1",
+      "architecture": "arm64",
+      "source": "mawk",
+      "source_version": "1.3.4.20200120-3.1",
+      "copyright_sha256": "167d04422f2fdf76ab565878c23be8ba0c2ebb2c57a5dac0a5a59ccd27e747a5"
+    },
+    {
+      "binary": "mount",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "ncurses-base",
+      "version": "6.4-4",
+      "architecture": "all",
+      "source": "ncurses",
+      "source_version": "6.4-4",
+      "copyright_sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+    },
+    {
+      "binary": "ncurses-bin",
+      "version": "6.4-4",
+      "architecture": "arm64",
+      "source": "ncurses",
+      "source_version": "6.4-4",
+      "copyright_sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+    },
+    {
+      "binary": "openssl",
+      "version": "3.0.22-1~deb12u2",
+      "architecture": "arm64",
+      "source": "openssl",
+      "source_version": "3.0.22-1~deb12u2",
+      "copyright_sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    {
+      "binary": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "architecture": "arm64",
+      "source": "shadow",
+      "source_version": "1:4.13+dfsg1-1+deb12u2",
+      "copyright_sha256": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5"
+    },
+    {
+      "binary": "perl-base",
+      "version": "5.36.0-7+deb12u4",
+      "architecture": "arm64",
+      "source": "perl",
+      "source_version": "5.36.0-7+deb12u4",
+      "copyright_sha256": "b52f3ca17b45473cb0da6ec46748949101fcf0dda1fd5d8b306e6c97fd41af4d"
+    },
+    {
+      "binary": "sed",
+      "version": "4.9-1+deb12u1",
+      "architecture": "arm64",
+      "source": "sed",
+      "source_version": "4.9-1+deb12u1",
+      "copyright_sha256": "719320e425e8e6da53a55e0fcfa2f2ed9b1332cea16abd65321bd651b2a88568"
+    },
+    {
+      "binary": "sysvinit-utils",
+      "version": "3.06-4",
+      "architecture": "arm64",
+      "source": "sysvinit",
+      "source_version": "3.06-4",
+      "copyright_sha256": "ad7cb339e58a88918a883d553ca236795191f027e158788a8b33f747ff502fb2"
+    },
+    {
+      "binary": "tar",
+      "version": "1.34+dfsg-1.2+deb12u1",
+      "architecture": "arm64",
+      "source": "tar",
+      "source_version": "1.34+dfsg-1.2+deb12u1",
+      "copyright_sha256": "bea61e0c172868e07845cf50423f97f093a9a46de167dbbe333a38be610c8e00"
+    },
+    {
+      "binary": "tzdata",
+      "version": "2026f-0+deb12u1",
+      "architecture": "all",
+      "source": "tzdata",
+      "source_version": "2026f-0+deb12u1",
+      "copyright_sha256": "cb61132bc0fc7b26ef5a82ee18b2fb644a1362f4f286ed980ff22e408471f59a"
+    },
+    {
+      "binary": "usr-is-merged",
+      "version": "37~deb12u1",
+      "architecture": "all",
+      "source": "usrmerge",
+      "source_version": "37~deb12u1",
+      "copyright_sha256": "9836bfe2ef94505bbf29701e8c90799ab1a5fd966d26d60d019a822cdbf3d61a"
+    },
+    {
+      "binary": "util-linux",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "util-linux-extra",
+      "version": "2.38.1-5+deb12u3",
+      "architecture": "arm64",
+      "source": "util-linux",
+      "source_version": "2.38.1-5+deb12u3",
+      "copyright_sha256": "30539a2df6a89d844f43c727505a3193a60515f8ec6cdede8cc515ed22941d1c"
+    },
+    {
+      "binary": "zlib1g:arm64",
+      "version": "1:1.2.13.dfsg-1",
+      "architecture": "arm64",
+      "source": "zlib",
+      "source_version": "1:1.2.13.dfsg-1",
+      "copyright_sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+    }
+  ],
+  "copyright_files_observed": 92,
+  "packages_without_matching_copyright": [],
+  "limitations": [
+    "Inventory does not establish source availability, individual license interpretation, redistribution compliance, or bit-reproducible rebuild.",
+    "Copyright records are identified by hash only; individual terms have not been audited."
+  ]
+}

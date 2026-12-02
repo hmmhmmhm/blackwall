@@ -1,0 +1,7 @@
+# Shared-board static diagnostic visibility
+
+The workbench Tools panel now summarizes missing or ambiguous selected shared-board signatures, missing or ambiguous marker patterns, and unavailable or differing retention-call targets. The underlying inspection was already recorded in the firmware identity; this adds a concise diagnostic. It does not stop execution, change the result boundary or declare incompatibility. The signatures cover selected model assumptions only, and fixed-PC or other paths can still apply.
+
+For a real stock 2.4 main image, a temporary one-byte modification at the unique `mspi0-retention-read` signature produced modified SHA-256 `960e905e01ad33b060ca0b91a37a44c04e72946360b9f6498744bc2760d3cb4c` and a preflight `missing` status. The workbench model displayed that status with a non-verdict warning. The CLI preflight did not run the guest; the modified image was removed with its temporary directory. Automated controls also check missing/ambiguous signatures, marker and retention diagnostics while preserving the original execution boundary. The 156 generic tests passed.
+
+An opt-in signature enforcement mode was considered but not added: the available evidence does not establish that every listed signature is required for every image or execution path. P05 remains incomplete; this presentation change reuses prior P02 runtime evidence rather than implying new execution.

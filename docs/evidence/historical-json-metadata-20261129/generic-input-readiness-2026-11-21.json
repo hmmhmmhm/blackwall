@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "generic-input-readiness-20261121-01",
+      "report_sha256": "55ab61447439162897dd979a9be8170d1ffc8fb1026fdcbbea2d0c85eb12bed5",
+      "controller_profile": "fixture-default",
+      "virtual_ticks": 16695700000,
+      "stop_reason": "machine-stopped",
+      "input_readiness": {
+        "touch_pin": 27,
+        "stimulus_injected": false,
+        "uart0_power": "on",
+        "uart0_rx_pending": 0,
+        "touch_pad": 83,
+        "gpio_enable_words": [
+          671088656,
+          64,
+          0,
+          2097152,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "touch_pin_high": true,
+        "uart0_tx_transfers": 16
+      },
+      "unhandled_accesses": [
+        {
+          "value": 0,
+          "operation": "read",
+          "address": 1073808400,
+          "accesses": 1,
+          "name": "guard"
+        }
+      ],
+      "display": {
+        "has_detail": false,
+        "nonzero": 0,
+        "captures": 0,
+        "draws": 0,
+        "rejections": 0,
+        "fault": ""
+      }
+    },
+    {
+      "name": "generic-input-readiness-matched-20261121-01",
+      "report_sha256": "a3b813752b51cb069df7cea1e00e301cad876c617bfe0eac81546f9a0541467c",
+      "controller_profile": "startup-version",
+      "virtual_ticks": 20092100000,
+      "stop_reason": "virtual-limit",
+      "input_readiness": {
+        "touch_pin_high": true,
+        "uart0_tx_transfers": 16,
+        "touch_pin": 27,
+        "stimulus_injected": false,
+        "touch_pad": 83,
+        "uart0_rx_pending": 0,
+        "uart0_power": "on",
+        "gpio_enable_words": [
+          671088656,
+          64,
+          0,
+          2097152,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "unhandled_accesses": [],
+      "display": {
+        "captures": 0,
+        "fault": "",
+        "has_detail": false,
+        "draws": 0,
+        "nonzero": 0,
+        "rejections": 0
+      }
+    }
+  ],
+  "note": "Observation only. No touch or UART stimulus was injected."
+}

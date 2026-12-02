@@ -1,0 +1,30 @@
+{
+  "scope": "Historical records; temporary path redaction only; not a rerun or current test result",
+  "files": [
+    {
+      "filename": "p02-boot-identity-current-tests-2026-11-21.txt",
+      "sha256": "6e603df4ad7732b81270cf2fd7779e7833637d2e59456f2451d5c2a0718d427c",
+      "temporary_paths_redacted": 11
+    },
+    {
+      "filename": "p02-imu-observer-regression-2026-11-21.json",
+      "sha256": "cff50f9b0f885eb678a8cae7a5c496268979b5bc688d28af33c66305843a6087",
+      "temporary_paths_redacted": 0
+    },
+    {
+      "filename": "p02-imu-observer-tests-2026-11-21.txt",
+      "sha256": "4bea7d46d9fb4e660bec416d7c14e2ab2c67a62adc67959fd4a72dc22a421a7b",
+      "temporary_paths_redacted": 11
+    },
+    {
+      "filename": "p02-shared-board-current-tests-2026-11-21.txt",
+      "sha256": "832b91dba735aac3343c5d47402f5e72860d7a969f3e7672d4d86e5aa8f734b4",
+      "temporary_paths_redacted": 11
+    },
+    {
+      "filename": "p02-shared-report-current-tests-2026-11-21.txt",
+      "sha256": "73546ee964d9efa946680a767d2b05cd1b928cca42118be95e83fb5dbef6bfc6",
+      "temporary_paths_redacted": 11
+    }
+  ]
+}

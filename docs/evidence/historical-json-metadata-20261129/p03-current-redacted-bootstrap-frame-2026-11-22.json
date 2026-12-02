@@ -1,0 +1,55 @@
+{
+  "diagnostic": {
+    "kind": "diagnostic-capture-only",
+    "boot_pass": false,
+    "sensor_acceptance": "unknown",
+    "execution_returncode": 2,
+    "capture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "report_sha256": "d003372bfcca6e5db563584ee66bca5457c05bb6fc63b23ff8c8d7dbea6fcda3",
+    "source_mode": "checkout",
+    "source_manifest_sha256": null,
+    "input_kind": "package",
+    "input_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "stop_reason": "machine-stopped",
+    "model_sha256": {
+      "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+      "board.repl": "8dff0316413b0240a70694a5b55fff371935a3f32a63532e8c01c9df235764ef"
+    }
+  },
+  "frame": {
+    "report_sha256": "7a27a35f1ca4370de975d18c63eb3ffbc6544d9e3a507f50570ee510a3b24da0",
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+    "base_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+    "entry_observation": {
+      "dropped_events": 0,
+      "boot_reset_hits": 1,
+      "boot_first": 1,
+      "main_reset_hits": 1,
+      "main_first": 2,
+      "context": {
+        "sp": 537393920,
+        "vector_table": 4423680,
+        "xpsr": 1627389952,
+        "pc": 6274622
+      },
+      "boot_context": {
+        "sp": 537393920,
+        "vector_table": 4259840,
+        "xpsr": 1090519040,
+        "pc": 4402354
+      }
+    },
+    "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "frame_guest_match": true,
+    "cpu_faults": {
+      "hfsr": 0,
+      "cfsr": 0
+    },
+    "unhandled_accesses": []
+  },
+  "source": "independent local clone with seven file overlay, three base fields redacted",
+  "physical_hardware_accessed": false
+}

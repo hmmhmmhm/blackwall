@@ -1,0 +1,5 @@
+# Renode image Debian package inventory
+
+The exact local image `sha256:e840c2b9a83dbf9be060047839aaaf6d434e7d4c52635191319afc14f4217649` was inspected using network-disabled disposable containers. `dpkg-query` reports 92 installed binary packages, with binary version and architecture and corresponding Debian source package and version recorded in the [inventory](../data/p03-renode-debian-inventory-2026-11-21.json). All 92 binary package names had a matching `/usr/share/doc/<package>/copyright` file, identified by SHA-256. This is the package state of that exact image, not a reconstruction of the original build environment.
+
+The metadata files were located and hashed, not individually analyzed for their legal terms. The inventory does not verify source availability, license compliance, or the Renode archive's separate bundled dependencies. The Dockerfile uses unversioned `apt-get install` against live repositories; the inventory does not make an independent rebuild bit-identical. P03 remains unverified.

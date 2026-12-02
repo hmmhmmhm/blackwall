@@ -1,0 +1,69 @@
+{
+  "cases": {
+    "stock24": {
+      "report_sha256": "c5238ef0959b4609845e462dcdb078be420e01e968a58f72dbb0ebfb0de2a9cb",
+      "package": {
+        "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+        "component_sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+        "raw_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+      },
+      "main_vector": {
+        "sp": 537393920,
+        "reset": 6274623
+      },
+      "entry_verified": true,
+      "stop_reason": "virtual-limit"
+    },
+    "faceclaw38": {
+      "report_sha256": "880193750a2267d5593e4dee9e8d5f270522560b774b0230d46fc8c7883a6dc6",
+      "package": {
+        "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+        "component_sha256": "fb175ae3c1cb701a9917ae66d20d98843f9bc677dcdfc832e5e6416ad5839f36",
+        "raw_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f"
+      },
+      "main_vector": {
+        "sp": 537393920,
+        "reset": 6298175
+      },
+      "entry_verified": true,
+      "stop_reason": "virtual-limit"
+    },
+    "faceclaw39": {
+      "report_sha256": "1f165e5e1d37daeb2cbf884ce58f45439ec8f9bd030b4990f142ca74897fbb80",
+      "package": {
+        "package_sha256": "2a31417f04cec16ecd4e4c3e575d89ce77fb3c5386b47cdb49b9753aaefb1c32",
+        "component_sha256": "d3f07e45e8583b44bd998419ce8628c26ae991ed4b933e76809a1adcd7dfb4a9",
+        "raw_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+      },
+      "main_vector": {
+        "sp": 537393920,
+        "reset": 6298175
+      },
+      "entry_verified": true,
+      "stop_reason": "virtual-limit"
+    },
+    "glassly": {
+      "report_sha256": "16e20c5357af0badabea02ea273a47eef7a1c5af799b38f057ddc1623c1a363f",
+      "package": {
+        "package_sha256": "e6040ddfdebeb662f830aa974f45ff673491eeeabdab5c08a64d4c6be8907d1b",
+        "component_sha256": "eb2deeac9491beddbf7e40f5edce62ba0f4be24f978232abce821af43981af1f",
+        "raw_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe"
+      },
+      "main_vector": {
+        "sp": 537393920,
+        "reset": 6298175
+      },
+      "entry_verified": true,
+      "stop_reason": "virtual-limit"
+    }
+  },
+  "review_time_source_sha256": {
+    "blackwall": "3e4a220e06ba736f1ef6cf8249ac575b14aedb0b95e36f93fc6b9f8a4c1cd4ed",
+    "tools/generic_main_probe.py": "c5f7f810afa4b8933f69a0d220785d78ce4e6118f43c96a6893f01b67eb32303",
+    "tools/extract_evenota_main.py": "cbb44546146d997d418c4fdb58a4d0a174fa6af455d3cbabdae3a06042b32685",
+    "tests/test_generic_main_probe.py": "73b4f6cb96fa8240d8fa71727c14e54c12aefe5cac9de556705922695786e930",
+    "tools/audit_firmware_inputs.py": "620dc9e74eb32ae0115ec69f77cf765ef52e554ec3839c6f9689b4cb680a7d03"
+  },
+  "source_hash_scope": "hashes at evidence review time, not proof of original execution source",
+  "hardware_accessed": false
+}

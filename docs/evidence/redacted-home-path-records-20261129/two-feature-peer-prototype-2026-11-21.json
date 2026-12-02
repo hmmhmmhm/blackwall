@@ -1,0 +1,292 @@
+{
+  "runs": [
+    {
+      "controller": {
+        "cs_high": true,
+        "selected_vendor_feature": 124,
+        "replies": 60,
+        "ready_level": 0,
+        "last_read_pc": 5099988,
+        "phase": "application-idle-no-rx",
+        "peer_state": "Complete",
+        "cs_known": true,
+        "local_version_commands": 0,
+        "selected_feature_reply": 124,
+        "command_limit": 59,
+        "local_version_replies": 0,
+        "commands": 59
+      },
+      "unhandled_accesses": [
+        {
+          "value": 0,
+          "operation": "read",
+          "accesses": 1,
+          "address": 1074135728,
+          "name": "guard_iom7_tail"
+        }
+      ],
+      "stop_reason": "machine-stopped",
+      "pc": 5149404,
+      "virtual_ticks": 12451800000,
+      "entry_observation": {
+        "boot_context": {
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        },
+        "main_first": 2,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "vector_table": 4423680,
+          "pc": 6274622,
+          "sp": 537393920,
+          "xpsr": 1627389952
+        },
+        "main_reset_hits": 1
+      },
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "name": "stock",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "strict_sha256": "1ab4fdc3ce2071dc189beafdfda16c1f6580d144638ad786e6abb3d2c956e11e",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+    },
+    {
+      "controller": {
+        "cs_known": true,
+        "selected_vendor_feature": 125,
+        "commands": 4,
+        "replies": 4,
+        "phase": "hci-WriteHeaderReady",
+        "ready_level": 0,
+        "cs_high": false,
+        "last_read_pc": 5248644,
+        "selected_feature_reply": 125,
+        "peer_state": "WritePayloadActive",
+        "local_version_replies": 0,
+        "command_limit": 59,
+        "local_version_commands": 0
+      },
+      "unhandled_accesses": [
+        {
+          "name": "iom6",
+          "accesses": 1,
+          "address": 1074094348,
+          "operation": "spi-peer-word-mismatch",
+          "value": 251755519
+        }
+      ],
+      "stop_reason": "machine-stopped",
+      "pc": 5776992,
+      "virtual_ticks": 12162900000,
+      "entry_observation": {
+        "context": {
+          "pc": 6274622,
+          "vector_table": 4423680,
+          "xpsr": 1627389952,
+          "sp": 537393920
+        },
+        "boot_first": 1,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "main_reset_hits": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        }
+      },
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "name": "invalid",
+      "main_sha256": "56abb1601e203dc28630f089a53ae1fdcc657d302becf7d94e2e42d5bef79ef4",
+      "strict_sha256": "1ab4fdc3ce2071dc189beafdfda16c1f6580d144638ad786e6abb3d2c956e11e",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+    },
+    {
+      "controller": {
+        "phase": "application-idle-no-rx",
+        "cs_known": true,
+        "command_limit": 59,
+        "cs_high": true,
+        "peer_state": "Complete",
+        "last_read_pc": 5020048,
+        "commands": 59,
+        "local_version_commands": 0,
+        "selected_feature_reply": 125,
+        "ready_level": 0,
+        "replies": 60,
+        "local_version_replies": 0,
+        "selected_vendor_feature": 125
+      },
+      "unhandled_accesses": [],
+      "stop_reason": "virtual-limit",
+      "pc": 4759590,
+      "virtual_ticks": 15611007700,
+      "entry_observation": {
+        "main_first": 2,
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1627389952
+        },
+        "boot_first": 1,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        }
+      },
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "name": "cfw",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "strict_sha256": "1ab4fdc3ce2071dc189beafdfda16c1f6580d144638ad786e6abb3d2c956e11e",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+    }
+  ],
+  "unit": [
+    {
+      "case": "adaptive-9",
+      "checks": 129,
+      "report_sha256": "c1b4256f14272e731f4e98ce1411c4c1356f9a3fa499b5ddbf8ee765918fe7f3",
+      "log_sha256": "d4d3f2f0b525ace27f12a043296cf50773a210961e2b94f3a4c5e21695db5da3"
+    },
+    {
+      "case": "adaptive-2",
+      "checks": 223,
+      "report_sha256": "a0527b79de41c7ecc628e1d02103fd5424dfce2a9bc9530cfe6826483fb18614",
+      "log_sha256": "199fddd8da99a3eb0d02d6d32fbb70258aaf617fae0c40cc1778e72a227bed7e"
+    },
+    {
+      "case": "legacy-9",
+      "checks": 129,
+      "report_sha256": "9be71c6111010c1bdc99a10b8cc093f35bb59b61ec12fe1fa2b701006ab0c55a",
+      "log_sha256": "3a5689ed68c41576947e91ba0b1e02c4615f5be37b69c3431cedd3a6f195217c"
+    }
+  ],
+  "selected_cfw_fields_match_previous": {
+    "gpio_signature_probe": true,
+    "xip_signature_probe": true,
+    "iom6_signature_probe": true,
+    "controller_signature_probe": true,
+    "marker_signature_probe": true,
+    "unhandled_accesses": true,
+    "cpu_faults": true,
+    "lockup": true,
+    "display": true,
+    "controller.phase": true,
+    "controller.peer_state": true,
+    "controller.commands": true,
+    "controller.replies": true,
+    "controller.ready_level": true,
+    "controller.command_limit": true,
+    "controller.local_version_commands": true,
+    "controller.local_version_replies": true
+  },
+  "unit_first_attempt": "The first unit attempt stopped before the target checks because the signature-based reset helper expected guest code not loaded by this isolated unit; preserved separately. Second attempt restored the older static reset helper only in the isolated test fixture.",
+  "cleanup": {
+    "removed": [
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "bytes": 3700068,
+        "restore": "copy retained verified input"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773,
+        "restore": "copy retained verified input"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016,
+        "restore": "generate repeated 0xa5 bytes"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144,
+        "restore": "generate repeated 0xa5 bytes"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "56abb1601e203dc28630f089a53ae1fdcc657d302becf7d94e2e42d5bef79ef4",
+        "bytes": 3700068,
+        "restore": "regenerate stock image with immediate 0x7c changed to 0x7b at offset 0xa5380"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773,
+        "restore": "copy retained verified input"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016,
+        "restore": "generate repeated 0xa5 bytes"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144,
+        "restore": "generate repeated 0xa5 bytes"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792,
+        "restore": "copy retained verified input"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773,
+        "restore": "copy retained verified input"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016,
+        "restore": "generate repeated 0xa5 bytes"
+      },
+      {
+        "path": "<OMITTED_HOME_PATH>",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144,
+        "restore": "generate repeated 0xa5 bytes"
+      }
+    ],
+    "free_before": 28343832576,
+    "free_after": 28367298560,
+    "observed_free_delta": 23465984
+  },
+  "limitations": [
+    "Opt-in private prototype with synthetic controller response and prior experimental PC-signature assumptions; not the production model.",
+    "Selected observed fields match only; complete observer noninterference or hardware behavior is not established.",
+    "Stock continued to a separate MSPI0 guard; this run did not reach a screen.",
+    "The unsupported-value control modifies an instruction in a virtual firmware copy only."
+  ]
+}

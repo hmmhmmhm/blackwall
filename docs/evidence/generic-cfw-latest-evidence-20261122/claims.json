@@ -1,0 +1,1287 @@
+[
+  {
+    "gate": "P01",
+    "reviewer": "codex",
+    "evidence": {
+      "fixed-scope": [
+        {
+          "path": "docs/data/generic-cfw-boot-scope.json",
+          "sha256": "cf0885ae8e8eebb76b6cead8d4c57546eaba99457c5d02b5f464da9a9ab0167a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-boot-scope-plan.md",
+          "sha256": "76f4864b9192844a6e27aac8132c9acb0414b10138b2e129e34401e8e502e5d9"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "isolated-ledger": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-task-evidence.json",
+          "sha256": "aae63150091d983890ba33b9be099c5e4e6e67575bfdd8aaa1206330a2216294"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p01-acceptance.md",
+          "sha256": "ee554a6f76b40474b5903a5253b0c96c9a452a001ad49512072d94ef943cf006"
+        }
+      ],
+      "duplicate-control": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-progress-tracking.md",
+          "sha256": "ec6dcbb3cab3205432c6c0a5b28042da642c6cd8fcad4d0644f6493d5665e2ac"
+        }
+      ],
+      "dashboard": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ]
+    }
+  },
+  {
+    "gate": "P02",
+    "reviewer": "codex: independent capture read delta and preflight identity review, 2026-11-22",
+    "evidence": {
+      "api-contract": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8"
+        },
+        {
+          "path": "models/generic-main/run.py",
+          "sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540"
+        },
+        {
+          "path": "tests/test_generic_boot_fix.py",
+          "sha256": "59443bcbcf2c0e35cdd092ec83de89cb3b3664a456796bd29c37ec8f03ab86de"
+        },
+        {
+          "path": "docs/data/p02-current-controls-recheck-2026-11-21.json",
+          "sha256": "95e5bab34b02c1e138daaeada02683785fd3963258d23e4d1911d05c8e279bd2"
+        },
+        {
+          "path": "docs/data/p02-current-controls-tests-2026-11-21.txt",
+          "sha256": "1c122f44bebb70eed072b8c4eeb58b7cdfa0057ad064f6a9aaead206b808471a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        },
+        {
+          "path": "docs/research/p02-nested-observation-revalidation-2026-11-21.md",
+          "sha256": "bbb6627336aeb53a8a65d99691127273101957439ca8a035894849e73ba08cb5"
+        },
+        {
+          "path": "docs/research/p02-imu-diagnostic-revalidation-2026-11-21.md",
+          "sha256": "d312edbf37a2719d4c115ab3ee4269775325172f9478c8b5dbf930a89f1bc4bd"
+        },
+        {
+          "path": "docs/research/nonprecise-comparison-2026-11-21.md",
+          "sha256": "c0362fd34aed37edbf049279ec9d4a6147f6b02914c2dc36f08ebe470f499636"
+        },
+        {
+          "path": "docs/research/invalid-reset-hit-control-2026-11-21.md",
+          "sha256": "86e443e3b8a8469253e5ef7e6c9d2d53f54997105333d4a129650afc42b8ad32"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/imu-fixture-manifest-binding-2026-11-21.md",
+          "sha256": "de86fb7e987210484046d32f8ce6f2864b7caac7ed2d1798b5708b186f6f35a9"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/recovered-frame-comparison-2026-11-21.md",
+          "sha256": "fa02cf7f2e2e448529ceb3348b1bc859a5b52c9fbd3b9dba0ca9bf7427eb034d"
+        },
+        {
+          "path": "docs/research/marker-setter-preflight-2026-11-21.md",
+          "sha256": "a6e40bbf3c679671df0e98fd72c8e5e9a155500617725f642f93f03c6f48f5dc"
+        },
+        {
+          "path": "docs/research/p02-imu-observer-revalidation-2026-11-21.md",
+          "sha256": "469e12a0e1b88c6b5b368b52585285826fe33ad42cc53dc0b561a721f0ac9c3e"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-regression-2026-11-21.json",
+          "sha256": "cff50f9b0f885eb678a8cae7a5c496268979b5bc688d28af33c66305843a6087"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-tests-2026-11-21.txt",
+          "sha256": "bfe881971860d62ac905342363ef876d89d88b596722ef768ef9c8e1f5e77c2f"
+        },
+        {
+          "path": "docs/research/redacted-imu-cli-integration-2026-11-21.md",
+          "sha256": "52e89fb6e72badbd8262ca4aeb8b06fad97ecc08a7705aa913d394cf7c40e090"
+        },
+        {
+          "path": "docs/data/redacted-imu-default-preflight-review-2026-11-21.json",
+          "sha256": "04e0e7548958d8e09d66e615621430122b4be5397bfda58f9eccbd19b5313e3b"
+        },
+        {
+          "path": "docs/data/redacted-imu-cli-integration-2026-11-21.json",
+          "sha256": "74bf126f9e652e9a81d2be8f6917d1ff1f61cdeadd98c15d0a916f4afe03f6df"
+        },
+        {
+          "path": "tools/imu_base_template.py",
+          "sha256": "29ffad88b7274e6888c1560221968b94f4bad0a113013e10f0c0efc50bcecd54"
+        },
+        {
+          "path": "tools/shared_board_preflight.py",
+          "sha256": "e41ded84e2d9c4e4282d3c82355d31b092afe581095d7a671da463c6dad4b25c"
+        },
+        {
+          "path": "tools/board_anchor_audit.py",
+          "sha256": "7d76ef8678be635453cb593bfa3a40b6aa75bbbca07022384b438f28e620e5c0"
+        },
+        {
+          "path": "tests/test_imu_base_integration.py",
+          "sha256": "ddd116777b954626f997b1d559d6f13d92b5d863f7c5189a8a283ee37ed358b9"
+        },
+        {
+          "path": "docs/research/p03-history-free-redacted-source-2026-11-21.md",
+          "sha256": "f66742fad176f95c2b28029d8a16a58aa41f9d9da938430167fb6e8efe4584fb"
+        },
+        {
+          "path": "docs/data/p03-history-free-redacted-source-2026-11-21.json",
+          "sha256": "9c13b8599c82bf2bb54a8b0fe991f4caf95c3959779f1cb599d5677a73ddd443"
+        },
+        {
+          "path": "tests/test_board_anchor_standalone.py",
+          "sha256": "5d751b4bc7fc1408396063ee97f4f377aca8cbd0baeaab2fa41900c7ae27138d"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-selector-revalidation.md",
+          "sha256": "0402e77d1fc2c7241aadcd4d9b278984debf0aa4e1e8a9a06452b83aa686ed7b"
+        },
+        {
+          "path": "docs/data/p02-current-model-identity-recheck-2026-11-21.json",
+          "sha256": "f1587c03e215c827d398505dcce00155771eb939ec07f0c167c7666d8da26910"
+        },
+        {
+          "path": "docs/research/unknown-firmware-default-2026-11-21.md",
+          "sha256": "3bd564057b552945b14483e2424d5a30cb039d39862b1203a56fdd248add3258"
+        },
+        {
+          "path": "docs/research/board-anchor-fingerprint-2026-11-21.md",
+          "sha256": "2dda97268f9ff6e6ea1612f51ddaf71ab684aefbd1bf43ac5b11bc61073b0516"
+        },
+        {
+          "path": "docs/research/probe-fingerprint-integration-2026-11-21.md",
+          "sha256": "303fe6e14d1a5afa7d1f6e4966a437a083e443828c0952ce0dc9b1b1fa10a33c"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        },
+        {
+          "path": "docs/research/p05-non-pc-assumptions-2026-11-21.md",
+          "sha256": "a205fcb012247a32f93abb2f59e90fc5fdaeed241de4b38ee6d91ed69fc99446"
+        },
+        {
+          "path": "docs/research/p05-stock23024-exact-boot-marker-2026-11-22.md",
+          "sha256": "8dcee85cb4ac863bda502f37082cb9f6c2cf7b65ffa488e05cf547d04df191cd"
+        }
+      ],
+      "six-entry-smoke": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8"
+        },
+        {
+          "path": "docs/data/p02-current-matrix-2026-11-21.json",
+          "sha256": "d7dcf4671f991052c79974c976a49c92dbbc2e4ff58361813c667592d098c61f"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        },
+        {
+          "path": "docs/research/p02-nested-observation-revalidation-2026-11-21.md",
+          "sha256": "bbb6627336aeb53a8a65d99691127273101957439ca8a035894849e73ba08cb5"
+        },
+        {
+          "path": "docs/data/p02-nested-observation-revalidation-2026-11-21.json",
+          "sha256": "e134818ba96f50676bf5af3358670febf5bca6be71f5c0d5d75c65c512f1d380"
+        },
+        {
+          "path": "docs/research/p02-imu-diagnostic-revalidation-2026-11-21.md",
+          "sha256": "d312edbf37a2719d4c115ab3ee4269775325172f9478c8b5dbf930a89f1bc4bd"
+        },
+        {
+          "path": "docs/data/p02-imu-diagnostic-matrix-2026-11-21.json",
+          "sha256": "475975ba4db0a6f36aef0d043686df27cac70bd31c7f50137714b552d8dc918e"
+        },
+        {
+          "path": "docs/research/nonprecise-comparison-2026-11-21.md",
+          "sha256": "c0362fd34aed37edbf049279ec9d4a6147f6b02914c2dc36f08ebe470f499636"
+        },
+        {
+          "path": "docs/research/invalid-reset-hit-control-2026-11-21.md",
+          "sha256": "86e443e3b8a8469253e5ef7e6c9d2d53f54997105333d4a129650afc42b8ad32"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/imu-fixture-manifest-binding-2026-11-21.md",
+          "sha256": "de86fb7e987210484046d32f8ce6f2864b7caac7ed2d1798b5708b186f6f35a9"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/recovered-frame-comparison-2026-11-21.md",
+          "sha256": "fa02cf7f2e2e448529ceb3348b1bc859a5b52c9fbd3b9dba0ca9bf7427eb034d"
+        },
+        {
+          "path": "docs/research/marker-setter-preflight-2026-11-21.md",
+          "sha256": "a6e40bbf3c679671df0e98fd72c8e5e9a155500617725f642f93f03c6f48f5dc"
+        },
+        {
+          "path": "docs/research/p02-imu-observer-revalidation-2026-11-21.md",
+          "sha256": "469e12a0e1b88c6b5b368b52585285826fe33ad42cc53dc0b561a721f0ac9c3e"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-regression-2026-11-21.json",
+          "sha256": "cff50f9b0f885eb678a8cae7a5c496268979b5bc688d28af33c66305843a6087"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-tests-2026-11-21.txt",
+          "sha256": "bfe881971860d62ac905342363ef876d89d88b596722ef768ef9c8e1f5e77c2f"
+        },
+        {
+          "path": "docs/research/p03-worktree-disclosure-audit-2026-11-21.md",
+          "sha256": "b87791250ec8d9a31a502e6c14efe05950e198328151308c95ac8fa461c8e1a2"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-selector-revalidation.md",
+          "sha256": "0402e77d1fc2c7241aadcd4d9b278984debf0aa4e1e8a9a06452b83aa686ed7b"
+        },
+        {
+          "path": "docs/data/p02-current-model-identity-recheck-2026-11-21.json",
+          "sha256": "f1587c03e215c827d398505dcce00155771eb939ec07f0c167c7666d8da26910"
+        },
+        {
+          "path": "docs/research/unknown-firmware-default-2026-11-21.md",
+          "sha256": "3bd564057b552945b14483e2424d5a30cb039d39862b1203a56fdd248add3258"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        }
+      ],
+      "observer-control": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8"
+        },
+        {
+          "path": "docs/data/p02-current-matrix-2026-11-21.json",
+          "sha256": "d7dcf4671f991052c79974c976a49c92dbbc2e4ff58361813c667592d098c61f"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        },
+        {
+          "path": "docs/research/p02-nested-observation-revalidation-2026-11-21.md",
+          "sha256": "bbb6627336aeb53a8a65d99691127273101957439ca8a035894849e73ba08cb5"
+        },
+        {
+          "path": "docs/research/p02-imu-diagnostic-revalidation-2026-11-21.md",
+          "sha256": "d312edbf37a2719d4c115ab3ee4269775325172f9478c8b5dbf930a89f1bc4bd"
+        },
+        {
+          "path": "docs/data/p02-imu-diagnostic-matrix-2026-11-21.json",
+          "sha256": "475975ba4db0a6f36aef0d043686df27cac70bd31c7f50137714b552d8dc918e"
+        },
+        {
+          "path": "docs/research/nonprecise-comparison-2026-11-21.md",
+          "sha256": "c0362fd34aed37edbf049279ec9d4a6147f6b02914c2dc36f08ebe470f499636"
+        },
+        {
+          "path": "docs/research/invalid-reset-hit-control-2026-11-21.md",
+          "sha256": "86e443e3b8a8469253e5ef7e6c9d2d53f54997105333d4a129650afc42b8ad32"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/imu-fixture-manifest-binding-2026-11-21.md",
+          "sha256": "de86fb7e987210484046d32f8ce6f2864b7caac7ed2d1798b5708b186f6f35a9"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/recovered-frame-comparison-2026-11-21.md",
+          "sha256": "fa02cf7f2e2e448529ceb3348b1bc859a5b52c9fbd3b9dba0ca9bf7427eb034d"
+        },
+        {
+          "path": "docs/research/marker-setter-preflight-2026-11-21.md",
+          "sha256": "a6e40bbf3c679671df0e98fd72c8e5e9a155500617725f642f93f03c6f48f5dc"
+        },
+        {
+          "path": "docs/research/p02-imu-observer-revalidation-2026-11-21.md",
+          "sha256": "469e12a0e1b88c6b5b368b52585285826fe33ad42cc53dc0b561a721f0ac9c3e"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-regression-2026-11-21.json",
+          "sha256": "cff50f9b0f885eb678a8cae7a5c496268979b5bc688d28af33c66305843a6087"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-tests-2026-11-21.txt",
+          "sha256": "bfe881971860d62ac905342363ef876d89d88b596722ef768ef9c8e1f5e77c2f"
+        },
+        {
+          "path": "docs/research/imu-observer-comparison-conditions-2026-11-21.md",
+          "sha256": "58b35df6f2aeafe588181032a7a190cde1dab6e44479d9e8a33ed48ce1478113"
+        },
+        {
+          "path": "docs/data/imu-observer-comparison-conditions-2026-11-21.json",
+          "sha256": "9d61cce8d66d7520a0f6ff79668260ead579e933aaab71412679e49514b3c936"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-selector-revalidation.md",
+          "sha256": "0402e77d1fc2c7241aadcd4d9b278984debf0aa4e1e8a9a06452b83aa686ed7b"
+        },
+        {
+          "path": "docs/data/p02-current-model-identity-recheck-2026-11-21.json",
+          "sha256": "f1587c03e215c827d398505dcce00155771eb939ec07f0c167c7666d8da26910"
+        },
+        {
+          "path": "docs/research/unknown-firmware-default-2026-11-21.md",
+          "sha256": "3bd564057b552945b14483e2424d5a30cb039d39862b1203a56fdd248add3258"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        }
+      ],
+      "failure-report": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8"
+        },
+        {
+          "path": "tests/test_generic_boot_fix.py",
+          "sha256": "59443bcbcf2c0e35cdd092ec83de89cb3b3664a456796bd29c37ec8f03ab86de"
+        },
+        {
+          "path": "tests/test_generic_capture_recovery.py",
+          "sha256": "55eacf1eaa649a8173a7a9a21ddfaebb384dbae9030d3a1bbb0289b5f50c7320"
+        },
+        {
+          "path": "docs/data/p02-current-controls-recheck-2026-11-21.json",
+          "sha256": "95e5bab34b02c1e138daaeada02683785fd3963258d23e4d1911d05c8e279bd2"
+        },
+        {
+          "path": "docs/data/p02-current-controls-tests-2026-11-21.txt",
+          "sha256": "1c122f44bebb70eed072b8c4eeb58b7cdfa0057ad064f6a9aaead206b808471a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        },
+        {
+          "path": "docs/research/p05-board-selection-provenance-2026-11-21.md",
+          "sha256": "6f5cef226794c7ea20bcb46b7b6006b4e6b35211b8d8bc3882c4d96176ed4b59"
+        },
+        {
+          "path": "docs/data/p02-board-selection-recheck-2026-11-21.json",
+          "sha256": "28fa027ce56e6aa37a876a831e5cd0342c46c93b85019055f225f937117592c6"
+        },
+        {
+          "path": "docs/data/p05-board-selection-current-run-2026-11-21.json",
+          "sha256": "bbd85d924d113f271f2e9aa512b20a02f198ab8364b5b719e9d9ff3ae545cee1"
+        },
+        {
+          "path": "tests/test_generic_main_probe.py",
+          "sha256": "322871b3985eddfdaf9cabb26586dfc2714f4189b218b83f1390843f112f35af"
+        },
+        {
+          "path": "tests/test_generic_probe_workbench.py",
+          "sha256": "c136b464a4e3cee5dce8f0101b63a7c1ce350559f09a81bd9df0688dc3e84d5b"
+        },
+        {
+          "path": "docs/research/p09-primary-and-frame-errors-2026-11-21.md",
+          "sha256": "d4899c2064ebd214e66af63982154b6c6614fab4fb9b24791a8f1b188875273a"
+        },
+        {
+          "path": "docs/data/p02-frame-error-scope-check-2026-11-21.json",
+          "sha256": "379c9bd160d6f648c12a8263494eadbea0aebf6233fb78654747e8d15bcaf61b"
+        },
+        {
+          "path": "docs/research/recovery-scenario-failure-cli-2026-11-21.md",
+          "sha256": "85327484876a69cb91f82bdf9d03c9b8a9de592e08d2e432593305ff418e1309"
+        },
+        {
+          "path": "docs/data/recovery-scenario-failure-cli-2026-11-21.json",
+          "sha256": "2d18d85b17f8c987b8de241a17a617812809af2e759583c01aa540d5da096f0f"
+        },
+        {
+          "path": "docs/data/p02-recovery-failure-scope-2026-11-21.json",
+          "sha256": "9cb20588c0f5b9f23e7a7174ffb124fe5f3265a3fd2574e4fce3fb17e4166fd7"
+        },
+        {
+          "path": "docs/research/touch-scenario-completion-2026-11-21.md",
+          "sha256": "5aa21c6514ef669a9a2a2e3e03d10d34dc2350bea6d919eaf3c48213b83da45c"
+        },
+        {
+          "path": "docs/data/p02-touch-scenario-recheck-2026-11-21.json",
+          "sha256": "21ea9124da067aafe866d0b329a9c3b5647b81700f1bf351c8a3bac5014b4102"
+        },
+        {
+          "path": "docs/data/touch-scenario-eight-retained-controls-v2-2026-11-21.json",
+          "sha256": "197ec0fa72ecaf8bf9de9735f39170dcdad338016da92a744ae3113b045dc44e"
+        },
+        {
+          "path": "docs/data/touch-scenario-cli-negative-controls-v2-2026-11-21.json",
+          "sha256": "41bd9eef33408da109e0ec0e04a7e783b97de76083fddf9215f083aae0f7fcc6"
+        },
+        {
+          "path": "docs/research/p02-nested-observation-revalidation-2026-11-21.md",
+          "sha256": "bbb6627336aeb53a8a65d99691127273101957439ca8a035894849e73ba08cb5"
+        },
+        {
+          "path": "docs/research/p02-imu-diagnostic-revalidation-2026-11-21.md",
+          "sha256": "d312edbf37a2719d4c115ab3ee4269775325172f9478c8b5dbf930a89f1bc4bd"
+        },
+        {
+          "path": "docs/research/nonprecise-comparison-2026-11-21.md",
+          "sha256": "c0362fd34aed37edbf049279ec9d4a6147f6b02914c2dc36f08ebe470f499636"
+        },
+        {
+          "path": "docs/research/invalid-reset-hit-control-2026-11-21.md",
+          "sha256": "86e443e3b8a8469253e5ef7e6c9d2d53f54997105333d4a129650afc42b8ad32"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/imu-fixture-manifest-binding-2026-11-21.md",
+          "sha256": "de86fb7e987210484046d32f8ce6f2864b7caac7ed2d1798b5708b186f6f35a9"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/recovered-frame-comparison-2026-11-21.md",
+          "sha256": "fa02cf7f2e2e448529ceb3348b1bc859a5b52c9fbd3b9dba0ca9bf7427eb034d"
+        },
+        {
+          "path": "docs/research/marker-setter-preflight-2026-11-21.md",
+          "sha256": "a6e40bbf3c679671df0e98fd72c8e5e9a155500617725f642f93f03c6f48f5dc"
+        },
+        {
+          "path": "docs/research/p02-imu-observer-revalidation-2026-11-21.md",
+          "sha256": "469e12a0e1b88c6b5b368b52585285826fe33ad42cc53dc0b561a721f0ac9c3e"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-regression-2026-11-21.json",
+          "sha256": "cff50f9b0f885eb678a8cae7a5c496268979b5bc688d28af33c66305843a6087"
+        },
+        {
+          "path": "docs/data/p02-imu-observer-tests-2026-11-21.txt",
+          "sha256": "bfe881971860d62ac905342363ef876d89d88b596722ef768ef9c8e1f5e77c2f"
+        },
+        {
+          "path": "docs/research/imu-required-capture-cli-2026-11-21.md",
+          "sha256": "5a1d5ce020d29e5e30dc1aecfc065202e93e814c5584c40d4d03509c4adc50f9"
+        },
+        {
+          "path": "docs/data/imu-required-cli-2026-11-21.json",
+          "sha256": "d35020d806ddc0b79ed16294f44fe671fc9e21cfbf829b64148f1040c804bd6c"
+        },
+        {
+          "path": "docs/research/imu-recovery-digest-binding-2026-11-21.md",
+          "sha256": "fff8a28c5fc66d0a4a80b506a400805035d8e7502ded313e1c0c93e452e90520"
+        },
+        {
+          "path": "docs/data/imu-recovery-digest-binding-2026-11-21.json",
+          "sha256": "fe36379f7bdd4941187d73af3526bd0744f1e4d7369ae6f46648db42095c1d17"
+        },
+        {
+          "path": "tools/generic_capture_recovery.py",
+          "sha256": "c237e70fae2ae221bc8b45eeda9251d109a70fd48c905fe310fe17a0a68947d9"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-selector-revalidation.md",
+          "sha256": "0402e77d1fc2c7241aadcd4d9b278984debf0aa4e1e8a9a06452b83aa686ed7b"
+        },
+        {
+          "path": "docs/data/p02-current-model-identity-recheck-2026-11-21.json",
+          "sha256": "f1587c03e215c827d398505dcce00155771eb939ec07f0c167c7666d8da26910"
+        },
+        {
+          "path": "docs/research/unknown-firmware-default-2026-11-21.md",
+          "sha256": "3bd564057b552945b14483e2424d5a30cb039d39862b1203a56fdd248add3258"
+        },
+        {
+          "path": "blackwall",
+          "sha256": "dc22759d384e79b27f52ac33020eec3a297126f88986c1e335b15a4c6aa41260"
+        },
+        {
+          "path": "tools/generic_probe_workbench.py",
+          "sha256": "53907ee51586182f86492b4ec52ff3be3b11e9fcfcc27fb23b2b737246e2201e"
+        },
+        {
+          "path": "docs/research/generic-invalid-artifact-report-2026-11-21.md",
+          "sha256": "d4b533be8b817399a03a877d28fad7060582dfe49a66af7f4ebad7e90fcdc30a"
+        },
+        {
+          "path": "web/report/report.js",
+          "sha256": "482818fef84885ff8500c09f8568ad26487168a1e6647d815d72815f330da959"
+        },
+        {
+          "path": "docs/research/boot-handoff-stage-2026-11-21.md",
+          "sha256": "27d35d28a1714b1ba28e0ceaa8d3e8b3915b4a4eb25a06aaaa4b6239a81c4ba9"
+        },
+        {
+          "path": "docs/research/boot-model-fault-advisory-2026-11-21.md",
+          "sha256": "96dbd44fc0ee926101bdf35360c26f5ead3965816f29d12d97bacf179bb8028d"
+        },
+        {
+          "path": "docs/research/p05-shared-static-diagnostic-2026-11-21.md",
+          "sha256": "9ca3cae97e2e16156d064fac3c51e9220d2c74860d9d8cc4c407788942ef16d2"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        },
+        {
+          "path": "docs/research/cpu-stop-primary-cli-diagnostic-2026-11-22.md",
+          "sha256": "4d6e1bad4fad7e2cfadba526c3cb68ed6d5ca0957eaf6071c5bee0523108aa71"
+        },
+        {
+          "path": "docs/research/cpu-fault-register-validation-2026-11-22.md",
+          "sha256": "5e927011115eeb26bb7081968d725b619cf7ba3212711f67654e1c9cc373a366"
+        },
+        {
+          "path": "docs/research/live-cpu-fault-register-requirement-2026-11-22.md",
+          "sha256": "fc546e326645890b9c964500d8beb644e80aec87f05e6d3f3d400413bda7e725"
+        },
+        {
+          "path": "docs/research/report-component-highlight-labels-2026-11-22.md",
+          "sha256": "3d0e449307a0ba6e4cf0c1727cf4cec61fa76230d5516ee05e08217b8f96fb8a"
+        },
+        {
+          "path": "docs/research/owned-startup-failure-dashboard-2026-11-22.md",
+          "sha256": "82fdd00e6803202382da7e4b624c7e4422f113d550c3649e7daf6d25eabb994a"
+        },
+        {
+          "path": "docs/research/package-primary-error-precedence-2026-11-22.md",
+          "sha256": "c7f326e8e34e3056f8c63d79139e6851c8b758987dc1fa71470b511b75188fae"
+        },
+        {
+          "path": "docs/research/display-rejection-count-validation-2026-11-22.md",
+          "sha256": "32be527716fa62a7446d442dbabcbcde78b43c498068d51c3fed2ece4610709e"
+        },
+        {
+          "path": "docs/research/model-violation-count-validation-2026-11-22.md",
+          "sha256": "3b0f98c62401ca769bd2b728bc41ad5000b711504eaab966828b08771e2648b2"
+        },
+        {
+          "path": "docs/research/p05-recovery-imu-anchor-binding-2026-11-22.md",
+          "sha256": "452f2947ab13fbb9f843788267683ad171083864c264a0c901e020a1f3d401e6"
+        },
+        {
+          "path": "docs/research/p02-cleanup-delta-revalidation-2026-11-22.md",
+          "sha256": "8d3fcc02cac0879db6aa48faf1f4e5fd7eb3d8412d9ef96730927bc70662cf07"
+        },
+        {
+          "path": "docs/data/p02-cleanup-final-smoke-2026-11-22.json",
+          "sha256": "48505cc1706e1b5d2cec4fd7633092923745d0bf26f603e7c46d404638824505"
+        },
+        {
+          "path": "tools/run_renode_m55_probe.py",
+          "sha256": "82a323c82e5ef3522cdf27c021631daa854a9adff9edbffbe90d0716245216d5"
+        },
+        {
+          "path": "tests/test_native_execution_lifetime.py",
+          "sha256": "029a1333f51d6294599035ec42d9e30a3dbbe4e744c8f728f12ad957295450c2"
+        },
+        {
+          "path": "docs/research/p02-p04-startup-diagnostic-revalidation-2026-11-22.md",
+          "sha256": "babdf7f3b1c1cb02a245a45e283ef041367b6efeeef19ea56ba081a2ed1557f0"
+        },
+        {
+          "path": "docs/research/p09-unknown-input-startup-identity-2026-11-22.md",
+          "sha256": "eb291211ef5f597bc6063fd45c9c9a6fb4d48b33bff2cdbe3ee1e773d5b4bdb8"
+        },
+        {
+          "path": "docs/data/p02-input-diagnostic-final-smoke-2026-11-22.json",
+          "sha256": "fca1fbcdf94611affb3523f7a9be479dc5d6b4dbb806b8268219c708d9345278"
+        },
+        {
+          "path": "docs/data/p04-startup-identity-preflight-2026-11-22.json",
+          "sha256": "b03fb9c838d18dd844f698ee7fd73973f4c3f5a761893dc7ef0f29267aa6bf2f"
+        },
+        {
+          "path": "tests/test_package_capture_cli.py",
+          "sha256": "0ad423a519bb8e265d6e6af5e25bb30c03d39dff2c372f0368452044c6a374fe"
+        },
+        {
+          "path": "docs/research/p02-p04-imu-bootstrap-revalidation-2026-11-22.md",
+          "sha256": "094eebf7332da3caee6020a221449c172bf65c11a7a39c5597fca0e35ece7cb3"
+        },
+        {
+          "path": "docs/data/p02-bootstrap-model-preflight-2026-11-22.json",
+          "sha256": "8b0927fa73979abccc261cd8d1ea73c8bc0469e6de1f0e040d0217883ef4a141"
+        },
+        {
+          "path": "docs/data/p04-bootstrap-package-preflight-2026-11-22.json",
+          "sha256": "49e6de247082d6dda10e856cc5f4ad5388791544c5bed29bb24b0311eb95cc62"
+        },
+        {
+          "path": "docs/research/p03-current-source-imu-bootstrap-2026-11-22.md",
+          "sha256": "c1be7eaecc192087c201e4c6bbc34802c6fd39e2dbc6eb54ed26c41e3332120e"
+        },
+        {
+          "path": "tests/test_imu_bootstrap_diagnostic.py",
+          "sha256": "7e0c2413cadd0f86f839c39af1d416b2fdb473411450194966c0c729ca6d243a"
+        },
+        {
+          "path": "docs/research/p09-imu-mixed-diagnostic-failure-2026-11-22.md",
+          "sha256": "7ee273536e94da078d527a6289ae8c89a60ed72abf803b76e125d54f96bb9bbf"
+        },
+        {
+          "path": "tools/imu_bootstrap_diagnostic.py",
+          "sha256": "57e65e400d53d8e315be8fa1e14f2a543f3a9255caa9f74ccfb6b2bd8ef77ded"
+        },
+        {
+          "path": "docs/research/p09-report-write-failure-2026-11-22.md",
+          "sha256": "11af55a86b2b131d4e3eb38f199ab6e112c8321803ab87c9b9fa36f2d5bffb1c"
+        },
+        {
+          "path": "docs/research/p09-capture-read-failure-2026-11-22.md",
+          "sha256": "c32926b8b177de19e83cf046c216689eb108e0849f1078eaa402ea22eddbca31"
+        },
+        {
+          "path": "docs/data/p02-capture-read-preflight-2026-11-22.json",
+          "sha256": "bbfbf665802cb796e3454f421e869829e50dadb8242a15118d5f5aa018789b76"
+        },
+        {
+          "path": "docs/data/p02-capture-read-normal-smoke-2026-11-22.json",
+          "sha256": "08b427751f4c5ce8437f648654685f383b3ffa58d4b6f099da3587543b0f873b"
+        }
+      ]
+    }
+  },
+  {
+    "gate": "P04",
+    "reviewer": "codex: independent capture read delta and preflight identity review, 2026-11-22",
+    "evidence": {
+      "input-formats": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "blackwall",
+          "sha256": "dc22759d384e79b27f52ac33020eec3a297126f88986c1e335b15a4c6aa41260"
+        },
+        {
+          "path": "tools/extract_evenota_main.py",
+          "sha256": "cbb44546146d997d418c4fdb58a4d0a174fa6af455d3cbabdae3a06042b32685"
+        },
+        {
+          "path": "tools/blackwall_package.py",
+          "sha256": "0e68e622edb56341ae3b91da966d6b1dcc3739ced5196a4ca159cc37e6439913"
+        },
+        {
+          "path": "tests/test_extract_main.py",
+          "sha256": "eab3d8ce679d8c1c54be988ae1d643d5df14a0cf374b34b29e50b3b708e07ee0"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        },
+        {
+          "path": "docs/research/p04-current-preflight-regression-2026-11-21.md",
+          "sha256": "075a3340701237091d191d19c7b11628b74725daa9ba4e1eea5ec9b37ac22c57"
+        },
+        {
+          "path": "docs/data/p04-current-preflight-regression-2026-11-21.json",
+          "sha256": "15ef589accdce6c15b19edd5eb17194eacc701abe71a1ccb4e06c20b0661ed99"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/imu-write-entry-signature-2026-11-21.md",
+          "sha256": "9fd8aa2d3cb8c4abc25a7a024c484d2b91ed87b5858652c34bd4625ff13986fd"
+        },
+        {
+          "path": "docs/research/p04-bounded-package-revalidation-2026-11-21.md",
+          "sha256": "a544f20f1f4eec981d369d39c5efca0e5d2906f184594396c8c51c4f3952a04c"
+        },
+        {
+          "path": "docs/data/p04-four-current-package-boundary-2026-11-21.json",
+          "sha256": "998174cce88f78e3214194ee10dba17e1c5b14badefc5c7b0cebb6dd33b07f02"
+        },
+        {
+          "path": "docs/data/p04-current-bounded-audit-2026-11-21.json",
+          "sha256": "a27b213d113adc620f4c9f3b625a538a3321873b1c8121d7584a118c3ae1248f"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        },
+        {
+          "path": "docs/research/p04-four-package-acceptance-review-2026-11-22.md",
+          "sha256": "541d225b169626bcb5a54d2a2ed2ebc23b8f4082ffa759f938d9f75246044b9c"
+        },
+        {
+          "path": "docs/data/p04-four-package-report-recheck-2026-11-22.json",
+          "sha256": "6062b138cae9dc98286c89f460137f9a85644083db87e158645e4e6301189f3b"
+        }
+      ],
+      "validation": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8"
+        },
+        {
+          "path": "tests/test_generic_main_probe.py",
+          "sha256": "322871b3985eddfdaf9cabb26586dfc2714f4189b218b83f1390843f112f35af"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        },
+        {
+          "path": "docs/research/p04-current-preflight-regression-2026-11-21.md",
+          "sha256": "075a3340701237091d191d19c7b11628b74725daa9ba4e1eea5ec9b37ac22c57"
+        },
+        {
+          "path": "docs/data/p04-current-preflight-regression-2026-11-21.json",
+          "sha256": "15ef589accdce6c15b19edd5eb17194eacc701abe71a1ccb4e06c20b0661ed99"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/imu-write-entry-signature-2026-11-21.md",
+          "sha256": "9fd8aa2d3cb8c4abc25a7a024c484d2b91ed87b5858652c34bd4625ff13986fd"
+        },
+        {
+          "path": "docs/research/p04-bounded-package-revalidation-2026-11-21.md",
+          "sha256": "a544f20f1f4eec981d369d39c5efca0e5d2906f184594396c8c51c4f3952a04c"
+        },
+        {
+          "path": "docs/data/p04-four-current-package-boundary-2026-11-21.json",
+          "sha256": "998174cce88f78e3214194ee10dba17e1c5b14badefc5c7b0cebb6dd33b07f02"
+        },
+        {
+          "path": "docs/data/p04-current-bounded-audit-2026-11-21.json",
+          "sha256": "a27b213d113adc620f4c9f3b625a538a3321873b1c8121d7584a118c3ae1248f"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        },
+        {
+          "path": "docs/research/p04-four-package-acceptance-review-2026-11-22.md",
+          "sha256": "541d225b169626bcb5a54d2a2ed2ebc23b8f4082ffa759f938d9f75246044b9c"
+        },
+        {
+          "path": "docs/data/p04-four-package-report-recheck-2026-11-22.json",
+          "sha256": "6062b138cae9dc98286c89f460137f9a85644083db87e158645e4e6301189f3b"
+        },
+        {
+          "path": "docs/research/p04-exact-boot-selector-revalidation-2026-11-22.md",
+          "sha256": "cce1fb02dd79f6a87e075cc7800f8ffff0960f533884b5ae9eb29922c3c6a806"
+        },
+        {
+          "path": "docs/data/p04-four-package-exact-boot-preflight-2026-11-22.json",
+          "sha256": "60994549f6cfb1f2e733c9f665c4962613ab33e6d5f4a22a030b208f1c1fd1f2"
+        },
+        {
+          "path": "tests/test_boot_fixture_reporting.py",
+          "sha256": "d9e24b722bb483eda3fb84533b9352fc64c8f7e12fc5babba5f0c3d6c1aba31c"
+        },
+        {
+          "path": "tools/shared_board.py",
+          "sha256": "1647fbc76ca4b4f78cd2c8b7fff47e1647a3da0409fc85fd7ae7da5148a4ed7b"
+        },
+        {
+          "path": "docs/research/p02-cleanup-delta-revalidation-2026-11-22.md",
+          "sha256": "8d3fcc02cac0879db6aa48faf1f4e5fd7eb3d8412d9ef96730927bc70662cf07"
+        },
+        {
+          "path": "docs/data/p02-cleanup-final-smoke-2026-11-22.json",
+          "sha256": "48505cc1706e1b5d2cec4fd7633092923745d0bf26f603e7c46d404638824505"
+        },
+        {
+          "path": "tools/run_renode_m55_probe.py",
+          "sha256": "82a323c82e5ef3522cdf27c021631daa854a9adff9edbffbe90d0716245216d5"
+        },
+        {
+          "path": "tests/test_native_execution_lifetime.py",
+          "sha256": "029a1333f51d6294599035ec42d9e30a3dbbe4e744c8f728f12ad957295450c2"
+        },
+        {
+          "path": "docs/research/p02-p04-startup-diagnostic-revalidation-2026-11-22.md",
+          "sha256": "babdf7f3b1c1cb02a245a45e283ef041367b6efeeef19ea56ba081a2ed1557f0"
+        },
+        {
+          "path": "docs/research/p09-unknown-input-startup-identity-2026-11-22.md",
+          "sha256": "eb291211ef5f597bc6063fd45c9c9a6fb4d48b33bff2cdbe3ee1e773d5b4bdb8"
+        },
+        {
+          "path": "docs/data/p02-input-diagnostic-final-smoke-2026-11-22.json",
+          "sha256": "fca1fbcdf94611affb3523f7a9be479dc5d6b4dbb806b8268219c708d9345278"
+        },
+        {
+          "path": "docs/data/p04-startup-identity-preflight-2026-11-22.json",
+          "sha256": "b03fb9c838d18dd844f698ee7fd73973f4c3f5a761893dc7ef0f29267aa6bf2f"
+        },
+        {
+          "path": "tests/test_package_capture_cli.py",
+          "sha256": "0ad423a519bb8e265d6e6af5e25bb30c03d39dff2c372f0368452044c6a374fe"
+        },
+        {
+          "path": "docs/research/p02-p04-imu-bootstrap-revalidation-2026-11-22.md",
+          "sha256": "094eebf7332da3caee6020a221449c172bf65c11a7a39c5597fca0e35ece7cb3"
+        },
+        {
+          "path": "docs/data/p02-bootstrap-model-preflight-2026-11-22.json",
+          "sha256": "8b0927fa73979abccc261cd8d1ea73c8bc0469e6de1f0e040d0217883ef4a141"
+        },
+        {
+          "path": "docs/data/p04-bootstrap-package-preflight-2026-11-22.json",
+          "sha256": "49e6de247082d6dda10e856cc5f4ad5388791544c5bed29bb24b0311eb95cc62"
+        },
+        {
+          "path": "docs/research/p03-current-source-imu-bootstrap-2026-11-22.md",
+          "sha256": "c1be7eaecc192087c201e4c6bbc34802c6fd39e2dbc6eb54ed26c41e3332120e"
+        },
+        {
+          "path": "tests/test_imu_bootstrap_diagnostic.py",
+          "sha256": "7e0c2413cadd0f86f839c39af1d416b2fdb473411450194966c0c729ca6d243a"
+        },
+        {
+          "path": "docs/research/p09-imu-mixed-diagnostic-failure-2026-11-22.md",
+          "sha256": "7ee273536e94da078d527a6289ae8c89a60ed72abf803b76e125d54f96bb9bbf"
+        },
+        {
+          "path": "tools/imu_bootstrap_diagnostic.py",
+          "sha256": "57e65e400d53d8e315be8fa1e14f2a543f3a9255caa9f74ccfb6b2bd8ef77ded"
+        },
+        {
+          "path": "docs/research/p09-report-write-failure-2026-11-22.md",
+          "sha256": "11af55a86b2b131d4e3eb38f199ab6e112c8321803ab87c9b9fa36f2d5bffb1c"
+        },
+        {
+          "path": "docs/research/p09-capture-read-failure-2026-11-22.md",
+          "sha256": "c32926b8b177de19e83cf046c216689eb108e0849f1078eaa402ea22eddbca31"
+        },
+        {
+          "path": "docs/data/p02-capture-read-preflight-2026-11-22.json",
+          "sha256": "bbfbf665802cb796e3454f421e869829e50dadb8242a15118d5f5aa018789b76"
+        },
+        {
+          "path": "docs/data/p02-capture-read-normal-smoke-2026-11-22.json",
+          "sha256": "08b427751f4c5ce8437f648654685f383b3ffa58d4b6f099da3587543b0f873b"
+        }
+      ],
+      "real-inputs": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "docs/data/generic-first-frame-four-image-matrix-2026-11-21.json",
+          "sha256": "492ead0c221367e0e3f605f0bf54880822f1aee78efe22de48fdc418e7e9cf4b"
+        },
+        {
+          "path": "docs/research/generic-first-frame-four-image-matrix-2026-11-21.md",
+          "sha256": "cfda3acc7176f66f62744cea44bee805074e47ee7403746394b1a91b7d88db36"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        },
+        {
+          "path": "docs/research/p04-current-preflight-regression-2026-11-21.md",
+          "sha256": "075a3340701237091d191d19c7b11628b74725daa9ba4e1eea5ec9b37ac22c57"
+        },
+        {
+          "path": "docs/data/p04-current-preflight-regression-2026-11-21.json",
+          "sha256": "15ef589accdce6c15b19edd5eb17194eacc701abe71a1ccb4e06c20b0661ed99"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/imu-write-entry-signature-2026-11-21.md",
+          "sha256": "9fd8aa2d3cb8c4abc25a7a024c484d2b91ed87b5858652c34bd4625ff13986fd"
+        },
+        {
+          "path": "docs/research/p04-bounded-package-revalidation-2026-11-21.md",
+          "sha256": "a544f20f1f4eec981d369d39c5efca0e5d2906f184594396c8c51c4f3952a04c"
+        },
+        {
+          "path": "docs/data/p04-four-current-package-boundary-2026-11-21.json",
+          "sha256": "998174cce88f78e3214194ee10dba17e1c5b14badefc5c7b0cebb6dd33b07f02"
+        },
+        {
+          "path": "docs/data/p04-current-bounded-audit-2026-11-21.json",
+          "sha256": "a27b213d113adc620f4c9f3b625a538a3321873b1c8121d7584a118c3ae1248f"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        },
+        {
+          "path": "docs/research/p04-four-package-acceptance-review-2026-11-22.md",
+          "sha256": "541d225b169626bcb5a54d2a2ed2ebc23b8f4082ffa759f938d9f75246044b9c"
+        },
+        {
+          "path": "docs/data/p04-four-package-report-recheck-2026-11-22.json",
+          "sha256": "6062b138cae9dc98286c89f460137f9a85644083db87e158645e4e6301189f3b"
+        }
+      ],
+      "negative-controls": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "tools/audit_firmware_inputs.py",
+          "sha256": "620dc9e74eb32ae0115ec69f77cf765ef52e554ec3839c6f9689b4cb680a7d03"
+        },
+        {
+          "path": "tests/test_package.py",
+          "sha256": "ef122affe3777b48e60bb6d732fdfba01132d8233b9857b0f8f3746149a0bebd"
+        },
+        {
+          "path": "tests/test_generic_main_probe.py",
+          "sha256": "322871b3985eddfdaf9cabb26586dfc2714f4189b218b83f1390843f112f35af"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        },
+        {
+          "path": "docs/research/p04-current-preflight-regression-2026-11-21.md",
+          "sha256": "075a3340701237091d191d19c7b11628b74725daa9ba4e1eea5ec9b37ac22c57"
+        },
+        {
+          "path": "docs/data/p04-current-preflight-regression-2026-11-21.json",
+          "sha256": "15ef589accdce6c15b19edd5eb17194eacc701abe71a1ccb4e06c20b0661ed99"
+        },
+        {
+          "path": "docs/research/imu-feature-fixture-override-2026-11-21.md",
+          "sha256": "64985f40beb75c640dc14469dccab25ea4717afe4639774b1614cb3dd544e00e"
+        },
+        {
+          "path": "docs/research/shared-board-reference-diagnostic-2026-11-21.md",
+          "sha256": "cfc4200b359c4f0f59fbf1c8c716c23eb6fdc5ce42423ce6164bf75d802dcca3"
+        },
+        {
+          "path": "docs/research/cleaned-capture-recovery-2026-11-21.md",
+          "sha256": "baad0f06e10c3e5d9d45a8c96dd2a9ed7ce02600fe4eeb71c18a0a4f8785b8f7"
+        },
+        {
+          "path": "docs/research/imu-write-entry-signature-2026-11-21.md",
+          "sha256": "9fd8aa2d3cb8c4abc25a7a024c484d2b91ed87b5858652c34bd4625ff13986fd"
+        },
+        {
+          "path": "docs/research/p04-bounded-package-revalidation-2026-11-21.md",
+          "sha256": "a544f20f1f4eec981d369d39c5efca0e5d2906f184594396c8c51c4f3952a04c"
+        },
+        {
+          "path": "docs/data/p04-four-current-package-boundary-2026-11-21.json",
+          "sha256": "998174cce88f78e3214194ee10dba17e1c5b14badefc5c7b0cebb6dd33b07f02"
+        },
+        {
+          "path": "docs/data/p04-current-bounded-audit-2026-11-21.json",
+          "sha256": "a27b213d113adc620f4c9f3b625a538a3321873b1c8121d7584a118c3ae1248f"
+        },
+        {
+          "path": "docs/research/unknown-boot-marker-policy-2026-11-21.md",
+          "sha256": "8dfd2e02137f971f5e3a93239108e6af2ebf604be3c34264e8bd2e0bece4b989"
+        },
+        {
+          "path": "docs/data/p04-marker-policy-preflight-2026-11-21.json",
+          "sha256": "0da0e7086aa76726207cd48ed8847dc857aac09a294e9e72995e3f79d22b2d12"
+        },
+        {
+          "path": "docs/research/p04-four-package-acceptance-review-2026-11-22.md",
+          "sha256": "541d225b169626bcb5a54d2a2ed2ebc23b8f4082ffa759f938d9f75246044b9c"
+        },
+        {
+          "path": "docs/data/p04-four-package-report-recheck-2026-11-22.json",
+          "sha256": "6062b138cae9dc98286c89f460137f9a85644083db87e158645e4e6301189f3b"
+        }
+      ]
+    },
+    "review_note": "Revalidated current four real inputs, seven malformed controls, automatic/reference preflight and 83 tests; reused prior package evidence only with matching extractor hash."
+  }
+]

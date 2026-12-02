@@ -1,0 +1,23 @@
+{
+  "scope": "generic main reset context report verification",
+  "source_report_sha256": "886f83f97f56d50995c2e026a2f58296a8ed34b0742a905bf0890a3c42043aa0",
+  "reset": {
+    "pc": 6298174,
+    "sp": 537393920,
+    "vector_table": 4423680,
+    "expected_pc": 6298174,
+    "expected_sp": 537393920,
+    "expected_vector_table": 4423680
+  },
+  "dashboard": {
+    "reset_context": "verified",
+    "boundary": "frame-not-observed",
+    "passed": false
+  },
+  "tests": "14 generic workbench tests passed, including mismatched and missing SP/VTOR controls",
+  "limits": [
+    "Retained virtual report was re-rendered; no new execution.",
+    "Reset context match alone is not complete boot or frame output.",
+    "No physical hardware validation."
+  ]
+}

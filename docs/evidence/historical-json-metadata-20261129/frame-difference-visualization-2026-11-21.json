@@ -1,0 +1,13 @@
+{
+  "scope": "difference mask generated from retained verified guest frames",
+  "pixels": 165888,
+  "white_changed_pixels": 5155,
+  "comparison_sha256": "e1bfc441fbc4d8d439212c72001903bd5a4cfbeac59fd3316fa143570904b262",
+  "difference_png_sha256": "adbac8bf1bac2fd43af4cd235ea0c69718d98d2c4c691d1c07f0cc314eb21976",
+  "conditions_match": true,
+  "tests": "43 passed",
+  "limits": [
+    "Mask indicates changed values, not causes.",
+    "Virtual captures; not physical hardware."
+  ]
+}

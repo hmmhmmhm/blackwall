@@ -1,0 +1,7 @@
+# Staged candidate provenance follow-up
+
+The three 32-byte pattern hashes from [the previous bounded audit](candidate-encoded-data-inventory-2026-11-21.md) were matched against arrays in the staged `models/generic-main/shared-board-delta.json`. The earlier audit recorded exact byte matches at stock main addresses `0x48371a`, `0x483746` and `0x48375e`; those earlier image comparisons were not rerun here. The file is newly staged and is absent at that path in public HEAD. This confirms that the earlier observation applies to this staged candidate; it does not establish authorship, license or redistribution rights. The user requested that nonpersonal technical data be retained, so the patterns were not removed.
+
+The pinned Renode container was started only to inspect notice paths. The installed Debian Bookworm packages `libicu72`, `libstdc++6`, `zlib1g` and `ca-certificates` each had `/usr/share/doc/<package>/copyright`; `/opt/renode/licenses` also existed. The paths were added to the main worktree's notice and license index and to the isolated staged review worktree. Their presence does not establish a complete dependency-license audit.
+
+The isolated staged Git tree is now `a41ae08993c13c9d40661010da2a81a1f9c5b532`, superseding the earlier review tree only in those two notice documents. The previously run 155 generic and 11 board-anchor tests apply to unchanged code; no guest was rerun for the documentation change. The candidate remains local and unpublished. P03 still lacks a complete source/distribution review and public-checkout validation.

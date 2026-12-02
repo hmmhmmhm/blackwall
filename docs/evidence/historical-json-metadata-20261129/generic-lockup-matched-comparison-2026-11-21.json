@@ -1,0 +1,38 @@
+{
+  "scope": "same-condition generic boot comparison of one-instruction fault mutation",
+  "comparison": {
+    "same_model": true,
+    "left": {
+      "sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+      "source_sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+      "offset": 0,
+      "board": "faceclaw38",
+      "status": "execution-observed",
+      "instructions": 138747028,
+      "virtual_ticks": 20142260700,
+      "display_detail_reported": false,
+      "frame_observed": false,
+      "main_entry": "observed",
+      "reset_context": "verified"
+    },
+    "right": {
+      "sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "source_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "offset": 0,
+      "board": "faceclaw38",
+      "status": "cpu-lockup",
+      "instructions": 51818657,
+      "virtual_ticks": 5663500000,
+      "display_detail_reported": false,
+      "frame_observed": false,
+      "main_entry": "observed",
+      "reset_context": "verified"
+    }
+  },
+  "comparison_sha256": "83a95a8b64318da54b88be72bdc6be1a809c68da57f61269bacca95f86c8a593",
+  "limits": [
+    "Generic scenario produced no frame in either run.",
+    "Virtual peripheral fixture and asynchronous sampling; not physical validation.",
+    "One controlled UDF mutation; no general compatibility claim."
+  ]
+}

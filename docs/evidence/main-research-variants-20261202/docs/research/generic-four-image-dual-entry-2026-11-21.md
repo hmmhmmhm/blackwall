@@ -1,0 +1,5 @@
+# Generic four-image dual-entry observation
+
+Stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly-derived main images were each run from main reset and from the reviewed stock 2.4 bootloader reset. In all eight bounded virtual runs, the supplied main reset PC, SP and vector table were observed. In all four boot-reset runs, the boot reset context was observed first and the main reset second; the observer recorded no dropped events. Each run reached its sampled eight-second virtual limit without a recorded CPU fault, lockup or unhandled access. None captured a frame. [Input hashes, model identities and observations](../data/generic-four-image-dual-entry-2026-11-21.json).
+
+The stock and custom scenarios use different board/power fixtures, so these runs are not a same-model behavioral comparison. Virtual stock-boot/custom-main pairing does not establish physical compatibility. These observations are partial P06 evidence: its earlier dependencies and remaining controls are not complete, and an observation limit does not prove full boot. The first-frame requirement remains separate.

@@ -1,0 +1,29 @@
+{
+  "scope": "virtual boot entry without main handoff",
+  "boot_sha256": "652e1ed129d48ac03f8c9bbc1ebd78b24a193247a0e5cc291942d75a599b6e30",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "boot_change": "Original reset instruction replaced by Thumb infinite branch in the virtual boot image; reset vector unchanged.",
+  "observation": {
+    "stop_reason": "virtual-limit",
+    "instructions": 1,
+    "virtual_ticks": 1020000000,
+    "main_reset_hits": 0,
+    "dropped_events": 0,
+    "cpu_faults": {
+      "hfsr": 0,
+      "cfsr": 0
+    }
+  },
+  "revised_dashboard": {
+    "passed": false,
+    "execution_passed": true,
+    "boundary": "main-reset-not-observed"
+  },
+  "limitations": [
+    "The boot image was deliberately modified; this does not prove incompatibility of a real bootloader/main combination.",
+    "No main entry was observed within the bounded run, not proof it could never occur.",
+    "Dashboard was re-rendered from the retained run; no rerun was needed.",
+    "Virtual execution only."
+  ],
+  "tests": "8 generic report and 35 generic main probe tests passed"
+}

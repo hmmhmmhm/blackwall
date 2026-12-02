@@ -1,0 +1,9 @@
+# Cold-boot controller version scenario
+
+The failed RTC-enabled run stopped at `0x549fce` on a read of `0x40010410`; the exact Faceclaw 39 instructions then extract bit 21. The recorded state had CS low, peer state `Complete`, and a four-byte candidate at the firmware pointer `01 01 10 00`. This matches the form of the existing modeled local-version command, but the earlier run did not transmit it and the retained candidate buffer alone is not a hardware capture.
+
+The experimental cold-boot fixture now accepts an explicitly selected `startup-version` controller profile, with the existing bounded response count. Its default behavior and boot-image and board requirements remain unchanged. The existing peer still validates its modeled command and transport sequence; the profile supplies synthetic responses and is not a physical compatibility claim.
+
+With the stock 2.4 boot image, Faceclaw 39 main, independent-weekday RTC, shared-IOM fixture, this controller profile with a limit of two responses, and the virtual touch/UART scenario, one run reached a 30-second startup target. The model recorded boot reset before main reset, one RTC commit, one local-version command and response, no recorded unsupported access, and a guest-memory-matched first nonuniform frame after virtual stimulus. This is one bounded virtual execution, not proof of general stability or physical behavior. [Evidence](../data/coldboot-controller-version-2026-11-21.json).
+
+The new preflight test failed before the change; 84 related tests passed afterward. Restoring the former controller preflight condition in memory reconstructed the prior P02 source hash exactly; all default-profile execution paths and the previously rerun P02 matrix are unchanged. Duplicate input copies and generated fills from this run were removed after verification, while the original firmware and report remain.

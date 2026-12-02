@@ -1,0 +1,28 @@
+{
+  "boards": [
+    {
+      "path": "models/stock24/board.repl",
+      "original_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+      "redacted_sha256": "3c45b0198fc8f5e38866dffef28bf8d43073ade6348edfded8aa0b667584898f",
+      "matches_original": true,
+      "wrong_fixture_rejected": true
+    },
+    {
+      "path": "models/stock24-main/board.repl",
+      "original_sha256": "942bb063e5c8f992e1fc8e08f839a5288b730cb99fc7e99424df1cf882766ad8",
+      "redacted_sha256": "4859e097101531738d8212170b80d4df942f8f4abdb81bea85b42de1c3427936",
+      "matches_original": true,
+      "wrong_fixture_rejected": true
+    },
+    {
+      "path": "models/faceclaw38/board.repl",
+      "original_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "redacted_sha256": "860837545bc0399d6732d8f34bea359519b03521384f3f69eea6b2a3b145360a",
+      "matches_original": true,
+      "wrong_fixture_rejected": true
+    }
+  ],
+  "fixture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+  "execution": "in-memory validation only; runner not wired",
+  "tests": 2
+}

@@ -1,0 +1,167 @@
+{
+  "scope": "explicit shared-experimental CLI profile; bounded virtual observations",
+  "runs": {
+    "stock": {
+      "input_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "shared-experimental",
+      "model_sha256": {
+        "strict.cs": "5eec29f261ee1b0ffd82591690d6db96554c95e3659a2e59ec9e6b4312538213",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "result": {
+        "stop_reason": "virtual-limit",
+        "virtual_ticks": 30605000000,
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "unhandled_accesses": [],
+        "frame_capture": {
+          "status": "captured",
+          "sha256": "cb9e16f7cd3223eadac7bd96c00efa50899345a8e60d44405c639646ae5660eb",
+          "size": 165888,
+          "validation": "guest-sram-match",
+          "guest_address": 538089952,
+          "guest_sha256": "cb9e16f7cd3223eadac7bd96c00efa50899345a8e60d44405c639646ae5660eb"
+        },
+        "entry_observation": {
+          "boot_context": {
+            "vector_table": 4259840,
+            "pc": 4402354,
+            "sp": 537393920,
+            "xpsr": 1090519040
+          },
+          "dropped_events": 0,
+          "main_reset_hits": 1,
+          "context": {
+            "vector_table": 4423680,
+            "pc": 6274622,
+            "sp": 537393920,
+            "xpsr": 1627389952
+          },
+          "boot_first": 1,
+          "boot_reset_hits": 1,
+          "main_first": 2
+        },
+        "device_touch_scenario": {
+          "start_ticks": 30000000000,
+          "accepted": true,
+          "released": true,
+          "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+          "schedule_reply_accepted": true,
+          "followup_requests": [
+            "01801200100001067701090701000008000400000000000000c98c",
+            "01801300080002c08a0201010000000000c890"
+          ],
+          "followup_timer": true,
+          "reply_accepted": true,
+          "clock_mode": 2,
+          "tx_before": 16,
+          "tx_after": 18,
+          "pc_unchanged": true,
+          "display_timer": true,
+          "attempted": true,
+          "ready": true,
+          "schedule_reply_bytes": "0180130001000003db02c181",
+          "display_captures": 6,
+          "requests": [
+            "01801000100001c60e0109070100000800030000000200010007cd",
+            "01801100140001c7720109080100000c00010000000100000000000000bd01"
+          ],
+          "deadline_fired": true,
+          "display_detail": true,
+          "cadence_registers_time_unchanged": true
+        },
+        "precise_input_timer": {
+          "target_ticks": 30000000000,
+          "fired": true,
+          "fired_ticks": 30000000000,
+          "ready": true
+        }
+      },
+      "cleanup_recorded": true
+    },
+    "cfw": {
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "board": "shared-experimental",
+      "model_sha256": {
+        "strict.cs": "5eec29f261ee1b0ffd82591690d6db96554c95e3659a2e59ec9e6b4312538213",
+        "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+      },
+      "result": {
+        "stop_reason": "virtual-limit",
+        "virtual_ticks": 30605000000,
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "unhandled_accesses": [],
+        "frame_capture": {
+          "status": "captured",
+          "sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11",
+          "size": 165888,
+          "validation": "guest-sram-match",
+          "guest_address": 538249232,
+          "guest_sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11"
+        },
+        "entry_observation": {
+          "context": {
+            "vector_table": 4423680,
+            "pc": 6298174,
+            "sp": 537393920,
+            "xpsr": 1627389952
+          },
+          "boot_first": 1,
+          "main_reset_hits": 1,
+          "boot_context": {
+            "vector_table": 4259840,
+            "pc": 4402354,
+            "sp": 537393920,
+            "xpsr": 1090519040
+          },
+          "main_first": 2,
+          "boot_reset_hits": 1,
+          "dropped_events": 0
+        },
+        "device_touch_scenario": {
+          "schedule_reply_accepted": true,
+          "pc_unchanged": true,
+          "requests": [
+            "01801000100001c60e0109070100000800030000000200010007cd",
+            "01801100140001c7720109080100000c00010000000100000000000000bd01"
+          ],
+          "accepted": true,
+          "display_detail": true,
+          "cadence_registers_time_unchanged": true,
+          "tx_before": 16,
+          "ready": true,
+          "released": true,
+          "display_captures": 9,
+          "attempted": true,
+          "clock_mode": 2,
+          "display_timer": true,
+          "start_ticks": 30000000000,
+          "deadline_fired": true,
+          "tx_after": 18,
+          "followup_requests": [
+            "01801200100001067701090701000008000400000000000000c98c",
+            "01801300080002c08a0201010000000000c890"
+          ],
+          "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+          "followup_timer": true,
+          "schedule_reply_bytes": "0180130001000003db02c181",
+          "reply_accepted": true
+        },
+        "precise_input_timer": {
+          "ready": true,
+          "fired_ticks": 30000000000,
+          "target_ticks": 30000000000,
+          "fired": true
+        }
+      },
+      "cleanup_recorded": true
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Optional IMU feature observer integration
+
+The shared experimental board can optionally attach a read-only virtual PC observer when a hash scan finds exactly one aligned candidate. It exports a 375-byte guest request only for one matching call and records the digest and provenance. The exported bytes are never applied automatically. The existing board fixture remains the default; a user can explicitly supply an alternate fixture.
+
+In a stock 2.4 virtual direct-main run, the observer captured one request with SHA-256 `16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7`. The run reached its 12-second virtual limit. The report was reconstructed after guarded cleanup using the original main image; its captured digest remained the same.
+
+A controlled test changed one byte of the same main image by XORing `0x01` at file offset `0x382c6d`. With the default fixture, the virtual model faulted; the observer recorded one 375-byte request with SHA-256 `71f9436b0e0c47165b12615b452d05d75a81c277391ba7b62deb22b92715ef7e`. In a separate run using that observed file explicitly as the fixture, the virtual execution reached its 12-second limit. These are controlled virtual observations, not proof of a full boot, screen output, physical sensor behavior, or firmware compatibility. The raw capture and reports remain in the local simulator directory. The mutated input can be regenerated from the retained stock original using the operation above; generated copies and fills were removed after hash checks.
+
+The generic suite passed 134 tests. The observer is experimental; its selection is based on a known function prefix and cannot establish its semantics or noninterference. Changing the runner invalidates the previous P02 evidence hash: its full existing regression matrix and review remain outstanding before that gate can be credited again.

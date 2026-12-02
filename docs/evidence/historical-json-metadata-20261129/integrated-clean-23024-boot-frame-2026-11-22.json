@@ -1,0 +1,29 @@
+{
+  "commit": "52d307b659786f523a756e303384a4e35940f2cc",
+  "main_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+  "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+  "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+  "entry_observation": {
+    "boot_first": 1,
+    "boot_context": {
+      "xpsr": 1090519040,
+      "pc": 4402334,
+      "vector_table": 4259840,
+      "sp": 537393920
+    },
+    "main_first": 2,
+    "dropped_events": 0,
+    "context": {
+      "xpsr": 1627389952,
+      "pc": 6298174,
+      "vector_table": 4423680,
+      "sp": 537393920
+    },
+    "main_reset_hits": 1,
+    "boot_reset_hits": 1
+  },
+  "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "same_event_guest_match": true,
+  "report_sha256": "9c116c9e1592e22df7ea36902d3678d82d52b739e96f1000cfcdaef29795b489",
+  "hardware_accessed": false
+}

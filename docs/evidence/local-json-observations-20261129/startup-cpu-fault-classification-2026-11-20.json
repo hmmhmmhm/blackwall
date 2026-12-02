@@ -1,0 +1,29 @@
+{
+  "scope": "startup CPU fault classification of retained virtual run",
+  "source": "startup-checkpoint-controls-2026-11-20.json",
+  "negative": {
+    "classification": "cpu-fault",
+    "stage": "startup-checkpoint",
+    "cpu_checkpoint": {
+      "host_wait_seconds": 5,
+      "paused_before_host": false,
+      "held": false,
+      "hfsr": 1073741824,
+      "cfsr": 65537,
+      "virtual_ticks": 5205775700,
+      "instructions": 3191,
+      "pc": 4026531838
+    },
+    "runtime_error": "Expected original main hold"
+  },
+  "positive": {
+    "cfsr": 0,
+    "hfsr": 0,
+    "held": true
+  },
+  "limits": [
+    "Classification indicates nonzero emulated fault-status register at checkpoint; it does not establish the first causal event.",
+    "The existing recorded run was reprocessed; no new firmware execution or hardware operation occurred."
+  ],
+  "tests": "23 frame experiment unit tests passed, including zero and malformed fault-status controls"
+}

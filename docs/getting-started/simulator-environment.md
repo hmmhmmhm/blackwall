@@ -29,7 +29,7 @@ python3 tools/setup_simulator.py \
 
 The output must be a new path. The tool first checks wheel hashes and platform, and rejects paths inside the repository and attempts to overwrite an existing environment. After creating the virtual environment, it installs only local wheels using pip in Python isolated mode with `--no-index --require-hashes --only-binary=:all:`. It does not build from source or automatically upgrade versions. Failed intermediate outputs are not deleted, and an environment without `blackwall-environment.json` is not considered complete.
 
-The completion report records the wheel-lock hash, Python and package versions, and actual module paths. It fails if modules load outside the new environment. The environment's distribution packages are limited to pip, Unicorn, and Capstone; it contains no BLE, serial, or PyObjC packages. This package list is not itself a security sandbox for all system access, although the tools actually run have no device-access path.
+The completion report records the wheel-lock hash, Python and package versions, and actual module paths. It fails if modules load outside the new environment. At the time of the original setup, the recorded distribution packages were pip, Unicorn, and Capstone. This statement describes the initial environment, not its later contents. This package list is not itself a security sandbox for all system access, although the tools actually run have no device-access path.
 
 The initial wheels were acquired through a separate pip download, and both files were retained in the local cache. Environment creation does not use a network index. The generator fails if a wheel is missing and does not automatically fetch it.
 
@@ -42,3 +42,15 @@ Also rebuilt the renderer using the pinned clone and `tests/fixtures/renderer-se
 Three environment-generator tests also passed: rejection of tampered wheels before environment creation, preservation of existing output, and rejection of output inside the repository. Full boot, display transport, sensors, codec communication, and power/timing reproduction remain incomplete.
 
 For run commands, see [simulator usage](../architecture/simulator-usage.md).
+
+## Later local environment inventory
+
+A local metadata inventory on 2026-11-29 found 16 installed distributions in
+`venv-02`, including 13 beyond the initial pip, Unicorn, and Capstone set.
+The [inventory](../data/local-venv02-package-inventory-2026-11-29.json) records
+package versions and metadata hashes without copying installed package code.
+The original two-wheel lock does not describe these later additions, so the
+original offline setup command does not reproduce the current environment.
+Package metadata alone does not prove installed-file integrity or offline
+availability of every dependency. Retain the existing environment until those
+additional dependencies and its consumers are accounted for.

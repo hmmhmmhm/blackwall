@@ -1,0 +1,19 @@
+{
+  "scope": "virtual-only corrupted boot reset negative control",
+  "boot_original_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "boot_candidate_sha256": "02d8ba732be65e2412a6b64262487b3981a8f544e27027a6d5b6ce68a17f58d2",
+  "modified_bytes": 1,
+  "reset_vector_unchanged": true,
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "main_reset_hits": 0,
+  "cpu_faults": {
+    "hfsr": 1073741824,
+    "cfsr": 65536
+  },
+  "exit_code": 2,
+  "report_sha256": "1fe34e86f55023c157c97d739ee9a420a1c956034c68b46056f77a8496c0f24e",
+  "limits": [
+    "Intentional invalid boot copy is only a virtual diagnostic, not a real bootloader version incompatibility.",
+    "No physical device accessed."
+  ]
+}

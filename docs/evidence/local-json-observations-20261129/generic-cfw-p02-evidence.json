@@ -1,0 +1,65 @@
+{
+  "matrix": [
+    {
+      "board": "faceclaw38",
+      "entry": "main-reset",
+      "stop_reason": "virtual-limit"
+    },
+    {
+      "board": "faceclaw38",
+      "entry": "boot-reset",
+      "stop_reason": "virtual-limit"
+    },
+    {
+      "board": "stock23",
+      "entry": "main-reset",
+      "stop_reason": "virtual-limit"
+    },
+    {
+      "board": "stock23",
+      "entry": "boot-reset",
+      "stop_reason": "virtual-limit"
+    },
+    {
+      "board": "stock24",
+      "entry": "main-reset",
+      "stop_reason": "virtual-limit"
+    },
+    {
+      "board": "stock24",
+      "entry": "boot-reset",
+      "stop_reason": "virtual-limit"
+    }
+  ],
+  "pre_start": {
+    "reason": "pre-start-failure",
+    "stage": "observer-setup",
+    "machine_started": false
+  },
+  "machine_stop": {
+    "reason": "machine-stopped",
+    "classification": "model-fault"
+  },
+  "host_timeout": {
+    "reason": "host-timeout",
+    "instructions_observed": false
+  },
+  "positive": {
+    "stop_reason": "virtual-limit",
+    "instructions": 10432647
+  },
+  "observer_comparison": {
+    "conditions_match": true,
+    "observer_saw_main_reset": true,
+    "observer_off_main_pc_samples": [
+      {
+        "instructions": 56770000,
+        "elapsed_seconds": 8.214,
+        "pc": 4432270,
+        "virtual_ticks": 5677000000
+      }
+    ],
+    "exact_reset_witnessed_without_observer": false,
+    "interpretation": "Samples are asynchronous; a main-region PC is not an exact reset hit or proof of instruction-identical paths."
+  }
+}

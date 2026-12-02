@@ -1,0 +1,9 @@
+# IMU bootstrap diagnostic for two more CFW packages
+
+The historical trusted, history-free redacted v2 source and its full 2,128-file manifest were used with the standalone synthetic-zero diagnostic. The locally patched Faceclaw 39-derived and Glassly-derived packages were each supplied independently. This tests extracting a guest request without first supplying the pinned base fixture; previous normal-model captures used an existing fixture and are a different setup.
+
+Both direct-main diagnostics captured exactly one 375-byte guest request, whose SHA-256 was `16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7`, the known base hash. In both cases the underlying runner exited 2 at the expected IOM4 model stop; the diagnostic returned zero for capture only and explicitly reported `boot_pass: false` and sensor acceptance unknown. [Package, source, model and report hashes](../data/p03-imu-bootstrap-two-cfw-2026-11-22.json).
+
+Combined with prior stock 2.4 and Faceclaw 38 diagnostics, the bounded zero-model capture has now been observed for four local packages. This does not establish support for arbitrary firmware, independent upstream builds, real IMU behavior, or redistribution rights. The diagnostic still requires its particular trusted local redacted source and manual use of the captured data in a separate run; it is not a public bootstrap workflow.
+
+The temporary extracted source was automatically removed. Verified reproducible input/fill copies were removed from both captures with `blackwall clean-capture`; reports and captured buffers remain private and the original packages remain intact. The two cleanup journals recorded increases of 7,778,304 and 7,806,976 free bytes, potentially including concurrent activity. No physical hardware was accessed. P03 remains unverified.

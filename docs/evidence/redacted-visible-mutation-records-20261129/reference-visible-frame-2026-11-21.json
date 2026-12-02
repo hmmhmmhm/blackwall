@@ -1,0 +1,237 @@
+{
+  "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "output": "~/Library/Application Support/Blackwall/simulator/reference-visible-frame-20261121-01",
+  "report_sha256": "09d54ecd1478a93a8b61213df5ffda6eb77176372cb62dba1c051a22dd53ddc7",
+  "audit": {
+    "board": "faceclaw38",
+    "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+    "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+    "source_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47132c",
+        "status": "same-offset"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x47140c",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x48a7a4",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4dbf08",
+        "status": "same-offset"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x57ab2a",
+        "status": "same-offset"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x54a54a",
+        "status": "same-offset"
+      },
+      {
+        "property": "risePc",
+        "address": "0x54a572",
+        "status": "same-offset"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x54a264",
+        "status": "same-offset"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x54a388",
+        "status": "same-offset"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x54a408",
+        "status": "same-offset"
+      },
+      {
+        "property": "writePc",
+        "address": "0x549fce",
+        "status": "same-offset"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x549fdc",
+        "status": "same-offset"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x54a6a0",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4c9990",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4c99fc",
+        "status": "same-offset"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x4824b0",
+        "status": "same-offset"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x4824c6",
+        "status": "same-offset"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x481c32",
+        "status": "same-offset"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44a962",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4897fa",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44d670",
+        "status": "same-offset"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44d87e",
+        "status": "same-offset"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  },
+  "entry": {
+    "main_first": 2,
+    "boot_reset_hits": 1,
+    "boot_first": 1,
+    "context": {
+      "pc": 6298174,
+      "vector_table": 4423680,
+      "xpsr": 1627389952,
+      "sp": 537393920
+    },
+    "main_reset_hits": 1,
+    "boot_context": {
+      "pc": 4402354,
+      "vector_table": 4259840,
+      "xpsr": 1090519040,
+      "sp": 537393920
+    },
+    "dropped_events": 0
+  },
+  "timer": {
+    "fired_ticks": 30000000000,
+    "ready": true,
+    "target_ticks": 30000000000,
+    "fired": true
+  },
+  "scenario_start": 30000000000,
+  "frame": {
+    "index": 3,
+    "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "baseline_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "different_pixels_vs_faceclaw39": 5147,
+  "cleanup": {
+    "event": "finished",
+    "removed_files": 4,
+    "free_before": 28201185280,
+    "free_after": 28209102848,
+    "boot_copy_retained": false
+  },
+  "limits": [
+    "The baseline has a different main image; equality of recorded conditions is not established by this count.",
+    "Virtual synthetic fixtures do not validate hardware."
+  ],
+  "comparison": {
+    "conditions_match": true,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5147,
+      "same_bytes": false
+    },
+    "stimulus_start_ticks": {
+      "left": 30000000000,
+      "right": 30000000000
+    },
+    "left": {
+      "main_sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "right": {
+      "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "first_frame": {
+        "index": 3,
+        "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "limitations": [
+      "Matched recorded settings and packets do not establish instruction-identical execution.",
+      "First detailed frames are modeled device completions, not physical timing or compatibility."
+    ],
+    "expectation": {
+      "expected": "different",
+      "status": "passed"
+    }
+  },
+  "comparison_sha256": "91d43e6ffc8b00a1d1996fce94209c1dd2185494a5851fa8a2d9f42d07931ffa",
+  "reconstruction": {
+    "source_evidence": "visible-firmware-mutation-2026-11-21.json",
+    "branch_address": "0x4c494e",
+    "reference_bytes": "<OMITTED_UNREVIEWED_INSTRUCTION_BYTES>",
+    "candidate_bytes": "<OMITTED_UNREVIEWED_INSTRUCTION_BYTES>",
+    "appended_bytes": "<OMITTED_UNREVIEWED_INSTRUCTION_BYTES>"
+  },
+  "path_representation": "Paths beginning ~/ are relative to the original local user home; preserved private originals contain exact paths."
+}

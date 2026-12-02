@@ -1,0 +1,93 @@
+{
+  "scope": "direct main-reset stimulus-driven guest frame",
+  "runs": [
+    {
+      "variant": "faceclaw38",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "runtime_sha256": "adb13b2a5dd9775002b7ee6b13680c8fe1d8805facd3df9b1efc05cdc4e68624",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+        "probe.resc": "ba1f50bac7f8f4db9897db79df22184b1588b0bf8ea43986595c0c8c53817feb"
+      },
+      "reset": {
+        "label": "main-reset",
+        "hits": 1,
+        "first": 1,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "vtor": 4423680
+        }
+      },
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "guest_sram_offsets": [
+        1378320
+      ],
+      "witness_sha256": "1ea166bc465a062de7f6bda1bac9e79bd599207ad1ce6b74761842832ad1a555",
+      "timed_events": 11,
+      "untimed_packets": 17
+    },
+    {
+      "variant": "faceclaw39",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "runtime_sha256": "5cae1b4a33e99b7a571efd8f04ae72c6578c0da5250bcd80ed872adda0cd6d84",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+        "probe.resc": "ba1f50bac7f8f4db9897db79df22184b1588b0bf8ea43986595c0c8c53817feb"
+      },
+      "reset": {
+        "first": 1,
+        "label": "main-reset",
+        "context": {
+          "sp": 537393920,
+          "vtor": 4423680,
+          "pc": 6298174
+        },
+        "hits": 1
+      },
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "guest_sram_offsets": [
+        1378320
+      ],
+      "witness_sha256": "d49bf318040abfa48cf59907ad65f848ddc4957b7a0e7c754fad891ee91f39ea",
+      "timed_events": 11,
+      "untimed_packets": 17
+    },
+    {
+      "variant": "glassly",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "runtime_sha256": "23e6debb071e598b4ed45aae674a2898267165de8c6a0b3ee1b20e141cc1ad1d",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+        "probe.resc": "ba1f50bac7f8f4db9897db79df22184b1588b0bf8ea43986595c0c8c53817feb"
+      },
+      "reset": {
+        "label": "main-reset",
+        "first": 1,
+        "hits": 1,
+        "context": {
+          "pc": 6298174,
+          "vtor": 4423680,
+          "sp": 537393920
+        }
+      },
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "guest_sram_offsets": [
+        1378320
+      ],
+      "witness_sha256": "2f3f312e85965a9aa5f3b37e30aa4cc9cdcc0c073f6cca37f4415b4f7bd7ef24",
+      "timed_events": 11,
+      "untimed_packets": 17
+    }
+  ],
+  "tests_passed": 35,
+  "boot_entry_regression": "Three retained boot-reset captures have main PC/SP/VTOR matching their input vectors.",
+  "limitations": [
+    "Version-pinned virtual fixtures, not arbitrary firmware or physical compatibility.",
+    "Virtual touch and UART replies; no bootloader in these three direct-main runs.",
+    "Reset observer and screen capture do not establish complete boot or long-term stability."
+  ]
+}

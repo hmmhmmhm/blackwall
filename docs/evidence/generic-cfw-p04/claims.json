@@ -1,0 +1,309 @@
+[
+  {
+    "gate": "P01",
+    "reviewer": "codex",
+    "evidence": {
+      "fixed-scope": [
+        {
+          "path": "docs/data/generic-cfw-boot-scope.json",
+          "sha256": "cf0885ae8e8eebb76b6cead8d4c57546eaba99457c5d02b5f464da9a9ab0167a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-boot-scope-plan.md",
+          "sha256": "76f4864b9192844a6e27aac8132c9acb0414b10138b2e129e34401e8e502e5d9"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "isolated-ledger": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-task-evidence.json",
+          "sha256": "aae63150091d983890ba33b9be099c5e4e6e67575bfdd8aaa1206330a2216294"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p01-acceptance.md",
+          "sha256": "ee554a6f76b40474b5903a5253b0c96c9a452a001ad49512072d94ef943cf006"
+        }
+      ],
+      "duplicate-control": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-progress-tracking.md",
+          "sha256": "ec6dcbb3cab3205432c6c0a5b28042da642c6cd8fcad4d0644f6493d5665e2ac"
+        }
+      ],
+      "dashboard": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ]
+    }
+  },
+  {
+    "gate": "P04",
+    "reviewer": "codex (precise timer integration regression 2026-11-21)",
+    "evidence": {
+      "input-formats": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "blackwall",
+          "sha256": "3b91c5d5bb973a8ee26edb5260aa035dc891c6f5b699692a1575de5a3fb1daeb"
+        },
+        {
+          "path": "tools/extract_evenota_main.py",
+          "sha256": "a1f1d9edfdc0c4b721207e72da70433a5ebec788c5b8e243d0344aea7cd16a3a"
+        },
+        {
+          "path": "tools/blackwall_package.py",
+          "sha256": "0e68e622edb56341ae3b91da966d6b1dcc3739ced5196a4ca159cc37e6439913"
+        },
+        {
+          "path": "tests/test_extract_main.py",
+          "sha256": "8ae782cb15ae5b03170f31d74c5a92cfc1b4919107585f8e970f9d313ab0f944"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        }
+      ],
+      "validation": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "17621e0daa8a45a3590e46661da1a9001f144be36d7c44ca9d20e593c745991b"
+        },
+        {
+          "path": "tests/test_generic_main_probe.py",
+          "sha256": "46ca39e5a06670b7287fc70a2d8c92252ce69f166129a5e9c3d4fac3e182f324"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        }
+      ],
+      "real-inputs": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "docs/data/generic-first-frame-four-image-matrix-2026-11-21.json",
+          "sha256": "492ead0c221367e0e3f605f0bf54880822f1aee78efe22de48fdc418e7e9cf4b"
+        },
+        {
+          "path": "docs/research/generic-first-frame-four-image-matrix-2026-11-21.md",
+          "sha256": "cfda3acc7176f66f62744cea44bee805074e47ee7403746394b1a91b7d88db36"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        }
+      ],
+      "negative-controls": [
+        {
+          "path": "docs/data/p04-current-input-revalidation-2026-11-21.json",
+          "sha256": "d6d09a2bcc281ab2f601f0b9ba78724f8aa417da605124b014c7edde6e1cab0f"
+        },
+        {
+          "path": "docs/research/p04-current-input-revalidation-2026-11-21.md",
+          "sha256": "96d3d91e931fb2644ca4f9075d448b75e19e3e80456269c9659ed55972f6dd33"
+        },
+        {
+          "path": "tools/audit_firmware_inputs.py",
+          "sha256": "40ab1c221b99f053d7d0e6c9ee4b28f0f9fcff8f69246da6d00196b5d6bd77d5"
+        },
+        {
+          "path": "tests/test_package.py",
+          "sha256": "ef122affe3777b48e60bb6d732fdfba01132d8233b9857b0f8f3746149a0bebd"
+        },
+        {
+          "path": "tests/test_generic_main_probe.py",
+          "sha256": "46ca39e5a06670b7287fc70a2d8c92252ce69f166129a5e9c3d4fac3e182f324"
+        },
+        {
+          "path": "docs/research/generic-capture-safe-cleanup-2026-11-21.md",
+          "sha256": "fd5b4de28c0699a3d214a453f56941b9b14835faafdb1a5e9df485b475f27348"
+        },
+        {
+          "path": "docs/data/p04-cleanup-cli-regression-2026-11-21.json",
+          "sha256": "7c98963e864649cf7c902c5b649f6ae1bea5572b59effb114ccc840c36a4e135"
+        },
+        {
+          "path": "docs/data/p04-controller-profile-regression-2026-11-21.json",
+          "sha256": "56fbfdb6de50bdd6ea8b6a3c89f6401d53edaa6d7a0f4000928b307c3b731fc9"
+        },
+        {
+          "path": "docs/research/p04-controller-profile-regression-2026-11-21.md",
+          "sha256": "f16369a48dc0babc670744a2717744d10dac8c87675938a9110ca92a749dc49c"
+        },
+        {
+          "path": "docs/data/docker-path-csv-2026-11-21.json",
+          "sha256": "a019eeb3ce8cc6704160ac9f1bcc42200e9f4ad848f9325efa9e24ac8c0aae2e"
+        },
+        {
+          "path": "docs/research/docker-path-csv-2026-11-21.md",
+          "sha256": "82183d6784fd15819469aff6b08bc965b6ce242a53322b7be59fab5499dad3e3"
+        },
+        {
+          "path": "docs/data/precise-input-start-2026-11-21.json",
+          "sha256": "01b0fe5259bdd128353f7a25bcfb500d00b06fcaf255256e3d35eb3b38f9796e"
+        },
+        {
+          "path": "docs/research/precise-input-start-2026-11-21.md",
+          "sha256": "92ce3249928b4e6c7de8c93c4b4f4eb6c895868181f31a0e429d3e7440d5d2ef"
+        },
+        {
+          "path": "docs/data/p04-auto-reference-revalidation-2026-11-21.json",
+          "sha256": "67aa7079fddfc12570c3b75b2d43c51880fc5a1230fb6c2ecc512e7708f60730"
+        }
+      ]
+    },
+    "review_note": "Revalidated current four real inputs, seven malformed controls, automatic/reference preflight and 83 tests; reused prior package evidence only with matching extractor hash."
+  }
+]

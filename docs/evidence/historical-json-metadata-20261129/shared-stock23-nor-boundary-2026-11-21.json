@@ -1,0 +1,94 @@
+{
+  "main_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "5eec29f261ee1b0ffd82591690d6db96554c95e3659a2e59ec9e6b4312538213",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "boot_and_main_observed": {
+    "main_reset_hits": 1,
+    "boot_context": {
+      "vector_table": 4259840,
+      "xpsr": 1090519040,
+      "pc": 4402354,
+      "sp": 537393920
+    },
+    "dropped_events": 0,
+    "boot_first": 1,
+    "main_first": 2,
+    "boot_reset_hits": 1,
+    "context": {
+      "vector_table": 4423680,
+      "xpsr": 1627389952,
+      "pc": 6298174,
+      "sp": 537393920
+    }
+  },
+  "original_stop": {
+    "pc": "0x4d90be",
+    "address": "0x40061014",
+    "virtual_ticks": 12375700000,
+    "report_generated": true,
+    "screen_captures": 0
+  },
+  "diagnostic_stop": {
+    "stop_reason": "machine-stopped",
+    "pc": 5083326,
+    "virtual_ticks": 12375700000,
+    "unhandled_accesses": [
+      {
+        "value": 0,
+        "operation": "read",
+        "address": 1074139156,
+        "accesses": 1,
+        "name": "guard_iom7_tail"
+      }
+    ],
+    "nor_diagnostic": {
+      "array_bytes_read": 264631,
+      "busy": false,
+      "status_read_transfers": 4728,
+      "rx_entries": 0,
+      "completions": 8982,
+      "control": 0,
+      "recovering": false,
+      "aborted": 1,
+      "array_read_transfers": 751,
+      "tx_entries": 0,
+      "fifo_reads": 73816,
+      "power_phase": "on",
+      "starts": 8983,
+      "read_id_transfers": 2306,
+      "last_array_address": 23818240
+    },
+    "cpu_faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    },
+    "entry_observation": {
+      "main_reset_hits": 1,
+      "context": {
+        "xpsr": 1627389952,
+        "vector_table": 4423680,
+        "pc": 6298174,
+        "sp": 537393920
+      },
+      "boot_reset_hits": 1,
+      "main_first": 2,
+      "dropped_events": 0,
+      "boot_context": {
+        "xpsr": 1090519040,
+        "vector_table": 4259840,
+        "pc": 4402354,
+        "sp": 537393920
+      },
+      "boot_first": 1
+    }
+  },
+  "failed_first_diagnostic": "Post-stop reader used incorrect peripheral lookup; no diagnostic observation was produced.",
+  "limits": [
+    "The second run adds post-stop property reads; noninterference has not been proven.",
+    "An empty FIFO and one lifetime abort are observations, not proof that the abort directly caused the empty FIFO.",
+    "This virtual cross-version pairing does not establish physical compatibility."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "board": "stock24",
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "board_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+      "fingerprint_sha256": "2037354bea6794343f6f9e96a4963035b1cc1441a2f2a32a74d3a6ea48cc60dc",
+      "windows": 22,
+      "same_counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "altered_counts": {
+        "same-offset": 21,
+        "different": 1,
+        "outside-candidate": 0
+      },
+      "direct_window_results_equal": true,
+      "executed": false
+    },
+    {
+      "board": "faceclaw38",
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "fingerprint_sha256": "90a12bea07cdf9089079a6cc2d3d84597a7e74db3c22b2b5a2bdd0a5d0eab69c",
+      "windows": 22,
+      "same_counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "altered_counts": {
+        "same-offset": 21,
+        "different": 1,
+        "outside-candidate": 0
+      },
+      "direct_window_results_equal": true,
+      "executed": false
+    }
+  ],
+  "method": "CLI package extraction, fingerprint creation, self comparison, one-byte window mutation and direct audit comparison",
+  "temporary_directory_removed": true,
+  "free_bytes_before": 33813315584,
+  "free_bytes_after": 33812504576,
+  "note": "free-space change may include concurrent activity; no hardware or guest execution"
+}

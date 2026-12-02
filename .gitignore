@@ -9,3 +9,7 @@ dist/
 *.key
 *.secret
 .DS_Store
+
+# Local progress log may contain private paths
+/docs/data/generic-cfw-boot-work-log.jsonl
+/docs/data/generic-cfw-boot-work-log.jsonl.lock

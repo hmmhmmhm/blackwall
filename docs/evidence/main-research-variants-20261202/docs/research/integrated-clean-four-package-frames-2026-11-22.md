@@ -1,0 +1,7 @@
+# Four package frames from the integrated local checkout
+
+The local clean checkout of commit `70d0f4c0c935f0de7f3b279822994e748d93377c` ran the retained stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly packages using the same shared experimental board, direct main reset, and 30-second precise virtual touch/UART scenario. Each satisfied the main-entry and guest-backed-frame requirements; each first detailed frame matched its same-event guest-memory copy. [Hashes and results](../data/integrated-clean-four-package-frames-2026-11-22.json).
+
+The three custom results were each compared with stock using the recorded-condition comparator. All three comparisons matched recorded conditions and the first detailed frame had zero differing pixels. A matching first frame does not establish equivalent firmware behavior. These are locally generated virtual scenarios, not bootloader-reset tests, physical timing measurements or compatibility guarantees. Faceclaw 39 and Glassly are locally patched packages with the provenance limitations described in the P04 review.
+
+After verification, the three new captures' duplicate source inputs were removed with `clean-capture`; the original packages, reports, observations, frames and comparison reports remain. Cleanup-reported free-space changes can include concurrent activity. The checkout uses a shared local Git object store, not a remote clone. P03 and dependent gates remain unverified. No physical device was accessed.

@@ -1,0 +1,60 @@
+{
+  "public_commit": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "overlay_files": {
+    "blackwall": "b173f1fbb8c244143a647131a8649479f588ba4c53167d7feb8f81d2442b28e4",
+    "tools/generic_main_probe.py": "b0b3497d24b57cf00eb60a376bdf0aab30edf664484d362ada1cb6cddf66130a",
+    "tools/faceclaw39_frame_experiment.py": "01a201bbc63b1cbb973fb94f36ba25027bb1db55d40a74a7a1acb17999aba69e",
+    "tools/audit_glassly_wake.py": "c65b8aac7aaeccb400f92d59a58c2da69e88238679ba6c32f88024cf926e11ae",
+    "tools/iom_shared_power_model.py": "decf4a87154733f6f044d417b583d26fcc1cbf2955eff1fdbb522797791d499e",
+    "tools/board_anchor_audit.py": "b469270d7cd1be0692668a7425dee60b704b46f8e7f456d046e0c1196faea9c5",
+    "tools/compare_firmware_anchors.py": "fc464eadee7efc7d060c632527cdb9be2a8acfec3c5bb1332499b96adb45662c",
+    "models/generic-main/run.py": "13a3c9cb7279dce588c21b29450dac676c708b14580043d7c2a5bfddadb9af60",
+    "tests/test_frame_cli.py": "0e68c9b461aaf4beb0bbae532eb6bd469b6facb700088f2557748e68bef2b33d",
+    "tests/test_faceclaw39_experiment.py": "766dd33477c96509d0c3a4051e24176e782e2a7e5823b043290a6fa49a273228",
+    "tests/test_board_anchor_audit.py": "e34f5dd2b20be93e0825f38d14e22c360b644240a50da634ead6667727c7fc13",
+    "tests/test_generic_main_probe.py": "634a99baeeb66fec41b638a3e0b0a54adc8691ac4bb0f9a702d84a2be38b9367",
+    "tests/test_generic_boot_fix.py": "4dae7e4ee801408f311e6eddd5b4c6d4f6ef680089cb4c5676ec9b93691eca72",
+    "tests/test_iom_shared_stock.py": "c0899e12faddd23e5cd7d4515705eff9d8bc423430bbaf2f9f1e24297e7b3cce"
+  },
+  "tests": {
+    "test_frame_cli.py": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "test_faceclaw39_experiment.py": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "test_board_anchor_audit.py": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "test_generic_main_probe.py": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "test_generic_boot_fix.py": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "test_iom_shared_stock.py": {
+      "passed": true,
+      "exit_code": 0
+    }
+  },
+  "generic_preflight": "passed; compatibility unknown",
+  "board_preflight": "passed; compatibility unknown",
+  "frame_variant": "faceclaw39",
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "entry_matches_prior": true,
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "limitations": [
+    "Development overlay on public clone, not a published commit.",
+    "macOS ARM64 only; image layers were cached.",
+    "Pinned stimulus-driven virtual fixture; no physical hardware validation."
+  ]
+}

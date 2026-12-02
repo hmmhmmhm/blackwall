@@ -19,7 +19,7 @@ The next request was confirmed by correlating R8=10, R9=0, R10, and the original
 
 ## Model and Safety Boundaries
 
-`BlackwallEm9305EventPeer.aesInitializationHex` is disabled by default and requires the fixed public P-256 point scenario. A set contains exactly 32 transactions, each with a 36-byte request and a 23-byte response. Sets derived from proprietary firmware are retained only as private assets outside Git.
+`BlackwallEm9305EventPeer.aesInitializationHex` is disabled by default and requires the fixed public P-256 point scenario. A set contains exactly 32 transactions, each with a 36-byte request and a 23-byte response. The repository board model already contains an encoded 32-pair AES fixture. All command key fields in that fixture are zero, but this does not establish the provenance, redistribution rights, or privacy of the remaining bytes. See the [fixture provenance review](../../research/p03-encoded-fixture-provenance-2026-11-21.md).
 
 The constructor checks framing, opcode, status, and length, then independently recomputes each cryptographic result with .NET AES-128 ECB. It applies HCI byte order and rejects mismatches before execution. The source analysis also checked the results with CommonCrypto and public AES/CMAC test vectors, giving two independent providers for response verification. Initialization was not advanced using arbitrary success bytes or zero results.
 

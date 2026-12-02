@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "stop_reason": "virtual-limit",
+      "registers": [
+        4294967295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        537394176,
+        0,
+        4499812
+      ],
+      "pc": 4499812,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "sp": 537394176,
+          "pc": 4499808
+        },
+        "dropped_events": 0
+      },
+      "unhandled_accesses": [],
+      "virtual_ticks": 1014100000,
+      "name": "fixed-pc",
+      "exit": 0,
+      "main_sha256": "da5d4b6cc69e32927c439b944324d0541c1b032653f670c5bf8194d4628e4777",
+      "strict_sha256": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+      "runtime_sha256": "534b5eb1130a28a639b30e7743a01253b6f108c9deddd8f9e72b9ae5540c9893",
+      "probe_sha256": "0e539723359059aac79926278c266b37547dcd2b07d2703f37a0c225dc49fdb9",
+      "observation_sha256": "2c36935eba597dba4c75c55556fb1f737498276d7eb3491cef3b5248e212a903"
+    },
+    {
+      "stop_reason": "machine-stopped",
+      "registers": [
+        8380416,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        537394176,
+        0,
+        4499810
+      ],
+      "pc": 4499810,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "entry_observation": {
+        "context": {
+          "pc": 4499808,
+          "vector_table": 4423680,
+          "sp": 537394176,
+          "xpsr": 1090519040
+        },
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "dropped_events": 0
+      },
+      "unhandled_accesses": [
+        {
+          "value": 0,
+          "operation": "read",
+          "accesses": 1,
+          "address": 8380416,
+          "name": "guard_mram_tail"
+        }
+      ],
+      "virtual_ticks": 100000,
+      "name": "signature-only",
+      "exit": 0,
+      "main_sha256": "da5d4b6cc69e32927c439b944324d0541c1b032653f670c5bf8194d4628e4777",
+      "strict_sha256": "cf23a0ce5da9931fc341410bf92395d1d71a0abfbd876fdbbd470a091ee19d8f",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+      "runtime_sha256": "534b5eb1130a28a639b30e7743a01253b6f108c9deddd8f9e72b9ae5540c9893",
+      "probe_sha256": "0e539723359059aac79926278c266b37547dcd2b07d2703f37a0c225dc49fdb9",
+      "observation_sha256": "65d792e3b77f06cc6cf5a994156a4688025f256b41b53053519c7ea4c9f7548f"
+    }
+  ],
+  "scope": "synthetic Thumb main; isolated comparison, no firmware modification",
+  "hardware_accessed": false
+}

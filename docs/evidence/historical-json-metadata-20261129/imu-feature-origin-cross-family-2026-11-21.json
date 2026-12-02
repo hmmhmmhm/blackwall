@@ -1,0 +1,41 @@
+{
+  "fixture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+  "fixture_length": 375,
+  "board_fields_equal": true,
+  "source_contract_sha256": "1aaefdcc87ec5ed538f0dc949429e14dd8d70c04dff73eeadde1aaaf8853df90",
+  "cases": [
+    {
+      "case": "stock24",
+      "sram_sha256": "fa8b49935b9eae8b08c65391184660e94c56fc976ad50be10d94003a78111422",
+      "sram_match_offset": "0x2c90",
+      "payload_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "recorded_feature_bytes": 375,
+      "recorded_loaded": true,
+      "prior_report_sha256": "85904d32cca5d210f028f98fba3b56df14c9c5dbc0e5fb5638e2b71d9d50757d"
+    },
+    {
+      "case": "stock23",
+      "sram_sha256": "9a521cf383b96c6e75a1f9f05747b1aa23d133e85d91f1fc2250781d702a6501",
+      "sram_match_offset": "0xfa0",
+      "payload_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "recorded_feature_bytes": 375,
+      "recorded_loaded": true,
+      "prior_report_sha256": "537447f44afcfb5d43375ba7a3db549c87265f666ff3f725cc7609a1ae78111c"
+    },
+    {
+      "case": "cfw",
+      "sram_sha256": "cd09000c7d7fad2aae7bdb1550afb49347725c3e2cf3eca18ed13f8bc3d3e85a",
+      "sram_match_offset": "0xfa0",
+      "payload_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "recorded_feature_bytes": 375,
+      "recorded_loaded": true,
+      "prior_report_sha256": "16261e83f7e76346de27b9b29a206a31ca3ed36e50c866878ce61e29f08d9230"
+    }
+  ],
+  "limits": [
+    "Exact snapshot match does not establish author or licensing.",
+    "Observed IMU transfer path is separate from current first-screen run; fixture necessity for that run is untested.",
+    "No EDMP processor execution or physical hardware validation.",
+    "First attempt to use source disassembler failed because local Python lacks unicorn; byte-exact SRAM search used instead."
+  ]
+}

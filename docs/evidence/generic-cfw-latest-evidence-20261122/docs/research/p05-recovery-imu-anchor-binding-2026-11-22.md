@@ -1,0 +1,9 @@
+# Bind recovered IMU observer anchors to the main image
+
+Live generic execution already checks that the IMU observer's selected address is the unique aligned match of a known loader prefix in the inspected main image. Capture recovery previously checked the recorded observer address against the retained runtime and observer source, but did not repeat the address-to-main-image check. Consequently, consistently changing both recorded address fields could evade that particular check.
+
+Recovery now verifies the bounded, hash-checked main payload against the known prefix and requires exactly one match at the recorded observer address. This applies both when the capture retains `main.bin` and when a completed cleanup requires an original image with an explicit offset. Missing, duplicate, altered-address and wrong-signature cases are rejected. Normal live capture creation does not repeat the full scan.
+
+The regression controls failed before the fix and passed afterward. The generic host selection passed 182 tests; IMU and package recovery selections passed 13 and 5 tests. Recovery of a retained Faceclaw 38 virtual boot capture, using its original main and boot images after input cleanup, completed with the observer check enabled. This was recovery of saved observations, not a new guest run or physical-device operation. A matching prefix is a bounded anchor check, not proof of function semantics or hardware compatibility. Untrusted artifacts and their metadata still require an independently trusted provenance mechanism.
+
+An independent review confirmed that the scan uses the same bytes whose payload hash was checked, including the nonzero-offset path. When `main.bin` remains inside the capture, its payload hash is verified but an external prefixed source file is not revalidated; full source hash verification applies when recovering from the original after cleanup.

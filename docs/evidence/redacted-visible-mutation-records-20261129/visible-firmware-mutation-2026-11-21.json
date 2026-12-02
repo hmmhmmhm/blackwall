@@ -1,0 +1,176 @@
+{
+  "scope": "same-fixture actual guest display mutation",
+  "comparison": {
+    "conditions_match": true,
+    "different_conditions": [],
+    "left": {
+      "main_sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "frame_valid": true,
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "entry": {
+        "boot-reset": {
+          "hits": 1,
+          "label": "boot-reset",
+          "first": 1,
+          "context": {
+            "sp": 537393920,
+            "vtor": 4259840,
+            "pc": 4402354
+          }
+        },
+        "main-reset": {
+          "hits": 1,
+          "label": "main-reset",
+          "first": 2,
+          "context": {
+            "sp": 537393920,
+            "vtor": 4423680,
+            "pc": 6298174
+          }
+        }
+      },
+      "custom_pc_observations": {
+        "start": {
+          "hits": 62,
+          "label": "custom-start",
+          "first": 8056,
+          "address": 4999502
+        },
+        "end": {
+          "hits": 0,
+          "label": "custom-end",
+          "first": 0,
+          "address": 8253512
+        },
+        "ordered": false
+      },
+      "virtual_ticks": 13729403000,
+      "touch_accepted": true,
+      "display_reply_accepted": true
+    },
+    "right": {
+      "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "frame_valid": true,
+      "frame_sha256": "ce740553b30f58db2c39085b8c801e304d0a8e15c16c102bfedd8d5a514db95d",
+      "entry": {
+        "boot-reset": {
+          "label": "boot-reset",
+          "hits": 1,
+          "first": 1,
+          "context": {
+            "sp": 537393920,
+            "vtor": 4259840,
+            "pc": 4402354
+          }
+        },
+        "main-reset": {
+          "label": "main-reset",
+          "hits": 1,
+          "first": 2,
+          "context": {
+            "sp": 537393920,
+            "vtor": 4423680,
+            "pc": 6298174
+          }
+        }
+      },
+      "custom_pc_observations": {
+        "start": {
+          "label": "custom-start",
+          "hits": 62,
+          "address": 4999502,
+          "first": 8056
+        },
+        "end": {
+          "label": "custom-end",
+          "hits": 62,
+          "address": 8253512,
+          "first": 8057
+        },
+        "ordered": true
+      },
+      "virtual_ticks": 13729393000,
+      "touch_accepted": true,
+      "display_reply_accepted": true
+    },
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5155,
+      "same_bytes": false
+    },
+    "limitations": [
+      "Only declared settings and validated artifacts are compared; timing and unmodeled state may differ.",
+      "Matching conditions or pixels do not prove causal equivalence or physical-device compatibility.",
+      "Captured frames are final observed buffers, not necessarily first draw times."
+    ]
+  },
+  "comparison_sha256": "cf27af85e5c860144d399c5ae16498ba6c6908e3124b4a7776f1af634f9364c9",
+  "changed_addresses": [
+    "0x4c494e",
+    "0x4c494f",
+    "0x4c4950",
+    "0x4c4951"
+  ],
+  "baseline_call": "<OMITTED_UNREVIEWED_INSTRUCTION_BYTES>",
+  "candidate_call": "<OMITTED_UNREVIEWED_INSTRUCTION_BYTES>",
+  "appended_code": "<OMITTED_UNREVIEWED_INSTRUCTION_BYTES>",
+  "changed_pixel_transitions": [
+    {
+      "before": 13,
+      "after": 6,
+      "count": 5091
+    },
+    {
+      "before": 6,
+      "after": 3,
+      "count": 12
+    },
+    {
+      "before": 10,
+      "after": 5,
+      "count": 8
+    },
+    {
+      "before": 12,
+      "after": 6,
+      "count": 8
+    },
+    {
+      "before": 11,
+      "after": 5,
+      "count": 8
+    },
+    {
+      "before": 9,
+      "after": 4,
+      "count": 8
+    },
+    {
+      "before": 3,
+      "after": 2,
+      "count": 8
+    },
+    {
+      "before": 1,
+      "after": 0,
+      "count": 8
+    },
+    {
+      "before": 2,
+      "after": 1,
+      "count": 4
+    }
+  ],
+  "initial_failed_attempt": {
+    "result": "frame-validation-failed",
+    "model_error": "Unsupported non-grayscale A4 color"
+  },
+  "tests": "71 frame tests passed",
+  "limits": [
+    "One stimulus-driven virtual scenario; captured buffers are final observed frames.",
+    "Fixture deliberately changes firmware code; not a physical-device test.",
+    "Identical declared configuration does not prove full behavioral equivalence."
+  ]
+}

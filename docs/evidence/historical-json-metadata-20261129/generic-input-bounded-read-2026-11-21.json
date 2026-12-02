@@ -1,0 +1,9 @@
+{
+  "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "executed": false,
+  "compatibility": "unknown",
+  "unit_tests": 41,
+  "source_sha256": "cd877a2ab862558fe932927aa5596fc9cd833ce64defe4ba5bc1c2cd16dcd5da",
+  "scope": "Preflight only, no emulator or physical hardware operation."
+}

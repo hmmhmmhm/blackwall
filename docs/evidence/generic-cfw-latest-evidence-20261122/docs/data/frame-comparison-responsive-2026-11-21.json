@@ -1,0 +1,30 @@
+{
+  "scope": "Safari layout of generated frame comparison report in iframe viewports",
+  "mobile": {
+    "viewport": 375,
+    "document_width": 375,
+    "image_widths": [
+      343,
+      343,
+      343
+    ],
+    "pre_width": 343,
+    "all_images_loaded": true
+  },
+  "desktop": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "image_widths": [
+      443,
+      443,
+      443
+    ],
+    "grid_columns": 3,
+    "all_images_loaded": true
+  },
+  "tests": "44 passed",
+  "limits": [
+    "Iframe viewport on macOS Safari; not a physical mobile device.",
+    "DOM layout measurement, not visual screenshot review."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Byte-exact historical local source subset; incomplete scenario",
+  "files": [
+    {
+      "original_relative_path": "models/stock24-main/run.py",
+      "sha256": "4ded5a6b77f37597e2a191282fd09f632d7ea7101be4a100e65294660239a86a",
+      "bytes": 565717
+    },
+    {
+      "original_relative_path": "models/stock24-main/activation.cs",
+      "sha256": "878214fc44234d95e943513c73f67215163e4dc6a5e619ec91d43d168d122be1",
+      "bytes": 9951
+    },
+    {
+      "original_relative_path": "models/stock24-main/README.md",
+      "sha256": "9905105442467a94e403068c0fd872e4511d8257d2a01c27febd878b0ed3cd30",
+      "bytes": 789
+    },
+    {
+      "original_relative_path": "models/stock24-main/touch-profile.json",
+      "sha256": "a152914f47a4fa21d2e433edd525b57752198a5db899a788c05a08abda0fa0d0",
+      "bytes": 2285
+    }
+  ]
+}

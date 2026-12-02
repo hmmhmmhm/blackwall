@@ -1,0 +1,57 @@
+{
+  "deleted_verified_copies": [
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-fixture-20261121-01/main.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/main.bin",
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "bytes": 3700068
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-fixture-20261121-01/boot.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-fixture-20261121-01/sram-fill.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-fixture-20261121-01/itcm-fill.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-touch30-20261121-01/main.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/main.bin",
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "bytes": 3700068
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-touch30-20261121-01/boot.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-touch30-20261121-01/sram-fill.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "~/Library/Application Support/Blackwall/simulator/sleep-stock-touch30-20261121-01/itcm-fill.bin",
+      "restore_from": "~/Library/Application Support/Blackwall/simulator/marker-setter-stock-prototype-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before_bytes": 29100855296,
+  "free_after_bytes": 29116403712,
+  "observed_free_delta_bytes": 15548416,
+  "restore": "Copy restore_from to path and verify the recorded sha256. System-wide free space may change independently.",
+  "path_representation": "Paths beginning ~/ are relative to the original local user home; preserved private originals contain exact paths."
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "offline boot extraction; no hardware or boot execution",
+  "cases": [
+    {
+      "format": "EVENOTA",
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "component_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "raw_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "raw_bytes": 149773,
+      "component": "boot",
+      "removed_preamble_bytes": 0,
+      "load_address": 4259840,
+      "stack": 537393920,
+      "reset": 4402355,
+      "case": "stock24",
+      "matches_stock24_boot": true
+    },
+    {
+      "format": "EVENOTA",
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "component_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "raw_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "raw_bytes": 149755,
+      "component": "boot",
+      "removed_preamble_bytes": 0,
+      "load_address": 4259840,
+      "stack": 537393920,
+      "reset": 4402335,
+      "case": "faceclaw38",
+      "matches_stock24_boot": false
+    }
+  ],
+  "tests": "6 extraction tests passed",
+  "limits": [
+    "CRC validation is not authentication.",
+    "Image equality does not establish physical compatibility.",
+    "Temporary extracted images were removed."
+  ]
+}

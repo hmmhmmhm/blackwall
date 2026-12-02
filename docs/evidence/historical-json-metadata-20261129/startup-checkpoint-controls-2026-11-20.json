@@ -1,0 +1,41 @@
+{
+  "scope": "startup checkpoint, virtual positive and negative controls",
+  "negative": {
+    "checkpoint": {
+      "host_wait_seconds": 5,
+      "paused_before_host": false,
+      "held": false,
+      "hfsr": 1073741824,
+      "cfsr": 65537,
+      "virtual_ticks": 5205775700,
+      "instructions": 3191,
+      "pc": 4026531838
+    },
+    "failure": "runtime-error",
+    "runtime_error": "Expected original main hold",
+    "frame_valid": false
+  },
+  "positive": {
+    "checkpoint": {
+      "paused_before_host": true,
+      "held": true,
+      "virtual_ticks": 8108156200,
+      "instructions": 80457407,
+      "pc": 5375086,
+      "hfsr": 0,
+      "cfsr": 0,
+      "host_wait_seconds": 36
+    },
+    "frame_valid": true,
+    "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+    "guest_sram_offsets": [
+      1378320
+    ]
+  },
+  "tests": "22 frame experiment, 11 frame workbench and 10 CLI tests passed",
+  "limits": [
+    "The checkpoint is an observation of the emulated CPU and modeled registers.",
+    "The five-second setting is a host time limit and can truncate a valid slow run.",
+    "Successful positive control is a stimulus-driven direct-main run; no physical device tested."
+  ]
+}

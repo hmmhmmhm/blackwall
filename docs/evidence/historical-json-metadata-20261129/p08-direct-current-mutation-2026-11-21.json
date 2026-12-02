@@ -1,0 +1,82 @@
+{
+  "control_report_sha256": "04b5c26b6346db96737d90cc11e4582d7014b13d775771f5dbe5e71ed7e6f065",
+  "candidate_report_sha256": "5463c9768b79cd07e5d892e618160ff79a22e7b2caa0f7f94a2b0561856c3f4b",
+  "matched_pair": {
+    "conditions_match": true,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5147,
+      "same_bytes": false
+    },
+    "expectation": {
+      "expected": "different",
+      "status": "passed"
+    },
+    "comparison_sha256": "75420f042cbebcdd04b54a7d96c85be7c4f9fe1ef6eeb1fcbf65f38539404c3b"
+  },
+  "previous_runtime_comparisons": {
+    "stock24": {
+      "conditions_match": false,
+      "pixels": {
+        "pixels": 165888,
+        "different_pixels": 5147,
+        "same_bytes": false
+      },
+      "expectation": {
+        "expected": "different",
+        "status": "incomparable"
+      },
+      "sha256": "50d3f4d86ee6047337e2ff8d033103e29200923d5c8c52e43217260c27f1e18c"
+    },
+    "faceclaw38": {
+      "conditions_match": false,
+      "pixels": {
+        "pixels": 165888,
+        "different_pixels": 5147,
+        "same_bytes": false
+      },
+      "expectation": {
+        "expected": "different",
+        "status": "incomparable"
+      },
+      "sha256": "f5ea15dc830882756617c4181c3a6c7443fee485f3db697c7aa8a2d4fa3112f1"
+    },
+    "faceclaw39": {
+      "conditions_match": false,
+      "pixels": {
+        "pixels": 165888,
+        "different_pixels": 5147,
+        "same_bytes": false
+      },
+      "expectation": {
+        "expected": "different",
+        "status": "incomparable"
+      },
+      "sha256": "3faa97e77ee713dfbc784c45532c80e498450bca6b7842283f82431c68f28379"
+    },
+    "glassly": {
+      "conditions_match": false,
+      "pixels": {
+        "pixels": 165888,
+        "different_pixels": 5147,
+        "same_bytes": false
+      },
+      "expectation": {
+        "expected": "different",
+        "status": "incomparable"
+      },
+      "sha256": "f582a00b8528c8dd856aafda8af9c954ae6d1aabc34e4f280a8d62c6f6845151"
+    }
+  },
+  "cleanup_free_space_before_after_bytes": [
+    [
+      30329622528,
+      30337372160
+    ],
+    [
+      30337433600,
+      30344830976
+    ]
+  ],
+  "hardware_accessed": false
+}

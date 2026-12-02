@@ -1,0 +1,26 @@
+{
+  "removed": [
+    {
+      "file": "appended-reference-candidate-20261120-01.bin",
+      "bytes": 3829848,
+      "sha256": "58ec32566a87648df65e581b4fb5de21e61771a3ace31d359a4bd91b5f6a9821"
+    },
+    {
+      "file": "main.bin",
+      "bytes": 3829848,
+      "sha256": "58ec32566a87648df65e581b4fb5de21e61771a3ace31d359a4bd91b5f6a9821"
+    },
+    {
+      "file": "sram-fill.bin",
+      "bytes": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "file": "itcm-fill.bin",
+      "bytes": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    }
+  ],
+  "bytes": 11591856,
+  "reason": "Reproducible synthetic inputs; source, reports and frame evidence retained."
+}

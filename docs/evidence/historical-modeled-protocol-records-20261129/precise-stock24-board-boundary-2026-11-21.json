@@ -1,0 +1,213 @@
+{
+  "runs": [
+    {
+      "name": "precise-stock24-cfw-board-20261121-01",
+      "report_sha256": "f3382cf51933508fdc7708d21ba52bd29ad685e15e6e668755eeada985cb69a5",
+      "board": "faceclaw38",
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107"
+      },
+      "entry": {
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_first": 2,
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "pc": 6274622,
+          "vector_table": 4423680
+        },
+        "boot_context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1
+      },
+      "pc": 4810380,
+      "virtual_ticks": 10998900000,
+      "faults": [
+        {
+          "name": "guard",
+          "operation": "read",
+          "accesses": 1,
+          "address": 1073808404,
+          "value": 0
+        }
+      ],
+      "timer": {
+        "fired_ticks": 0,
+        "target_ticks": 30000000000,
+        "fired": false,
+        "ready": false
+      },
+      "scenario": {
+        "error": "Startup did not reach the requested virtual limit",
+        "attempted": false
+      },
+      "first_frame": null
+    },
+    {
+      "name": "precise-stock24-own-board-20261121-01",
+      "report_sha256": "42cdd8ed97220ae2f4811a4541898aee682a6814728607a5d2b2e9af9588f517",
+      "board": "stock24",
+      "model_sha256": {
+        "strict.cs": "22a4dc171a6ef4c1e2edfaba67d1f15535a88f007ce82a572a85c9f77ed11c4a",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "entry": {
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4259840
+        },
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "context": {
+          "pc": 6274622,
+          "sp": 537393920,
+          "xpsr": 1627389952,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0
+      },
+      "pc": 4514166,
+      "virtual_ticks": 30605000000,
+      "faults": [],
+      "timer": {
+        "fired_ticks": 30000000000,
+        "target_ticks": 30000000000,
+        "ready": true,
+        "fired": true
+      },
+      "scenario": {
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "deadline_fired": true,
+        "cadence_registers_time_unchanged": true,
+        "followup_timer": true,
+        "tx_before": 16,
+        "attempted": true,
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "reply_accepted": true,
+        "display_detail": true,
+        "start_ticks": 30000000000,
+        "schedule_reply_accepted": true,
+        "display_timer": true,
+        "schedule_reply_bytes": "0180130001000003db02c181",
+        "pc_unchanged": true,
+        "accepted": true,
+        "ready": true,
+        "released": true,
+        "display_captures": 6,
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "tx_after": 18,
+        "clock_mode": 2
+      },
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      }
+    }
+  ],
+  "comparison_sha256": "27700d06c49c54999d607cee3897c5fab3e1ca0c06601f8266566c9916e76182",
+  "comparison": {
+    "conditions_match": false,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 0,
+      "same_bytes": true
+    },
+    "stimulus_start_ticks": {
+      "left": 30000000000,
+      "right": 30000000000
+    },
+    "left": {
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "right": {
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "limitations": [
+      "Matched recorded settings and packets do not establish instruction-identical execution.",
+      "First detailed frames are modeled device completions, not physical timing or compatibility."
+    ],
+    "expectation": {
+      "expected": "equal",
+      "status": "incomparable"
+    }
+  },
+  "known_pc_policy": {
+    "stock24_read_pc": "0x49668c",
+    "faceclaw38_read_pc": "0x48a7a4",
+    "source": "BlackwallGpioRoleInput TrySample requires exact ReadPc for GPIO156"
+  },
+  "cleanup": [
+    {
+      "capture": "precise-stock24-cfw-board-20261121-01",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 29585494016,
+        "free_after": 29593260032,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "capture": "precise-stock24-own-board-20261121-01",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 29593251840,
+        "free_after": 29601026048,
+        "boot_copy_retained": false
+      }
+    }
+  ],
+  "limitations": [
+    "PC address mismatch is a source-supported cause candidate, not proof that no other guard condition contributed.",
+    "The stock own-board and CFW board captures have differing model hashes; matching pixels are not a controlled comparison.",
+    "No physical device accessed."
+  ]
+}

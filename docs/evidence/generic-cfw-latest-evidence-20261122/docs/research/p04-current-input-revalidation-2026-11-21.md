@@ -1,0 +1,7 @@
+# Current generic firmware input validation
+
+The current generic preflight accepted the retained stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly-derived raw main images with a supplied stock 2.4 boot image, returning their hashes and vectors with `executed: false` and `compatibility: unknown`. It also validated an explicit 160-byte prefix, distinguished source and payload hashes, accepted a modified unknown raw candidate, and rejected that candidate from the reviewed pinned frame profile. Seven malformed or inappropriate input controls were rejected. [Evidence](../data/p04-current-input-revalidation-2026-11-21.json).
+
+Real stock 2.4 and Faceclaw 38 EVENOTA packages were parsed with main and boot extraction in temporary directories; their extracted main hashes matched the corresponding retained raw images. The Faceclaw package boot hash differs from the stock 2.4 boot hash, and neither package preflight implies physical compatibility. The generic input, package extraction and package validation suites passed 62 tests. Temporary generated test files were removed automatically. The [four-image virtual first-frame matrix](generic-first-frame-four-image-matrix-2026-11-21.md) supplies separate runtime evidence, not package authenticity or installation evidence.
+
+The P04 input criteria have been reviewed against these results, but P04 cannot contribute points until its P03 environment prerequisite is verified. No firmware image was published or sent to hardware.

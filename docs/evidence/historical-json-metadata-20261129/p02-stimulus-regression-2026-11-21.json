@@ -1,0 +1,384 @@
+{
+  "runs": [
+    {
+      "name": "p02-stimulus-faceclaw38-main-on-1s-20261121-01",
+      "report_sha256": "ff2aa4899797ba963dd1ddbd8f7577d4e3445287e5e2f5e99fa2c759c26c60e5",
+      "entry": {
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "sp": 537393920
+        },
+        "main_reset_hits": 1,
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.126,
+          "pc": 6404656,
+          "virtual_ticks": 45800000,
+          "instructions": 458000
+        },
+        {
+          "elapsed_seconds": 1.162,
+          "pc": 4432272,
+          "virtual_ticks": 759100000,
+          "instructions": 7591939
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-faceclaw38-boot-on-1s-20261121-01",
+      "report_sha256": "603c33aa84f5b87fb58d3bbfe16804448164dc3c1839178d76721d03a21f7347",
+      "entry": {
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "boot_first": 1,
+        "boot_context": {
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920
+        },
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "context": null
+      },
+      "samples": [
+        {
+          "instructions": 374636,
+          "virtual_ticks": 37400000,
+          "pc": 4399594,
+          "elapsed_seconds": 0.127
+        },
+        {
+          "instructions": 3441000,
+          "virtual_ticks": 344100000,
+          "pc": 66,
+          "elapsed_seconds": 1.145
+        },
+        {
+          "instructions": 6710043,
+          "virtual_ticks": 671000000,
+          "pc": 66,
+          "elapsed_seconds": 2.172
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-stock23-main-on-1s-20261121-01",
+      "report_sha256": "e0c1d9eda28dbef95f281b9a6d424262b406fd803fe20456ea22abaa829e719e",
+      "entry": {
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "context": {
+          "vector_table": 4423680,
+          "sp": 537393920,
+          "pc": 6298174,
+          "xpsr": 1090519040
+        },
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "instructions": 515092,
+          "pc": 6404652,
+          "elapsed_seconds": 0.119,
+          "virtual_ticks": 51500000
+        },
+        {
+          "instructions": 7036055,
+          "pc": 4432272,
+          "elapsed_seconds": 1.139,
+          "virtual_ticks": 703600000
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-stock23-boot-on-1s-20261121-01",
+      "report_sha256": "6495adf17ea81e1755d65bd7a781d760e08accd2bb18655ffc10d11b6f098d01",
+      "entry": {
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "sp": 537393920
+        },
+        "main_reset_hits": 0,
+        "boot_first": 1,
+        "context": null,
+        "dropped_events": 0,
+        "main_first": 0,
+        "boot_reset_hits": 1
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.121,
+          "pc": 4399594,
+          "virtual_ticks": 38900000,
+          "instructions": 388780
+        },
+        {
+          "elapsed_seconds": 1.129,
+          "pc": 66,
+          "virtual_ticks": 427800000,
+          "instructions": 4278257
+        },
+        {
+          "elapsed_seconds": 2.136,
+          "pc": 66,
+          "virtual_ticks": 824400000,
+          "instructions": 8244000
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-stock24-main-on-1s-20261121-01",
+      "report_sha256": "31e65730b1e404102528c55bf034d6caacda5a8744cc43b6b0ce63e506a78d48",
+      "entry": {
+        "dropped_events": 0,
+        "main_first": 1,
+        "main_reset_hits": 1,
+        "context": {
+          "vector_table": 4423680,
+          "sp": 537393920,
+          "pc": 6298174,
+          "xpsr": 1090519040
+        }
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.126,
+          "instructions": 458996,
+          "virtual_ticks": 45900000,
+          "pc": 6404652
+        },
+        {
+          "elapsed_seconds": 1.138,
+          "instructions": 7034000,
+          "virtual_ticks": 703400000,
+          "pc": 4432260
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-stock24-boot-on-1s-20261121-01",
+      "report_sha256": "a426620f4f5d95bb77cb13146f88a5da907271d8de93dade71360bb39a3c5db1",
+      "entry": {
+        "dropped_events": 0,
+        "context": null,
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "boot_first": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "vector_table": 4259840,
+          "sp": 537393920
+        },
+        "boot_reset_hits": 1
+      },
+      "samples": [
+        {
+          "virtual_ticks": 37000000,
+          "pc": 4399594,
+          "instructions": 370548,
+          "elapsed_seconds": 0.128
+        },
+        {
+          "virtual_ticks": 431700000,
+          "pc": 66,
+          "instructions": 4317253,
+          "elapsed_seconds": 1.138
+        },
+        {
+          "virtual_ticks": 808700000,
+          "pc": 66,
+          "instructions": 8087000,
+          "elapsed_seconds": 2.153
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-stock24-boot-on-8s-20261121-01",
+      "report_sha256": "700579297a5fe8035bb201818e56ac4583ab5f9d32b51ea692714c24f7bd6932",
+      "entry": {
+        "main_first": 2,
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "boot_reset_hits": 1,
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "dropped_events": 0,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354
+        }
+      },
+      "samples": [
+        {
+          "pc": 4399590,
+          "virtual_ticks": 39400000,
+          "instructions": 393800,
+          "elapsed_seconds": 0.124
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 335500000,
+          "instructions": 3355431,
+          "elapsed_seconds": 1.133
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 632000000,
+          "instructions": 6320683,
+          "elapsed_seconds": 2.145
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 1019000000,
+          "instructions": 10190000,
+          "elapsed_seconds": 3.157
+        },
+        {
+          "pc": 64,
+          "virtual_ticks": 1759200000,
+          "instructions": 17592000,
+          "elapsed_seconds": 4.166
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 2568600000,
+          "instructions": 25686600,
+          "elapsed_seconds": 5.177
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 3317200000,
+          "instructions": 33172265,
+          "elapsed_seconds": 6.188
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 4060231000,
+          "instructions": 40602553,
+          "elapsed_seconds": 7.199
+        },
+        {
+          "pc": 4323750,
+          "virtual_ticks": 4755800000,
+          "instructions": 47558920,
+          "elapsed_seconds": 8.209
+        },
+        {
+          "pc": 4432262,
+          "virtual_ticks": 5599100000,
+          "instructions": 55991122,
+          "elapsed_seconds": 9.225
+        },
+        {
+          "pc": 66,
+          "virtual_ticks": 6541900000,
+          "instructions": 65419289,
+          "elapsed_seconds": 10.233
+        },
+        {
+          "pc": 4710890,
+          "virtual_ticks": 7300400000,
+          "instructions": 73004000,
+          "elapsed_seconds": 11.248
+        }
+      ]
+    },
+    {
+      "name": "p02-stimulus-stock24-boot-off-8s-20261121-01",
+      "report_sha256": "6385c62743b4d91a22d48d8eb3b12206568517dee5a160a3494ac67d83496c85",
+      "entry": null,
+      "samples": [
+        {
+          "virtual_ticks": 59300000,
+          "pc": 4399590,
+          "instructions": 593428,
+          "elapsed_seconds": 0.12
+        },
+        {
+          "virtual_ticks": 506300000,
+          "pc": 66,
+          "instructions": 5063785,
+          "elapsed_seconds": 1.13
+        },
+        {
+          "virtual_ticks": 972500000,
+          "pc": 66,
+          "instructions": 9725000,
+          "elapsed_seconds": 2.146
+        },
+        {
+          "virtual_ticks": 1388400000,
+          "pc": 4281918,
+          "instructions": 13883986,
+          "elapsed_seconds": 3.154
+        },
+        {
+          "virtual_ticks": 1795000000,
+          "pc": 64,
+          "instructions": 17950000,
+          "elapsed_seconds": 4.167
+        },
+        {
+          "virtual_ticks": 2236700000,
+          "pc": 66,
+          "instructions": 22367082,
+          "elapsed_seconds": 5.183
+        },
+        {
+          "virtual_ticks": 2696800000,
+          "pc": 66,
+          "instructions": 26968484,
+          "elapsed_seconds": 6.193
+        },
+        {
+          "virtual_ticks": 3675800000,
+          "pc": 66,
+          "instructions": 36758000,
+          "elapsed_seconds": 7.201
+        },
+        {
+          "virtual_ticks": 4632082500,
+          "pc": 4313706,
+          "instructions": 46320825,
+          "elapsed_seconds": 8.212
+        },
+        {
+          "virtual_ticks": 5770100000,
+          "pc": 4432262,
+          "instructions": 57701600,
+          "elapsed_seconds": 9.216
+        },
+        {
+          "virtual_ticks": 7011300000,
+          "pc": 66,
+          "instructions": 70113000,
+          "elapsed_seconds": 10.231
+        },
+        {
+          "virtual_ticks": 7975400000,
+          "pc": 66,
+          "instructions": 79754946,
+          "elapsed_seconds": 11.26
+        }
+      ]
+    }
+  ],
+  "tests": 83,
+  "runtime_sha256": "7bf090d1c9571cfe2573dd1da1465d7dce5a24e9fe4213ab76fec5255d250cab",
+  "probe_sha256": "a139837fbbe43ecb14caa65657ab5d4142db4fb95e1dc4f231b54108a4ad6482"
+}

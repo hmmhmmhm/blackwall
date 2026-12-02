@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "case": "require-main-no-handoff-20261121-01",
+      "exit_code_observed": 1,
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": "ba2b806194828c6697645887cc96efe7e5a17959ada80488a3f66342d12d45c0",
+      "main_hits": 0,
+      "report_sha256": "3f200dcb944d20f1bb9c412f4a8784a1107639c274e36d5f4886fcbb89dc2c5d",
+      "removed": [
+        {
+          "name": "main.bin",
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+          "size": 3831792
+        },
+        {
+          "name": "boot.bin",
+          "sha256": "ba2b806194828c6697645887cc96efe7e5a17959ada80488a3f66342d12d45c0",
+          "size": 10
+        },
+        {
+          "name": "sram-fill.bin",
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+          "size": 3670016
+        },
+        {
+          "name": "itcm-fill.bin",
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+          "size": 262144
+        }
+      ]
+    },
+    {
+      "case": "require-main-direct-20261121-01",
+      "exit_code_observed": 0,
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "boot_sha256": null,
+      "main_hits": 1,
+      "report_sha256": "bf240796cbd7fab134141a379e0b427bb22d0377f1a0ae1ede632b3ac34f2206",
+      "removed": [
+        {
+          "name": "main.bin",
+          "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+          "size": 3831792
+        },
+        {
+          "name": "sram-fill.bin",
+          "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+          "size": 3670016
+        },
+        {
+          "name": "itcm-fill.bin",
+          "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+          "size": 262144
+        }
+      ]
+    }
+  ],
+  "unit_tests": 18,
+  "scope": "virtual entry assertion; not boot or display completion"
+}

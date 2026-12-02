@@ -1,0 +1,646 @@
+"""Input inspection for exploratory raw G2 main-reset execution.
+
+A valid vector only describes a plausible layout; it does not prove firmware
+compatibility or that a bootloader, device, or peripheral model is correct.
+"""
+import csv
+import hashlib
+import io
+import os
+from pathlib import Path
+import stat
+import struct
+import subprocess
+
+MAIN_BASE = 0x438000
+MAIN_CAPACITY = 0x3c0000
+SRAM_START = 0x20000000
+SRAM_END = 0x20380000
+
+# Exact main-image identities with previously exercised board fixtures. This is
+# fixture selection, not a claim that any other image is compatible.
+REVIEWED_BOARD_IMAGES = {
+    'df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a': 'stock24',
+    '4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f': 'faceclaw38',
+    'f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648': 'faceclaw38',
+    '33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe': 'faceclaw38',
+}
+
+
+def docker_bind_mount(source, target, readonly=False):
+    fields = ['type=bind', 'source=' + str(source), 'target=' + str(target)]
+    if readonly:
+        fields.append('readonly')
+    result = io.StringIO(newline='')
+    csv.writer(result, lineterminator='\n').writerow(fields)
+    return result.getvalue()[:-1]
+
+
+def precise_input_verified(observation, virtual_seconds):
+    timer = observation.get('precise_input_timer') or {}
+    scenario = observation.get('device_touch_scenario') or {}
+    if not isinstance(timer, dict) or not isinstance(scenario, dict) or type(virtual_seconds) is not int:
+        return False
+    target = virtual_seconds * 1000000000
+    return (timer.get('fired') is True and timer.get('ready') is True
+            and type(timer.get('target_ticks')) is int and timer['target_ticks'] == target
+            and type(timer.get('fired_ticks')) is int and timer['fired_ticks'] == target
+            and scenario.get('accepted') is True and type(scenario.get('start_ticks')) is int
+            and scenario['start_ticks'] == target)
+
+
+def read_bounded_image(path, maximum, error):
+    path = Path(path)
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError('Firmware input must be a regular file')
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, 'O_NONBLOCK', 0))
+    with os.fdopen(descriptor, 'rb') as file:
+        info = os.fstat(file.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError('Firmware input must be a regular file')
+        if info.st_size > maximum:
+            raise ValueError(error)
+        data = file.read(maximum + 1)
+    if len(data) > maximum:
+        raise ValueError(error)
+    return data
+
+
+def inspect_image(path, offset=0):
+    if type(offset) is not int or not 0 <= offset <= 0x100000:
+        raise ValueError('Main image offset must be 0..1048576 bytes')
+    error = 'Expected a raw G2 main image within the mapped main region'
+    source = read_bounded_image(path, MAIN_CAPACITY + offset, error)
+    data = source[offset:]
+    if not 8 <= len(data) <= MAIN_CAPACITY:
+        raise ValueError('Expected a raw G2 main image within the mapped main region')
+    stack, reset = struct.unpack_from('<II', data)
+    if not SRAM_START < stack <= SRAM_END or stack % 8:
+        raise ValueError('Initial stack pointer must be 8-byte aligned inside mapped SRAM')
+    address = reset & ~1
+    if not reset & 1 or not MAIN_BASE + 8 <= address or address + 2 > MAIN_BASE + len(data):
+        raise ValueError('Reset vector must be a Thumb address inside the supplied raw main image')
+    return {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+            'source_size': len(source), 'source_sha256': hashlib.sha256(source).hexdigest(), 'offset': offset,
+            'stack': stack, 'reset': reset, 'load_address': MAIN_BASE}
+
+
+def inspect_boot(path):
+    data = read_bounded_image(path, 0x28000, 'Boot image does not fit the experimental boot mapping')
+    if not 10 <= len(data) <= 0x28000:
+        raise ValueError('Boot image does not fit the experimental boot mapping')
+    stack, reset = struct.unpack_from('<II', data)
+    if stack % 8 or not SRAM_START < stack <= SRAM_END:
+        raise ValueError('Boot stack pointer is outside mapped SRAM or unaligned')
+    if not reset & 1 or (reset & ~1) < 0x410008 or (reset & ~1) + 2 > 0x410000 + len(data):
+        raise ValueError('Boot reset vector must be a Thumb address inside the boot image')
+    return {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+            'stack': stack, 'reset': reset, 'load_address': 0x410000}
+
+
+def interpret_observation(observation):
+    if observation.get('stop_reason') in ('pre-start-failure', 'runner-error', 'host-timeout', 'observation-missing', 'observation-invalid'):
+        return observation['stop_reason']
+    display = observation.get('display', {})
+    if (observation.get('memory_policy_violations', 0) or observation.get('unhandled_accesses')
+            or observation.get('system_control', {}).get('violations', 0)
+            or display.get('rejections', 0) or display.get('fault', '')):
+        return 'model-fault'
+    if observation.get('lockup') is True:
+        return 'cpu-lockup'
+    if any(observation.get('cpu_faults', {}).get(key, 0) for key in ('cfsr', 'hfsr')):
+        return 'cpu-fault'
+    if observation.get('virtual_limit_requested') and observation.get('stop_reason') == 'host-limit':
+        return 'virtual-limit-not-reached'
+    scenario = observation.get('device_touch_scenario')
+    if isinstance(scenario, dict) and scenario.get('error'):
+        return 'scenario-failure'
+    if observation.get('paused') or observation.get('halted') or observation.get('stop_reason') == 'machine-stopped':
+        return 'machine-stopped'
+    if observation.get('frame_validation_error') or observation.get('first_frame_error'):
+        return 'invalid-frame'
+    if not observation.get('instructions', 0):
+        return 'no-execution-observed'
+    if observation.get('virtual_limit_requested') and observation.get('stop_reason') != 'virtual-limit':
+        return 'virtual-limit-not-reached'
+    return 'execution-observed'
+
+
+def boot_entry_status(info, observation):
+    if info.get('entry') != 'boot-reset':
+        return 'not-applicable'
+    if info.get('entry_observer') is False:
+        return 'observer-disabled'
+    entry = observation.get('entry_observation')
+    if not isinstance(entry, dict) or type(entry.get('boot_reset_hits')) is not int:
+        return 'unavailable'
+    if entry['boot_reset_hits'] <= 0:
+        return 'not-observed' if entry.get('dropped_events') == 0 else 'unavailable'
+    boot, context = info.get('boot'), entry.get('boot_context')
+    if not isinstance(boot, dict) or not isinstance(context, dict):
+        return 'unavailable'
+    values = (boot.get('reset'), boot.get('stack'), boot.get('load_address'),
+              context.get('pc'), context.get('sp'), context.get('vector_table'))
+    if not all(type(value) is int for value in values):
+        return 'unavailable'
+    return 'observed' if (values[0] & ~1, values[1], values[2]) == values[3:] else 'context-mismatch'
+
+
+def main_entry_status(info, observation):
+    if info.get('entry') != 'boot-reset' and info.get('entry_observer_scope') != 'main-reset':
+        return 'not-instrumented'
+    if info.get('entry_observer') is False:
+        return 'observer-disabled'
+    entry = observation.get('entry_observation')
+    if not isinstance(entry, dict) or not isinstance(entry.get('main_reset_hits'), int):
+        return 'unavailable'
+    if entry['main_reset_hits'] <= 0:
+        return 'not-observed' if entry.get('dropped_events') == 0 else 'unavailable'
+    context, reset = entry.get('context'), info.get('reset')
+    if not isinstance(context, dict) or not isinstance(context.get('pc'), int) or not isinstance(reset, int):
+        return 'unavailable'
+    return 'observed' if context['pc'] == (reset & ~1) else 'context-mismatch'
+
+
+def reset_context_status(info, observation):
+    if main_entry_status(info, observation) != 'observed':
+        return 'unavailable'
+    context = (observation.get('entry_observation') or {}).get('context') or {}
+    values = (info.get('stack'), info.get('load_address'), context.get('sp'), context.get('vector_table'))
+    if not all(type(value) is int for value in values):
+        return 'unavailable'
+    return 'verified' if values[:2] == values[2:] else 'mismatch'
+
+
+def main_entry_requirement(info, observation):
+    """Return whether observed reset contexts establish the requested entry path."""
+    if main_entry_status(info, observation) != 'observed' or reset_context_status(info, observation) != 'verified':
+        return False
+    if info.get('entry') != 'boot-reset':
+        return True
+    if boot_entry_status(info, observation) != 'observed':
+        return False
+    entry = observation.get('entry_observation') or {}
+    first, second = entry.get('boot_first'), entry.get('main_first')
+    return type(first) is int and type(second) is int and 0 < first < second
+
+
+def compare_reports(left, right):
+    def summary(report):
+        if not isinstance(report, dict):
+            raise ValueError('Invalid exploratory report')
+        info, observation = report.get('input'), report.get('observation')
+        if not isinstance(info, dict) or not isinstance(observation, dict) or not info.get('sha256'):
+            raise ValueError('Invalid exploratory report')
+        detail = bool(observation.get('display', {}).get('has_detail', False))
+        capture = observation.get('frame_capture', {})
+        if observation.get('frame_validation_error'):
+            frame_observed = False
+        elif capture.get('status') == 'captured' and capture.get('sha256'):
+            frame_observed = True
+        elif detail:
+            frame_observed = None  # Historical reports did not record capture validation.
+        else:
+            frame_observed = False
+        return {'sha256': info['sha256'], 'source_sha256': info.get('source_sha256', info['sha256']),
+                'offset': info.get('offset', 0), 'board': info.get('board'),
+                'status': interpret_observation(observation),
+                'instructions': observation.get('instructions'),
+                'virtual_ticks': observation.get('virtual_ticks'),
+                'display_detail_reported': detail, 'frame_observed': frame_observed,
+                'main_entry': main_entry_status(info, observation), 'boot_entry': boot_entry_status(info, observation),
+                'reset_context': reset_context_status(info, observation)}
+    a, b = summary(left), summary(right)
+    first, second = left['input'], right['input']
+    keys = ('model_sha256', 'runtime_sha256', 'probe_sha256', 'renode_image', 'wall_seconds', 'virtual_seconds', 'rtc_effective', 'controller_profile', 'controller_version_limit', 'entry', 'boot', 'entry_observer', 'entry_observer_scope', 'device_touch_screen', 'device_touch_sha256', 'precise_input_start', 'precise_timer_sha256')
+    required = ('model_sha256', 'runtime_sha256', 'probe_sha256', 'renode_image', 'wall_seconds', 'rtc_effective', 'controller_profile', 'entry', 'entry_observer')
+    same = all(first.get(k) is not None and second.get(k) is not None for k in required) and all(first.get(k) == second.get(k) for k in keys)
+    return {'same_model': same, 'left': a, 'right': b}
+
+
+def render_comparison(comparison):
+    import html
+    import json
+    warning = ('The recorded model and observation settings match.' if comparison['same_model']
+               else 'Different model or observation settings: differences cannot be attributed to firmware alone.')
+    details = html.escape(json.dumps(comparison, indent=2))
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><title>Blackwall comparison</title>'
+            '<body style="background:#101113;color:#eee;font:16px system-ui;max-width:960px;margin:40px auto;padding:0 20px">'
+            '<h1>Exploratory run comparison</h1><p>' + warning + '</p><p>Virtual-time stops are sampled and not exact; do not interpret counts as a performance comparison. These observations do not establish boot or physical compatibility.</p>'
+            '<pre style="overflow:auto">' + details + '</pre></body></html>')
+
+
+def compare_files(left, right, output):
+    import json
+    from faceclaw_main import ROOT
+    reports = [json.loads(Path(path).read_text(encoding='utf-8')) for path in (left, right)]
+    comparison = compare_reports(*reports)
+    output = Path(output).expanduser().resolve()
+    if output.exists() or output.is_relative_to(ROOT):
+        raise ValueError('Output must be a new directory outside the repository')
+    output.mkdir(mode=0o700, parents=True)
+    (output / 'comparison.json').write_text(json.dumps(comparison, indent=2) + '\n', encoding='utf-8')
+    page = output / 'index.html'
+    page.write_text(render_comparison(comparison), encoding='utf-8')
+    return page
+
+
+def apply_rtc_profile(strict, board, stock_strict):
+    start = '    public sealed class BlackwallRtcAdapter'
+    end = '\nnamespace Antmicro.Renode.Peripherals.Miscellaneous'
+    def bounds(text):
+        if text.count(start) != 1:
+            raise ValueError('Unexpected RTC class layout')
+        first = text.index(start)
+        return first, text.index(end, first)
+    first, last = bounds(strict)
+    source_first, source_last = bounds(stock_strict)
+    replacement = stock_strict[source_first:source_last]
+    old = '    halLowUpperWrites: false\n'
+    if board.count(old) != 1 or 'bool independentWeekday=false' not in replacement:
+        raise ValueError('Unexpected RTC profile layout')
+    return (strict[:first] + replacement + strict[last:],
+            board.replace(old, '    halLowUpperWrites: true\n    independentWeekday: true\n'))
+
+
+def apply_controller_profile(strict, board, stock_strict, limit=1):
+    if not isinstance(limit, int) or not 1 <= limit <= 32:
+        raise ValueError('Controller version response limit must be 1..32')
+    marker = '    public sealed class BlackwallEm9305EventPeer'
+    end = '\nnamespace Antmicro.Renode.Peripherals.Miscellaneous'
+    def bounds(text):
+        if text.count(marker) != 1:
+            raise ValueError('Unexpected controller model layout')
+        first = text.index(marker)
+        return first, text.index(end, first)
+    first, last = bounds(strict)
+    source_first, source_last = bounds(stock_strict)
+    replacement = stock_strict[source_first:source_last]
+    anchor = 'spi_header: Miscellaneous.BlackwallEm9305EventPeer @ none\n'
+    if board.count(anchor) != 1 or 'runtimeLocalVersionLimit=0' not in replacement:
+        raise ValueError('Unexpected controller profile layout')
+    settings = '    runtimeLocalVersionHex: "0d34120d5a007856"\n    runtimeLocalVersionLimit: ' + str(limit) + '\n'
+    return strict[:first] + replacement + strict[last:], board.replace(anchor, anchor + settings)
+
+
+def apply_stock23_variant(board):
+    old = 'vendorStartupHex: "0143fc0669df226531fc01f2ff08ff7d010fb819000001c4fc0106"'
+    new = 'vendorStartupHex: "0143fc0669df226531fc01f2ff08ff7c010fb819000001c4fc0106"'
+    if board.count(old) != 1:
+        raise ValueError('Unexpected stock23 board source')
+    return board.replace(old, new)
+
+
+def apply_observer_fixture(strict, stock_strict):
+    # Copy the complete observation namespace so hook and snapshot types stay aligned.
+    marker = '    public sealed class BlackwallExecutionObserver'
+    namespace = 'namespace Antmicro.Renode.Peripherals.Miscellaneous'
+    if strict.count(marker) != 1 or stock_strict.count(marker) != 1:
+        raise ValueError('Unexpected observer fixture class layout')
+    a, b = strict.index(marker), stock_strict.index(marker)
+    left_start, right_start = strict.rfind(namespace, 0, a), stock_strict.rfind(namespace, 0, b)
+    left_end, right_end = strict.find(namespace, a), stock_strict.find(namespace, b)
+    if min(left_start, right_start, left_end, right_end) < 0:
+        raise ValueError('Unexpected observer fixture namespace layout')
+    return strict[:left_start] + stock_strict[right_start:right_end] + strict[left_end:]
+
+
+def apply_boot_fixture(strict, board, stock_strict):
+    end = '\nnamespace Antmicro.Renode.Peripherals.Miscellaneous'
+    for name in ('BlackwallMemoryPolicy', 'BlackwallOtaMarkerRead'):
+        marker = '    public sealed class ' + name
+        if strict.count(marker) != 1 or stock_strict.count(marker) != 1:
+            raise ValueError('Unexpected boot fixture class layout')
+        a, b = strict.index(marker), stock_strict.index(marker)
+        strict = strict[:a] + stock_strict[b:stock_strict.index(end, b)] + strict[strict.index(end, a):]
+    strict = apply_observer_fixture(strict, stock_strict)
+    anchor = 'ota_marker: Miscellaneous.BlackwallOtaMarkerRead @ none\n    profile: "cleared"\n'
+    if board.count(anchor) != 1 or '\nboot: Memory.MappedMemory @ sysbus 0x410000\n' in board:
+        raise ValueError('Unexpected boot fixture board layout')
+    board = board.replace(anchor, anchor + '    bootReadPc: 0x42e582\n')
+    board += '\nboot: Memory.MappedMemory @ sysbus 0x410000\n    size: 0x28000\n'
+    return strict, board
+
+
+def render_report(info, observation, name, has_frame=False):
+    import html
+    import json
+    result = interpret_observation(observation)
+    details = html.escape(json.dumps({'input': info, 'observation': observation}, indent=2))
+    picture = '<h2>Virtual display capture</h2><img src="screen.png" alt="Virtual display frame" style="max-width:100%;image-rendering:pixelated">' if has_frame else ''
+    samples = observation.get('samples', [])
+    sample_view = ('<h2>Observation samples</h2><p>Host-time samples are asynchronous and are not a complete event trace.</p><pre style="overflow:auto">' + html.escape(json.dumps(samples, indent=2)) + '</pre>') if samples else ''
+    entry = ('bootloader reset' if info.get('entry') == 'boot-reset' else 'main reset')
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+            '<title>Blackwall exploratory execution</title><body style="background:#101113;color:#eee;font:16px system-ui;max-width:960px;margin:40px auto;padding:0 20px">'
+            '<h1>Exploratory ' + entry + '</h1><p>Input: ' + html.escape(name) + '</p><p>Result: ' + result + '</p>'
+            '<p>Main reset entry: ' + main_entry_status(info, observation) + '</p>'
+            '<p>Boot reset entry: ' + boot_entry_status(info, observation) + '</p>'
+            '<p>Reset context: ' + reset_context_status(info, observation) + '</p>'
+            '<p>Experimental firmware-family board model. Peripheral behavior includes firmware-specific assumptions. '
+            'Optional controller responses and RTC state are synthetic fixtures. '
+            'Execution is not evidence of a successful boot, device compatibility, or real hardware behavior. '
+            'Execution starts at ' + entry + '.</p>' + picture + sample_view + '<pre style="overflow:auto">' + details + '</pre>'
+            '<p><a href="renode.log">Renode log</a></p><p>This directory contains a firmware copy; do not share it.</p></body></html>')
+
+
+def collect_observation(execute, command, output, timeout):
+    """Preserve host failures separately from guest execution observations."""
+    import json
+    execution_error = None
+    try:
+        execute(command, output, 'renode', timeout=timeout, stream=True)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        execution_error = exc
+        if isinstance(exc, subprocess.TimeoutExpired):
+            return {'stop_reason': 'host-timeout', 'error': str(exc)}
+    marker_path = output / 'exports/pre-start-error.json'
+    if marker_path.is_file():
+        try:
+            marker = json.loads(marker_path.read_text(encoding='utf-8'))
+            if isinstance(marker, dict) and marker.get('stage') == 'observer-setup' and isinstance(marker.get('error'), str):
+                return {'stop_reason': 'pre-start-failure', 'stage': marker['stage'], 'error': marker['error']}
+        except (OSError, ValueError):
+            pass
+    if execution_error is not None:
+        return {'stop_reason': 'runner-error', 'error': str(execution_error)}
+    try:
+        text = (output / 'exports/observation.json').read_text(encoding='utf-8')
+    except OSError as exc:
+        return {'stop_reason': 'observation-missing', 'error': str(exc)}
+    try:
+        observation = json.loads(text)
+        if not isinstance(observation, dict) or type(observation.get('instructions')) is not int or observation['instructions'] < 0:
+            raise ValueError('Expected a nonnegative instruction count')
+        if observation.get('stop_reason') not in ('host-limit', 'virtual-limit', 'machine-stopped', 'cpu-lockup'):
+            raise ValueError('Unknown or missing guest stop reason')
+        if observation.get('stop_reason') == 'cpu-lockup' and observation.get('lockup') is not True:
+            raise ValueError('Lockup stop requires an asserted lockup signal')
+        return observation
+    except (ValueError, TypeError) as exc:
+        return {'stop_reason': 'observation-invalid', 'error': str(exc)}
+
+
+def runtime_options(wall_seconds, virtual_seconds, main_reset, entry, entry_observer, boot_reset=None, device_touch_screen=False, precise_input_start=False):
+    return {'wall_seconds': wall_seconds, 'virtual_seconds': virtual_seconds, 'main_reset': main_reset,
+            'entry': entry, 'entry_observer': entry_observer, 'boot_reset': boot_reset,
+            'device_touch_screen': device_touch_screen, 'precise_input_start': precise_input_start}
+
+
+def inspect_renode_image(image_id):
+    """Check local image identity and platform, not firmware compatibility."""
+    import json
+    result = subprocess.run(['docker', 'image', 'inspect', image_id, '--format', '{{json .}}'],
+                            capture_output=True, text=True, timeout=15)
+    if result.returncode:
+        raise ValueError('Selected Renode image is not available locally')
+    info = json.loads(result.stdout)
+    if not isinstance(info, dict) or info.get('Id') != image_id or info.get('Os') != 'linux' or info.get('Architecture') not in ('amd64', 'arm64'):
+        raise ValueError('Selected image identity or platform is unsupported')
+    return {'os': info['Os'], 'architecture': info['Architecture']}
+
+
+def run(main_image, output, wall_seconds=15, board='faceclaw38', rtc_profile='fixture-default', controller_profile='fixture-default', controller_version_limit=1, virtual_seconds=None, main_offset=0, boot_image=None, entry_observer=True, preflight=False, shared_iom=False, stock24_cold_boot=False, renode_image=None, device_touch_screen=False, precise_input_start=False, reference_main=None):
+    import json
+    import shutil
+    from faceclaw_main import COMPONENTS, IMAGE, MODEL, ROOT, digest
+    from frame_a8 import frame_png
+    from run_renode_m55_probe import execute
+    import re
+
+    if renode_image is not None and (not isinstance(renode_image, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', renode_image)):
+        raise ValueError('Renode image must be an immutable full sha256 image ID')
+    selected_image = renode_image or IMAGE
+    image_source = 'pinned-default' if selected_image == IMAGE else 'explicit-unreviewed'
+
+    if board not in ('auto', 'faceclaw38', 'stock23', 'stock24'):
+        raise ValueError('Unknown experimental board profile')
+    if type(shared_iom) is not bool:
+        raise ValueError('Shared IOM selection must be a boolean')
+    if type(stock24_cold_boot) is not bool:
+        raise ValueError('Stock24 cold boot selection must be a boolean')
+    if stock24_cold_boot and (boot_image is None or board not in ('auto', 'faceclaw38')):
+        raise ValueError('Stock24 cold boot requires a boot image and faceclaw38 board')
+    if rtc_profile not in ('fixture-default', 'independent-weekday'):
+        raise ValueError('Unknown RTC profile')
+    if controller_profile not in ('fixture-default', 'startup-version'):
+        raise ValueError('Unknown controller profile')
+    if board == 'stock24' and controller_profile == 'startup-version':
+        raise ValueError('Startup-version controller profile is already part of stock24 fixture')
+    if not isinstance(controller_version_limit, int) or not 1 <= controller_version_limit <= 32:
+        raise ValueError('Controller version response limit must be 1..32')
+    if controller_profile != 'startup-version' and controller_version_limit != 1:
+        raise ValueError('Controller version response limit requires startup-version profile')
+    if not isinstance(wall_seconds, int) or not 1 <= wall_seconds <= 120:
+        raise ValueError('Observation duration must be 1..120 host seconds')
+    if virtual_seconds is not None and (type(virtual_seconds) is not int or not 1 <= virtual_seconds <= 120):
+        raise ValueError('Virtual observation duration must be 1..120 seconds')
+    if type(device_touch_screen) is not bool or (device_touch_screen and virtual_seconds is None):
+        raise ValueError('Device touch scenario requires an explicit virtual duration')
+    if type(precise_input_start) is not bool or (precise_input_start and (not device_touch_screen or virtual_seconds is None)):
+        raise ValueError('Precise input start requires the touch scenario and an explicit virtual duration')
+    info = inspect_image(main_image, offset=main_offset)
+    board_selection = 'explicit'
+    if board == 'auto':
+        board = REVIEWED_BOARD_IMAGES.get(info['sha256'])
+        if board is None:
+            raise ValueError('No fixture is reviewed for this exact main image; select --board explicitly to explore it')
+        board_selection = 'exact-main-sha256'
+    if stock24_cold_boot and board != 'faceclaw38':
+        raise ValueError('Stock24 cold boot requires a boot image and faceclaw38 board')
+    if board == 'stock24' and controller_profile == 'startup-version':
+        raise ValueError('Startup-version controller profile is already part of stock24 fixture')
+    if reference_main is not None:
+        from board_anchor_audit import audit
+        comparison = audit(board, reference_main, main_image, main_offset)
+        if (comparison['candidate_sha256'] != info['sha256']
+                or comparison['source_sha256'] != info['source_sha256']):
+            raise ValueError('Main input changed during board comparison')
+        info['board_anchor_audit'] = comparison
+    info['entry'] = 'boot-reset' if boot_image is not None else 'main-reset'
+    if boot_image is not None:
+        info['boot'] = inspect_boot(boot_image)
+        info['boot_fixture'] = {'marker_consumer_pc': '0x42e582',
+                                'assumption': 'stock 2.4 bootloader-specific; other revisions are unverified'}
+    if type(entry_observer) is not bool:
+        raise ValueError('Entry observer must be a boolean')
+    info['entry_observer'] = entry_observer
+    info['entry_observer_scope'] = 'boot-and-main-reset' if boot_image is not None else 'main-reset'
+    info['wall_seconds'] = wall_seconds
+    info['virtual_seconds'] = virtual_seconds
+    info['board'] = board
+    info['board_selection'] = board_selection
+    info['experimental_shared_iom'] = shared_iom
+    info['experimental_stock24_cold_boot'] = stock24_cold_boot
+    info['device_touch_screen'] = device_touch_screen
+    if device_touch_screen:
+        info['device_touch_sha256'] = digest((ROOT / 'models/generic-main/device-touch.py').read_bytes())
+    if precise_input_start:
+        info['precise_input_start'] = True
+        info['precise_timer_sha256'] = digest((ROOT / 'models/generic-main/precise-start.cs').read_bytes())
+    info['rtc_profile'] = rtc_profile
+    info['controller_profile'] = controller_profile
+    if controller_profile == 'startup-version':
+        info['controller_version_limit'] = controller_version_limit
+    info['rtc_effective'] = ('independent-weekday' if board == 'stock24' or rtc_profile == 'independent-weekday'
+                             else 'counter-writes-disabled')
+    if type(preflight) is not bool:
+        raise ValueError('Preflight must be a boolean')
+    if not preflight:
+        if output is None:
+            raise ValueError('Output is required for execution')
+        output = Path(output).expanduser().resolve()
+        if output.exists() or output.is_relative_to(ROOT):
+            raise ValueError('Output must be a new directory outside the repository')
+    components = {}
+    for name in ('strict.cs', 'activation.cs', 'board.repl', 'probe.resc'):
+        if board == 'stock24' and name in ('strict.cs', 'board.repl'):
+            spec = json.loads((ROOT / 'docs/data/original-boot-stock24-profile.json').read_text(encoding='utf-8'))['components'][name]
+            data = (ROOT / spec['path']).read_bytes()
+            expected = spec['sha256']
+        else:
+            data = (MODEL / name).read_bytes()
+            expected = COMPONENTS[name]
+        if digest(data) != expected:
+            raise ValueError('Experimental board component hash mismatch: ' + name)
+        components[name] = data
+    if board == 'stock23':
+        components['board.repl'] = apply_stock23_variant(components['board.repl'].decode('utf-8')).encode('utf-8')
+    if board in ('faceclaw38', 'stock23'):
+        spec = json.loads((ROOT / 'docs/data/original-boot-stock24-profile.json').read_text(encoding='utf-8'))['components']['strict.cs']
+        rtc_source = (ROOT / spec['path']).read_bytes()
+        if digest(rtc_source) != spec['sha256']:
+            raise ValueError('RTC model source hash mismatch')
+        strict, platform, stock_strict = components['strict.cs'].decode('utf-8'), components['board.repl'].decode('utf-8'), rtc_source.decode('utf-8')
+        if stock24_cold_boot:
+            strict = stock_strict
+        if rtc_profile == 'independent-weekday':
+            strict, platform = apply_rtc_profile(strict, platform, stock_strict)
+        if controller_profile == 'startup-version':
+            strict, platform = apply_controller_profile(strict, platform, stock_strict, controller_version_limit)
+        if boot_image is not None:
+            strict, platform = apply_boot_fixture(strict, platform, stock_strict)
+        else:
+            strict = apply_observer_fixture(strict, stock_strict)
+        components['strict.cs'], components['board.repl'] = strict.encode('utf-8'), platform.encode('utf-8')
+    if shared_iom:
+        from iom_shared_power_model import compose, board_profile
+        strict = compose(components['strict.cs'].decode('utf-8'))
+        platform = board_profile(components['board.repl'].decode('utf-8'))
+        components['strict.cs'], components['board.repl'] = strict.encode('utf-8'), platform.encode('utf-8')
+    if boot_image is not None:
+        old = b'cpu VectorTableOffset 0x438000'
+        replacement = b'sysbus LoadBinary @/work/boot.bin 0x410000\ncpu VectorTableOffset 0x410000'
+        if components['probe.resc'].count(old) != 1:
+            raise ValueError('Unexpected reset script layout')
+        components['probe.resc'] = components['probe.resc'].replace(old, replacement)
+    if device_touch_screen:
+        from generic_first_frame import compose
+        components['strict.cs'] = compose(components['strict.cs'].decode('utf-8')).encode('utf-8')
+    if precise_input_start:
+        marker = b'include @/work/activation.cs\n'
+        if components['probe.resc'].count(marker) != 1:
+            raise ValueError('Unexpected timer script layout')
+        components['probe.resc'] = components['probe.resc'].replace(marker, marker + b'include @/work/precise-start.cs\n')
+    info['model_sha256'] = {name: digest(components[name]) for name in ('strict.cs', 'board.repl')}
+    info['renode_image_source'] = image_source
+    if preflight:
+        info['runtime_sha256'] = digest((ROOT / 'models/generic-main/run.py').read_bytes())
+        info['probe_sha256'] = digest(components['probe.resc'])
+        info['renode_image'] = selected_image
+        return {'executed': False, 'compatibility': 'unknown', 'input': info,
+                'limitations': ['Vector and model hash checks do not establish boot compatibility',
+                                'Docker availability and image presence were not checked',
+                                'Selected fixtures include synthetic and version-specific behavior']}
+    if image_source == 'explicit-unreviewed':
+        info['renode_image_platform'] = inspect_renode_image(selected_image)
+    output.mkdir(mode=0o700, parents=True)
+    (output / 'exports').mkdir(mode=0o700)
+    for name, data in components.items():
+        (output / name).write_bytes(data)
+    if boot_image is not None:
+        boot_data = read_bounded_image(boot_image, 0x28000, 'Boot image exceeds the mapped boot region')
+        if digest(boot_data) != info['boot']['sha256']:
+            raise ValueError('Boot input changed while copying; no execution was started')
+        (output / 'boot.bin').write_bytes(boot_data)
+    shutil.copyfile(ROOT / 'models/generic-main/run.py', output / 'run.py')
+    if device_touch_screen:
+        shutil.copyfile(ROOT / 'models/generic-main/device-touch.py', output / 'device-touch.py')
+        if digest((output / 'device-touch.py').read_bytes()) != info['device_touch_sha256']:
+            raise ValueError('Device touch scenario changed while copying; no execution was started')
+    if precise_input_start:
+        shutil.copyfile(ROOT / 'models/generic-main/precise-start.cs', output / 'precise-start.cs')
+        if digest((output / 'precise-start.cs').read_bytes()) != info['precise_timer_sha256']:
+            raise ValueError('Precise timer changed while copying; no execution was started')
+    source = read_bounded_image(main_image, MAIN_CAPACITY + main_offset, 'Main image exceeds the mapped main region')
+    if digest(source) != info['source_sha256']:
+        raise ValueError('Input changed while copying; no execution was started')
+    (output / 'main.bin').write_bytes(source[main_offset:])
+    copied = inspect_image(output / 'main.bin')
+    if any(copied[key] != info[key] for key in ('size', 'sha256', 'stack', 'reset', 'load_address')):
+        raise ValueError('Input changed while copying; no execution was started')
+    (output / 'runtime.json').write_text(json.dumps(runtime_options(wall_seconds, virtual_seconds, info['reset'], info['entry'], info['entry_observer'], (info.get('boot') or {}).get('reset'), device_touch_screen, precise_input_start)), encoding='utf-8')
+    (output / 'sram-fill.bin').write_bytes(b'\xa5' * 3670016)
+    (output / 'itcm-fill.bin').write_bytes(b'\xa5' * 262144)
+    info['runtime_sha256'] = digest((output / 'run.py').read_bytes())
+    info['probe_sha256'] = digest(components['probe.resc'])
+    info['renode_image'] = selected_image
+    command = ['docker', 'run', '--rm', '--network', 'none', '--memory', '768m', '--cpus', '1',
+               '--pids-limit', '128', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+               '--mount', docker_bind_mount(output, '/work', readonly=True),
+               '--mount', docker_bind_mount(output / 'exports', '/work-output'), selected_image,
+               '--disable-gui', '--console', '-p', '-e', 'quit', '/work/probe.resc']
+    observation = collect_observation(execute, command, output, wall_seconds + 165)
+    error = observation.get('error')
+    scenario_result = observation.get('device_touch_scenario')
+    if precise_input_start and isinstance(scenario_result, dict) and not scenario_result.get('error') and not precise_input_verified(observation, virtual_seconds):
+        scenario_result['error'] = 'Precise timer or input time was not verified'
+    if device_touch_screen and (not isinstance(scenario_result, dict) or scenario_result.get('error')):
+        error = 'Device touch scenario: ' + str(scenario_result.get('error', 'result unavailable') if isinstance(scenario_result, dict) else 'result unavailable')
+        observation['error'] = error
+    frame_file = output / 'exports/screen.bin'
+    has_frame = False
+    if frame_file.is_file():
+        try:
+            if not observation.get('display', {}).get('has_detail'):
+                raise ValueError('Capture exists without a display detail observation')
+            frame = frame_file.read_bytes()
+            (output / 'screen.png').write_bytes(frame_png(frame))
+            observation['frame_capture'] = {'status': 'captured', 'sha256': hashlib.sha256(frame).hexdigest(),
+                                            'size': len(frame), 'validation': 'frame-format-only'}
+            display = observation.get('display', {})
+            address = display.get('guest_address')
+            snapshot = output / 'exports/screen-sram.bin'
+            if (display.get('guest_snapshot') is True and type(address) is int
+                    and 0x20000000 <= address and address + len(frame) <= 0x20380000 and snapshot.is_file()):
+                guest = snapshot.read_bytes()
+                observation['frame_capture']['guest_address'] = address
+                observation['frame_capture']['guest_sha256'] = hashlib.sha256(guest).hexdigest()
+                observation['frame_capture']['validation'] = 'guest-sram-match' if guest == frame else 'guest-sram-mismatch'
+            has_frame = True
+        except ValueError as exc:
+            error = 'Invalid captured display frame: ' + str(exc)
+            observation['frame_validation_error'] = error
+    elif observation.get('display', {}).get('has_detail'):
+        error = 'Guest frame was reported but capture file is missing'
+        observation['frame_validation_error'] = error
+    if device_touch_screen and not error:
+        try:
+            from generic_first_frame import validate
+            first = validate(output / 'exports', observation.get('display', {}))
+            observation['first_frame_capture'] = first
+            raw_first = (output / 'exports/FirstDetailed-frame.bin').read_bytes()
+            (output / 'first-detailed.png').write_bytes(frame_png(raw_first))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            error = 'First-frame validation failed: ' + str(exc)
+            observation['first_frame_error'] = error
+    report = output / 'index.html'
+    (output / 'report.json').write_text(json.dumps({'input': info, 'observation': observation}, indent=2) + '\n', encoding='utf-8')
+    report.write_text(render_report(info, observation, Path(main_image).name, has_frame), encoding='utf-8')
+    status = interpret_observation(observation)
+    if status != 'execution-observed':
+        detail = '; detail: ' + str(error) if error else ''
+        raise RuntimeError('Exploratory observation ended with ' + status + '; report: ' + str(report) + detail)
+    if error:
+        raise RuntimeError('Exploratory run failed; report: ' + str(report) + '; ' + error)
+    return report

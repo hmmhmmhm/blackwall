@@ -1,0 +1,7 @@
+# Faceclaw 38 and Glassly on the shared virtual board
+
+The original Faceclaw 38 and one Glassly main image each ran with the same stock 2.4 boot fixture and identical experimental model and board. In a 30-second virtual scenario, each completed a boot-reset-to-main observation, accepted the synthetic input, and produced a first detailed 576 × 288 frame identical to its guest-memory capture. The first detailed frame SHA-256 was `81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2` for both. No unhandled access or CPU fault was recorded. Each completed run generated an HTML report. [Evidence and input hashes](../data/shared-family-faceclaw38-glassly-2026-11-21.json).
+
+The first Faceclaw 38 host execution was interrupted after Renode saved observations and frames but before the CLI created a report. Its recorded frame and guest memory also matched; this is retained as an incomplete CLI run. After confirming its owner was gone and its owned container absent, the journal was recovered. A second run in a new output directory completed the report. Source firmware and all recorded observations, logs and frames remain; verified duplicate firmware and deterministic fills were removed from the three runs with cleanup records.
+
+These are bounded virtual observations of specific images with synthetic devices and input. They do not establish full boot, arbitrary firmware or bootloader compatibility, physical accuracy, or installation safety. Glassly and Faceclaw have not been physically accessed.

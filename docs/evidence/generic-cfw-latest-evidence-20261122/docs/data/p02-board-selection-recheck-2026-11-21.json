@@ -1,0 +1,9 @@
+{
+  "previous_source_sha256": "5ee5d8747b6a7be78a4d5ee205fa91d4cb235f0de31b69eeda36627627a00c5e",
+  "current_source_sha256": "4b1a71b47f113f52905d0e89c5783d9ef8499d3a869d503fb8292401dcefb969",
+  "source_change": "Only default argument and board selection origin changed; explicit board paths are unchanged.",
+  "tests": "114 generic tests passed",
+  "current_runs": "p05-board-selection-current-run-2026-11-21.json",
+  "prior_matrix": "p02-current-matrix-2026-11-21.json",
+  "limits": "Existing P02 matrix retains its own runtime hashes; two fresh runs check the default and explicit paths, not all firmware or exact trace equivalence."
+}

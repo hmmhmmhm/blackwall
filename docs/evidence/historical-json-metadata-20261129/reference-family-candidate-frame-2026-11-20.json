@@ -1,0 +1,40 @@
+{
+  "scope": "reference-family candidate, direct main reset and stimulus-driven frame",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "candidate_sha256": "763400f5c0f10c4de7d7ea761d9f09356841aba808d1f5d148b09df76d1a88e2",
+  "changed_instruction": {
+    "file_offset": "0x39a1c6",
+    "address": "0x7d21c6",
+    "before": "00bf",
+    "after": "c046",
+    "meaning": "Thumb nop replaced by mov r8,r8; execution of this address was not observed"
+  },
+  "scenario": "stimulus-driven-main-reset",
+  "entry": {
+    "main-reset": {
+      "label": "main-reset",
+      "first": 1,
+      "hits": 1,
+      "context": {
+        "vtor": 4423680,
+        "pc": 6298174,
+        "sp": 537393920
+      }
+    }
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "result": "frame_valid",
+  "limits": [
+    "Reference-family static checks do not establish general compatibility.",
+    "Virtual touch and UART responses; direct main entry without bootloader.",
+    "The changed instruction itself was not shown to execute.",
+    "No physical hardware execution."
+  ],
+  "tests": [
+    "19 frame experiment unit tests passed",
+    "9 frame CLI tests passed"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "generic exploratory report pass boundary",
+  "source_report_sha256": "6b191ed94366d2a9707fd8597d1ec826de3abd6e1b8c80b6e7021214dcb40afe",
+  "actual_retained_run": {
+    "main_reset_hits": 1,
+    "display_captures": 0,
+    "execution_passed": true,
+    "screen": false,
+    "passed": false,
+    "boundary": "frame-not-observed"
+  },
+  "controls": [
+    "Unit tests reject an overall pass for no frame and for format-only capture.",
+    "Unit tests retain distinct main-not-observed and unavailable categories."
+  ],
+  "limitations": [
+    "Existing run was re-rendered; no new firmware execution was performed.",
+    "The generic path currently lacks independent guest SRAM frame provenance.",
+    "This does not change separately verified pinned frame scenarios."
+  ]
+}

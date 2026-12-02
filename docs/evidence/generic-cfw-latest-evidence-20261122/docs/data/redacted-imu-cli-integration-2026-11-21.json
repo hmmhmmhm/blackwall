@@ -1,0 +1,160 @@
+{
+  "base": "17bfed0261528d207b5c4c8b41d6c2e8b3ebc8f6",
+  "overlay_files": {
+    "blackwall": "b36ae29c7cf27ac572c4cd5e2301a07688f1dee471f49862434d9df9b2e5822b",
+    "tools/generic_main_probe.py": "1333d4397e4200bdb30553e6c54e8ec9fc2f2a644526b8b8ed748b6741a2ed53",
+    "tools/shared_board_preflight.py": "935bb1635dd57d4611e2b52d79e5297d6df5e1ae968a555626dc2d83949b0a5a",
+    "tools/board_anchor_audit.py": "bcd2a9fcc374822c3329e7b82fd59c8a087f7ffe35d0386c0c6390f110af7c51",
+    "tools/imu_base_template.py": "29ffad88b7274e6888c1560221968b94f4bad0a113013e10f0c0efc50bcecd54",
+    "tests/test_imu_base_template.py": "b10d17da4280cea4ab3550ef8114d2c633e9296795bc1643cc2670488e609080",
+    "tests/test_imu_base_integration.py": "876b679808da3d463668ac4f3673f61d7904bc08d154262a262ad3ee494a5b21",
+    "models/stock24/board.repl": "3c45b0198fc8f5e38866dffef28bf8d43073ade6348edfded8aa0b667584898f",
+    "models/stock24-main/board.repl": "4859e097101531738d8212170b80d4df942f8f4abdb81bea85b42de1c3427936",
+    "models/faceclaw38/board.repl": "860837545bc0399d6732d8f34bea359519b03521384f3f69eea6b2a3b145360a"
+  },
+  "missing_or_wrong_base_exit": 2,
+  "shared_preflight": "passed, compatibility unknown",
+  "board_preflight": "passed, compatibility unknown",
+  "report_sha256": "d7e4a4e24a078638f34cd30a8a14153e74c9ac60ccd023f1eae2ef192a94ecd3",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "imu_base_fixture": {
+    "source": "user-supplied",
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7"
+  },
+  "imu_capture": {
+    "status": "captured",
+    "compatibility": "unknown",
+    "matches": 1,
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "guest_address": 536882320,
+    "provenance": "guest-request-at-observed-call"
+  },
+  "first_frame": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "entry": {
+    "main_first": 2,
+    "context": {
+      "vector_table": 4423680,
+      "sp": 537393920,
+      "xpsr": 1627389952,
+      "pc": 6274622
+    },
+    "boot_first": 1,
+    "boot_context": {
+      "vector_table": 4259840,
+      "sp": 537393920,
+      "xpsr": 1090519040,
+      "pc": 4402354
+    },
+    "boot_reset_hits": 1,
+    "main_reset_hits": 1,
+    "dropped_events": 0
+  },
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 34450010112,
+    "free_before": 34442248192,
+    "removed_files": 4
+  },
+  "recovery_report_sha256": "b75139b25ad64dadcaf4eb608b4967f9f46fdc7544e17f47247e61d450137ee9",
+  "recovery_imu_reference": "original-report",
+  "tests": {
+    "generic": 139,
+    "shared": 17,
+    "anchor": 8,
+    "base": 4
+  },
+  "limitations": [
+    "Local uncommitted overlay; existing Git history still contains fixture.",
+    "Only exact known base fixture can reconstruct canonical templates; custom override is separate.",
+    "Synthetic virtual scenario, not physical-device validation."
+  ],
+  "temporary_cleanup": {
+    "free_before": 34452508672,
+    "free_after": 34500116480,
+    "base_and_overlay_hashes_verified": true
+  },
+  "default_preflight_review": {
+    "reviewer": "GPT-6 Luna, read-only independent subprocess comparisons",
+    "baseline_commit": "17bfed0261528d207b5c4c8b41d6c2e8b3ebc8f6",
+    "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+    "cases": [
+      {
+        "board": "stock24",
+        "entry": "main",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "stock24",
+        "entry": "boot",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "stock23",
+        "entry": "main",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "stock23",
+        "entry": "boot",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "faceclaw38",
+        "entry": "main",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "faceclaw38",
+        "entry": "boot",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "shared-experimental",
+        "entry": "main",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      },
+      {
+        "board": "shared-experimental",
+        "entry": "boot",
+        "model_runtime_probe_and_input_equal": true,
+        "executed": false,
+        "compatibility": "unknown"
+      }
+    ],
+    "limitations": [
+      "Preflight only, not new guest executions.",
+      "Independent reviewer reported comparisons; raw subprocess outputs were not retained."
+    ]
+  },
+  "current_source_sha256": "1333d4397e4200bdb30553e6c54e8ec9fc2f2a644526b8b8ed748b6741a2ed53"
+}

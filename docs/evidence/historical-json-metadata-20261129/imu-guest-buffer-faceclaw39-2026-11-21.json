@@ -1,0 +1,41 @@
+{
+  "known_faceclaw39_write_entry": "0x52272e",
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "report_sha256": "f3190a52d5a3d63557fe5c87c0c3d0393d0a5690e02fa4b8f1ca1a21459968c8",
+  "prior_report_sha256": "abb9dc8f84513c13bb340d66cdb530bf53f0b3d8f6019545ddb998d7f7d47c53",
+  "feature_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+  "feature_length": 375,
+  "capture": {
+    "address": 536874912,
+    "captured": true,
+    "error": "",
+    "matches": 1
+  },
+  "first_detailed": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "bounded_no_hook_comparison": {
+    "stop_reason": true,
+    "virtual_ticks": true,
+    "pc": true,
+    "cpu_faults": true,
+    "unhandled_accesses": true,
+    "memory_policy_violations": true,
+    "first_frame_capture": true,
+    "device_touch_scenario": true
+  },
+  "prototype_runtime_sha256": "1d460194fd00a232636644d80f4cea19c75333cde685dfde3fa616a109469a4b",
+  "cleanup_free_before": 35030802432,
+  "cleanup_free_after": 35095699456,
+  "cleanup_free_delta": 64897024,
+  "limits": [
+    "The hook uses a known Faceclaw39 address; generic loader discovery is not implemented.",
+    "Matching selected observations does not prove complete noninterference.",
+    "Guest buffer capture does not prove physical sensor acceptance or EDMP execution."
+  ]
+}

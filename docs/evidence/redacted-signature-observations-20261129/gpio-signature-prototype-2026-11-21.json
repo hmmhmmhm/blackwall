@@ -1,0 +1,292 @@
+{
+  "runs": [
+    {
+      "name": "gpio-signature-stock-prototype-20261121-01",
+      "summary_sha256": "90fc39022eccb9215c96c9ed1129f594bf25429d91a0faf26138572c811b901a",
+      "summary": {
+        "gpio": {
+          "reads": 5,
+          "touch_reads": 0,
+          "last_pc": 4810380,
+          "last_pin": 156
+        },
+        "stop_reason": "machine-stopped",
+        "faults": [
+          {
+            "name": "xip_guard",
+            "address": 2148532224,
+            "accesses": 1,
+            "value": 0,
+            "operation": "read"
+          }
+        ],
+        "pc": 4677722,
+        "virtual_ticks": 11424300000,
+        "entry": {
+          "boot_context": {
+            "vector_table": 4259840,
+            "pc": 4402354,
+            "xpsr": 1090519040,
+            "sp": 537393920
+          },
+          "dropped_events": 0,
+          "main_first": 2,
+          "boot_reset_hits": 1,
+          "boot_first": 1,
+          "context": {
+            "vector_table": 4423680,
+            "pc": 6274622,
+            "xpsr": 1627389952,
+            "sp": 537393920
+          },
+          "main_reset_hits": 1
+        },
+        "strict_sha256": "fecc4a650911cb4f4ec2fae86c1bae4cd8aedae6d6ebe93d9730997a54250ea7"
+      },
+      "observation_sha256": "e3d521cf1dd422e40cad03cc3eaf1a956f98472e1c13a92de58bc86c3abcd901"
+    },
+    {
+      "name": "gpio-signature-mutant-prototype-20261121-01",
+      "summary_sha256": "aa3e4cba39d847ac33c77ee51b04a75a78a5ead12bc52b6b64dd86cdec7f018b",
+      "summary": {
+        "gpio": {
+          "last_pc": 4810380,
+          "last_pin": 156,
+          "reads": 0,
+          "touch_reads": 0
+        },
+        "stop_reason": "machine-stopped",
+        "faults": [
+          {
+            "address": 1073808404,
+            "operation": "read",
+            "accesses": 1,
+            "name": "guard",
+            "value": 0
+          }
+        ],
+        "pc": 4810380,
+        "virtual_ticks": 10998900000,
+        "entry": {
+          "boot_reset_hits": 1,
+          "main_first": 2,
+          "dropped_events": 0,
+          "context": {
+            "xpsr": 1627389952,
+            "pc": 6274622,
+            "sp": 537393920,
+            "vector_table": 4423680
+          },
+          "boot_context": {
+            "xpsr": 1090519040,
+            "pc": 4402354,
+            "sp": 537393920,
+            "vector_table": 4259840
+          },
+          "main_reset_hits": 1,
+          "boot_first": 1
+        },
+        "strict_sha256": "fecc4a650911cb4f4ec2fae86c1bae4cd8aedae6d6ebe93d9730997a54250ea7"
+      },
+      "observation_sha256": "c356b51514d50ee16837d3d01b34b2d405a062ec37e110b2849fcd00f629f623"
+    },
+    {
+      "name": "gpio-signature-cfw-prototype-20261121-01",
+      "summary_sha256": "1487d964221c91c50c3b2eb4c3a1560c8a77e9c96476268bcffe3f6bf33941c6",
+      "summary": {
+        "gpio": {
+          "last_pc": 4761508,
+          "touch_reads": 1,
+          "last_pin": 156,
+          "reads": 5
+        },
+        "stop_reason": "virtual-limit",
+        "faults": [],
+        "pc": 4511878,
+        "virtual_ticks": 15268100000,
+        "entry": {
+          "boot_first": 1,
+          "boot_reset_hits": 1,
+          "context": {
+            "sp": 537393920,
+            "xpsr": 1627389952,
+            "vector_table": 4423680,
+            "pc": 6298174
+          },
+          "dropped_events": 0,
+          "boot_context": {
+            "sp": 537393920,
+            "xpsr": 1090519040,
+            "vector_table": 4259840,
+            "pc": 4402354
+          },
+          "main_reset_hits": 1,
+          "main_first": 2
+        },
+        "strict_sha256": "fecc4a650911cb4f4ec2fae86c1bae4cd8aedae6d6ebe93d9730997a54250ea7"
+      },
+      "observation_sha256": "ea03185a5eeebd4a022f9d0161719167f5f237c6b8fb8962fba15b92fd01b18a"
+    },
+    {
+      "name": "gpio-signature-cfw-control-20261121-01",
+      "summary_sha256": "82ca57f4cf9e1c199d1d55e6b7326144109d6741c6e05c42b8c6d9418f9228f0",
+      "summary": {
+        "gpio": {
+          "touch_reads": 1,
+          "last_pin": 156,
+          "reads": 5,
+          "last_pc": 4761508
+        },
+        "stop_reason": "virtual-limit",
+        "faults": [],
+        "pc": 4511878,
+        "virtual_ticks": 15107800000,
+        "entry": {
+          "dropped_events": 0,
+          "boot_reset_hits": 1,
+          "main_first": 2,
+          "main_reset_hits": 1,
+          "boot_context": {
+            "xpsr": 1090519040,
+            "sp": 537393920,
+            "vector_table": 4259840,
+            "pc": 4402354
+          },
+          "context": {
+            "xpsr": 1627389952,
+            "sp": 537393920,
+            "vector_table": 4423680,
+            "pc": 6298174
+          },
+          "boot_first": 1
+        },
+        "strict_sha256": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764"
+      },
+      "observation_sha256": "a0ab2caf19f4e10dd28395835e24b2d982da6ceb3e09a611bf9fe16ef39d7c80"
+    }
+  ],
+  "signature_hex": "<OMITTED_UNREVIEWED_HEX>",
+  "control_equal_fields": [
+    "gpio_signature_probe",
+    "unhandled_accesses",
+    "cpu_faults",
+    "lockup",
+    "memory_policy_violations",
+    "controller",
+    "display",
+    "system_control",
+    "rtc excluding date"
+  ],
+  "cleanup": {
+    "removed": [
+      {
+        "capture": "gpio-signature-stock-prototype-20261121-01",
+        "name": "main.bin",
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "bytes": 3700068
+      },
+      {
+        "capture": "gpio-signature-stock-prototype-20261121-01",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "capture": "gpio-signature-stock-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "capture": "gpio-signature-stock-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "capture": "gpio-signature-mutant-prototype-20261121-01",
+        "name": "main.bin",
+        "sha256": "c861104de523b6c567c724035e09f58e62b3c83156cb516fcc033b99d6c7d6e5",
+        "bytes": 3700068
+      },
+      {
+        "capture": "gpio-signature-mutant-prototype-20261121-01",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "capture": "gpio-signature-mutant-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "capture": "gpio-signature-mutant-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "capture": "gpio-signature-cfw-prototype-20261121-01",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "capture": "gpio-signature-cfw-prototype-20261121-01",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "capture": "gpio-signature-cfw-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "capture": "gpio-signature-cfw-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "capture": "gpio-signature-cfw-control-20261121-01",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "capture": "gpio-signature-cfw-control-20261121-01",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "capture": "gpio-signature-cfw-control-20261121-01",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "capture": "gpio-signature-cfw-control-20261121-01",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      }
+    ],
+    "free_before": 29285941248,
+    "free_after": 29317308416,
+    "mutant_source_sha256": "c861104de523b6c567c724035e09f58e62b3c83156cb516fcc033b99d6c7d6e5",
+    "mutant_diff_offset": "0x5e690",
+    "originals_and_captures_preserved": true
+  },
+  "limitations": [
+    "Private experimental model only; CLI and frozen models unchanged.",
+    "The mutated-signature negative was one byte at stock helper PC + 4; not exhaustive.",
+    "Sampled stop times differ and selected-field equality does not prove full noninterference.",
+    "Zero padding for other GPIO bits and CPU ABI assumptions remain; matching bytes do not establish physical behavior.",
+    "Stock did not reach a screen; next stop was XIP guard."
+  ]
+}

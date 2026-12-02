@@ -1,0 +1,135 @@
+{
+  "board": "faceclaw38",
+  "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "candidate_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "source_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "offset": 0,
+  "window_bytes": 32,
+  "counts": {
+    "same-offset": 22,
+    "different": 0,
+    "outside-candidate": 0
+  },
+  "windows": [
+    {
+      "property": "primaryHeaderReadPc",
+      "address": "0x47132c",
+      "status": "same-offset"
+    },
+    {
+      "property": "secondaryHeaderReadPc",
+      "address": "0x47140c",
+      "status": "same-offset"
+    },
+    {
+      "property": "readPc",
+      "address": "0x48a7a4",
+      "status": "same-offset"
+    },
+    {
+      "property": "readPc",
+      "address": "0x4dbf08",
+      "status": "same-offset"
+    },
+    {
+      "property": "cqStartupRetentionPc",
+      "address": "0x57ab2a",
+      "status": "same-offset"
+    },
+    {
+      "property": "fallPc",
+      "address": "0x54a54a",
+      "status": "same-offset"
+    },
+    {
+      "property": "risePc",
+      "address": "0x54a572",
+      "status": "same-offset"
+    },
+    {
+      "property": "headerPc",
+      "address": "0x54a264",
+      "status": "same-offset"
+    },
+    {
+      "property": "payloadPc",
+      "address": "0x54a388",
+      "status": "same-offset"
+    },
+    {
+      "property": "idlePc",
+      "address": "0x54a408",
+      "status": "same-offset"
+    },
+    {
+      "property": "writePc",
+      "address": "0x549fce",
+      "status": "same-offset"
+    },
+    {
+      "property": "writeConfirmPc",
+      "address": "0x549fdc",
+      "status": "same-offset"
+    },
+    {
+      "property": "replyWaitPc",
+      "address": "0x54a6a0",
+      "status": "same-offset"
+    },
+    {
+      "property": "applicationIdlePc",
+      "address": "0x4c9990",
+      "status": "same-offset"
+    },
+    {
+      "property": "applicationReplyDrainPc",
+      "address": "0x4c99fc",
+      "status": "same-offset"
+    },
+    {
+      "property": "uniformPc",
+      "address": "0x4824b0",
+      "status": "same-offset"
+    },
+    {
+      "property": "loopPc",
+      "address": "0x4824c6",
+      "status": "same-offset"
+    },
+    {
+      "property": "callerPc",
+      "address": "0x481c32",
+      "status": "same-offset"
+    },
+    {
+      "property": "startupPc",
+      "address": "0x44a962",
+      "status": "same-offset"
+    },
+    {
+      "property": "retentionStorePc",
+      "address": "0x4897fa",
+      "status": "same-offset"
+    },
+    {
+      "property": "retentionReturnPc",
+      "address": "0x44d670",
+      "status": "same-offset"
+    },
+    {
+      "property": "flushReadPc",
+      "address": "0x44d87e",
+      "status": "same-offset"
+    }
+  ],
+  "compatibility": "unknown",
+  "executed": false,
+  "limitations": [
+    "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+    "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+    "PCs outside the main image, including bootloader addresses, are not included."
+  ],
+  "unit_tests": 5,
+  "tool_sha256": "d693c3c118ddccee606cf2cfe161d2a1875e633b9d79c6a5f9873356adf5dd00"
+}

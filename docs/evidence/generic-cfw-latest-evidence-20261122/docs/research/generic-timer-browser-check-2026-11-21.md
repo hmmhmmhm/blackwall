@@ -1,0 +1,9 @@
+# Generic timer report browser check
+
+> Historical research record from 2026-11-21. References to current behavior and passing checks describe that experiment, not a new verification of this snapshot. The original capture and browser screenshots are not included here.
+
+The retained Faceclaw 38 virtual capture was rendered in Chrome 157 using an owned task window, first at a 1440×857 CSS-pixel desktop viewport and then using the iPhone 14 emulation preset at 390×844 CSS pixels. The desktop timeline visibly included the 30,000,000 µs timer and touch events. The mobile viewport displayed the modeled board and stage list. This was Chrome device emulation, not a physical iPhone or Safari test.
+
+The first check exposed two presentation errors: sorting stages by available timestamps placed a timed touch above an untimed but observed main reset, and the timeline called the displayed first detailed frame a final framebuffer. Generic reports now preserve the stage order supplied by the report model and label the displayed first detailed frame at run end with its capture time unknown. This ordering does not invent timestamps. After regenerating the report, browser observation confirmed main reset before the touch entry, the first-detailed image description, the corrected run-end label and the timer. Desktop and mobile screenshots were captured privately for review; the mobile corrected image was visually inspected. The captured framebuffer itself is extremely dark in the raw view, which remains a usability concern and was not modified in this check.
+
+`node --check web/report/report.js` and 41 generic workbench tests passed. The task browser session and loopback-only server were stopped; their temporary report and test log were removed. Source capture and screenshots remain private. No firmware was executed for this check.

@@ -1,0 +1,89 @@
+{
+  "candidate_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+  "report_sha256": "734827c8919a5ddcd943874dea87f1329f242e3851a718348bcda68fa3836ca0",
+  "recovered_report_sha256": "ce508a51a275d53b7d0e025daab6705214438b6d4b9a572f2866c167423abd2e",
+  "comparison_sha256": "de443b2636a47fde83adaf94f149d56424126a1a11f1c26774ec68f4c2d4168b",
+  "comparison": {
+    "same_model": true,
+    "left": {
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "source_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "offset": 0,
+      "board": "shared-experimental",
+      "status": "execution-observed",
+      "instructions": 203808693,
+      "virtual_ticks": 30605000000,
+      "display_detail_reported": true,
+      "frame_observed": true,
+      "main_entry": "observed",
+      "boot_entry": "observed",
+      "reset_context": "verified"
+    },
+    "right": {
+      "sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "source_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "offset": 0,
+      "board": "shared-experimental",
+      "status": "cpu-lockup",
+      "instructions": 51818657,
+      "virtual_ticks": 5848300000,
+      "display_detail_reported": false,
+      "frame_observed": false,
+      "main_entry": "observed",
+      "boot_entry": "observed",
+      "reset_context": "verified"
+    }
+  },
+  "entry": {
+    "boot_context": {
+      "pc": 4402354,
+      "sp": 537393920,
+      "vector_table": 4259840,
+      "xpsr": 1090519040
+    },
+    "main_first": 2,
+    "boot_reset_hits": 1,
+    "dropped_events": 0,
+    "main_reset_hits": 1,
+    "boot_first": 1,
+    "context": {
+      "pc": 6298174,
+      "sp": 537393920,
+      "vector_table": 4423680,
+      "xpsr": 1627389952
+    }
+  },
+  "imu_capture": {
+    "status": "not-observed",
+    "compatibility": "unknown",
+    "matches": 0
+  },
+  "scenario": {
+    "error": "Startup did not reach the requested virtual limit",
+    "attempted": false
+  },
+  "cpu_faults": {
+    "hfsr": 1073741824,
+    "cfsr": 65537
+  },
+  "dashboard_failure": "cpu-lockup \u00b7 observed stop PC 0xeffffffe \u00b7 CFSR 0x10001 \u00b7 HFSR 0x40000000 \u00b7 Device touch scenario: Startup did not reach the requested virtual limit",
+  "screen": false,
+  "passed": false,
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 34600124416,
+    "free_before": 34592219136,
+    "removed_files": 4
+  },
+  "limits": [
+    "Intentional virtual UDF mutation, not a physical device test.",
+    "Observed stop PC is not necessarily the faulting instruction."
+  ],
+  "candidate_cleanup": {
+    "free_before": 34585112576,
+    "free_after": 34592772096,
+    "source_package_verified": true,
+    "reproducible_candidate_hash_verified": true
+  }
+}

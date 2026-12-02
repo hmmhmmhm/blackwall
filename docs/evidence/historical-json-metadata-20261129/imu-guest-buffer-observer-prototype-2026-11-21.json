@@ -1,0 +1,61 @@
+{
+  "known_stock_write_entry": "0x556586",
+  "call_filter": {
+    "destination": "0x1600",
+    "length": 375,
+    "buffer": "guest SRAM"
+  },
+  "cases": [
+    {
+      "case": "stock",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "report_sha256": "d167ff6ebff2746666a2fd600274345bf5ad85a14102cff12a1f2d36b66721a7",
+      "observed_feature_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "feature_length": 375,
+      "capture_address": "0x20002c90",
+      "matching_calls": 1,
+      "imu_feature_bytes_applied": 375,
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 30605000000,
+      "bounded_no_hook_comparison": {
+        "stop_reason": true,
+        "virtual_ticks": true,
+        "pc": true,
+        "cpu_faults": true,
+        "unhandled_accesses": true,
+        "memory_policy_violations": true,
+        "first_frame_capture": true,
+        "device_touch_scenario": true
+      }
+    },
+    {
+      "case": "mutant",
+      "main_sha256": "ccbad411279605c17e341615e5359572f08d43ac21bee34f79cc8d1896153782",
+      "report_sha256": "fe7d2d71177ee2263c257cf50bb0b1a8ea839ef981ba7a6c463420b818b32179",
+      "observed_feature_sha256": "71f9436b0e0c47165b12615b452d05d75a81c277391ba7b62deb22b92715ef7e",
+      "feature_length": 375,
+      "capture_address": "0x20002c90",
+      "matching_calls": 1,
+      "imu_feature_bytes_applied": 240,
+      "stop_reason": "machine-stopped",
+      "virtual_ticks": 8010900000,
+      "bounded_no_hook_comparison": {
+        "stop_reason": true,
+        "virtual_ticks": true,
+        "pc": true,
+        "cpu_faults": true,
+        "unhandled_accesses": true,
+        "memory_policy_violations": true,
+        "first_frame_capture": true,
+        "device_touch_scenario": true
+      }
+    }
+  ],
+  "prototype_manifest_sha256": "045a1f58e7a5ccadf9082e460fcbbe0daab5168d2e1f72946b11a47cb5c2736c",
+  "limitations": [
+    "Known stock entry address only; arbitrary firmware discovery is not implemented.",
+    "Read-only PC hooks can affect execution; bounded comparisons do not prove noninterference.",
+    "A failed run records the guest request but not successful sensor application.",
+    "No physical sensor or EDMP instruction execution."
+  ]
+}

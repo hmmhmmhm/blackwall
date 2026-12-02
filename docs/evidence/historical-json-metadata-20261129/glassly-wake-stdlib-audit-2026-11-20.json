@@ -1,0 +1,37 @@
+{
+  "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+  "source_commit": "cc598c7d9ad17cf23c253ee4aa6aa84fed051900",
+  "calls": [
+    {
+      "address": "0x467d68",
+      "target": "0x7d557c",
+      "description": "faceclaw_display_start @"
+    },
+    {
+      "address": "0x467e28",
+      "target": "0x7d571c",
+      "description": "faceclaw_display_start_headup @"
+    },
+    {
+      "address": "0x44484a",
+      "target": "0x7db980",
+      "description": "gesture_ring_press_mode"
+    }
+  ],
+  "context_offsets": {
+    "wake_lease_deadline": "0x138",
+    "wake_fallback_timer": "0x13c",
+    "wake_nonce": "0x140",
+    "wake_dashboard_pending": "0x142",
+    "direct_lease_deadline": "0x168"
+  },
+  "layout_source_sha256": {
+    "cfw_context.h": "f955610b33baad3b83d21f8a507133fc041baa150a8d34b97259a36c657f306d",
+    "message_transport.h": "342cddacf7744ae9b511486c1d45a309f0309cd42886c38d4d203caf96e9baff",
+    "volume_gate_core.h": "4602c431ff96e4d62c22f939701e39c56ab10e1875fd58d4b095fbd267af09b1"
+  },
+  "patch_manifest_sha256": "c63d47b2798d79c0f1cf6381e06a3b1bf597b13b51e93733a63e3dd978937c60",
+  "verification_method": "exact source and instruction hashes matched to prior ARM Clang layout and Capstone branch audit; not dynamically decoded or compiled",
+  "scope": "static source and binary checks; no execution or physical behavior verified",
+  "test_environment": "Python -S; PATH contains git only; no host clang or site packages"
+}

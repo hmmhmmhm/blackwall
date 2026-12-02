@@ -1,0 +1,30 @@
+{
+  "base_revision": "398231c53b6704cf062bf85b8857626f774d64f3",
+  "source": "history-free archive redacted with listed working-tree overlay",
+  "overlay_sha256": {
+    "blackwall": "dc22759d384e79b27f52ac33020eec3a297126f88986c1e335b15a4c6aa41260",
+    "tools/generic_main_probe.py": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8",
+    "tools/generic_probe_workbench.py": "53907ee51586182f86492b4ec52ff3be3b11e9fcfcc27fb23b2b737246e2201e",
+    "tools/imu_bootstrap_diagnostic.py": "57e65e400d53d8e315be8fa1e14f2a543f3a9255caa9f74ccfb6b2bd8ef77ded",
+    "tools/test_redacted_source.py": "2155a77b1526a7c9655aab8f68d69d6af9e02f23265b4d08909a4ed5d2e555a3",
+    "tests/test_generic_main_probe.py": "322871b3985eddfdaf9cabb26586dfc2714f4189b218b83f1390843f112f35af",
+    "tests/test_generic_probe_workbench.py": "c136b464a4e3cee5dce8f0101b63a7c1ce350559f09a81bd9df0688dc3e84d5b",
+    "tests/test_generic_capture_recovery.py": "55eacf1eaa649a8173a7a9a21ddfaebb384dbae9030d3a1bbb0289b5f50c7320",
+    "tests/test_imu_bootstrap_diagnostic.py": "7e0c2413cadd0f86f839c39af1d416b2fdb473411450194966c0c729ca6d243a",
+    "tests/test_redacted_source_runner.py": "28060aeafd27d3182a8436939071646f5a06e697f818c19ff425fe5fa71ab93c"
+  },
+  "fixture_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+  "suite_counts": {
+    "generic": 189,
+    "imu_base": 4,
+    "shared_board": 17,
+    "board_anchor": 11,
+    "package": 6,
+    "imu_loader": 3,
+    "redacted_runner": 2,
+    "imu_bootstrap": 9
+  },
+  "tests_total": 241,
+  "test_exit": 0,
+  "physical_hardware_accessed": false
+}

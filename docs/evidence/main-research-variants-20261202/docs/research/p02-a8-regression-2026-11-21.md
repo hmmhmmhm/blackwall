@@ -1,0 +1,3 @@
+# Observer regression after A8 output correction
+
+After correcting generic frame rendering to preserve guest A8 bytes, six board × entry smoke runs and the stock24 boot observer-on/off pair reached their virtual limits without recorded CPU fault, guard access, or memory policy violation. The generic and A8 tests passed 75 tests total. Run hashes, observations and verified duplicate-input cleanup are in [the regression evidence](../data/p02-a8-regression-2026-11-21.json); [test output](../data/p02-a8-tests-2026-11-21.txt). This revalidates P02 only and does not prove complete boot or physical compatibility.

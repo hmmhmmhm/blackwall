@@ -1,0 +1,40 @@
+{
+  "scope": "EVENOTA direct package boot virtual observation",
+  "package": {
+    "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+    "component_sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+    "raw_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "boot_raw_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+  },
+  "stop": "virtual-limit",
+  "virtual_ticks": 12100201500,
+  "entry": {
+    "main_reset_hits": 1,
+    "context": {
+      "xpsr": 1627389952,
+      "pc": 6274622,
+      "vector_table": 4423680,
+      "sp": 537393920
+    },
+    "dropped_events": 0
+  },
+  "faults": {
+    "hfsr": 0,
+    "cfsr": 0
+  },
+  "unhandled_accesses": [],
+  "display": {
+    "fault": "",
+    "captures": 0,
+    "rejections": 0,
+    "nonzero": 0,
+    "draws": 0,
+    "has_detail": false
+  },
+  "tests": "8 package CLI, 14 generic dashboard and 35 generic input tests passed",
+  "limits": [
+    "Twelve-second virtual target and observed main reset do not prove full boot.",
+    "No display frame was observed.",
+    "No physical hardware was accessed."
+  ]
+}

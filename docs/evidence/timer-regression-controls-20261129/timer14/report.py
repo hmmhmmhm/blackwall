@@ -1,0 +1,1 @@
+Console.WriteLine('BLACKWALL_TIMER14_UNIT '+json.dumps(dict(passed=True,count=len(checks),checks=checks,scope='nominal virtual XT/LFRC, max primary continuous counter, secondary compare/NVIC81; spin guest, no physical or original ISR proof')))

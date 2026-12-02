@@ -1,0 +1,353 @@
+{
+  "inputs_sha256": {
+    "stock24": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "faceclaw38": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "faceclaw39": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "glassly": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe"
+  },
+  "window_bytes": 32,
+  "rows": [
+    {
+      "node": "cpu_normal_sleep",
+      "property": "flushReadPc",
+      "stock_pc": "0x44e16e",
+      "faceclaw_pc": "0x44d87e",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "b0eac330e5e1900f3c640f0296f820616e581cf31b18c3006d62a678a203a30e",
+        "faceclaw38": "b0eac330e5e1900f3c640f0296f820616e581cf31b18c3006d62a678a203a30e",
+        "faceclaw39": "b0eac330e5e1900f3c640f0296f820616e581cf31b18c3006d62a678a203a30e",
+        "glassly": "b0eac330e5e1900f3c640f0296f820616e581cf31b18c3006d62a678a203a30e"
+      }
+    },
+    {
+      "node": "cpu_normal_sleep",
+      "property": "retentionReturnPc",
+      "stock_pc": "0x44df60",
+      "faceclaw_pc": "0x44d670",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "87808837f3e6771a88edd5949428c267de88facd5da7e4a8e971271a24c0c918",
+        "faceclaw38": "2ff601e8079772d384760900ffb8b11d0dbe267e47bfc8fd5285d8c1cf6afc5c",
+        "faceclaw39": "2ff601e8079772d384760900ffb8b11d0dbe267e47bfc8fd5285d8c1cf6afc5c",
+        "glassly": "2ff601e8079772d384760900ffb8b11d0dbe267e47bfc8fd5285d8c1cf6afc5c"
+      }
+    },
+    {
+      "node": "cpu_normal_sleep",
+      "property": "retentionStorePc",
+      "stock_pc": "0x4956e2",
+      "faceclaw_pc": "0x4897fa",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "c6ae7306e03b5283ccb37795c5ada9f96a17de6f5ff1ad97e3928e5f94559c70",
+        "faceclaw38": "0f0ebcdaff72286b0870b95651b37f2cfbccfd67630e3bb7fb12f468ca5a210b",
+        "faceclaw39": "0f0ebcdaff72286b0870b95651b37f2cfbccfd67630e3bb7fb12f468ca5a210b",
+        "glassly": "0f0ebcdaff72286b0870b95651b37f2cfbccfd67630e3bb7fb12f468ca5a210b"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "applicationIdlePc",
+      "stock_pc": "0x4dd1d4",
+      "faceclaw_pc": "0x4c9990",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "15a8423e0b58d73ff6a05e3f75132f1d94041b979bdccddbbc5f6fc7251ac48b",
+        "faceclaw38": "df8648b03ec2bd08240a5de7993e04243451a16a22e6c7269690586d2d3d06a1",
+        "faceclaw39": "df8648b03ec2bd08240a5de7993e04243451a16a22e6c7269690586d2d3d06a1",
+        "glassly": "df8648b03ec2bd08240a5de7993e04243451a16a22e6c7269690586d2d3d06a1"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "applicationReplyDrainPc",
+      "stock_pc": "0x4dd240",
+      "faceclaw_pc": "0x4c99fc",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "a5f1784e08afbf75b05090cf77bae391ab3fdfdec1952dfa69b4c82dd9b62b56",
+        "faceclaw38": "9ae2a50fa11653010fb0c0a30f655b076daa4f6d539884ec4765b94fb6bc31b7",
+        "faceclaw39": "9ae2a50fa11653010fb0c0a30f655b076daa4f6d539884ec4765b94fb6bc31b7",
+        "glassly": "9ae2a50fa11653010fb0c0a30f655b076daa4f6d539884ec4765b94fb6bc31b7"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "fallPc",
+      "stock_pc": "0x501bf2",
+      "faceclaw_pc": "0x54a54a",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "92d72eafd0c82d0c2d12be0cefbb31d7e4aadaef20a35c5115e4134c2a133a90",
+        "faceclaw38": "92d72eafd0c82d0c2d12be0cefbb31d7e4aadaef20a35c5115e4134c2a133a90",
+        "faceclaw39": "92d72eafd0c82d0c2d12be0cefbb31d7e4aadaef20a35c5115e4134c2a133a90",
+        "glassly": "92d72eafd0c82d0c2d12be0cefbb31d7e4aadaef20a35c5115e4134c2a133a90"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "headerPc",
+      "stock_pc": "0x50190c",
+      "faceclaw_pc": "0x54a264",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "942a32d878797561b9d3dd2ff73474e9219befc2294b04463f2126589350e6b5",
+        "faceclaw38": "942a32d878797561b9d3dd2ff73474e9219befc2294b04463f2126589350e6b5",
+        "faceclaw39": "942a32d878797561b9d3dd2ff73474e9219befc2294b04463f2126589350e6b5",
+        "glassly": "942a32d878797561b9d3dd2ff73474e9219befc2294b04463f2126589350e6b5"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "idlePc",
+      "stock_pc": "0x501ab0",
+      "faceclaw_pc": "0x54a408",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "57b4911650162219363edd3bdb790b8bb39fc93b6583fad36d14a81b332e2de4",
+        "faceclaw38": "26c2006ce1d32e2c1e397b1e32965906bc8eee102ec896aa02a6d8627c629c02",
+        "faceclaw39": "26c2006ce1d32e2c1e397b1e32965906bc8eee102ec896aa02a6d8627c629c02",
+        "glassly": "26c2006ce1d32e2c1e397b1e32965906bc8eee102ec896aa02a6d8627c629c02"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "payloadPc",
+      "stock_pc": "0x501a30",
+      "faceclaw_pc": "0x54a388",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "b990a852bad1d8278f5c439e472157884214d857c0fd9d0eae415c8be1cc2f10",
+        "faceclaw38": "b990a852bad1d8278f5c439e472157884214d857c0fd9d0eae415c8be1cc2f10",
+        "faceclaw39": "b990a852bad1d8278f5c439e472157884214d857c0fd9d0eae415c8be1cc2f10",
+        "glassly": "b990a852bad1d8278f5c439e472157884214d857c0fd9d0eae415c8be1cc2f10"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "replyWaitPc",
+      "stock_pc": "0x501d48",
+      "faceclaw_pc": "0x54a6a0",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "9a9ebbafd964a3a18907ca57a8297edf85de9bca70b6aa342bedd384ad797f3e",
+        "faceclaw38": "9a9ebbafd964a3a18907ca57a8297edf85de9bca70b6aa342bedd384ad797f3e",
+        "faceclaw39": "9a9ebbafd964a3a18907ca57a8297edf85de9bca70b6aa342bedd384ad797f3e",
+        "glassly": "9a9ebbafd964a3a18907ca57a8297edf85de9bca70b6aa342bedd384ad797f3e"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "risePc",
+      "stock_pc": "0x501c1a",
+      "faceclaw_pc": "0x54a572",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "b6045fbce2b34a2a61393ff0c315ecb17dab150185a84d736261fe0f61145abe",
+        "faceclaw38": "b6045fbce2b34a2a61393ff0c315ecb17dab150185a84d736261fe0f61145abe",
+        "faceclaw39": "b6045fbce2b34a2a61393ff0c315ecb17dab150185a84d736261fe0f61145abe",
+        "glassly": "b6045fbce2b34a2a61393ff0c315ecb17dab150185a84d736261fe0f61145abe"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "writeConfirmPc",
+      "stock_pc": "0x501684",
+      "faceclaw_pc": "0x549fdc",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "320b4d0bc3de1e43a304d09d573a97bd14101a5ed6b19c0176862011801c4392",
+        "faceclaw38": "88e22bcd55a7cc62fd5a2191ccb95077aec72ab55c726528083049b582eb33ce",
+        "faceclaw39": "88e22bcd55a7cc62fd5a2191ccb95077aec72ab55c726528083049b582eb33ce",
+        "glassly": "88e22bcd55a7cc62fd5a2191ccb95077aec72ab55c726528083049b582eb33ce"
+      }
+    },
+    {
+      "node": "em9305_reset",
+      "property": "writePc",
+      "stock_pc": "0x501676",
+      "faceclaw_pc": "0x549fce",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "a0fbdd520d3352399a436993644caec42488dd13c9075771dca1e750acf4d73f",
+        "faceclaw38": "a0fbdd520d3352399a436993644caec42488dd13c9075771dca1e750acf4d73f",
+        "faceclaw39": "a0fbdd520d3352399a436993644caec42488dd13c9075771dca1e750acf4d73f",
+        "glassly": "a0fbdd520d3352399a436993644caec42488dd13c9075771dca1e750acf4d73f"
+      }
+    },
+    {
+      "node": "gpio_role_input",
+      "property": "readPc",
+      "stock_pc": "0x49668c",
+      "faceclaw_pc": "0x48a7a4",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "f2e9d995b15d708d04860e88302013987a2b39c81bef3a73e6d18bb92c583f44",
+        "faceclaw38": "f2e9d995b15d708d04860e88302013987a2b39c81bef3a73e6d18bb92c583f44",
+        "faceclaw39": "f2e9d995b15d708d04860e88302013987a2b39c81bef3a73e6d18bb92c583f44",
+        "glassly": "f2e9d995b15d708d04860e88302013987a2b39c81bef3a73e6d18bb92c583f44"
+      }
+    },
+    {
+      "node": "guard_mram_tail",
+      "property": "callerPc",
+      "stock_pc": "0x4845e6",
+      "faceclaw_pc": "0x481c32",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "0180e40762bf14de0687b74aa2360bf37ce8f18a72e313d2d7880aa5ef187d8b",
+        "faceclaw38": "7554eaf01c24fe1a25e0ffb55bdd08173f2a5b72a37a69ef16027b00dff27962",
+        "faceclaw39": "7554eaf01c24fe1a25e0ffb55bdd08173f2a5b72a37a69ef16027b00dff27962",
+        "glassly": "7554eaf01c24fe1a25e0ffb55bdd08173f2a5b72a37a69ef16027b00dff27962"
+      }
+    },
+    {
+      "node": "guard_mram_tail",
+      "property": "loopPc",
+      "stock_pc": "0x484e7a",
+      "faceclaw_pc": "0x4824c6",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "a2af6086938cac9d81d32d79fb8026e0efa80a3421b5d5cca639bab0e0f27d48",
+        "faceclaw38": "a2af6086938cac9d81d32d79fb8026e0efa80a3421b5d5cca639bab0e0f27d48",
+        "faceclaw39": "a2af6086938cac9d81d32d79fb8026e0efa80a3421b5d5cca639bab0e0f27d48",
+        "glassly": "a2af6086938cac9d81d32d79fb8026e0efa80a3421b5d5cca639bab0e0f27d48"
+      }
+    },
+    {
+      "node": "guard_mram_tail",
+      "property": "uniformPc",
+      "stock_pc": "0x484e64",
+      "faceclaw_pc": "0x4824b0",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "910c8bf49931bbd1d852d82cf25e4633a3acbfafc5843955e49bc293e78358d4",
+        "faceclaw38": "910c8bf49931bbd1d852d82cf25e4633a3acbfafc5843955e49bc293e78358d4",
+        "faceclaw39": "910c8bf49931bbd1d852d82cf25e4633a3acbfafc5843955e49bc293e78358d4",
+        "glassly": "910c8bf49931bbd1d852d82cf25e4633a3acbfafc5843955e49bc293e78358d4"
+      }
+    },
+    {
+      "node": "iom6",
+      "property": "cqStartupRetentionPc",
+      "stock_pc": "0x581e82",
+      "faceclaw_pc": "0x57ab2a",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "999d027aaab9185af1c0b44f0c8ff9091c141b78fe2e94a946730d7db0141928",
+        "faceclaw38": "999d027aaab9185af1c0b44f0c8ff9091c141b78fe2e94a946730d7db0141928",
+        "faceclaw39": "999d027aaab9185af1c0b44f0c8ff9091c141b78fe2e94a946730d7db0141928",
+        "glassly": "999d027aaab9185af1c0b44f0c8ff9091c141b78fe2e94a946730d7db0141928"
+      }
+    },
+    {
+      "node": "mspi0_config",
+      "property": "readPc",
+      "stock_pc": "0x4e92dc",
+      "faceclaw_pc": "0x4dbf08",
+      "stock_faceclaw38_same_bytes": true,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "4da870a30067e7862cc28e3642410a072f87edbd48e0ccd2feff8f41323be567",
+        "faceclaw38": "4da870a30067e7862cc28e3642410a072f87edbd48e0ccd2feff8f41323be567",
+        "faceclaw39": "4da870a30067e7862cc28e3642410a072f87edbd48e0ccd2feff8f41323be567",
+        "glassly": "4da870a30067e7862cc28e3642410a072f87edbd48e0ccd2feff8f41323be567"
+      }
+    },
+    {
+      "node": "ota_marker",
+      "property": "startupPc",
+      "stock_pc": "0x44ac6c",
+      "faceclaw_pc": "0x44a962",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "8bb2b1dee7bb87aaaaedd06f2182e358d370cf064aed938b8c95524b13d71282",
+        "faceclaw38": "f371298a06ee239ce591333e1a705a230835c55c3ad8ea51b5003cf562a5a6f4",
+        "faceclaw39": "f371298a06ee239ce591333e1a705a230835c55c3ad8ea51b5003cf562a5a6f4",
+        "glassly": "f371298a06ee239ce591333e1a705a230835c55c3ad8ea51b5003cf562a5a6f4"
+      }
+    },
+    {
+      "node": "xip_guard",
+      "property": "primaryHeaderReadPc",
+      "stock_pc": "0x47605a",
+      "faceclaw_pc": "0x47132c",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "59dbff94a8b2493eb9488dd1f1edcc4839426786a7d1200f40bb54006653e4ec",
+        "faceclaw38": "0da0c7968433f1ef4fe6561640d4c44d35cd625a80e42108df373972875823e5",
+        "faceclaw39": "0da0c7968433f1ef4fe6561640d4c44d35cd625a80e42108df373972875823e5",
+        "glassly": "0da0c7968433f1ef4fe6561640d4c44d35cd625a80e42108df373972875823e5"
+      }
+    },
+    {
+      "node": "xip_guard",
+      "property": "secondaryHeaderReadPc",
+      "stock_pc": "0x476134",
+      "faceclaw_pc": "0x47140c",
+      "stock_faceclaw38_same_bytes": false,
+      "faceclaw39_same_as_38": true,
+      "glassly_same_as_38": true,
+      "window_sha256": {
+        "stock24": "0482b5adace1437c6a530f28ccd602ba9390c91f28094c87650006affbb104db",
+        "faceclaw38": "93603ebebc3458619dc0c8c3b0263161ac94347a1055614f5cfae25bc167ff20",
+        "faceclaw39": "93603ebebc3458619dc0c8c3b0263161ac94347a1055614f5cfae25bc167ff20",
+        "glassly": "93603ebebc3458619dc0c8c3b0263161ac94347a1055614f5cfae25bc167ff20"
+      }
+    }
+  ],
+  "counts": {
+    "same_bytes": 12,
+    "different_bytes": 10,
+    "faceclaw39_matches_38": 22,
+    "glassly_matches_38": 22
+  },
+  "limitations": [
+    "Matching bytes do not prove equal semantics, absolute references or equivalent device state.",
+    "Different bytes may include valid relocations; they do not by themselves prove incompatible behavior.",
+    "Only named configured PC properties present in both static board files are included; dynamic hooks and hidden assumptions are excluded.",
+    "Static analysis only; no physical hardware claims."
+  ]
+}

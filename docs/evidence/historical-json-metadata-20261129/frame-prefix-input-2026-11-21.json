@@ -1,0 +1,58 @@
+{
+  "scope": "explicit synthetic prefix offset boot-to-frame",
+  "frame_input": {
+    "source_sha256": "9d18afd7f5ca9df95a8c8d1f07ba17c65c058353cafde3d36fe83f2a9b65e3b7",
+    "payload_sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+    "source_size": 3829998,
+    "payload_size": 3829838,
+    "offset": 160
+  },
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "entry": [
+    {
+      "first": 1,
+      "context": {
+        "vtor": 4259840,
+        "sp": 537393920,
+        "pc": 4402354
+      },
+      "label": "boot-reset",
+      "hits": 1
+    },
+    {
+      "first": 2,
+      "context": {
+        "vtor": 4423680,
+        "sp": 537393920,
+        "pc": 6298174
+      },
+      "label": "main-reset",
+      "hits": 1
+    }
+  ],
+  "custom_pc_observations": {
+    "start": {
+      "first": 3,
+      "label": "custom-start",
+      "address": 8253512,
+      "hits": 1
+    },
+    "end": {
+      "first": 4,
+      "label": "custom-end",
+      "address": 6298224,
+      "hits": 1
+    },
+    "ordered": true
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "witness_sha256": "16aa7ac5ff1596fa17688aa75d89c99a83600e0ab37acc5e87f556742cbb9727",
+  "limits": [
+    "Synthetic prefix; no package format or checksum verified.",
+    "Reviewed reference layout only; virtual touch and UART responses.",
+    "No physical hardware access."
+  ]
+}

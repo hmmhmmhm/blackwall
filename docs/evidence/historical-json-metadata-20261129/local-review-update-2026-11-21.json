@@ -1,0 +1,29 @@
+{
+  "scope": "fresh local review commit checkout tests and offline prefixed Faceclaw 39 candidate preflight",
+  "commit": "4473ebf2723ece1718f15845c0d696dc38fe7429",
+  "tests": "172 passed",
+  "preflight": {
+    "executed": false,
+    "compatibility": "unknown",
+    "variant": "faceclaw39-candidate",
+    "checks": "reviewed fixture static checks; container not tested",
+    "main_sha256": "1c0a4ef6637669aac22c897b03687e14fe47abfc608bf292f7d80dfc6ed539e7",
+    "input": {
+      "source_sha256": "5036cf188360afb8061f8a379b2b2a0a7e0d6a9ae129aec6dd91298c39ec202a",
+      "payload_sha256": "1c0a4ef6637669aac22c897b03687e14fe47abfc608bf292f7d80dfc6ed539e7",
+      "source_size": 3831968,
+      "payload_size": 3831808,
+      "offset": 160
+    },
+    "model_sha256": {
+      "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+      "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c",
+      "probe.resc": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f"
+    }
+  },
+  "limits": [
+    "Local commit not published.",
+    "Preflight does not execute firmware.",
+    "macOS ARM64 host; no native Windows or AMD64 verification."
+  ]
+}

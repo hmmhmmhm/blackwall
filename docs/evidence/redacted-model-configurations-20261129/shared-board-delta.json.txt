@@ -1,0 +1,329 @@
+{
+  "strict.cs": {
+    "base_sha256": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+    "result_sha256": "077b7a7a72841e84b07c806e71cf82e116e7363d9b625a15841d5e2891404454",
+    "changes": [
+      {
+        "start": 537,
+        "end": 538,
+        "replacement": "                foreach(var power in IomPowers.Values)\n                {\n                    var previous=power.Phase;uartWord|=power.ReadStatus();\n                    if(previous==\"off-requested\" && power.Phase==\"powered-off\"\n                        && !IomPowers.Values.Any(p => (p.Mask&power.IomDomainMask)!=0 && p.RequestWord!=0))\n                        foreach(var gated in IomPowers.Values)\n                            if((gated.Mask&power.IomDomainMask)!=0)gated.CompleteIomSharedPowerOff();\n                }\n"
+      },
+      {
+        "start": 765,
+        "end": 766,
+        "replacement": "                else if(accepted && changedIom!=-1)\n                {\n                    var power=IomPowers[changedIom];\n                    var held=IomPowers.Values.Any(p => p!=power && (p.Mask&power.IomDomainMask)!=0 && p.Phase==\"on\" && p.RequestWord==p.Mask && p.StatusWord==p.Mask);\n                    accepted=power.SharedIomGate\n                        ? power.TryWriteIomShared(value&power.Mask,true,power.CanShutdown(),held)\n                        : power.TryWrite(value&power.Mask,true,power.CanShutdown());\n                }\n"
+      },
+      {
+        "start": 1586,
+        "end": 1587,
+        "replacement": "                if(cpu==null)return false; var storePc=(uint)cpu.PC.RawValue; var lr=(uint)cpu.GetRegister(14).RawValue;\n                if(!(storePc==RetentionStorePc && lr==(RetentionReturnPc|1u)) && !RetentionSignature(storePc,lr))return false;\n"
+      },
+      {
+        "start": 1594,
+        "end": 1594,
+        "replacement": "        private bool NormalSleepSignature(uint pc)\n        {\n            if((pc&1u)!=0 || pc<0x438000u || pc>=0x7ffff0u)return false;\n            byte[] expected={<OMITTED_BYTE_ARRAY>};\n            var actual=machine.SystemBus.ReadBytes(pc,expected.Length);\n            for(int i=0;i<expected.Length;i++)if(actual[i]!=expected[i])return false;\n            return true;\n        }\n        private bool RetentionSignature(uint pc,uint lr)\n        {\n            uint ret=lr&~1u;\n            if((lr&1u)==0 || (pc&1u)!=0 || pc<0x438036u || pc>=0x7ffff8u || ret<0x438004u || ret>=0x7ffff4u)return false;\n            byte[] store={<OMITTED_BYTE_ARRAY>};\n            byte[] caller={<OMITTED_BYTE_ARRAY>};\n            var actual=machine.SystemBus.ReadBytes(pc-12,store.Length);for(int i=0;i<store.Length;i++)if(actual[i]!=store[i])return false;\n            actual=machine.SystemBus.ReadBytes(ret,caller.Length);for(int i=0;i<caller.Length;i++)if(actual[i]!=caller[i])return false;\n            actual=machine.SystemBus.ReadBytes(ret-4,4);uint a=(uint)(actual[0]|(actual[1]<<8)),b=(uint)(actual[2]|(actual[3]<<8));\n            if((a&0xf800u)!=0xf000u || (b&0xd000u)!=0xd000u)return false;\n            uint sign=(a>>10)&1u,j1=(b>>13)&1u,j2=(b>>11)&1u,i1=1u^(j1^sign),i2=1u^(j2^sign);\n            uint bits=(sign<<24)|(i1<<23)|(i2<<22)|((a&0x3ffu)<<12)|((b&0x7ffu)<<1);\n            int offset=(int)(bits<<7)>>7;return unchecked((uint)((int)ret+offset))==pc-0x36u;\n        }\n"
+      },
+      {
+        "start": 1597,
+        "end": 1598,
+        "replacement": "            if(RetentionFlush && baseRegister==0x47ff0000u && CpdValue==0x22u && RetentionStages>RetentionFlushes && (pc==FlushReadPc || NormalSleepSignature(pc)))\n"
+      },
+      {
+        "start": 1602,
+        "end": 1603,
+        "replacement": "            if(baseRegister!=0x47ff0000u || CpdValue!=0x11u || PowerControlReads<=FlushReads || (pc!=FlushReadPc && !NormalSleepSignature(pc)))return false;\n"
+      },
+      {
+        "start": 1623,
+        "end": 1624,
+        "replacement": "        public BlackwallPeripheralPower(uint mask,int profile,int offProfile=-1,bool sharedIomGate=false)\n"
+      },
+      {
+        "start": 1626,
+        "end": 1626,
+        "replacement": "            if(sharedIomGate && (mask&0x1feu)==0)throw new System.ArgumentException(\"Shared IOM gate requires IOM0..7 mask\");\n            SharedIomGate=sharedIomGate;\n"
+      },
+      {
+        "start": 1638,
+        "end": 1638,
+        "replacement": "        }\n        public bool SharedIomGate {get;}\n        public uint IomDomainMask => (Mask&0x1eu)!=0 ? 0x1eu : 0x1e0u;\n        public bool TryWriteIomShared(uint value,bool ready,bool quiescent,bool domainHeld)\n        {\n            if(SharedIomGate && domainHeld && ready && quiescent && OffProfile==0)\n            {\n                if(value==0 && Phase==\"on\")\n                {Generation++;RequestWord=StatusWord=0;Phase=\"gated\";OffRequests++;return true;}\n                if(value==Mask && Phase==\"gated\")\n                {Generation++;RequestWord=StatusWord=Mask;Phase=\"on\";Requests++;Responses++;return true;}\n            }\n            return TryWrite(value,ready,quiescent);\n        }\n        public bool CompleteIomSharedPowerOff()\n        {\n            if(!SharedIomGate || Phase!=\"gated\" || OffProfile!=0)return false;\n            Phase=\"off-requested\";ReadStatus();return true;\n"
+      },
+      {
+        "start": 2028,
+        "end": 2028,
+        "replacement": "        private bool MatchesHelper(uint pc)\n        {\n            if(pc < 0x438000 || pc > 0x7fffed || (pc & 1) != 0)return false;\n            byte[] expected = {<OMITTED_BYTE_ARRAY>};\n            var actual=machine.SystemBus.ReadBytes(pc,expected.Length);\n            for(var i=0;i<expected.Length;i++)if(actual[i]!=expected[i])return false;\n            return true;\n        }\n"
+      },
+      {
+        "start": 2030,
+        "end": 2031,
+        "replacement": "            value=0;if(!configured || pin!=156 || !MatchesHelper(pc) || Reads>=ReadBudget)return false;\n"
+      },
+      {
+        "start": 2035,
+        "end": 2036,
+        "replacement": "            value=0;if(TouchLevel<0 || !configured || pin!=27 || !MatchesHelper(pc) || TouchReads>=TouchReadBudget)return false;\n"
+      },
+      {
+        "start": 2041,
+        "end": 2042,
+        "replacement": "            if(source==null || !source.RuntimePin27 || TouchLevel<0 || !configured || pin!=27 || !MatchesHelper(pc) || TouchReads>=TouchReadBudget)return false;\n"
+      },
+      {
+        "start": 4568,
+        "end": 4568,
+        "replacement": "        private bool MatchesRetentionInstruction(uint pc)\n        {\n            if(pc < 0x438000 || pc > 0x7ffff8 || (pc & 1) != 0)return false;\n            byte[] expected={0xd1,0xf8,0x34,0x12,0xc4,0xf8,0x84,0x18};\n            var actual=machine.SystemBus.ReadBytes(pc,expected.Length);\n            for(var i=0;i<expected.Length;i++)if(actual[i]!=expected[i])return false;\n            return true;\n        }\n"
+      },
+      {
+        "start": 4577,
+        "end": 4578,
+        "replacement": "            if(cpu==null || !MatchesRetentionInstruction((uint)cpu.PC.RawValue) || (uint)cpu.GetRegister(1).RawValue!=BaseAddress)return false;\n"
+      },
+      {
+        "start": 7333,
+        "end": 7333,
+        "replacement": "        private bool Mspi0RetentionSignature(uint pc)\n        {\n            if(machine==null || (pc&1u)!=0 || pc<0x438000u || pc>=0x7fffeeu)return false;\n            byte[] expected={<OMITTED_BYTE_ARRAY>};\n            var actual=machine.SystemBus.ReadBytes(pc,expected.Length);\n            for(int i=0;i<expected.Length;i++)if(actual[i]!=expected[i])return false;\n            return true;\n        }\n"
+      },
+      {
+        "start": 7336,
+        "end": 7337,
+        "replacement": "            if(baseRegister!=0x40060000u || retentionPower==null\n"
+      },
+      {
+        "start": 7338,
+        "end": 7338,
+        "replacement": "            if(pc!=Mspi0RetentionReadPc && !Mspi0RetentionSignature(pc))return false;\n"
+      },
+      {
+        "start": 7931,
+        "end": 7931,
+        "replacement": "        private bool MatchesHeaderInstruction(uint pc)\n        {\n            if(pc < 0x438000 || pc > 0x7ffffa || (pc & 1) != 0)return false;\n            byte[] expected={0x20,0x68,0xb0,0xf1,0x5a,0x3f};\n            var actual=machine.SystemBus.ReadBytes(pc,expected.Length);\n            for(var i=0;i<expected.Length;i++)if(actual[i]!=expected[i])return false;\n            return true;\n        }\n"
+      },
+      {
+        "start": 7937,
+        "end": 7938,
+        "replacement": "            if(offset!=expectedOffset || !MatchesHeaderInstruction(pc) || baseRegister!=0x80000000u+(uint)expectedOffset)return false;\n"
+      },
+      {
+        "start": 9568,
+        "end": 9568,
+        "replacement": "        private bool MatchesController(uint pc,uint configured,byte[] signature)\n        {\n            if(configured==0 || pc<0x438000 || pc>0x7ffff4 || (pc&1)!=0)return false;\n            var actual=machine.SystemBus.ReadBytes(pc,signature.Length);\n            for(var i=0;i<signature.Length;i++)if(actual[i]!=signature[i])return false;\n            return true;\n        }\n"
+      },
+      {
+        "start": 9574,
+        "end": 9575,
+        "replacement": "            if(ApplicationIdlePc!=0 && (MatchesController(pc, ApplicationIdlePc, new byte[]{<OMITTED_BYTE_ARRAY>}) || MatchesController(pc, ApplicationReplyDrainPc, new byte[]{<OMITTED_BYTE_ARRAY>})))\n"
+      },
+      {
+        "start": 9579,
+        "end": 9580,
+        "replacement": "            if(MatchesController(pc, FallPc, new byte[]{<OMITTED_BYTE_ARRAY>}) || MatchesController(pc, RisePc, new byte[]{<OMITTED_BYTE_ARRAY>}))\n"
+      },
+      {
+        "start": 9584,
+        "end": 9585,
+        "replacement": "            var writeConsumer=HciPeer!=null && HciPeer.HasReadScenario && (MatchesController(pc, WritePc, new byte[]{<OMITTED_BYTE_ARRAY>}) || MatchesController(pc, WriteConfirmPc, new byte[]{<OMITTED_BYTE_ARRAY>}) || MatchesController(pc, ReplyWaitPc, new byte[]{<OMITTED_BYTE_ARRAY>}));\n"
+      },
+      {
+        "start": 9588,
+        "end": 9589,
+        "replacement": "                if((!MatchesController(pc, HeaderPc, new byte[]{<OMITTED_BYTE_ARRAY>}) && !MatchesController(pc, PayloadPc, new byte[]{<OMITTED_BYTE_ARRAY>}) && !MatchesController(pc, IdlePc, new byte[]{<OMITTED_BYTE_ARRAY>}) && !writeConsumer) || !Released || Held || configuration!=0x93)return false;\n"
+      },
+      {
+        "start": 9592,
+        "end": 9593,
+        "replacement": "            if(!MatchesController(pc, HeaderPc, new byte[]{<OMITTED_BYTE_ARRAY>}))return false;\n"
+      },
+      {
+        "start": 9598,
+        "end": 9599,
+        "replacement": "            if(ApplicationIdlePc==0 || (!MatchesController(pc, ApplicationIdlePc, new byte[]{<OMITTED_BYTE_ARRAY>}) && (ApplicationReplyDrainPc==0 || !MatchesController(pc, ApplicationReplyDrainPc, new byte[]{<OMITTED_BYTE_ARRAY>}))) || address!=0x40010410 || configuration!=0x93\n"
+      },
+      {
+        "start": 9606,
+        "end": 9607,
+        "replacement": "            if(MatchesController(pc, ApplicationReplyDrainPc, new byte[]{<OMITTED_BYTE_ARRAY>}))\n"
+      },
+      {
+        "start": 9702,
+        "end": 9703,
+        "replacement": "        public BlackwallEm9305EventPeer(string eventHex,bool payloadReady=true,string readDataHex=null,int writeCapacity=9,string versionDataHex=null,int versionStatus=0,bool applicationReset=false,string vendorStartupHex=null,bool standardInitialization=false,string controllerInformationProfile=null,string privacyInitializationProfile=null,string p256PublicKeyProfile=null,string aesInitializationHex=null,string advertisingInitializationHex=null,string runtimeConnectionEventHex=null,string runtimeAttPacketsHex=null,string runtimeHostAclHex=null,string runtimeRandHex=null,int runtimeRssi=-129,string runtimeRemoteFeaturesHex=null,string runtimeDisconnectEventHex=null,string runtimeLocalVersionHex=null,int runtimeLocalVersionLimit=0,int startupAdvertisingDisableLimit=0,string startupAdvertisingParametersHex=null,bool adaptiveVendorFeatures=false)\n"
+      },
+      {
+        "start": 9723,
+        "end": 9723,
+        "replacement": "                initialVendorFeature=packed[15];\n"
+      },
+      {
+        "start": 9730,
+        "end": 9730,
+        "replacement": "            if(adaptiveVendorFeatures && startupCommands==null)throw new ArgumentException(\"Adaptive vendor features require explicit startup fixture\");\n            AdaptiveVendorFeatures=adaptiveVendorFeatures;\n"
+      },
+      {
+        "start": 9994,
+        "end": 9994,
+        "replacement": "            if(startupCommands!=null)startupCommands[1][5]=initialVendorFeature;\n            if(informationReplies!=null)informationReplies[3][8]=initialVendorFeature;\n"
+      },
+      {
+        "start": 10058,
+        "end": 10059,
+        "replacement": "                if(written.Count==CurrentCommand.Length) { if(AdaptiveVendorFeatures && CommandsAccepted==4) { startupCommands[1][5]=written[5]; if(informationReplies!=null)informationReplies[3][8]=written[5]; } accepted.Add(Hex(written));CommandsAccepted++;phase=Phase.ReplyQueued; }\n"
+      },
+      {
+        "start": 10136,
+        "end": 10137,
+        "replacement": "                return Position+length<=chunkSize && written.Count+length<=CurrentCommand.Length && Enumerable.Range(0,length).All(i=>{ var actual=(byte)(word>>(8*i)); var index=written.Count+i; return actual==CurrentCommand[index] || (AdaptiveVendorFeatures && CommandsAccepted==4 && index==5 && (actual==124 || actual==125)); });\n"
+      },
+      {
+        "start": 10181,
+        "end": 10181,
+        "replacement": "        public bool AdaptiveVendorFeatures {get;}\n        public int SelectedVendorFeature=>startupCommands==null?-1:startupCommands[1][5];\n        public int SelectedFeatureReply=>informationReplies==null?-1:informationReplies[3][8];\n        private readonly byte initialVendorFeature;\n"
+      },
+      {
+        "start": 10377,
+        "end": 10377,
+        "replacement": "        private bool MatchesMarkerStartup(uint pc)\n        {\n            if(pc<0x438000 || pc>0x7ffff8 || (pc&1)!=0)return false;\n            byte[] expected={0x00,0x68,0xb0,0xf1,0x55,0x3f,0x08,0xd1};\n            var actual=machine.SystemBus.ReadBytes(pc,expected.Length);\n            for(var i=0;i<expected.Length;i++)if(actual[i]!=expected[i])return false;\n            return true;\n        }\n        private bool MatchesMarkerSetter(uint pc)\n        {\n            if(pc<0x438000 || pc>0x7fffe0 || (pc&1)!=0)return false;\n            byte[][] patterns = {\n            new byte[]{<OMITTED_BYTE_ARRAY>},\n            new byte[]{<OMITTED_BYTE_ARRAY>},\n            new byte[]{<OMITTED_BYTE_ARRAY>},\n            };\n            byte[][] masks = {\n            new byte[]{<OMITTED_BYTE_ARRAY>},\n            new byte[]{<OMITTED_BYTE_ARRAY>},\n            new byte[]{<OMITTED_BYTE_ARRAY>},\n            };\n            var actual=machine.SystemBus.ReadBytes(pc,32);\n            for(var j=0;j<patterns.Length;j++) { bool ok=true; for(var i=0;i<32;i++)if(masks[j][i]!=0 && actual[i]!=patterns[j][i]){ok=false;break;} if(ok)return true; }\n            return false;\n        }\n"
+      },
+      {
+        "start": 10382,
+        "end": 10383,
+        "replacement": "                    (uint)cpu.GetRegister(4).RawValue,baseAddress+(ulong)offset,out var value,baseAddress+(ulong)offset==0x7fe000 && MatchesMarkerStartup((uint)cpu.PC.RawValue),baseAddress+(ulong)offset==0x7fe000 && (uint)cpu.GetRegister(4).RawValue==0x7fe000 && MatchesMarkerSetter((uint)cpu.PC.RawValue)))return value;\n"
+      },
+      {
+        "start": 10438,
+        "end": 10439,
+        "replacement": "        public bool TrySample(uint pc,uint r0,uint r4,ulong address,out uint value,bool verifiedStartup=false,bool verifiedSetter=false)\n"
+      },
+      {
+        "start": 10443,
+        "end": 10445,
+        "replacement": "            else if(verifiedStartup && r0==address)StartupReads++;\n            else if(verifiedSetter && r4==address)SetterReads++;\n"
+      },
+      {
+        "start": 12288,
+        "end": 12288,
+        "replacement": "                    if(FirstDetailedFrame==null){if(InitialPackingBatchCounts.Count<1024)InitialPackingBatchCounts.Add((uint)(consumer.PackingSubmits-packs));else InitialPackingOverflow=true;}\n                    if(FirstPackedFrame==null){FirstPackedFrame=(byte[])CompleteScreenFrameBytes.Clone();FirstPackedGuest=machine.SystemBus.ReadBytes(consumer.LastPackingSource,576*288);FirstPackedBatches=(uint)(consumer.PackingSubmits-packs);FirstPackedIndex=CompleteScreenCaptures;}\n                    if(CompleteScreenHasDetail && FirstDetailedFrame==null){FirstDetailedFrame=(byte[])CompleteScreenFrameBytes.Clone();FirstDetailedGuest=machine.SystemBus.ReadBytes(consumer.LastPackingSource,576*288);FirstDetailedBatches=(uint)(consumer.PackingSubmits-packs);FirstDetailedIndex=CompleteScreenCaptures;}\n"
+      },
+      {
+        "start": 12317,
+        "end": 12317,
+        "replacement": "        public System.Collections.Generic.List<uint> InitialPackingBatchCounts {get;private set;}=new System.Collections.Generic.List<uint>();\n        public bool InitialPackingOverflow {get;private set;}\n        public byte[] FirstPackedFrame {get;private set;}\n        public byte[] FirstPackedGuest {get;private set;}\n        public uint FirstPackedIndex {get;private set;}\n        public uint FirstPackedBatches {get;private set;}\n        public byte[] FirstDetailedFrame {get;private set;}\n        public byte[] FirstDetailedGuest {get;private set;}\n        public uint FirstDetailedIndex {get;private set;}\n        public uint FirstDetailedBatches {get;private set;}\n"
+      }
+    ]
+  },
+  "board.repl": {
+    "base_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+    "result_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+    "changes": [
+      {
+        "start": 188,
+        "end": 188,
+        "replacement": "    sharedIomGate: true\n"
+      },
+      {
+        "start": 199,
+        "end": 199,
+        "replacement": "    sharedIomGate: true\n"
+      },
+      {
+        "start": 210,
+        "end": 210,
+        "replacement": "    sharedIomGate: true\n"
+      },
+      {
+        "start": 221,
+        "end": 221,
+        "replacement": "    sharedIomGate: true\n"
+      },
+      {
+        "start": 289,
+        "end": 291,
+        "replacement": "    primaryHeaderReadPc: 0x47132c\n    secondaryHeaderReadPc: 0x47140c\n"
+      },
+      {
+        "start": 331,
+        "end": 332,
+        "replacement": "    readPc: 0x48a7a4\n"
+      },
+      {
+        "start": 374,
+        "end": 375,
+        "replacement": ""
+      },
+      {
+        "start": 395,
+        "end": 395,
+        "replacement": "    sharedIomGate: true\n"
+      },
+      {
+        "start": 407,
+        "end": 408,
+        "replacement": "    cqStartupRetentionPc: 0x57ab2a\n"
+      },
+      {
+        "start": 412,
+        "end": 415,
+        "replacement": "    fallPc: 0x54a54a\n    risePc: 0x54a572\n    headerPc: 0x54a264\n"
+      },
+      {
+        "start": 416,
+        "end": 423,
+        "replacement": "    payloadPc: 0x54a388\n    idlePc: 0x54a408\n    writePc: 0x549fce\n    writeConfirmPc: 0x549fdc\n    replyWaitPc: 0x54a6a0\n    applicationIdlePc: 0x4c9990\n    applicationReplyDrainPc: 0x4c99fc\n"
+      },
+      {
+        "start": 428,
+        "end": 430,
+        "replacement": "    adaptiveVendorFeatures: true\n"
+      },
+      {
+        "start": 431,
+        "end": 432,
+        "replacement": "    runtimeLocalVersionLimit: 2\n"
+      },
+      {
+        "start": 443,
+        "end": 444,
+        "replacement": "    vendorStartupHex: \"<OMITTED_HEX_DATA>\"\n"
+      },
+      {
+        "start": 454,
+        "end": 457,
+        "replacement": "    uniformPc: 0x4824b0\n    loopPc: 0x4824c6\n    callerPc: 0x481c32\n"
+      },
+      {
+        "start": 461,
+        "end": 463,
+        "replacement": "    startupPc: 0x44a962\n    setterEntry: 0x480d54\n"
+      },
+      {
+        "start": 475,
+        "end": 476,
+        "replacement": "    readPc: 0x4dbf08\n"
+      },
+      {
+        "start": 483,
+        "end": 485,
+        "replacement": "    retentionStorePc: 0x4897fa\n    retentionReturnPc: 0x44d670\n"
+      },
+      {
+        "start": 488,
+        "end": 489,
+        "replacement": "    flushReadPc: 0x44d87e\n"
+      },
+      {
+        "start": 491,
+        "end": 492,
+        "replacement": ""
+      },
+      {
+        "start": 501,
+        "end": 501,
+        "replacement": "    gafOnDemandControl: true\n    gafOnDemandMicroseconds: 1000\n"
+      },
+      {
+        "start": 503,
+        "end": 505,
+        "replacement": ""
+      }
+    ]
+  }
+}

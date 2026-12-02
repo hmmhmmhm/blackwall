@@ -1,0 +1,7 @@
+# Current local candidate: clean clone with fixture and reference
+
+Local candidate `39e65b3296b4a41adf679408e05357fa9b2ee92c`, directly based on public commit `0f6c94fbbb7681b48faecfa8566e692f874e8dd4`, includes the IMU feature option, shared-board reference diagnostics and recent failure-report fixes. The candidate passed 219 tests across eight suites. A bounded scan of 492 changed files found no checked credential, local-user path, MAC, serial or NUL patterns; it is not an exhaustive privacy or licensing audit.
+
+A fresh local clone executed the supplied stock boot and main images on the shared board with a matching user-provided IMU fixture, stock reference, precise virtual touch and UART stimulus. Boot and main resets were observed in order, and the first detailed frame matched same-event guest memory. The CLI entry and frame checks passed; the dashboard recorded the fixture and reference check. [Evidence](../data/p03-current-fixture-clean-clone-2026-11-21.json).
+
+This was not a public checkout, a fresh container pull, physical execution, or proof of other firmware compatibility. The initial clone/run command failed before starting because its working directory had not yet been created; the sequential retry succeeded. Verified duplicate images, fills, temporary fixture and clean clone were removed; original inputs, capture and candidate remain. Existing public model fixture provenance and the project's publication decisions remain unresolved.

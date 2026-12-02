@@ -1,0 +1,84 @@
+{
+  "source_observation_sha256": "36bfce3c45ffd367ddaa263d31ecf4318ef86a74255dc88635fbec555e938d43",
+  "controls": [
+    {
+      "field": "attempted",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "ready",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "accepted",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "released",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "deadline_fired",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "reply_accepted",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "followup_timer",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "schedule_reply_accepted",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "cadence_registers_time_unchanged",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "display_timer",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    },
+    {
+      "field": "display_detail",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "diagnostic_mentions_field": true,
+      "dashboard_created": true
+    }
+  ],
+  "source_unchanged": true,
+  "note": "Injected errors into temporary copies of one retained virtual observation; no new firmware execution."
+}

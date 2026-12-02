@@ -1,0 +1,60 @@
+{
+  "scope": "faceclaw39-derived candidate boot and guest frame",
+  "candidate_sha256": "c8c346604e788a0033121c0742a43f76013baa13d30c13f8eaa6dc293add6101",
+  "baseline_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "patch_sha256": "8d86ce01c41758ca9c16882b6e9a046e496f7d3d867aa5bd67f9d5ea0b782eb1",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "entry": [
+    {
+      "first": 1,
+      "context": {
+        "sp": 537393920,
+        "pc": 4402354,
+        "vtor": 4259840
+      },
+      "hits": 1,
+      "label": "boot-reset"
+    },
+    {
+      "first": 2,
+      "context": {
+        "sp": 537393920,
+        "pc": 6298174,
+        "vtor": 4423680
+      },
+      "hits": 1,
+      "label": "main-reset"
+    }
+  ],
+  "custom_pc_observations": {
+    "start": {
+      "first": 3,
+      "hits": 1,
+      "label": "custom-start",
+      "address": 8255472
+    },
+    "end": {
+      "first": 4,
+      "hits": 1,
+      "label": "custom-end",
+      "address": 6298224
+    },
+    "ordered": true
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "witness_sha256": "6824e7f7f37b176fa20d34e620edf1fa6989e8e6c1a17ab76e55721b74396af0",
+  "negative_controls": {
+    "changed_baseline": "rejected",
+    "changed_parser": "rejected"
+  },
+  "tests": "70 passed",
+  "limits": [
+    "One reference-layout candidate; static checks do not prove general compatibility.",
+    "Virtual touch and UART replies; no physical hardware validation."
+  ],
+  "patch_manifest_full_hash_enforced_after_run": true
+}

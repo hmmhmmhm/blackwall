@@ -1,0 +1,365 @@
+{
+  "successful_runs": [
+    {
+      "name": "deterministic-timer-prototype-20261121-09",
+      "observation_sha256": "9e87a0b0c4e6bf775330bf000a20589f9274e3f70d68aeb13864fff17fa1347d",
+      "timer_fired_ticks": 30000000000,
+      "scenario_start_ticks": 30000000000,
+      "final_ticks": 30605000000,
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario_sha256": "f7a59e35028f11eff18292ac1d8fb3091cc4dca543a1b67b1cca3c72bc5b5325",
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "entry": {
+        "boot_reset_hits": 1,
+        "context": {
+          "sp": 537393920,
+          "xpsr": 1627389952,
+          "pc": 6298174,
+          "vector_table": 4423680
+        },
+        "main_first": 2,
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "vector_table": 4259840
+        },
+        "boot_first": 1
+      }
+    },
+    {
+      "name": "deterministic-timer-prototype-20261121-010",
+      "observation_sha256": "0dfab12597d0eb425fc72fcfaedff91e20aaa948b1cdb8e559ca0c39f37af0b1",
+      "timer_fired_ticks": 30000000000,
+      "scenario_start_ticks": 30000000000,
+      "final_ticks": 30605000000,
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario_sha256": "f7a59e35028f11eff18292ac1d8fb3091cc4dca543a1b67b1cca3c72bc5b5325",
+      "unhandled_accesses": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "entry": {
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "main_first": 2,
+        "boot_first": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        },
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1627389952,
+          "sp": 537393920
+        }
+      }
+    }
+  ],
+  "private_script_sha256": "<OMITTED_PRIVATE_DIGEST>",
+  "prior_one_second_probes": [
+    {
+      "run": 3,
+      "exit": 0,
+      "timing_probe": {
+        "fired_ticks": 1000000000,
+        "paused_ticks": 1000000000,
+        "fired": true
+      },
+      "stop_reason": "machine-stopped",
+      "log_sha256": "5c43d2221cf7970507e1855ce5c12b6536008c89ef67974a46f92c93734bc7a4"
+    },
+    {
+      "run": 4,
+      "exit": 0,
+      "timing_probe": {
+        "fired": true,
+        "fired_ticks": 1000000000,
+        "paused_ticks": 1000000000
+      },
+      "stop_reason": "machine-stopped",
+      "log_sha256": "de1c4b30edba8cb7c66de4290e92c35184680bae10dcf8e485c2427353beeaf6"
+    }
+  ],
+  "diagnostic_failures": [
+    "Runs 1 and 2 did not compile due to missing namespaces; no observations produced despite Renode exit 0.",
+    "Runs 5 and 6 ended with console input OutOfMemoryException under direct subprocess with closed stdin; no observation produced.",
+    "Run 7 diagnostic wrapper had a NameError before starting a container."
+  ],
+  "cleanup": {
+    "removed": [
+      {
+        "directory": "deterministic-timer-prototype-20261121-01",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-01",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-02",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-02",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-02",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-02",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-03",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-03",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-03",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-03",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-04",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-04",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-04",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-04",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-05",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-05",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-05",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-05",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-06",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-06",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-06",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-06",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-07",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-07",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-07",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-07",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-09",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-09",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-09",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-09",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-010",
+        "name": "main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-010",
+        "name": "boot.bin",
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "bytes": 149773
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-010",
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "directory": "deterministic-timer-prototype-20261121-010",
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      }
+    ],
+    "free_before": 30953635840,
+    "free_after": 31024832512,
+    "originals_preserved": true,
+    "logs_and_outputs_preserved": true,
+    "scope": "Temporary diagnostic runs only; no older archive candidates deleted."
+  },
+  "limits": [
+    "Prototype modifies private copies of runtime and model, and is not integrated or supported by the CLI.",
+    "paused_ticks in prototype output is read after the screen scenario; it is not the initial timer pause time.",
+    "Two same-firmware runs do not validate cross-firmware timing or full observer noninterference.",
+    "No hardware access."
+  ]
+}

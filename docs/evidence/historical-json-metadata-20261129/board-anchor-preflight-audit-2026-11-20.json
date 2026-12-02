@@ -1,0 +1,800 @@
+{
+  "stock24-self": {
+    "board": "stock24",
+    "board_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+    "reference_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "candidate_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "source_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47605a",
+        "status": "same-offset"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x476134",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x49668c",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4e92dc",
+        "status": "same-offset"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x581e82",
+        "status": "same-offset"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x501bf2",
+        "status": "same-offset"
+      },
+      {
+        "property": "risePc",
+        "address": "0x501c1a",
+        "status": "same-offset"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x50190c",
+        "status": "same-offset"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x501a30",
+        "status": "same-offset"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x501ab0",
+        "status": "same-offset"
+      },
+      {
+        "property": "writePc",
+        "address": "0x501676",
+        "status": "same-offset"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x501684",
+        "status": "same-offset"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x501d48",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4dd1d4",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4dd240",
+        "status": "same-offset"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x484e64",
+        "status": "same-offset"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x484e7a",
+        "status": "same-offset"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x4845e6",
+        "status": "same-offset"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44ac6c",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4956e2",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44df60",
+        "status": "same-offset"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44e16e",
+        "status": "same-offset"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  },
+  "faceclaw38-self": {
+    "board": "faceclaw38",
+    "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+    "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "candidate_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "source_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47132c",
+        "status": "same-offset"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x47140c",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x48a7a4",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4dbf08",
+        "status": "same-offset"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x57ab2a",
+        "status": "same-offset"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x54a54a",
+        "status": "same-offset"
+      },
+      {
+        "property": "risePc",
+        "address": "0x54a572",
+        "status": "same-offset"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x54a264",
+        "status": "same-offset"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x54a388",
+        "status": "same-offset"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x54a408",
+        "status": "same-offset"
+      },
+      {
+        "property": "writePc",
+        "address": "0x549fce",
+        "status": "same-offset"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x549fdc",
+        "status": "same-offset"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x54a6a0",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4c9990",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4c99fc",
+        "status": "same-offset"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x4824b0",
+        "status": "same-offset"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x4824c6",
+        "status": "same-offset"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x481c32",
+        "status": "same-offset"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44a962",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4897fa",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44d670",
+        "status": "same-offset"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44d87e",
+        "status": "same-offset"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  },
+  "faceclaw39-family": {
+    "board": "faceclaw38",
+    "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+    "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "candidate_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "source_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47132c",
+        "status": "same-offset"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x47140c",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x48a7a4",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4dbf08",
+        "status": "same-offset"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x57ab2a",
+        "status": "same-offset"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x54a54a",
+        "status": "same-offset"
+      },
+      {
+        "property": "risePc",
+        "address": "0x54a572",
+        "status": "same-offset"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x54a264",
+        "status": "same-offset"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x54a388",
+        "status": "same-offset"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x54a408",
+        "status": "same-offset"
+      },
+      {
+        "property": "writePc",
+        "address": "0x549fce",
+        "status": "same-offset"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x549fdc",
+        "status": "same-offset"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x54a6a0",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4c9990",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4c99fc",
+        "status": "same-offset"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x4824b0",
+        "status": "same-offset"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x4824c6",
+        "status": "same-offset"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x481c32",
+        "status": "same-offset"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44a962",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4897fa",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44d670",
+        "status": "same-offset"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44d87e",
+        "status": "same-offset"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  },
+  "glassly-family": {
+    "board": "faceclaw38",
+    "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+    "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "candidate_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+    "source_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47132c",
+        "status": "same-offset"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x47140c",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x48a7a4",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4dbf08",
+        "status": "same-offset"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x57ab2a",
+        "status": "same-offset"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x54a54a",
+        "status": "same-offset"
+      },
+      {
+        "property": "risePc",
+        "address": "0x54a572",
+        "status": "same-offset"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x54a264",
+        "status": "same-offset"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x54a388",
+        "status": "same-offset"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x54a408",
+        "status": "same-offset"
+      },
+      {
+        "property": "writePc",
+        "address": "0x549fce",
+        "status": "same-offset"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x549fdc",
+        "status": "same-offset"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x54a6a0",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4c9990",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4c99fc",
+        "status": "same-offset"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x4824b0",
+        "status": "same-offset"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x4824c6",
+        "status": "same-offset"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x481c32",
+        "status": "same-offset"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44a962",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4897fa",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44d670",
+        "status": "same-offset"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44d87e",
+        "status": "same-offset"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  },
+  "stock24-wrong-family": {
+    "board": "faceclaw38",
+    "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+    "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "candidate_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "source_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 0,
+      "different": 22,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47132c",
+        "status": "different"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x47140c",
+        "status": "different"
+      },
+      {
+        "property": "readPc",
+        "address": "0x48a7a4",
+        "status": "different"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4dbf08",
+        "status": "different"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x57ab2a",
+        "status": "different"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x54a54a",
+        "status": "different"
+      },
+      {
+        "property": "risePc",
+        "address": "0x54a572",
+        "status": "different"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x54a264",
+        "status": "different"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x54a388",
+        "status": "different"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x54a408",
+        "status": "different"
+      },
+      {
+        "property": "writePc",
+        "address": "0x549fce",
+        "status": "different"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x549fdc",
+        "status": "different"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x54a6a0",
+        "status": "different"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4c9990",
+        "status": "different"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4c99fc",
+        "status": "different"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x4824b0",
+        "status": "different"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x4824c6",
+        "status": "different"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x481c32",
+        "status": "different"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44a962",
+        "status": "different"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4897fa",
+        "status": "different"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44d670",
+        "status": "different"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44d87e",
+        "status": "different"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  },
+  "stock23-self": {
+    "board": "stock23",
+    "board_sha256": "4ff16c4d0b90adc70bf3728becbedd9069e3804983a14162bb6f7ee37285b2bf",
+    "reference_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+    "candidate_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+    "source_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+    "offset": 0,
+    "window_bytes": 32,
+    "counts": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    },
+    "windows": [
+      {
+        "property": "primaryHeaderReadPc",
+        "address": "0x47132c",
+        "status": "same-offset"
+      },
+      {
+        "property": "secondaryHeaderReadPc",
+        "address": "0x47140c",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x48a7a4",
+        "status": "same-offset"
+      },
+      {
+        "property": "readPc",
+        "address": "0x4dbf08",
+        "status": "same-offset"
+      },
+      {
+        "property": "cqStartupRetentionPc",
+        "address": "0x57ab2a",
+        "status": "same-offset"
+      },
+      {
+        "property": "fallPc",
+        "address": "0x54a54a",
+        "status": "same-offset"
+      },
+      {
+        "property": "risePc",
+        "address": "0x54a572",
+        "status": "same-offset"
+      },
+      {
+        "property": "headerPc",
+        "address": "0x54a264",
+        "status": "same-offset"
+      },
+      {
+        "property": "payloadPc",
+        "address": "0x54a388",
+        "status": "same-offset"
+      },
+      {
+        "property": "idlePc",
+        "address": "0x54a408",
+        "status": "same-offset"
+      },
+      {
+        "property": "writePc",
+        "address": "0x549fce",
+        "status": "same-offset"
+      },
+      {
+        "property": "writeConfirmPc",
+        "address": "0x549fdc",
+        "status": "same-offset"
+      },
+      {
+        "property": "replyWaitPc",
+        "address": "0x54a6a0",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationIdlePc",
+        "address": "0x4c9990",
+        "status": "same-offset"
+      },
+      {
+        "property": "applicationReplyDrainPc",
+        "address": "0x4c99fc",
+        "status": "same-offset"
+      },
+      {
+        "property": "uniformPc",
+        "address": "0x4824b0",
+        "status": "same-offset"
+      },
+      {
+        "property": "loopPc",
+        "address": "0x4824c6",
+        "status": "same-offset"
+      },
+      {
+        "property": "callerPc",
+        "address": "0x481c32",
+        "status": "same-offset"
+      },
+      {
+        "property": "startupPc",
+        "address": "0x44a962",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionStorePc",
+        "address": "0x4897fa",
+        "status": "same-offset"
+      },
+      {
+        "property": "retentionReturnPc",
+        "address": "0x44d670",
+        "status": "same-offset"
+      },
+      {
+        "property": "flushReadPc",
+        "address": "0x44d87e",
+        "status": "same-offset"
+      }
+    ],
+    "compatibility": "unknown",
+    "executed": false,
+    "limitations": [
+      "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+      "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+      "PCs outside the main image, including bootloader addresses, are not included."
+    ]
+  }
+}

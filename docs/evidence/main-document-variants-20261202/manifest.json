@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "original_path": "NOTICE.md",
+      "sha256": "4ccb681dd0a1f83c834b46c26ac87332a77dc6ae2b5a8559140a6b6c15a5737c"
+    },
+    {
+      "original_path": "docs/firmware/README.md",
+      "sha256": "bec558f30c08bfa68686629aa28cdc754532c01ede52fc58066fcbc1b6d0c788"
+    },
+    {
+      "original_path": "docs/getting-started/README.md",
+      "sha256": "f8d82b8d942f51b960af93e3a0b1664398e44586f891cc538a79b0dd293605eb"
+    },
+    {
+      "original_path": "docs/getting-started/emulator-report-quickstart.md",
+      "sha256": "97168df2ba15a56ee37ca3a070aa1167f16ae90fe240dab5f550d9127b477e30"
+    },
+    {
+      "original_path": "docs/hardware/sensors-input/imu-patch-ram-transport.md",
+      "sha256": "a37d2948c4cbec1364f742ee4ad325127e0e7920b65da6816a9896bc697bb8f0"
+    },
+    {
+      "original_path": "docs/research/g2emu-comparison.md",
+      "sha256": "edaec51cbd2c0c3581416be887189a0ec4666808b2401d813cc98523bce98e47"
+    },
+    {
+      "original_path": "docs/research/public-reproducibility-2026-11-20.md",
+      "sha256": "650ea586e68be6e29f184a714621046090cfdb6a1cf3c144c893297c0edf3bf0"
+    },
+    {
+      "original_path": "tools/README.md",
+      "sha256": "4531e0c339a2fb9a4fee792da7de908c4b355029d08ffea2b930fddf20da18e7"
+    },
+    {
+      "original_path": "tools/renode/README.md",
+      "sha256": "cf86afca10d11c87e0687cfad79193ad8c3aa7426423f0c87178172c385aebac"
+    }
+  ]
+}

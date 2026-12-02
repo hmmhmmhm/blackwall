@@ -1,0 +1,106 @@
+{
+  "runs": [
+    {
+      "name": "generic-first-frame-boundary-20261121-01",
+      "report_sha256": "38390a0180ba3096bb41ec6f5e7c0523477dfd6b60e35b8f5a34ca10de0e287a",
+      "model_sha256": {
+        "strict.cs": "d4252d47c6f00b8684e4f3d8356b9514ed69419bc983d801b4650209f0e29809",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "runtime_sha256": "e4a224f869b4e87e888592196fb9fe9b52ab3371902192cee6bdc6d416ba467e",
+      "initial_packing_batch_counts": null,
+      "total_captures": 9,
+      "frames": {
+        "FirstPacked": {
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "guest_match": true,
+          "min": 0,
+          "max": 0,
+          "index": 1,
+          "packing_submits_in_batch": 1
+        },
+        "FirstDetailed": {
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "guest_match": true,
+          "min": 0,
+          "max": 7,
+          "index": 3,
+          "packing_submits_in_batch": 1
+        }
+      }
+    },
+    {
+      "name": "generic-first-frame-boundary-20261121-02",
+      "report_sha256": "0827e6e45045a1c6a3b3e173c1a25ae2f028ae408ebc5ec51a6e9a32c83a3c83",
+      "model_sha256": {
+        "strict.cs": "2ed2e5275c66e7b8ee3b7e3b90e6830b573eee29a7d6d89daef6b4d6ad417e73",
+        "board.repl": "2b24ef016477af054d9e1d3db193e577c0266c38a770461692489d7856d039b6"
+      },
+      "runtime_sha256": "7c5dd4aefee83fa0829277164eddc11fe6a51969cea7a799635ad0c44363af5e",
+      "initial_packing_batch_counts": [
+        1,
+        1,
+        1
+      ],
+      "total_captures": 9,
+      "frames": {
+        "FirstPacked": {
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "guest_match": true,
+          "min": 0,
+          "max": 0,
+          "index": 1,
+          "packing_submits_in_batch": 1
+        },
+        "FirstDetailed": {
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "guest_match": true,
+          "min": 0,
+          "max": 7,
+          "index": 3,
+          "packing_submits_in_batch": 1
+        }
+      }
+    }
+  ],
+  "physical_hardware_accessed": false,
+  "definition": "First and first nonuniform completed frame observed at modeled GPU submission boundary, not physical GPU timing.",
+  "experiment_builder_sha256": "593f50407ee97cc2e92af79b39ad2b0dbe1de1dab4287d050b020698058cbf68",
+  "cleanup": {
+    "removed": [
+      {
+        "path": "generic-first-frame-boundary-20261121-01/main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "path": "generic-first-frame-boundary-20261121-01/sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "path": "generic-first-frame-boundary-20261121-01/itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      },
+      {
+        "path": "generic-first-frame-boundary-20261121-02/main.bin",
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "bytes": 3831792
+      },
+      {
+        "path": "generic-first-frame-boundary-20261121-02/sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "path": "generic-first-frame-boundary-20261121-02/itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      }
+    ],
+    "free_before": 31733673984,
+    "free_after": 31807021056,
+    "temporary_clone_removed": true
+  }
+}

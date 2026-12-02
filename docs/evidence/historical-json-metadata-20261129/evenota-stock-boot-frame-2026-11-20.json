@@ -1,0 +1,31 @@
+{
+  "scope": "one-command EVENOTA stock boot-to-guest-frame",
+  "package": {
+    "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+    "component_sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+    "raw_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "boot_raw_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+  },
+  "audit_passed": true,
+  "facts": {
+    "original_boot_main_path": true,
+    "no_forced_guest_state": true,
+    "frame_is_actual_guest_buffer": true,
+    "no_cpu_or_policy_fault": true
+  },
+  "screen": {
+    "sha256": "e7832b4ee904bb3ddaf60ef782c6c773e91e8c575887b79a24b7b60367f1f14d",
+    "address": 538089952,
+    "guest_sram_offset": 1219040,
+    "bytes": 165888,
+    "width": 576,
+    "height": 288
+  },
+  "virtual_ticks": 20657382000,
+  "tests": "12 frame CLI, 8 package extraction and 2 stock boot frame tests passed",
+  "limits": [
+    "The scenario uses modeled peripherals, virtual touch and UART responses.",
+    "This is a pinned stock 2.4 scenario, not generic compatibility.",
+    "No physical hardware was accessed."
+  ]
+}

@@ -1,0 +1,3 @@
+check('clear-stops-and-zeroes',t.Timer0Counter==0 and not t.Timer0Running)
+w(0x200,0x120)
+w(0x3c8,0xffffffff);w(0x3cc,0xffffffff);w(0x3c0,0x611)

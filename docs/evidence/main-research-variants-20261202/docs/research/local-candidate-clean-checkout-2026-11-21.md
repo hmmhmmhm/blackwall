@@ -1,0 +1,7 @@
+# Local validation snapshot and clean checkout
+
+A separate private local repository was created from the current tracked files and nonignored working-tree changes. Its synthetic root commit is a validation snapshot, not the original project history and not a commit to push. The manifest records the source HEAD and SHA-256 of all 2,074 snapshot files. A fresh local clone of that snapshot was clean, and every checkout file matched its recorded source hash.
+
+On the macOS ARM64 host with the already cached pinned Renode image, the clean clone ran stock 2.4 and the Glassly-derived image from the virtual stock bootloader through boot and main reset and the exact 30-second virtual input. Each produced a first detailed frame matching its same-event guest read. These runs use synthetic peripheral fixtures and do not establish physical compatibility or validate other host systems.
+
+The independent checkout and checked duplicate run inputs were removed. The private snapshot repository, manifest, reports and frames remain for review. The system-wide free-space delta across the whole operation was negative because the reviewable snapshot and run artifacts were retained, and can include concurrent activity. [Results and limitations](../data/local-candidate-clean-checkout-2026-11-21.json). P03 remains open: this snapshot is not the published project, and no public release or clean public checkout of the current work was performed.

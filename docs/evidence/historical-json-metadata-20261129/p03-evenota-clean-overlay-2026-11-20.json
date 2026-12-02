@@ -1,0 +1,58 @@
+{
+  "public_base_commit": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "mode": "fresh public checkout with explicit unpublished development overlay",
+  "overlay_files": {
+    "blackwall": "c832b254a9f701fdbe342ac5a67f4e2723bf3f364909b4b98695d9d61c0f8edb",
+    "models/generic-main/run.py": "b23caf3989542e52ab9b89a49c41606c5cd718d9af33a8201026ff843eda752f",
+    "models/stock24-main/activation.cs": "abe74c84d47f3fff300fcfeb2f1d2c0923a125377ac7fc819ac87c97c6a828e0",
+    "models/stock24-main/board.repl": "942bb063e5c8f992e1fc8e08f839a5288b730cb99fc7e99424df1cf882766ad8",
+    "models/stock24-main/run.py": "75db3ce8d9ecb8b4cc695ae8305a37e74ecb114cefd8f5b5ebb6dcda78480a02",
+    "models/stock24-main/touch-profile.json": "a152914f47a4fa21d2e433edd525b57752198a5db899a788c05a08abda0fa0d0",
+    "tests/test_board_anchor_audit.py": "e34f5dd2b20be93e0825f38d14e22c360b644240a50da634ead6667727c7fc13",
+    "tests/test_environment_diagnostics.py": "9f19294bdc812a2cf5b4f76ba50559f4bfe9bd5c09dc4e5d8500968ef96bd00b",
+    "tests/test_extract_main.py": "7e7d3eebbe1ccc3210bc33ebf18f6ebe2bcd28539eb4616171b6604f5ef5e0be",
+    "tests/test_faceclaw39_experiment.py": "ee6c692a3991401bc844840fa60ec185a86693e59bb9c0c43195500a7f337ff6",
+    "tests/test_frame_cli.py": "babee34cf62ae046b747f10b5569e58a1f1f2bee35b432724f221eee04c1e470",
+    "tests/test_frame_workbench.py": "96b95423db6e5654c7b6d27e707a1e061cd637957ac11d2d6d946859f95a64ea",
+    "tests/test_generic_boot_fix.py": "d36b3229d8cb434377e771af892d3a9344cab8ba7a1cd57964a75ab4586605c4",
+    "tests/test_generic_main_probe.py": "19cd50a82d32a7a68881b92733e26a53fe3aa219ff21470eca3e0d2dbf1e6e0d",
+    "tests/test_generic_probe_workbench.py": "0e380aad95839157c2caa2ef5339ced1ce4744f96ff57d716f58c912f7687a1b",
+    "tests/test_iom_shared_stock.py": "c0899e12faddd23e5cd7d4515705eff9d8bc423430bbaf2f9f1e24297e7b3cce",
+    "tests/test_stock_boot_frame.py": "5ef1a2b306c1fc9f24cfe0c37bfe0c9358af3c0e7cfaac038cb28ae111e4851b",
+    "tests/test_stock_main_frame.py": "d9cfb8709643c686d0f406f0ea15607e84276eb214bde6b8dc12629b3098774e",
+    "tools/audit_glassly_wake.py": "413dec4529149858cf46c8a3c135f0fb9221b116a02d9b24ca6b7fa431bd15d1",
+    "tools/board_anchor_audit.py": "b469270d7cd1be0692668a7425dee60b704b46f8e7f456d046e0c1196faea9c5",
+    "tools/compare_firmware_anchors.py": "fc464eadee7efc7d060c632527cdb9be2a8acfec3c5bb1332499b96adb45662c",
+    "tools/environment_diagnostics.py": "935839a03af6d51bb061b04b92403f98f4fddaf5bebdefb82d4903d551a40032",
+    "tools/extract_evenota_main.py": "a1f1d9edfdc0c4b721207e72da70433a5ebec788c5b8e243d0344aea7cd16a3a",
+    "tools/faceclaw39_frame_experiment.py": "ac7cbc094ed6d0fcddba9981b117a38f776352d8f71b88c7cdb6ebc3884cd480",
+    "tools/frame_workbench.py": "e6dc5fc5d7c0d71151f8adad24637b7d37d6179477fada32589079ba9c89dd28",
+    "tools/generic_main_probe.py": "7383308a2eba8c47f36b02dee58c60070e398096d15866ae6841c7940e88b1a4",
+    "tools/generic_probe_workbench.py": "9780be213d3f959e5f2ec78fdc4e0685d96696374f5a0ddaf8189e2534430848",
+    "tools/iom_shared_power_model.py": "decf4a87154733f6f044d417b583d26fcc1cbf2955eff1fdbb522797791d499e",
+    "tools/stock_boot_frame.py": "6edea92401d11001fd6b64803f044689cf442a3265948e184bd5e013f3d377ea",
+    "tools/stock_main_frame.py": "b098f23080bfd0b52f998116704c316624ca7f1fcafde48840036836d5afd213",
+    "web/report/report.js": "9d7da4c88017f7d4a0c759975a1e78f19186f32886d065f44cf6aad0a19b93cc"
+  },
+  "suite_count": 10,
+  "host": "macOS ARM64; cached Linux ARM64 container",
+  "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "actual_run": {
+    "stop": "virtual-limit",
+    "instructions": 10316319,
+    "entry": {
+      "dropped_events": 0,
+      "context": null,
+      "main_reset_hits": 0
+    },
+    "boundary": "main-reset-not-observed"
+  },
+  "limits": [
+    "This overlay is not a published checkout of the new files.",
+    "One-second virtual observation; not a complete boot or screen test.",
+    "Other hosts and architectures not tested in this run.",
+    "Container layers were cached."
+  ]
+}

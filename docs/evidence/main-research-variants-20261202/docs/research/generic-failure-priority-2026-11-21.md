@@ -1,0 +1,5 @@
+# Runtime and frame failure reporting
+
+A post-execution frame validation error previously took precedence over an already recorded runtime failure. Classification now keeps pre-start, runner, model, CPU, scenario and machine-stop failures ahead of subsequent frame validation failures. The workbench retains the frame error as additional trace-quality information. This is an ordering based on known processing stages; simultaneous runtime fault flags do not establish a complete chronological trace.
+
+The retained alternate-boot model-fault report was reprocessed in memory with an added synthetic frame error. It still reported the model fault and observed read/PC, while retaining the added frame error. Eight observer regression runs reached their virtual limits without recorded faults and 83 generic/A8 tests passed. [Evidence](../data/p02-failure-priority-regression-2026-11-21.json), [test output](../data/p02-failure-priority-tests-2026-11-21.txt). Verified duplicate images and generated fills were removed after recording their hashes; the original reports and inputs remain.

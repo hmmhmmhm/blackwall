@@ -1,0 +1,24 @@
+{
+  "scope": "reviewed stock 2.4 boot-reset to main-reset to guest screen",
+  "audit_passed": true,
+  "execution_passed": true,
+  "boot_reset": "0x432cb2",
+  "main_reset": "0x5fbe3e",
+  "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "frame_bytes": 165888,
+  "nonzero_pixels": 5545,
+  "facts": {
+    "original_boot_main_path": true,
+    "original_stack_lineage": true,
+    "no_forced_guest_state": true,
+    "source_images_unchanged": true,
+    "frame_is_actual_guest_buffer": true
+  },
+  "audit_sha256": "f2e0227f453f89759c9b14f7114e722b2099cb34992f20f251e4f6c888aab500",
+  "tests_passed": 16,
+  "limitations": [
+    "Pinned stock 2.4 boot and main only; virtual touch and peripheral fixtures used.",
+    "No boot ROM or physical device execution.",
+    "Input copies were removed; re-audit requires restoring matching assets."
+  ]
+}

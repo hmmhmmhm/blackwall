@@ -1,0 +1,39 @@
+{
+  "scope": "offline extraction and generic input preflight",
+  "cases": [
+    {
+      "format": "EVENOTA",
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "component_sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+      "raw_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "raw_bytes": 3700068,
+      "removed_preamble_bytes": 32,
+      "load_address": 4423680,
+      "stack": 537393920,
+      "reset": 6274623,
+      "case": "stock24",
+      "raw_matches_retained_image": true,
+      "preflight_matches": true
+    },
+    {
+      "format": "EVENOTA",
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "component_sha256": "fb175ae3c1cb701a9917ae66d20d98843f9bc677dcdfc832e5e6416ad5839f36",
+      "raw_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "raw_bytes": 3829832,
+      "removed_preamble_bytes": 32,
+      "load_address": 4423680,
+      "stack": 537393920,
+      "reset": 6298175,
+      "case": "faceclaw38",
+      "raw_matches_retained_image": true,
+      "preflight_matches": true
+    }
+  ],
+  "limits": [
+    "No firmware execution or physical hardware access in this extraction audit.",
+    "CRC checks do not authenticate package origin or establish physical compatibility.",
+    "Temporary extracted images removed."
+  ],
+  "tests": "4 extraction CLI tests and 13 package-validation tests passed"
+}

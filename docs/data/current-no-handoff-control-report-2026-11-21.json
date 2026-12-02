@@ -1,0 +1,300 @@
+{
+  "input": {
+    "size": 3831792,
+    "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "source_size": 3831792,
+    "source_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "offset": 0,
+    "stack": 537393920,
+    "reset": 6298175,
+    "load_address": 4423680,
+    "entry": "boot-reset",
+    "boot": {
+      "size": 10,
+      "sha256": "ba2b806194828c6697645887cc96efe7e5a17959ada80488a3f66342d12d45c0",
+      "stack": 537393920,
+      "reset": 4259849,
+      "load_address": 4259840
+    },
+    "boot_fixture": {
+      "marker_consumer_pc": "0x42e582",
+      "assumption": "stock 2.4 bootloader-specific; other revisions are unverified",
+      "image_review": "unreviewed-image",
+      "compatibility": "unknown"
+    },
+    "entry_observer": true,
+    "entry_observer_scope": "boot-and-main-reset",
+    "wall_seconds": 90,
+    "virtual_seconds": 1,
+    "board": "stock24",
+    "board_selection": "explicit",
+    "experimental_shared_iom": false,
+    "experimental_stock24_cold_boot": false,
+    "device_touch_screen": false,
+    "precise_input_start": false,
+    "rtc_profile": "fixture-default",
+    "controller_profile": "fixture-default",
+    "rtc_effective": "independent-weekday",
+    "model_sha256": {
+      "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+      "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+    },
+    "renode_image_source": "pinned-default",
+    "runtime_sha256": "87025bfd4aab8881352a6f7c4495dc1a35f0872da4105e6d949090a8f3c7a48c",
+    "probe_sha256": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f",
+    "renode_image": "sha256:e840c2b9a83dbf9be060047839aaaf6d434e7d4c52635191319afc14f4217649"
+  },
+  "observation": {
+    "power_at_stop": {
+      "adc_request": 0,
+      "buck_phase": "off",
+      "other": [
+        {
+          "request": 0,
+          "name": "Mspi0Power",
+          "can_shutdown": false,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "name": "Mspi1Power",
+          "can_shutdown": true,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "name": "OtpPower",
+          "can_shutdown": false,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "name": "CryptoPower",
+          "can_shutdown": false,
+          "status": 0,
+          "phase": "off"
+        }
+      ],
+      "uarts": [
+        {
+          "request": 0,
+          "module": 0,
+          "quiescent": false,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 1,
+          "quiescent": false,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 2,
+          "quiescent": false,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 3,
+          "quiescent": false,
+          "status": 0,
+          "phase": "off"
+        }
+      ],
+      "gpu_request": 0,
+      "ioms": [
+        {
+          "request": 0,
+          "module": 2,
+          "can_shutdown": true,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 4,
+          "can_shutdown": true,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 5,
+          "can_shutdown": true,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 6,
+          "can_shutdown": true,
+          "status": 0,
+          "phase": "off"
+        },
+        {
+          "request": 0,
+          "module": 7,
+          "can_shutdown": true,
+          "status": 0,
+          "phase": "off"
+        }
+      ]
+    },
+    "uart_markers": [
+      {
+        "go_to_app": false,
+        "module": 0,
+        "capture_truncated": false,
+        "captured_bytes": 0
+      },
+      {
+        "go_to_app": false,
+        "module": 1,
+        "capture_truncated": false,
+        "captured_bytes": 0
+      },
+      {
+        "go_to_app": false,
+        "module": 2,
+        "capture_truncated": false,
+        "captured_bytes": 0
+      },
+      {
+        "go_to_app": false,
+        "module": 3,
+        "capture_truncated": false,
+        "captured_bytes": 0
+      }
+    ],
+    "memory_policy_violations": 0,
+    "unhandled_accesses": [],
+    "entry_observation": {
+      "boot_context": {
+        "vector_table": 4259840,
+        "xpsr": 1090519040,
+        "pc": 4259848,
+        "sp": 537393920
+      },
+      "boot_first": 1,
+      "main_reset_hits": 0,
+      "dropped_events": 0,
+      "main_first": 0,
+      "boot_reset_hits": 1,
+      "context": null
+    },
+    "virtual_ticks": 1022200000,
+    "pc": 4259848,
+    "paused": false,
+    "controller": {
+      "commands": 0,
+      "local_version_replies": 0,
+      "peer_state": "Unreleased",
+      "local_version_commands": 0,
+      "ready_level": -1,
+      "replies": 0,
+      "cs_high": true,
+      "cs_known": false,
+      "command_limit": 59,
+      "last_read_pc": 0,
+      "phase": "unknown"
+    },
+    "cpu_faults": {
+      "hfsr": 0,
+      "cfsr": 0
+    },
+    "virtual_limit_requested": true,
+    "halted": false,
+    "lockup": false,
+    "input_readiness": {
+      "stimulus_injected": false,
+      "touch_pin_high": true,
+      "uart0_power": "off",
+      "touch_pad": null,
+      "gpio_enable_words": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "uart0_tx_transfers": 0,
+      "uart0_rx_pending": 0,
+      "stimulus_attempted": false,
+      "touch_pin": 27
+    },
+    "stop_reason": "virtual-limit",
+    "system_control": {
+      "address": 0,
+      "value": 0,
+      "violations": 0,
+      "operation": "none",
+      "pc": 0,
+      "width": 0
+    },
+    "registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      537393920,
+      0,
+      4259848
+    ],
+    "samples": [
+      {
+        "instructions": 1,
+        "virtual_ticks": 107200000,
+        "pc": 4259848,
+        "elapsed_seconds": 0.117
+      }
+    ],
+    "rtc": {
+      "writes": 0,
+      "last_error": "none",
+      "date": "2000-01-01T00:00:01.02",
+      "commits": 0
+    },
+    "instructions": 1,
+    "imu_diagnostic": {
+      "dispatcher_bytes": 0,
+      "loaded": false,
+      "ireg_address": -1,
+      "feature_bytes": 0,
+      "last_write_hex": "",
+      "key_bytes": 0
+    },
+    "display": {
+      "captures": 0,
+      "draws": 0,
+      "rejections": 0,
+      "nonzero": 0,
+      "has_detail": false,
+      "fault": ""
+    }
+  }
+}

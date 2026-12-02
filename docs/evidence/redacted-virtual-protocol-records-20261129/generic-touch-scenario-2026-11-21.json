@@ -1,0 +1,395 @@
+{
+  "cases": [
+    {
+      "name": "generic-touch-integrated-20261121-01",
+      "report_sha256": "bbf4e135bd92f5662c3833fdbfb512bfb6ece12a2938aeef4cd3d83c2cf5e2d5",
+      "entry": {
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "main_first": 1,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4423680
+        }
+      },
+      "scenario": {
+        "tx_before": 16,
+        "released": true,
+        "pc_unchanged": true,
+        "attempted": true,
+        "followup_timer": true,
+        "tx_after": 18,
+        "reply_accepted": true,
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "display_detail": true,
+        "schedule_reply_accepted": true,
+        "cadence_registers_time_unchanged": true,
+        "accepted": true,
+        "ready": true,
+        "start_ticks": 20110237000,
+        "display_captures": 9,
+        "clock_mode": 2,
+        "display_timer": true,
+        "deadline_fired": true
+      },
+      "frame_sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11",
+      "dashboard_passed": true,
+      "dashboard_packets": 0,
+      "script_sha256": "5bda77216ae357d7c0978450df40a6849c3e0276b4304d87c5423f35d283e151"
+    },
+    {
+      "name": "generic-touch-integrated-20261121-02",
+      "report_sha256": "32e49cafb1a920298e76535c8decc7080553ee58281bb5fe25441654e652cf8e",
+      "entry": {
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0,
+        "main_first": 1,
+        "main_reset_hits": 1
+      },
+      "scenario": {
+        "tx_after": 18,
+        "deadline_fired": true,
+        "followup_timer": true,
+        "display_detail": true,
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "reply_accepted": true,
+        "start_ticks": 20207800000,
+        "released": true,
+        "clock_mode": 2,
+        "accepted": true,
+        "display_timer": true,
+        "ready": true,
+        "schedule_reply_accepted": true,
+        "display_captures": 9,
+        "attempted": true,
+        "tx_before": 16,
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "cadence_registers_time_unchanged": true,
+        "schedule_reply_bytes": "0180130001000003db02c181",
+        "pc_unchanged": true
+      },
+      "frame_sha256": "4cbd6a494179f20e1c4090b70571251e0b38e81dbd6afae8c48f7e8757f8fd66",
+      "dashboard_passed": true,
+      "dashboard_packets": 6,
+      "script_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746"
+    },
+    {
+      "name": "generic-touch-integrated-boot-20261121-01",
+      "report_sha256": "e8090b890e4bb39542e5990c73e861d3ec9c612972d5fc74963998881680a7e7",
+      "entry": {
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "main_reset_hits": 1,
+        "boot_first": 1,
+        "context": {
+          "xpsr": 1627389952,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        }
+      },
+      "scenario": {
+        "schedule_reply_accepted": true,
+        "schedule_reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "tx_before": 14,
+        "reply_accepted": true,
+        "accepted": true,
+        "followup_requests": [
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+          "<OMITTED_UNMATCHED_PROTOCOL_VALUE>"
+        ],
+        "pc_unchanged": true,
+        "reply_bytes": "<OMITTED_UNMATCHED_PROTOCOL_VALUE>",
+        "ready": true,
+        "cadence_registers_time_unchanged": true,
+        "followup_timer": true,
+        "tx_after": 16,
+        "start_ticks": 20165900000,
+        "deadline_fired": true,
+        "released": true,
+        "display_detail": true,
+        "display_captures": 9,
+        "clock_mode": 2,
+        "attempted": true,
+        "display_timer": true
+      },
+      "frame_sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11",
+      "dashboard_passed": true,
+      "dashboard_packets": 6,
+      "script_sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746"
+    },
+    {
+      "name": "generic-touch-not-ready-20261121-01",
+      "report_sha256": "115ee8e3df5474158a8d14ed9a3b7db69a725d06a4fa443580143d8351e7ab19",
+      "entry": {
+        "main_first": 1,
+        "main_reset_hits": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "sp": 537393920
+        },
+        "dropped_events": 0
+      },
+      "scenario": {
+        "tx_before": 0,
+        "ready": false,
+        "error": "Virtual touch or UART is not ready",
+        "attempted": false
+      },
+      "frame_sha256": null,
+      "dashboard_passed": false,
+      "dashboard_packets": 0,
+      "script_sha256": "5bda77216ae357d7c0978450df40a6849c3e0276b4304d87c5423f35d283e151"
+    }
+  ],
+  "cleanup": [
+    {
+      "path": "generic-touch-integrated-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-integrated-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-integrated-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-integrated-20261121-02/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-integrated-20261121-02/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-integrated-20261121-02/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-integrated-boot-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-integrated-boot-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "generic-touch-integrated-boot-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-integrated-boot-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "generic-touch-not-ready-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "generic-touch-not-ready-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "generic-touch-not-ready-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-faceclaw38-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-faceclaw38-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-faceclaw38-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-faceclaw38-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-faceclaw38-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-touch-faceclaw38-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-faceclaw38-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-stock23-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-stock23-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-stock23-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-stock23-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-stock23-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-touch-stock23-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-stock23-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-stock24-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-stock24-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-stock24-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-stock24-boot-on-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-touch-stock24-boot-off-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-touch-stock24-boot-off-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-touch-stock24-boot-off-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-touch-stock24-boot-off-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before": 33018146816,
+  "free_after": 33112092672,
+  "scope": "virtual stimuli, modeled replies and functional CPU cadence; no physical validation"
+}

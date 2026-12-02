@@ -1,0 +1,7 @@
+# Prototype: select an IMU observer location by prefix hash
+
+An isolated experimental wrapper used `check-imu-loader`'s aligned prefix hash scan to select exactly one candidate before attaching the existing read-only virtual observer. Missing, ambiguous and odd-address synthetic candidates were rejected before any run. The wrapper verifies that the executed main and source hashes equal the scanned input; it does not automatically apply the observed bytes as a fixture.
+
+For stock 2.4 and Faceclaw39, the scanner selected `0x556586` and `0x52272e` respectively. Each virtual main-reset run observed one request to destination `0x1600` of length 375, captured the guest SRAM buffer, reached its synthetic input scenario and produced a first detailed frame matching guest memory. The two buffer hashes matched the previously verified fixture. Selected stop state, faults, input and frame results matched the retained no-hook runs. [Evidence](../data/imu-loader-auto-select-prototype-2026-11-21.json).
+
+The signature identifies a candidate, not proof of function semantics or ABI; the selected address and callback are experimental, and matching sampled outcomes do not prove full observer noninterference. Automatic capture and fixture use are not integrated into the normal CLI. Original images, captures and private prototype sources remain; verified duplicate inputs and the disposable clone were removed. No physical hardware was accessed.

@@ -1,0 +1,5 @@
+# Local candidate history scan
+
+The local review candidate `121cd3c128388792a834d90024f6fe97d6e6467c` contains six commits beyond public base `0f6c94fbbb7681b48faecfa8566e692f874e8dd4`. A local scan examined 432 changed final paths and 509 newly reachable Git objects, including 452 blobs. No binary blob or exact match to the five known boot/main firmware hashes was found. Pattern checks found no home-directory paths, MAC-formatted values, private-key headers, common GitHub or AWS token formats, email addresses in blobs, or the three device identifiers visible in the supplied photographs. The commit metadata was checked separately; the candidate's latest author address is already present on the public base commit.
+
+This is a bounded automated scan, not proof that all personal data, secrets, embedded firmware fragments, third-party rights or attribution obligations have been identified. The six commits and their history remain local. The candidate has not been approved for external publication. Raw scan records are retained outside Git. P03 still requires a public checkout of the actual published candidate and its other acceptance evidence.

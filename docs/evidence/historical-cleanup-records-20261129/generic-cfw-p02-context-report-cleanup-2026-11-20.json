@@ -1,0 +1,84 @@
+{
+  "reason": "Reproducible input copies; original source retained",
+  "removed": [
+    {
+      "run": "p02-context-report-faceclaw38-boot-1-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-faceclaw38-boot-1-obs-1-20261120-01",
+      "file": "boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "run": "p02-context-report-faceclaw38-main-1-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-stock23-boot-1-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-stock23-boot-1-obs-1-20261120-01",
+      "file": "boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "run": "p02-context-report-stock23-main-1-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-stock24-boot-1-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-stock24-boot-1-obs-1-20261120-01",
+      "file": "boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "run": "p02-context-report-stock24-boot-8-obs-0-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-stock24-boot-8-obs-0-20261120-01",
+      "file": "boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "run": "p02-context-report-stock24-boot-8-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "run": "p02-context-report-stock24-boot-8-obs-1-20261120-01",
+      "file": "boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "run": "p02-context-report-stock24-main-1-obs-1-20261120-01",
+      "file": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    }
+  ],
+  "total_bytes": 31403201
+}

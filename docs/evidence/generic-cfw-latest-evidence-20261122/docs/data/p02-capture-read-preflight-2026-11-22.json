@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "board": "faceclaw38",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "faceclaw38",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "stock23",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "stock23",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "stock24",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": true,
+      "match": true
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": false,
+      "match": true
+    }
+  ],
+  "source_sha256": "8cbae9cf8153b731107bd8f0bdfa3702a594b49b96a10d9a256819b8803791a8",
+  "executed": false
+}

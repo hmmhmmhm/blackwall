@@ -1,0 +1,5 @@
+# First-frame observer control
+
+Two retained stock 2.4 boot → Faceclaw 39 virtual runs used matching image hashes, board, modeled stimulus, timing limits and container. The on-run model is exactly the off-run model with the first-frame capture composition applied, and its runtime differs only by first-frame export. The compared virtual UART request/reply bytes, touch outcome, capture count, sampled stop state, reported faults and final frame hash match. [Audit result](../data/first-frame-observer-control-2026-11-21.json).
+
+Reproduce with `python3 tools/first_frame_observer_audit.py --off OFF_CAPTURE --on ON_CAPTURE`. The audit rehashes retained model/runtime files and checks the transformation before comparing outcomes; a test also rejects tampered model input and does not treat a missing frame hash as a match. Runs stopped at sampled times, and matching outputs do not prove instruction-identical execution, absence of all observation effects, or physical-device behavior. This evidence contributes to first-frame verification but does not satisfy the remaining scope dependencies.

@@ -1,0 +1,11 @@
+--- a/tools/verify_iom_adapter.py
++++ b/tools/verify_iom_adapter.py
+@@ -149,8 +149,6 @@
+ check('power',i.Power.TryWrite(32,True) and i.Power.ReadStatus()==32)
+ w(0x118,1);w(0x11c,0x10);w(0x2c4,0x48)
+ check('default-clock',r(0x388)==0)
+-reads=i.Reads
+-check('passive-clock-diagnostic',i.RecoveryClockValue==0 and i.Reads==reads)
+ w(0x10c,0x04030201);w(0x120,0x401)
+ check('normal-first',i.Commands==1 and p.Bytes.Count==4 and p.Finishes==1 and i.NakInjected==0)
+ w(0x208,0x7fff);w(0x200,0x10);w(0x10c,0x08070605)

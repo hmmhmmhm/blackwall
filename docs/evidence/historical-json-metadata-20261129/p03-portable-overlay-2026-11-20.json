@@ -1,0 +1,52 @@
+{
+  "public_base_commit": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "environment": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "mode": "fresh public checkout with development overlay; not a published build",
+  "overlay_files": {
+    "blackwall": "bb06305979edf6d1072afbd45e005e9cedf0f222ee17c3719bfb5be681af4a95",
+    "models/generic-main/run.py": "3fe6f85329e9984bcdb9191dc889006311ee2b3fcbe2a6c5fcf6b3721a66cc57",
+    "models/stock24-main/activation.cs": "abe74c84d47f3fff300fcfeb2f1d2c0923a125377ac7fc819ac87c97c6a828e0",
+    "models/stock24-main/board.repl": "942bb063e5c8f992e1fc8e08f839a5288b730cb99fc7e99424df1cf882766ad8",
+    "models/stock24-main/run.py": "75db3ce8d9ecb8b4cc695ae8305a37e74ecb114cefd8f5b5ebb6dcda78480a02",
+    "models/stock24-main/touch-profile.json": "a152914f47a4fa21d2e433edd525b57752198a5db899a788c05a08abda0fa0d0",
+    "tests/test_board_anchor_audit.py": "e34f5dd2b20be93e0825f38d14e22c360b644240a50da634ead6667727c7fc13",
+    "tests/test_faceclaw39_experiment.py": "766dd33477c96509d0c3a4051e24176e782e2a7e5823b043290a6fa49a273228",
+    "tests/test_frame_cli.py": "9074f7c54512c3ed506b9176dad27b33d0dae1ebfc577dc01ef8e31800e71fb7",
+    "tests/test_frame_workbench.py": "e24c021242dc82cbf5ced7539c6486f23be220a850245a65a6ed7b09dfbaa4f8",
+    "tests/test_generic_boot_fix.py": "d36b3229d8cb434377e771af892d3a9344cab8ba7a1cd57964a75ab4586605c4",
+    "tests/test_generic_main_probe.py": "84eb440ce1368b432f34a1f4ecf592a0dcda9c65cc206db964807328d7793fc9",
+    "tests/test_generic_probe_workbench.py": "0c6baab3a3b79e7e694425291f0370895a16ef6c899c02f9168bb7d41ef6cfe5",
+    "tests/test_iom_shared_stock.py": "c0899e12faddd23e5cd7d4515705eff9d8bc423430bbaf2f9f1e24297e7b3cce",
+    "tests/test_stock_main_frame.py": "2e5d0c5c168dc814a50a72df773853291f4b3e988e3307487372cec92fe234a5",
+    "tools/audit_glassly_wake.py": "413dec4529149858cf46c8a3c135f0fb9221b116a02d9b24ca6b7fa431bd15d1",
+    "tools/board_anchor_audit.py": "b469270d7cd1be0692668a7425dee60b704b46f8e7f456d046e0c1196faea9c5",
+    "tools/compare_firmware_anchors.py": "fc464eadee7efc7d060c632527cdb9be2a8acfec3c5bb1332499b96adb45662c",
+    "tools/faceclaw39_frame_experiment.py": "01a201bbc63b1cbb973fb94f36ba25027bb1db55d40a74a7a1acb17999aba69e",
+    "tools/frame_workbench.py": "4079e734fa02d0e3f05495adf3b289db1067d595769db4c61daca1c8df8693a1",
+    "tools/generic_main_probe.py": "0128f6fc9b4d197d5adf830e5dedfccf02ded94a706e5a3c483f763488b6e653",
+    "tools/generic_probe_workbench.py": "b99028edd136e5aeca3297b208d64ad588261f19bc5d4e45f5a2395abd99fd06",
+    "tools/iom_shared_power_model.py": "decf4a87154733f6f044d417b583d26fcc1cbf2955eff1fdbb522797791d499e",
+    "tools/stock_main_frame.py": "2a4bb4f05f904512c96ca627a0e64e4ac07f899c62919a12ddebde011299d9eb",
+    "web/report/report.js": "9d7da4c88017f7d4a0c759975a1e78f19186f32886d065f44cf6aad0a19b93cc"
+  },
+  "test_suites": 6,
+  "test_count": 70,
+  "generic": {
+    "report_sha256": "0b84782cb51fbeea5347d36ba8ed55b49811fd2c688548df63dedbcff6e7e532",
+    "status": "Execution observed \u00b7 boot unverified",
+    "main_reset_observed": true
+  },
+  "stock": {
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+    "sram_offset": 1219040,
+    "main_reset_hits": 1,
+    "witness_sha256": "384134aaf4ae08b343337ce48e799cc097bcade8a257359d3771e1a30deeb604"
+  },
+  "limitations": [
+    "Development files were overlaid and are not present in public checkout.",
+    "Only macOS ARM64 was exercised; cached image layers were used.",
+    "Virtual inputs and peripherals were used; no physical compatibility is established."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-20",
+  "scope": "Pre-execution failure dashboard for exploratory raw firmware command",
+  "verified": [
+    "A malformed main image returns exit 2 and generates report.json plus a failure dashboard without copying firmware.",
+    "An existing output directory remains unchanged after malformed input.",
+    "Generic workbench tests: 6 passed; generic main probe tests: 35 passed; observer tests: 10 passed."
+  ],
+  "limitations": [
+    "Preflight-only mode and runs without an output directory do not produce dashboards.",
+    "Failures after an output directory is created but before report.json is written are not covered by this change.",
+    "This is a virtual software test and does not test physical hardware."
+  ],
+  "source_sha256": {
+    "blackwall": "b7d19dacc2409da8c547a39af03104985e69cdfa3784d3339c6ec96fc0f2a79c",
+    "tools/generic_probe_workbench.py": "c0526895417e4e6d9fe49c0fa7c9538ff2a95a5956893fee74364f8391dadbce",
+    "tests/test_generic_probe_workbench.py": "05220179d98241ff7506ff383ec79defe4ea971b5e2c5598a0c21ac818b8d5aa",
+    "tests/test_generic_main_probe.py": "19cd50a82d32a7a68881b92733e26a53fe3aa219ff21470eca3e0d2dbf1e6e0d"
+  }
+}

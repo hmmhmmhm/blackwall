@@ -1,0 +1,27 @@
+{
+  "case": "direct-main-no-frame",
+  "exit_code_observed": 1,
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "main_reset_hits": 1,
+  "display_detail": false,
+  "report_sha256": "01deb6bfe9f674b42989b3461e483600f3ea014016d2fe66c604d6fb3ecabcce",
+  "unit_tests": 19,
+  "positive_control": "synthetic guest-backed frame in CLI unit test; no new firmware-produced frame",
+  "removed": [
+    {
+      "name": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "size": 3831792
+    },
+    {
+      "name": "sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "size": 3670016
+    },
+    {
+      "name": "itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "size": 262144
+    }
+  ]
+}

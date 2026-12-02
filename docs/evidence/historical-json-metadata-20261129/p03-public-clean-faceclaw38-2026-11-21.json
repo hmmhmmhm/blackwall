@@ -1,0 +1,42 @@
+{
+  "public_commit": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "input_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "exit_code": 0,
+  "entry": "main-reset",
+  "virtual_ticks": 8588200000,
+  "instructions": 141312833,
+  "gpu_rejections": 0,
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "frame_bytes": 165888,
+  "nonzero_pixels": 5553,
+  "report_sha256": "d5b201c4ac745d9c6629bcc8a39735c754054cdf58976b57dacf346538eddf3e",
+  "cleanup": {
+    "removed": [
+      {
+        "name": "main.bin",
+        "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+        "bytes": 3829832
+      },
+      {
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "bytes": 3670016
+      },
+      {
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "bytes": 262144
+      }
+    ],
+    "free_before": 30991699968,
+    "free_after": 30999461888,
+    "original_preserved": true,
+    "snapshots_and_report_preserved": true
+  },
+  "limitations": [
+    "Public Faceclaw38 pinned main-reset profile, not generic bootloader-to-main.",
+    "Observed renderer frame; this check did not establish a separate same-event guest-memory match.",
+    "Fresh clone and pinned local image on macOS ARM64 with OrbStack; not native Linux or Windows.",
+    "Uses the documented modeled input and peripheral scenario."
+  ]
+}

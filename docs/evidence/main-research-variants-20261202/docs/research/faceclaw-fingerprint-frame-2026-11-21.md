@@ -1,0 +1,7 @@
+# Faceclaw fingerprint and first-frame integration
+
+The retained Faceclaw 38 package was extracted locally to create the pinned Faceclaw board fingerprint. The current `probe-main` then used that package with `--board faceclaw38 --reference-fingerprint` and the opt-in virtual touch/UART scenario: `--virtual-seconds 20 --wall-seconds 90 --controller-profile startup-version --rtc-profile independent-weekday --device-touch-screen --require-frame`. The reference image and fingerprint used for the command were temporary.
+
+The report records all 22 reference windows matching, one observed main reset, and a virtual-limit stop at 20.9105 virtual seconds. The first packed frame was all zero; the third completion was the first detailed frame, SHA-256 `81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2`, matching its same-event guest SRAM read. The report SHA-256 is `f74cc1b4bcaf7395eef5f826c1e5af502b3827f1d32660cfc8d4109fa16914d3`. The dashboard model includes the fingerprint comparison and passed the existing frame validation. The saved report, frame and dashboard remain under the local simulator directory.
+
+This is a direct main-reset virtual scenario with modeled peripheral responses and touch stimulus. It does not validate bootloader handoff, a natural unstimulated boot, physical timing or real-device compatibility. Three verified reproducible capture copies were removed using `clean-capture`; the journal reports 7,753,728 additional free bytes, which can include concurrent disk activity. The original package and report remain.

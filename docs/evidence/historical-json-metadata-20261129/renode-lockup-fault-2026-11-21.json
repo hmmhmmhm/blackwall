@@ -1,0 +1,93 @@
+{
+  "scope": "NVIC lockup startup observation and positive control",
+  "renode": "1.17.0 pinned ARM64 image",
+  "source_revision": "066a7f13c052215632d469c995c89aea37c573b1",
+  "runs": {
+    "udf": {
+      "candidate_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "checkpoint": {
+        "held": false,
+        "hfsr": 1073741824,
+        "virtual_ticks": 8274900000,
+        "paused_before_host": false,
+        "host_wait_seconds": 21,
+        "lockup": true,
+        "instructions": 51818657,
+        "cfsr": 65537,
+        "pc": 4026531838
+      },
+      "pc_observations": {
+        "start": {
+          "first": 3,
+          "label": "custom-start",
+          "address": 8253512,
+          "hits": 1
+        },
+        "end": {
+          "first": 0,
+          "label": "custom-end",
+          "address": 6298224,
+          "hits": 0
+        },
+        "ordered": false
+      },
+      "frame_valid": false,
+      "frame_sha256": null,
+      "runtime_sha256": "00cf08d8180e2f99b45454a9c5620c5bcdfd65f16bc6dd3382c641a2c9e8fa8e",
+      "model_sha256": {
+        "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c",
+        "probe.resc": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f"
+      },
+      "failure_at_run": "cpu-fault",
+      "failure_current_replay": "cpu-lockup",
+      "witness_sha256": "7fa7ab585966c9d6fd832b42cc0fbb81792f5be7b9ed132f83ceb44f22d94262"
+    },
+    "control": {
+      "candidate_sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+      "checkpoint": {
+        "held": true,
+        "lockup": false,
+        "virtual_ticks": 13132040000,
+        "instructions": 131320400,
+        "cfsr": 0,
+        "paused_before_host": true,
+        "host_wait_seconds": 54,
+        "pc": 5375086,
+        "hfsr": 0
+      },
+      "pc_observations": {
+        "start": {
+          "first": 3,
+          "hits": 1,
+          "label": "custom-start",
+          "address": 8253512
+        },
+        "end": {
+          "first": 4,
+          "hits": 1,
+          "label": "custom-end",
+          "address": 6298224
+        },
+        "ordered": true
+      },
+      "frame_valid": true,
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "runtime_sha256": "00cf08d8180e2f99b45454a9c5620c5bcdfd65f16bc6dd3382c641a2c9e8fa8e",
+      "model_sha256": {
+        "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+        "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c",
+        "probe.resc": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f"
+      },
+      "failure_at_run": null,
+      "failure_current_replay": null,
+      "witness_sha256": "d253c1ae59c5d94baa5383750230916bca61a25fae55261ae29b5c34b0404afc"
+    }
+  },
+  "tests": "62 passed",
+  "limits": [
+    "Single fault and normal control; hardware or all exception modes not validated.",
+    "Polling once per host second and host performance affect observation time.",
+    "Original UDF run classified cpu-fault; updated classifier reanalysed retained checkpoint as cpu-lockup."
+  ]
+}

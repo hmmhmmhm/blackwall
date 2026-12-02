@@ -1,0 +1,7 @@
+# Running main before scheduled touch: no-frame control
+
+The stock 2.4 boot/main pair ran on the shared virtual board with first-frame instrumentation enabled and touch scheduled at 30 virtual seconds. The 18-second host limit stopped this run at 10.8836346 virtual seconds, after observed boot and main resets with verified reset contexts but before the scheduled touch. The touch was not attempted, the modeled display recorded zero draws and captures, and no first-frame or screen files existed. The workbench reported `virtual-limit-not-reached`, `passed: false`, and no screen. [Recorded checks](../data/p07-running-main-no-frame-2026-11-21.json).
+
+The no-frame condition is bounded to this host-limited run; it does not show that every unstimulated state or firmware version lacks display output, and it is not physical-device behavior. It is not a successful 30-second run. `clean-capture` removed four verified reproducible input copies and recorded 7,778,304 additional free bytes, potentially affected by concurrent activity. The original package and failure report remain local. P07 and its prerequisite gates remain unverified.
+
+A separate unit control supplies an empty completion sequence and no frame files to the first-frame validator; it rejects the record as unavailable rather than treating it as a captured frame. The four focused first-frame tests passed. This control does not itself execute firmware.

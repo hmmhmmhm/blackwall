@@ -1,0 +1,7 @@
+# Generic first-frame capture integration
+
+The opt-in virtual touch scenario now instruments modeled GPU submission to retain the first completed frame and the first nonuniform frame, each paired with a separate guest-memory read at that modeled event. The host verifies frame dimensions, equality, completion indexes and one packing submission per observed batch. Missing, overflowed or ambiguous records fail validation. The dashboard displays the verified first nonuniform frame; packet and frame times that were not observed remain unavailable.
+
+A fresh stock 2.4 bootloader → Faceclaw 39 main run recorded boot before main, a zero-valued first completed frame, and a nonuniform third frame with guest memory matches. The initial three observed completion batches each contained one packing submission. An early run retained the expected input-not-ready failure. [Evidence](../data/generic-first-frame-integration-2026-11-21.json). These are virtual stimulus-driven results with a functional cadence, not a physical boot or timing claim. First-frame behavior of the other matrix entries and observer noninterference remain to be checked.
+
+The six board/entry smokes and observer-on/off pair were rerun with the opt-in scenario disabled; 79 generic and A8 tests passed. [Regression evidence](../data/p02-first-frame-regression-2026-11-21.json) and [test output](../data/p02-first-frame-tests-2026-11-21.txt). Verified duplicate images and deterministic fills were removed; captures and canonical inputs remain.

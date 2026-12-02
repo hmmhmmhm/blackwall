@@ -1,0 +1,7 @@
+# Startup failure dashboard after capture directory creation
+
+The generic runner can create its capture directory before copying and rechecking input files. Previously, a failure in this interval left the directory without `report.json` or an HTML failure dashboard. The command now records the identity of the directory it created and, if preparation fails before a process journal is present, writes a pre-start failure report and dashboard in that owned directory. It preserves the original error and nonzero exit status. A process journal is treated separately and left for capture recovery rather than being labeled as a pre-start failure.
+
+The regression reproduced an injected post-directory-creation copy failure before the fix. Tests cover the failure report and preservation of pre-existing or concurrently claimed directories and unsafe output artifacts. The generic host suite passed 173 tests; extraction and report selections passed 10 and 6 tests respectively. These are synthetic host checks; no guest execution or physical hardware operation was performed. Existing capture evidence and files were not overwritten.
+
+Independent review identified a separate remaining issue in the package path: if execution fails and the subsequent `finally` block also fails while reading or writing package metadata, the latter exception can replace the original execution error. The dashboard ownership fix does not resolve that error-precedence case.

@@ -1,0 +1,335 @@
+{
+  "runs": [
+    {
+      "name": "p02-rtc-change-faceclaw38-main-1-1s-20261121-01",
+      "exit": 0,
+      "report_sha256": "a2416f57db4f3e264b4ddf596df3467150d3b30f067592b540243560d597bcfe",
+      "error": "",
+      "input": {
+        "board": "faceclaw38",
+        "entry": "main-reset",
+        "entry_observer": true,
+        "virtual_seconds": 1
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "main_reset_hits": 1,
+          "context": {
+            "vector_table": 4423680,
+            "xpsr": 1090519040,
+            "pc": 6298174,
+            "sp": 537393920
+          },
+          "main_first": 1,
+          "dropped_events": 0
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "lockup": false,
+        "instructions": 10261557
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 3,\n  \"free_before\": 31287242752,\n  \"free_after\": 31294992384,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-faceclaw38-boot-1-1s-20261121-01",
+      "exit": 0,
+      "report_sha256": "8285d5dceb4421a908376a1c0e41d70f749b941db7fff2be7ee78ffe1f896058",
+      "error": "",
+      "input": {
+        "board": "faceclaw38",
+        "entry": "boot-reset",
+        "entry_observer": true,
+        "virtual_seconds": 1
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "main_first": 0,
+          "context": null,
+          "boot_context": {
+            "vector_table": 4259840,
+            "sp": 537393920,
+            "pc": 4402354,
+            "xpsr": 1090519040
+          },
+          "main_reset_hits": 0,
+          "dropped_events": 0,
+          "boot_first": 1,
+          "boot_reset_hits": 1
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "lockup": false,
+        "instructions": 10252000
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 4,\n  \"free_before\": 31276580864,\n  \"free_after\": 31284482048,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-stock23-main-1-1s-20261121-01",
+      "exit": 0,
+      "report_sha256": "68eb86421d31c9e4af2178d37dd6d0a0d28d53e7bf24c9fef6ef6c499a4ac18d",
+      "error": "",
+      "input": {
+        "board": "stock23",
+        "entry": "main-reset",
+        "entry_observer": true,
+        "virtual_seconds": 1
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "main_first": 1,
+          "dropped_events": 0,
+          "context": {
+            "pc": 6298174,
+            "xpsr": 1090519040,
+            "vector_table": 4423680,
+            "sp": 537393920
+          },
+          "main_reset_hits": 1
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "lockup": false,
+        "instructions": 10338899
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 3,\n  \"free_before\": 31272067072,\n  \"free_after\": 31279812608,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-stock23-boot-1-1s-20261121-01",
+      "exit": 0,
+      "report_sha256": "95daf8a1435a21ac96d956191a40339f3551cae71ac341925630ff2904a7b1d0",
+      "error": "",
+      "input": {
+        "board": "stock23",
+        "entry": "boot-reset",
+        "entry_observer": true,
+        "virtual_seconds": 1
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "main_reset_hits": 0,
+          "main_first": 0,
+          "dropped_events": 0,
+          "boot_context": {
+            "vector_table": 4259840,
+            "sp": 537393920,
+            "pc": 4402354,
+            "xpsr": 1090519040
+          },
+          "boot_reset_hits": 1,
+          "context": null,
+          "boot_first": 1
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "lockup": false,
+        "instructions": 10044000
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 4,\n  \"free_before\": 31264370688,\n  \"free_after\": 31272271872,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-stock24-main-1-1s-20261121-01",
+      "exit": 0,
+      "report_sha256": "dca20a9e84cb1ff75b4c31993d6613ebf44d57be59e7845c7107727e040771f0",
+      "error": "",
+      "input": {
+        "board": "stock24",
+        "entry": "main-reset",
+        "entry_observer": true,
+        "virtual_seconds": 1
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "dropped_events": 0,
+          "context": {
+            "xpsr": 1090519040,
+            "vector_table": 4423680,
+            "sp": 537393920,
+            "pc": 6298174
+          },
+          "main_reset_hits": 1,
+          "main_first": 1
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "hfsr": 0,
+          "cfsr": 0
+        },
+        "lockup": false,
+        "instructions": 10144161
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 3,\n  \"free_before\": 31255453696,\n  \"free_after\": 31263182848,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-stock24-boot-1-1s-20261121-01",
+      "exit": 0,
+      "report_sha256": "00f434578081f0d8c4b3e5f44f75da7020c05327cbcb0b071397faa0e8076ba2",
+      "error": "",
+      "input": {
+        "board": "stock24",
+        "entry": "boot-reset",
+        "entry_observer": true,
+        "virtual_seconds": 1
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "boot_context": {
+            "xpsr": 1090519040,
+            "pc": 4402354,
+            "sp": 537393920,
+            "vector_table": 4259840
+          },
+          "main_first": 0,
+          "context": null,
+          "main_reset_hits": 0,
+          "dropped_events": 0,
+          "boot_reset_hits": 1,
+          "boot_first": 1
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "hfsr": 0,
+          "cfsr": 0
+        },
+        "lockup": false,
+        "instructions": 10667759
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 4,\n  \"free_before\": 31247671296,\n  \"free_after\": 31255568384,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-stock24-boot-1-8s-20261121-01",
+      "exit": 0,
+      "report_sha256": "c68ef076fbbbf53211de49cf595c75041e57db1d7bd798f4819922135438eefc",
+      "error": "",
+      "input": {
+        "board": "stock24",
+        "entry": "boot-reset",
+        "entry_observer": true,
+        "virtual_seconds": 8
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": {
+          "main_first": 2,
+          "boot_first": 1,
+          "main_reset_hits": 1,
+          "dropped_events": 0,
+          "boot_context": {
+            "sp": 537393920,
+            "pc": 4402354,
+            "vector_table": 4259840,
+            "xpsr": 1090519040
+          },
+          "context": {
+            "sp": 537393920,
+            "pc": 6298174,
+            "vector_table": 4423680,
+            "xpsr": 1627389952
+          },
+          "boot_reset_hits": 1
+        },
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "lockup": false,
+        "instructions": 80802332
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 4,\n  \"free_before\": 31238590464,\n  \"free_after\": 31246487552,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "p02-rtc-change-stock24-boot-0-8s-20261121-01",
+      "exit": 0,
+      "report_sha256": "7f0917268961c7b34678e0ef16554d0d6047a7fe4de573f35e4c86bbae04f1f1",
+      "error": "",
+      "input": {
+        "board": "stock24",
+        "entry": "boot-reset",
+        "entry_observer": false,
+        "virtual_seconds": 8
+      },
+      "observation": {
+        "stop_reason": "virtual-limit",
+        "entry_observation": null,
+        "unhandled_accesses": [],
+        "cpu_faults": {
+          "cfsr": 0,
+          "hfsr": 0
+        },
+        "lockup": false,
+        "instructions": 80377000
+      },
+      "cleanup": {
+        "exit": 0,
+        "output": "{\n  \"event\": \"finished\",\n  \"removed_files\": 4,\n  \"free_before\": 31229788160,\n  \"free_after\": 31237681152,\n  \"boot_copy_retained\": false\n}\n",
+        "error": ""
+      }
+    }
+  ],
+  "tests_passed": 83,
+  "observer_control_equal_fields": [
+    "cpu_faults",
+    "lockup",
+    "unhandled_accesses",
+    "memory_policy_violations",
+    "display",
+    "controller",
+    "system_control",
+    "rtc except date"
+  ],
+  "observer_control_rtc_dates": [
+    "2000-01-01T00:00:08.08",
+    "2000-01-01T00:00:08.03"
+  ],
+  "limitations": [
+    "Sampling stop times differ; equality is limited to listed fields and is not proof of full noninterference.",
+    "One-second boot-entry runs observed boot reset but not main reset."
+  ],
+  "source_sha256": "8fcc220aea94d82b356995feaf9c116be9af3524bb76b5960335af552a546684"
+}

@@ -1,0 +1,245 @@
+{
+  "previous_faceclaw39": "docs/data/coldboot-controller-version-2026-11-21.json",
+  "new_runs": [
+    {
+      "variant": "faceclaw38",
+      "capture": "coldboot-30s-matrix-faceclaw38-20261121-01",
+      "exit_code": 0,
+      "report_sha256": "1b1d37f9690c93e8094e8643ffee93d23bd1deb52d5d0a4bd8eb162fb975bdc5",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107"
+      },
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 30648273000,
+      "entry": {
+        "context": {
+          "sp": 537393920,
+          "xpsr": 1627389952,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4259840,
+          "pc": 4402354
+        },
+        "boot_first": 1,
+        "main_first": 2,
+        "main_reset_hits": 1
+      },
+      "rtc": {
+        "commits": 1,
+        "writes": 5,
+        "last_error": "none",
+        "date": "2000-01-01T00:00:30.52"
+      },
+      "controller": {
+        "command_limit": 59,
+        "last_read_pc": 5020048,
+        "phase": "application-idle-no-rx",
+        "ready_level": 0,
+        "local_version_commands": 1,
+        "cs_high": true,
+        "cs_known": true,
+        "replies": 60,
+        "commands": 59,
+        "local_version_replies": 1,
+        "peer_state": "Complete"
+      },
+      "unhandled_accesses": [],
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario": {
+        "display_timer": true,
+        "tx_after": 18,
+        "tx_before": 16,
+        "schedule_reply_accepted": true,
+        "display_detail": true,
+        "accepted": true,
+        "schedule_reply_bytes": "0180130001000003db02c181",
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "released": true,
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "ready": true,
+        "cadence_registers_time_unchanged": true,
+        "start_ticks": 30043273000,
+        "deadline_fired": true,
+        "display_captures": 9,
+        "clock_mode": 2,
+        "reply_accepted": true,
+        "followup_timer": true,
+        "attempted": true,
+        "pc_unchanged": true
+      },
+      "error": null,
+      "cleanup": {
+        "exit_code": 0,
+        "result": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 31098433536,
+          "free_after": 31106318336,
+          "boot_copy_retained": false
+        }
+      }
+    },
+    {
+      "variant": "glassly",
+      "capture": "coldboot-30s-matrix-glassly-20261121-01",
+      "exit_code": 0,
+      "report_sha256": "7414de69eb35d320caed1cc3d7d88da6b1d14fb0c0883ba4ef7b8ffa8d61533b",
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107"
+      },
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 30663000000,
+      "entry": {
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        },
+        "dropped_events": 0,
+        "boot_first": 1,
+        "main_first": 2,
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1627389952,
+          "pc": 6298174
+        },
+        "main_reset_hits": 1
+      },
+      "rtc": {
+        "date": "2000-01-01T00:00:30.54",
+        "last_error": "none",
+        "commits": 1,
+        "writes": 5
+      },
+      "controller": {
+        "commands": 59,
+        "local_version_replies": 1,
+        "cs_known": true,
+        "cs_high": true,
+        "local_version_commands": 1,
+        "ready_level": 0,
+        "replies": 60,
+        "phase": "application-idle-no-rx",
+        "peer_state": "Complete",
+        "command_limit": 59,
+        "last_read_pc": 5020048
+      },
+      "unhandled_accesses": [],
+      "first_frame": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "scenario": {
+        "start_ticks": 30058000000,
+        "attempted": true,
+        "display_captures": 9,
+        "display_timer": true,
+        "requests": [
+          "01801000100001c60e0109070100000800030000000200010007cd",
+          "01801100140001c7720109080100000c00010000000100000000000000bd01"
+        ],
+        "followup_requests": [
+          "01801200100001067701090701000008000400000000000000c98c",
+          "01801300080002c08a0201010000000000c890"
+        ],
+        "tx_before": 16,
+        "clock_mode": 2,
+        "reply_accepted": true,
+        "display_detail": true,
+        "schedule_reply_accepted": true,
+        "accepted": true,
+        "followup_timer": true,
+        "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+        "deadline_fired": true,
+        "ready": true,
+        "schedule_reply_bytes": "0180130001000003db02c181",
+        "tx_after": 18,
+        "cadence_registers_time_unchanged": true,
+        "pc_unchanged": true,
+        "released": true
+      },
+      "error": null,
+      "cleanup": {
+        "exit_code": 0,
+        "result": {
+          "event": "finished",
+          "removed_files": 4,
+          "free_before": 31093264384,
+          "free_after": 31101140992,
+          "boot_copy_retained": false
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "coldboot-30s-compare-faceclaw-20261121-01",
+      "sha256": "bb7b54320584382ef1269d0edc9f5f529417abb8d6869481292b17c3e71f4cae",
+      "conditions_match": true,
+      "different_pixels": 0
+    },
+    {
+      "name": "coldboot-30s-compare-glassly-20261121-01",
+      "sha256": "2ccd1d089f3cc40870459b844239f831ffcfea62f846de8b21bb6919d8e2d8b2",
+      "conditions_match": true,
+      "different_pixels": 0
+    }
+  ],
+  "scope": "Stock24 boot reset plus explicit faceclaw38 board, RTC and controller fixture; 30-second startup target with virtual touch, UART replies and functional cadence.",
+  "limitations": [
+    "Matching recorded settings and packets do not prove identical instruction-level execution.",
+    "Matching first screens do not prove identical application behavior or physical compatibility.",
+    "Stock 2.4 was not rerun under this CFW board combination."
+  ]
+}

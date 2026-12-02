@@ -1,0 +1,66 @@
+{
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "runtime_sha256": "87025bfd4aab8881352a6f7c4495dc1a35f0872da4105e6d949090a8f3c7a48c",
+  "report_sha256": "51f47ad4d14660eb72f6f2beb31ea6fc443db83adcafed1f2618eeaa0b686621",
+  "model_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "marker_setter": {
+    "patterns": [
+      {
+        "index": 0,
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x480d66"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "index": 1,
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x480d92"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "index": 2,
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x480daa"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "executed": false,
+    "limitation": "Static masked byte matches do not prove the access occurs or required CPU registers match."
+  },
+  "anchor_counts": {
+    "same-offset": 0,
+    "different": 22,
+    "outside-candidate": 0
+  },
+  "entry": {
+    "context": {
+      "sp": 537393920,
+      "pc": 6298174,
+      "xpsr": 1090519040,
+      "vector_table": 4423680
+    },
+    "main_first": 1,
+    "main_reset_hits": 1,
+    "dropped_events": 0
+  },
+  "stop_reason": "virtual-limit",
+  "virtual_ticks": 1004831900,
+  "compatibility": "unknown",
+  "screen_present": false,
+  "limits": [
+    "One-second direct-main smoke, not full boot or first-frame execution.",
+    "Signatures are static evidence, not proof of execution or physical compatibility."
+  ]
+}

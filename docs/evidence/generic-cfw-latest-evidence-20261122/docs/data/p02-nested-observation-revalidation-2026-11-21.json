@@ -1,0 +1,59 @@
+{
+  "method": "Reclassify eight retained observations after checking their report hashes and equality to recorded reports. No firmware execution.",
+  "results": [
+    {
+      "name": "p02-current-20261121-faceclaw38-main-1-1",
+      "report_sha256": "43e516e78a3b267e6c1cf65b01ef4af687ea262447ee1b4d882141a9c6984ef5",
+      "observation_sha256": "71d9253f6bf8ecadbf23b95e9db761a39a10bdec6ca6c12722300a37fcaa2b1e",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-faceclaw38-boot-1-1",
+      "report_sha256": "ec3e6d1ebbffa8503034a7b9d807ef6169fca9a2d45d3193b93dfee9daf3deaa",
+      "observation_sha256": "01abf5c5bd534db3b7dd75156e4298859e2de0ce6b024fcfdbbb0e0c09325fde",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-stock23-main-1-1",
+      "report_sha256": "2323af82b83b8706a9c862bb2e6d81de0dc49ca5809367e9e50852e1ef5e1066",
+      "observation_sha256": "23b8a8df496902f05fabef335cc17668b67e268f6a6d5a9ac8bc9cc5e7ca41ab",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-stock23-boot-1-1",
+      "report_sha256": "29bdc17e5de16dcec9e7da2900641f250b2b8578fc101de39238179faed6fafb",
+      "observation_sha256": "d8397f1d518b3a55b6415e755c5321cd8983e6271a780dde2a5bc3491fa9d1e6",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-stock24-main-1-1",
+      "report_sha256": "a8f9144a91d6328bb52ff383d28c932687dcf99de642c44938a054932f25ba02",
+      "observation_sha256": "36f785816417011ac256892525b2fa8a58732f8d23e6e1914d28859daf7d92dc",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-stock24-boot-1-1",
+      "report_sha256": "943fd035afd58df3c0b673d647f86e1a4b34f44118b637705a709a78c007e6d1",
+      "observation_sha256": "ef81e26d0b536d29287f37450998587f47d46d264814921a76eb860d8ae40ce4",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-stock24-boot-8-1",
+      "report_sha256": "bb5430fd82c0797e6d9163be58156d2f17455ab904c5bf6ca40f58a9d911de9c",
+      "observation_sha256": "ef4127e8b1d6a23170d2f114923159d32b5fa4b504f87a2681fa84eaaf62a7c9",
+      "classification": "execution-observed"
+    },
+    {
+      "name": "p02-current-20261121-stock24-boot-8-0",
+      "report_sha256": "70f1496bbd62694f646ea5d9b5737da7fe8bf9f6b7a33a64444b3e1fd2d84522",
+      "observation_sha256": "c2fdf14216d590ce3f0a5d67ddfff5fbaf4296d1b63d0443581644c249d5d1b2",
+      "classification": "execution-observed"
+    }
+  ],
+  "tests": {
+    "generic": 123
+  },
+  "source_sha256": "45c182527f82e5b5a180f5499f25bafa5cd0777cc1585b1ed5a7eb1f16b5fb50",
+  "test_sha256": "a8301aa7c805e58bc7c50cc9799793d9411b54d759425a525ff147491ffe69a0",
+  "limitations": "Previous runs retain their actual historical runtime hashes; this is not new execution or physical validation."
+}

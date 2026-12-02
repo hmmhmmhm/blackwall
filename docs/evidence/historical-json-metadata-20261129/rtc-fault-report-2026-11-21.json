@@ -1,0 +1,28 @@
+{
+  "capture_report_sha256": "ae871971bbf78c6e10268fb91ec9bbda7313d34fb223ad3b1ac1cc0d9830f239",
+  "rtc_access": {
+    "device": "rtc",
+    "operation": "write",
+    "address": "0x40004820",
+    "value": "0x2100",
+    "reason": "counter-low-precondition"
+  },
+  "source_condition": "The selected default profile has counter writes disabled, which alone satisfies the guard rejection condition. The evidence does not establish why the firmware performed the write in this run.",
+  "report_fields": [
+    "device",
+    "operation",
+    "address",
+    "model reason",
+    "observed stop PC",
+    "scenario error"
+  ],
+  "prior_test": "New test failed before implementation because the device name was absent.",
+  "verification": {
+    "tests_passed": 78,
+    "actual_capture_model_checked": true,
+    "rendered_dashboard_checked": true,
+    "dashboard": "p03-linux-fault-dashboard-20261121-01"
+  },
+  "source_sha256": "3fb5fe449a16172b03b57aecb12401e44182bea533ff65dae83cae0609b6e0bc",
+  "test_sha256": "02edac31d36501948cfdeb1bb37b2a41148332e5f1f0920562591d34e575410f"
+}

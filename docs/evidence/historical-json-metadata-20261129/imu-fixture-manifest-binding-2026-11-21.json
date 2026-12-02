@@ -1,0 +1,20 @@
+{
+  "manifest_sha256": "55b98633e4112e36e230f24e4c4a1b766cf2e7b28d7a0ae44b6a0f435914406f",
+  "report_sha256": "835689395c54e7923f37b99358d7b27b23f2938518cd61e95807fb9e0288f76f",
+  "runtime_sha256": "87025bfd4aab8881352a6f7c4495dc1a35f0872da4105e6d949090a8f3c7a48c",
+  "fixture": {
+    "source": "user-supplied",
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "compatibility": "unknown"
+  },
+  "valid_identity": "accepted",
+  "modified_metadata": "rejected",
+  "generic_tests_passed": 131,
+  "fixture_cleanup_free_delta": -8192,
+  "limits": [
+    "Consistency validation is not cryptographic authentication.",
+    "The one-second run verifies entry and manifest creation, not first screen or physical hardware.",
+    "Previous captures without fixture metadata remain supported."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Byte-exact local working-tree snapshots; not an integrated or validated codebase",
+  "files": [
+    {
+      "original_relative_path": "tests/test_boot_restore_scope.py",
+      "sha256": "53b6fb4ef45c63289e35b519ac15ef792a8c80a31e1e4484cdeb5ee036ba0e2f",
+      "bytes": 2632
+    },
+    {
+      "original_relative_path": "tools/audit_boot_self_restore.py",
+      "sha256": "59ce31ec205a8b35a300110f740787bdd835d6f41ced0cab040e41a7ceab220f",
+      "bytes": 8810
+    },
+    {
+      "original_relative_path": "tools/audit_full_main_restore.py",
+      "sha256": "34fe24c7922e2808374287bb03167dcdd38a3b931f13d752a3c10076bdb156b0",
+      "bytes": 6133
+    },
+    {
+      "original_relative_path": "tools/iom_shared_power_model.py",
+      "sha256": "decf4a87154733f6f044d417b583d26fcc1cbf2955eff1fdbb522797791d499e",
+      "bytes": 4170
+    },
+    {
+      "original_relative_path": "tools/renode-container.Dockerfile",
+      "sha256": "d7e2a7b6e23b09f8f6e74264e41c17d44407f15ab9d83b253d546b9fc8866060",
+      "bytes": 764
+    },
+    {
+      "original_relative_path": "tools/run_boot_self_restore.py",
+      "sha256": "7717c90c301f51162aba488779d1bc3d9d79827f8c71c4a773569aa628847028",
+      "bytes": 5952
+    },
+    {
+      "original_relative_path": "tools/run_full_main_restore.py",
+      "sha256": "50ae416def02d831c4119f835764075296e8ca9c3460ac8ce700f81a05bf7dfb",
+      "bytes": 4327
+    },
+    {
+      "original_relative_path": "tools/run_pending_metadata_cycle.py",
+      "sha256": "e7a49c7ee475116e7e9e45c8059dc2aa69be3780540fd241de24925011a7c06a",
+      "bytes": 7789
+    },
+    {
+      "original_relative_path": "tools/run_post_screen_lifecycle.py",
+      "sha256": "24654c81bd44f48c443ff61646780cc294a486e36b28c3b1c3cd18a4f8bdf98b",
+      "bytes": 24844
+    },
+    {
+      "original_relative_path": "tools/run_restore_interruption_matrix.py",
+      "sha256": "342f20ef08100d92513dd3c939f08328cc27465fc65b3696fea84099ce496598",
+      "bytes": 5418
+    }
+  ]
+}

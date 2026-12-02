@@ -1,0 +1,7 @@
+# Stock sleep fixture and first frame
+
+The stock boot-to-main diagnostic previously reached the bus synchronization read at `0x47ff0000`, PC `0x44e16e`. The Faceclaw-based board used different sleep fixture addresses. This experiment changed exactly three sleep addresses to the values already present in the stock board, preserving the existing state and register checks. The prior experimental GPIO, XIP, IOM, controller and marker signatures and the stock vendor and MSPI0 fixtures remain in use.
+
+At 15 seconds of virtual time, the run passed the previous boundary and reached the observation limit without collected unhandled accesses. A second run used the existing exact-time timer and virtual input scenario at 30,000,000,000 ticks. Input was accepted, six screen captures were observed, and both the first packed and first detailed 576 × 288 captures matched their respective guest-memory snapshots byte for byte. The first detailed frame SHA-256 is `81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2`. This is a bounded first-screen observation, not complete boot, long-term stability, actual physical behavior, or arbitrary-firmware compatibility.
+
+The image-specific fixture addresses are still manually selected. The model uses synthetic peripherals and memory assumptions; it is not integrated as a generic production model. [Structured evidence](../data/sleep-stock-fixture-2026-11-21.json) and [cleanup](../data/sleep-stock-fixture-cleanup-2026-11-21.json) preserve run hashes, retained frames, and restoration paths.

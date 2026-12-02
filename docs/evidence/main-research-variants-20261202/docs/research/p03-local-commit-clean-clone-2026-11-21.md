@@ -1,0 +1,7 @@
+# Independent clone of local review commit
+
+The isolated review worktree was committed locally as `e038eed9e48c1956795369854e568e08d96bdcbd` on `codex/p03-local-review-20261121`, with tree `8140e8f299f40132050ac94051d4096d44ce6a8c`. The commit adds the staged provenance follow-up to the previously tested candidate; no branch or commit was pushed.
+
+An independent `git clone --no-local --single-branch` of that local branch had the expected HEAD and a clean status. It passed 155 generic tests and 11 board-anchor tests. From the clone, the retained stock 2.4 package was run with its boot component, shared board, 30-second virtual limit, precise touch/UART stimulus and `--require-frame`. Boot reset preceded main reset; the first detailed frame matched same-event guest SRAM, with SHA-256 `81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2`. The run stopped at 30.605 virtual seconds and report SHA-256 `57233b11372c906edaa7097750f78ae5ad7e73e041ed60d2d56458fe1d28eb74`.
+
+The temporary clone was removed after the run. Four verified reproducible input copies were removed with `clean-capture`; the recorded increase was 7,770,112 free bytes and may include concurrent activity. Source package, local branch, report and frame remain. This is a local clone on macOS ARM64 using the cached pinned image, not a public checkout, independent source of the image, physical-device validation or an unstimulated boot. The candidate's source and redistribution review and P03 public-environment requirements remain open.

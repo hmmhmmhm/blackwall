@@ -1,0 +1,26 @@
+{
+  "comparisons": [
+    {
+      "name": "current-boot-imu-compare-20261121-01",
+      "sha256": "9ad57f0d62063326d09b1aa2603836f500c5d0619d1647144e5dc87d0d74a4db",
+      "conditions_match": false,
+      "different_pixels": 0,
+      "expectation": {
+        "expected": "equal",
+        "status": "incomparable"
+      }
+    },
+    {
+      "name": "current-boot-imu-matched-compare-20261121-01",
+      "sha256": "80256e3aad87844b5f12bf6b793eacfad8b0769d2464d3cd0f78539e399aa19d",
+      "conditions_match": true,
+      "different_pixels": 0,
+      "expectation": {
+        "expected": "equal",
+        "status": "passed"
+      }
+    }
+  ],
+  "generic_tests": 139,
+  "note": "Different observer PCs are treated as different recorded conditions; no noninterference claim."
+}

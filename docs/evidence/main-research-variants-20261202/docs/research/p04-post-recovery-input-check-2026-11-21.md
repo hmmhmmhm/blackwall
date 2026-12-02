@@ -1,0 +1,7 @@
+# Firmware inputs after capture recovery changes
+
+The current CLI preflight checked the four retained raw inputs (stock 2.4, Faceclaw 38 and 39, and Glassly), a 160-byte explicit prefix, and seven malformed or inappropriate inputs. The changed unknown image remained eligible for exploratory preflight with compatibility unknown; the pinned Faceclaw frame profile rejected it. [Raw input audit](../data/p04-recovery-current-input-audit-2026-11-21.json).
+
+A separate `probe-main --package ... --package-boot --preflight` check parsed four corresponding EVENOTA packages. In each case the extracted main hash matched the separately retained raw image. The stock package's boot image matched the reviewed stock 2.4 identity; the three custom packages carried a different, unreviewed boot image. Each result explicitly reported `executed: false` and compatibility unknown. This is format and identity validation, not an authenticity, boot success, or physical compatibility claim. [Package results](../data/p04-four-package-preflight-2026-11-21.json).
+
+The input, extraction, package and capture-recovery suites passed 78 tests in total. [Test summary](../data/p04-recovery-current-tests-2026-11-21.json). The audit's temporary input copies were removed with their temporary directory. No firmware was published or written to a device. P04 remains unverified in the progress tracker until its public-environment prerequisite P03 and full evidence review pass.

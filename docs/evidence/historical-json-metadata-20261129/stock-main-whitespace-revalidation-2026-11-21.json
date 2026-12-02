@@ -1,0 +1,75 @@
+{
+  "frame_witness": {
+    "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+    "guest_sram_offset": 1219040,
+    "reset": {
+      "snapshot": null,
+      "label": "main-reset",
+      "hits": 1,
+      "first_sequence": 1,
+      "context": {
+        "sp": 537393920,
+        "vtor": 4423680,
+        "pc": 6274622
+      },
+      "address": 6274622
+    },
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "scenario": "stock24-main-reset-virtual-input",
+    "frame_valid": true
+  },
+  "prior_frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_match": true,
+  "model_changes": {
+    "models/stock24-main/activation.cs": {
+      "old_sha256": "abe74c84d47f3fff300fcfeb2f1d2c0923a125377ac7fc819ac87c97c6a828e0",
+      "new_sha256": "878214fc44234d95e943513c73f67215163e4dc6a5e619ec91d43d168d122be1",
+      "line": 14,
+      "change": "four spaces removed from otherwise empty line"
+    },
+    "models/stock24-main/run.py": {
+      "old_sha256": "75db3ce8d9ecb8b4cc695ae8305a37e74ecb114cefd8f5b5ebb6dcda78480a02",
+      "new_sha256": "4ded5a6b77f37597e2a191282fd09f632d7ea7101be4a100e65294660239a86a",
+      "line": 215,
+      "change": "four spaces removed from otherwise empty line"
+    }
+  },
+  "python_ast_equal": true,
+  "csharp_only_blank_line_whitespace_removed": true,
+  "cleanup": {
+    "targets": [
+      {
+        "name": "main.bin",
+        "bytes": 3700068,
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "restore": "copy retained stock main"
+      },
+      {
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "restore": "generate repeated 0xa5 byte"
+      },
+      {
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "restore": "generate repeated 0xa5 byte"
+      }
+    ],
+    "free_before": 27778727936,
+    "free_after": 27786350592,
+    "observed_free_delta": 7622656
+  },
+  "scope": "Virtual direct-main scenario; physical hardware and boot ROM not tested.",
+  "backup": "~/Library/Application Support/Blackwall/simulator/stock-main-whitespace-backup-20261121-01",
+  "tests": {
+    "stock_main_frame": 8,
+    "frame_cli": 20,
+    "status": "passed"
+  },
+  "limitations": [
+    "A single direct-main virtual frame scenario is not complete device or physical hardware validation.",
+    "Previous results retain their original model hashes and are not retroactively reclassified."
+  ]
+}

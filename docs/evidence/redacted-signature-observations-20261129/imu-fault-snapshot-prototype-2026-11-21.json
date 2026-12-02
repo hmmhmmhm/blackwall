@@ -1,0 +1,27 @@
+{
+  "prototype_runtime_sha256": "08898e45f1d1920454993769fc3f0b6899cf3ffe4fb6b6160f42d3033dbc4703",
+  "prototype_report_sha256": "cd28797eb2cffbd2aedf5e7d6d43b5afa940f9be37dc43b915f3a504ecb44896",
+  "diagnostic": {
+    "dispatcher_bytes": 25,
+    "last_write_hex": "<OMITTED_UNREVIEWED_HEX>",
+    "feature_bytes": 0,
+    "loaded": false,
+    "ireg_address": 72,
+    "key_bytes": 4
+  },
+  "matching_prior_failure_fields": [
+    "virtual_ticks",
+    "stop_reason",
+    "pc",
+    "unhandled_accesses"
+  ],
+  "generic_tests_passed": 125,
+  "temporary_clone_free_before": 35470413824,
+  "temporary_clone_free_after": 35518365696,
+  "temporary_clone_free_delta": 47951872,
+  "limits": [
+    "Snapshot is sampled after pause; it does not prove the last IMU write caused the fault.",
+    "Comparison does not establish full observer noninterference.",
+    "No physical hardware execution."
+  ]
+}

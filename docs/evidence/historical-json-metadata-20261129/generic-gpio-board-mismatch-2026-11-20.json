@@ -1,0 +1,56 @@
+{
+  "scope": "virtual board-model mismatch diagnosis",
+  "candidate_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "board": "stock24",
+  "stop_pc": "0x48a7a4",
+  "unhandled_access": [
+    {
+      "name": "guard",
+      "operation": "read",
+      "address": 1073808404,
+      "accesses": 1,
+      "value": 0
+    }
+  ],
+  "board_role_read_pc": {
+    "stock24": "0x49668c",
+    "faceclaw38": "0x48a7a4"
+  },
+  "preflight_counts": {
+    "stock24": {
+      "same-offset": 0,
+      "different": 22,
+      "outside-candidate": 0
+    },
+    "faceclaw38": {
+      "same-offset": 22,
+      "different": 0,
+      "outside-candidate": 0
+    }
+  },
+  "preflight_compatibility": "unknown",
+  "dashboard_failure": "model-fault \u00b7 recorded read 0x40010414 \u00b7 stop PC 0x48a7a4",
+  "interpretation": "The observed stop PC matches the Faceclaw-family model role-read PC but differs from the stock24 model role-read PC. This is consistent with a board-specific model assumption mismatch; it does not prove the physical pin value or the only cause. The Faceclaw board under the same boot/main inputs stopped earlier at a different power-register write, before main entry. Therefore static anchor matches alone do not choose a fully compatible boot fixture.",
+  "limits": [
+    "Existing virtual run reprocessed; no new execution.",
+    "Static comparisons do not establish runtime or physical compatibility.",
+    "Recorded stop PC is not independently proven to be the exact PC of the access."
+  ],
+  "tests": "13 generic workbench tests passed",
+  "faceclaw_board_control": {
+    "report_sha256": "d03ee11c21ef55899749f9c2933673ffdac7047ae065f5e5852c624748710c01",
+    "stop_reason": "machine-stopped",
+    "stop_pc": "0x41c05c",
+    "unhandled_accesses": [
+      {
+        "operation": "write",
+        "name": "guard",
+        "address": 1073876996,
+        "value": 8192,
+        "accesses": 1
+      }
+    ],
+    "main_reset_hits": 0,
+    "virtual_ticks": 1379000000
+  }
+}

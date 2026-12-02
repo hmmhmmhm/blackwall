@@ -1,0 +1,24 @@
+{
+  "scope": "Redacted non-executable reading copies; not provenance, rights or runtime clearance",
+  "redactions": {
+    "digest_fields_preserved": 4,
+    "c_byte_arrays": 25,
+    "hex_runs_in_json": 1,
+    "board_hex_runs": 8,
+    "board_byte_arrays": 0
+  },
+  "files": [
+    {
+      "original_relative_path": "models/generic-main/shared-board-delta.json",
+      "redacted_file": "shared-board-delta.json.txt",
+      "sha256": "0a815311788400e20bdb3b2f4fd28db598945d72b7bd5ecb15e1059a6954e5fd",
+      "bytes": 20878
+    },
+    {
+      "original_relative_path": "models/stock24-main/board.repl",
+      "redacted_file": "stock24-board.repl.txt",
+      "sha256": "cb9362fe9350aa9a858a422ccebc7a944571a058a1ad13f2e2b0f29b535e236c",
+      "bytes": 15531
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "Byte-exact local working-tree snapshots; not a runnable or validated source tree",
+  "files": [
+    {
+      "original_relative_path": "tools/run_boot_validation.py",
+      "sha256": "f1e1b4d3cea18363d7501842578044132cac53d8df1833f34f6c18ae16f6bb84",
+      "bytes": 15128
+    },
+    {
+      "original_relative_path": "tools/run_same_board_uart2.py",
+      "sha256": "a1089b83bb421fd460be0f0696c2120c34ab07887045ab1795f5a9ed36e4afa9",
+      "bytes": 23253
+    },
+    {
+      "original_relative_path": "tools/run_restored_boot.py",
+      "sha256": "ad58f780fb4b7d50716bdef71a3004f4bc2f21da85b1d18121376db1c9d9481c",
+      "bytes": 13214
+    },
+    {
+      "original_relative_path": "tools/run_recovery_m55_writer.py",
+      "sha256": "47475bac7c54eba4010d29147272e2bdfd7143a94a9e78e46180431c2b09a5a0",
+      "bytes": 20483
+    },
+    {
+      "original_relative_path": "tools/run_upstream_boot_probe.py",
+      "sha256": "4736b70572272a9a62c3ddb351d8f753cba135cff41836e80d6c65149d73c280",
+      "bytes": 9856
+    },
+    {
+      "original_relative_path": "docs/bootloader/boot-self-restore-results.md",
+      "sha256": "f666de07d69ee8a04e17ca7fbe8c8289e49b4b1c91bacd479c003107277749e0",
+      "bytes": 10383
+    },
+    {
+      "original_relative_path": "docs/bootloader/bootloader-final-acceptance.md",
+      "sha256": "92d8685b5e6eec888e8c9573aa9733be2fbc1a463f70d16586825ccd6a077843",
+      "bytes": 6815
+    },
+    {
+      "original_relative_path": "docs/bootloader/full-main-restore-results.md",
+      "sha256": "9f20fa87c834e86f11c509c915cf0e8c2bd86e186a32de768445014615edf1c0",
+      "bytes": 9932
+    },
+    {
+      "original_relative_path": "docs/bootloader/main-driven-boot-restore-results.md",
+      "sha256": "810041e85579207b2451195ad5be34c7937fdb550c171d9a15d37338b10ac159",
+      "bytes": 6930
+    },
+    {
+      "original_relative_path": "docs/bootloader/pending-boot-rom-request.md",
+      "sha256": "a20a409b606a986a0dcc52322670f0c57a9f7e9ef7ecdfce92dc76820b7193e0",
+      "bytes": 5499
+    },
+    {
+      "original_relative_path": "tests/test_boot_private_root_cli.py",
+      "sha256": "681db875203d167dac2a0940d43318e8702358d903b17a635c4b6c18071dd087",
+      "bytes": 4249
+    }
+  ]
+}

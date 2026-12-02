@@ -1,0 +1,7 @@
+# P04 input evidence review
+
+An independent review compared the current input path against the last recorded P04 claim and the newer raw-image and package checks. The raw main/boot, explicit prefix and EVENOTA input evidence remains applicable; the bounded size, vector and format checks are unchanged in the compared code. Seven malformed-input controls and the relevant package boundary tests cover the recorded negative cases. Current host selections passed 179 generic, 18 package and 14 extraction/preparation tests.
+
+Four retained raw images and four local packages were checked by hash. Each package also produced a current one-second direct-main virtual smoke report with verified entry context. [Report recheck and review-time source hashes](../data/p04-four-package-report-recheck-2026-11-22.json). Those source hashes are from review time, not proof of the exact source bytes at the earlier run time.
+
+Faceclaw 39 and Glassly are locally patched images associated with the recorded upstream commits; the available records do not independently reproduce their builds or establish that they are upstream-released binaries. Their local input identity and recorded lineage are the bounded evidence here, not a claim of independently verified origin or hardware compatibility. The complete input criteria may be considered only with this provenance limitation. P04 remains unverified and contributes no points until its P03 public-checkout prerequisite passes.

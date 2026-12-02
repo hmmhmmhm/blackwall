@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Run pinned G2 emulator scenarios using a Docker asset volume."""
+import argparse
+import hashlib
+import http.server
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'tools'))
+from run_original_boot_screen import checked_asset
+from volume_storage import IMAGE, extract_volume, import_volume, pinned_inputs, select_profile, volume_name
+
+DEFAULT_VOLUME = 'blackwall-assets'
+SCENARIOS = {
+    'normal': 'Stock 2.4 bootloader -> main -> virtual touch and screen',
+    'unknown-boot-marker': 'Expected rejection at the virtual boot metadata boundary',
+}
+
+
+def show_assets(profile):
+    print('Docker image:', profile['image_id'])
+    for group in ('assets', 'components'):
+        for name, spec in profile[group].items():
+            print(f"{group}/{name}: {spec['path']} sha256={spec['sha256']}")
+
+
+def apply_images(workspace, profile, boot, main):
+    for key, override in (('boot', boot), ('main', main)):
+        if override:
+            spec = profile['assets'][key]
+            source = checked_asset(workspace, spec, override)
+            target = workspace / spec['path']
+            if source != target:
+                shutil.copyfile(source, target)
+
+
+def setup(args):
+    source = args.source.expanduser().resolve()
+    profile_file = select_profile(source, args.profile)
+    if not profile_file:
+        raise ValueError('Selected profile was not found in the supplied source directory')
+    profile, entries = pinned_inputs(source, profile_file, args.boot_image, args.main_image)
+    import_volume(args.volume, entries)
+    print('Created Docker volume:', args.volume)
+    show_assets(profile)
+    return 0
+
+
+def inspect_volume(args):
+    with tempfile.TemporaryDirectory(prefix='blackwall-inspect-') as folder:
+        root = Path(folder)
+        profile_file = extract_volume(args.volume, root)
+        profile = json.loads(profile_file.read_text())
+        apply_images(root, profile, args.boot_image, args.main_image)
+        pinned_inputs(root, profile_file)
+        print('Verified Docker volume:', args.volume)
+        show_assets(profile)
+    return 0
+
+
+def report(args):
+    if args.capture and (args.scenario or args.scenario_file or args.boot_image or args.main_image):
+        raise ValueError('--capture cannot be combined with a new scenario or firmware input')
+    if args.scenario and args.scenario_file:
+        raise ValueError('--scenario and --scenario-file cannot be combined')
+    if not 1 <= args.port <= 65535:
+        raise ValueError('--port must be 1..65535')
+    output = args.output.expanduser().resolve() if args.output else Path(tempfile.gettempdir()) / ('blackwall-report-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid4().hex[:8])
+    if output.exists() or output.is_relative_to(ROOT):
+        raise ValueError('Output must be a new directory outside the repository')
+    output.mkdir(mode=0o700, parents=True)
+    command = [sys.executable, '-B', str(ROOT / 'tools/blackwall_report.py'), '--workspace', str(output), '--output', str(output / 'run')]
+    try:
+        if args.capture:
+            command += ['--capture', str(args.capture.expanduser().resolve())]
+        else:
+            profile_file = extract_volume(args.volume, output)
+            profile = json.loads(profile_file.read_text())
+            apply_images(output, profile, args.boot_image, args.main_image)
+            pinned_inputs(output, profile_file)
+            command += ['--profile', str(profile_file), '--scenario', args.scenario or 'normal']
+            if args.scenario_file:
+                command += ['--scenario-file', str(args.scenario_file.expanduser().resolve())]
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        # The output was created by this invocation and no emulator run has started.
+        shutil.rmtree(output)
+        raise
+    print('Output:', output, flush=True)
+    result = subprocess.run(command, cwd=ROOT)
+    page = output / 'run/report/index.html'
+    if page.is_file():
+        print('\nReport:', page, flush=True)
+        if args.serve:
+            class Handler(http.server.SimpleHTTPRequestHandler):
+                def __init__(self, *a, **kw):
+                    super().__init__(*a, directory=str(page.parent), **kw)
+            try:
+                server = http.server.ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+            except OSError as exc:
+                raise ValueError('Could not start local server: ' + str(exc)) from exc
+            print(f'Open http://127.0.0.1:{args.port}/ (Ctrl-C to stop)', flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                server.server_close()
+    return result.returncode
+
+
+def run_frame(args):
+    if args.variant == 'stock24':
+        if any(x is not None for x in (args.reference, args.baseline, args.patch_json, args.source)) or args.shared_iom or args.display_wait_ms != 500 or args.startup_wait_seconds != 120 or args.observe_pc is not None or args.observe_after_pc is not None or args.renode_image is not None:
+            raise ValueError('Stock24 frame scenario uses its fixed model and observation timing')
+        if args.preflight:
+            from stock_main_frame import STOCK_SHA, STOCK_SIZE, RESET
+            import struct
+            data = args.main_image.read_bytes()
+            if len(data) != STOCK_SIZE or hashlib.sha256(data).hexdigest() != STOCK_SHA or struct.unpack_from('<I', data, 4)[0] != RESET + 1:
+                raise ValueError('Expected the reviewed stock 2.4 raw main image')
+            if args.boot_image is not None:
+                from run_original_boot_screen import PROFILE, checked_asset, validate_profile
+                profile = json.loads(PROFILE.read_text())
+                validate_profile(profile)
+                checked_asset(ROOT, profile['assets']['boot'], args.boot_image)
+            print(json.dumps({'executed': False, 'compatibility': 'unknown', 'variant': args.variant,
+                              'main_sha256': STOCK_SHA, 'input': getattr(args, 'frame_input', None),
+                              'checks': 'input hashes and stock boot profile only' if args.boot_image is not None else 'main image hash and reset vector only'}, indent=2))
+            return 0
+        if args.boot_image is not None:
+            from stock_boot_frame import run as run_stock_boot
+            dashboard = run_stock_boot(args.main_image, args.boot_image, args.output)
+        else:
+            from stock_main_frame import run as run_stock_frame
+            dashboard = run_stock_frame(args.main_image, args.output)
+        print('Dashboard:', dashboard, flush=True)
+        return 0
+    if args.variant in ('faceclaw39', 'faceclaw39-candidate', 'glassly') and (args.reference is None or args.patch_json is None):
+        raise ValueError('This variant requires --reference and --patch-json')
+    if args.variant == 'faceclaw39-candidate' and args.baseline is None:
+        raise ValueError('Faceclaw 39 candidate requires --baseline')
+    if args.variant != 'faceclaw39-candidate' and args.baseline is not None:
+        raise ValueError('--baseline is only supported for Faceclaw 39 candidates')
+    if args.variant == 'reference-candidate' and args.reference is None:
+        raise ValueError('Reference candidate requires --reference')
+    if args.variant == 'glassly' and args.source is None:
+        raise ValueError('Glassly requires its pinned --source checkout')
+    if args.preflight:
+        import re
+        from faceclaw39_frame_experiment import prepare
+        if args.renode_image is not None and not re.fullmatch(r'sha256:[0-9a-f]{64}', args.renode_image):
+            raise ValueError('Renode image must be an immutable full sha256 image ID')
+        with tempfile.TemporaryDirectory(prefix='blackwall-frame-preflight-') as temporary:
+            output = Path(temporary) / 'fixture'
+            prepare(args.reference or args.main_image, args.main_image, args.patch_json, output,
+                    args.boot_image, args.shared_iom, args.variant, args.source, args.display_wait_ms,
+                    args.startup_wait_seconds, args.observe_pc, args.observe_after_pc, args.renode_image, baseline_path=args.baseline)
+            manifest = json.loads((output / 'experiment-manifest.json').read_text())
+            print(json.dumps({'executed': False, 'compatibility': 'unknown', 'variant': args.variant,
+                              'checks': 'reviewed fixture static checks; container not tested',
+                              'main_sha256': manifest['candidate_sha256'], 'input': getattr(args, 'frame_input', None),
+                              'model_sha256': manifest['model_sha256']}, indent=2))
+        return 0
+    command = [sys.executable, str(ROOT / 'tools/faceclaw39_frame_experiment.py'), '--variant', args.variant,
+               '--reference', str(args.reference or args.main_image), '--candidate', str(args.main_image),
+               '--output', str(args.output), '--display-wait-ms', str(args.display_wait_ms), '--startup-wait-seconds', str(args.startup_wait_seconds)]
+    for flag, value in (('--baseline', args.baseline), ('--patch-json', args.patch_json), ('--source', args.source), ('--boot-image', args.boot_image), ('--renode-image', args.renode_image), ('--observe-pc', hex(args.observe_pc) if args.observe_pc is not None else None), ('--observe-after-pc', hex(args.observe_after_pc) if args.observe_after_pc is not None else None)):
+        if value is not None:
+            command.extend([flag, str(value)])
+    if args.shared_iom:
+        command.append('--shared-iom')
+    result = subprocess.run(command, check=False)
+    capture = args.output.expanduser().resolve()
+    if (capture / 'frame-witness.json').is_file():
+        try:
+            from frame_workbench import build
+            print('Dashboard:', build(capture, capture / 'dashboard'), flush=True)
+        except (ValueError, OSError, RuntimeError) as exc:
+            print(f'Blackwall dashboard: {exc}', file=sys.stderr)
+            return result.returncode or 2
+    return result.returncode
+
+
+def main():
+    parser = argparse.ArgumentParser(prog='blackwall', description=__doc__)
+    sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('scenarios', help='List built-in scenarios')
+    extract = sub.add_parser('extract-main', help='Extract a checked raw main from an EVENOTA file without hardware')
+    extract.add_argument('--package', type=Path, required=True)
+    extract.add_argument('--output', type=Path, required=True, help='New private raw main file')
+    extract_boot = sub.add_parser('extract-boot', help='Extract a checked raw bootloader from an EVENOTA file without hardware')
+    extract_boot.add_argument('--package', type=Path, required=True)
+    extract_boot.add_argument('--output', type=Path, required=True, help='New private raw bootloader file')
+    environment = sub.add_parser('environment', help='Check Docker and a local container without firmware')
+    environment.add_argument('--renode-image', help='Optional full local sha256 image ID; non-default images are unreviewed')
+    assets = sub.add_parser('assets', help='Show required input hashes')
+    assets.add_argument('--source', type=Path, help='Source directory containing a pinned profile')
+    assets.add_argument('--profile', choices=['auto', 'imu', 'detailed', 'timed', 'stock'], default='auto')
+    faceclaw = sub.add_parser('faceclaw38', help='Run the reviewed Faceclaw 38 main-reset-to-frame profile')
+    faceclaw.add_argument('--main-image', type=Path, required=True, help='Pinned Faceclaw 38 main firmware image')
+    faceclaw.add_argument('--output', type=Path, required=True, help='New private output directory outside the repository')
+    frame = sub.add_parser('frame', help='Run a bounded, stimulus-driven firmware first-frame scenario')
+    frame.add_argument('--variant', choices=('stock24', 'faceclaw38', 'faceclaw39', 'faceclaw39-candidate', 'glassly', 'reference-candidate'), required=True)
+    frame_input = frame.add_mutually_exclusive_group(required=True)
+    frame_input.add_argument('--main-image', type=Path, help='Raw main image; variant-specific checks apply')
+    frame_input.add_argument('--package', type=Path, help='EVENOTA bundle containing the main image')
+    frame.add_argument('--main-offset', type=lambda value: int(value, 0), default=0, help='Explicit byte offset to raw main image in the supplied file')
+    frame.add_argument('--package-boot', action='store_true', help='Use the boot image from the same bundle')
+    frame.add_argument('--reference', type=Path, help='Reviewed Faceclaw 38 raw reference (required for Faceclaw 39, Glassly and reference-candidate)')
+    frame.add_argument('--baseline', type=Path, help='Reviewed Faceclaw 39 baseline for faceclaw39-candidate')
+    frame.add_argument('--patch-json', type=Path, help='Pinned upstream patch manifest for Faceclaw 39 or Glassly')
+    frame.add_argument('--source', type=Path, help='Pinned Glassly source checkout, required for Glassly')
+    frame.add_argument('--boot-image', type=Path, help='Optional reviewed stock 2.4 raw bootloader')
+    frame.add_argument('--shared-iom', action='store_true', help='Select experimental shared IOM model (requires boot image)')
+    frame.add_argument('--display-wait-ms', type=int, default=500, help='Maximum virtual UI observation interval (100-1000 ms)')
+    frame.add_argument('--startup-wait-seconds', type=int, default=120, help='Maximum host seconds for the modeled startup hold (1-600)')
+    frame.add_argument('--renode-image', help='Explicit local full sha256 image ID for Faceclaw-family scenarios')
+    frame.add_argument('--observe-pc', type=lambda value: int(value, 0), help='Optional first main-code instruction address')
+    frame.add_argument('--observe-after-pc', type=lambda value: int(value, 0), help='Optional later main-code instruction address')
+    frame.add_argument('--preflight', action='store_true', help='Check static inputs without executing firmware')
+    frame.add_argument('--output', type=Path, help='New private output directory outside the repository (required unless --preflight)')
+    frame_report = sub.add_parser('frame-report', help='Render a retained frame scenario in the workbench dashboard')
+    frame_report.add_argument('--capture', type=Path, required=True, help='Private frame scenario output directory')
+    frame_report.add_argument('--output', type=Path, required=True, help='New private report directory')
+    generic = sub.add_parser('probe-main', help='Explore a raw main image on the experimental virtual board')
+    main_input = generic.add_mutually_exclusive_group(required=True)
+    main_input.add_argument('--main-image', type=Path, help='Raw G2 main image, loaded at 0x438000')
+    main_input.add_argument('--package', type=Path, help='EVENOTA bundle containing the main image')
+    generic.add_argument('--package-boot', action='store_true', help='Use the boot image from the same EVENOTA bundle')
+    generic.add_argument('--boot-image', type=Path, help='Optional raw bootloader image for the selected experimental fixture')
+    generic.add_argument('--main-offset', type=lambda value: int(value, 0), default=0, help='Explicit byte offset to raw main image in the supplied file')
+    generic.add_argument('--output', type=Path, help='New private output directory outside the repository (required unless --preflight)')
+    generic.add_argument('--preflight', action='store_true', help='Validate input and model hashes without running an emulator')
+    generic.add_argument('--wall-seconds', type=int, default=15, help='Host observation time in seconds (1-120)')
+    generic.add_argument('--renode-image', help='Explicit local full sha256 Docker image ID (unreviewed unless pinned default)')
+    generic.add_argument('--virtual-seconds', type=int, help='Stop after at least this much virtual time (1-120); host limit still applies')
+    generic.add_argument('--board', choices=('auto', 'faceclaw38', 'stock23', 'stock24'), default='faceclaw38', help='Experimental board fixture; auto selects only exact reviewed main images')
+    generic.add_argument('--reference-main', type=Path, help='Optional exact board reference image for a recorded PC-window comparison')
+    generic.add_argument('--rtc-profile', choices=('fixture-default', 'independent-weekday'), default='fixture-default', help='Virtual RTC profile (stock24 fixture already uses independent weekday)')
+    generic.add_argument('--controller-profile', choices=('fixture-default', 'startup-version'), default='fixture-default', help='Optional bounded synthetic controller startup version response')
+    generic.add_argument('--controller-version-limit', type=int, default=1, help='Maximum synthetic version replies (1-32; requires startup-version)')
+    generic.add_argument('--no-entry-observer', action='store_true', help='Disable main-reset hook for controlled observer comparisons')
+    generic.add_argument('--require-main-entry', action='store_true', help='Exit nonzero unless main reset and context are observed (and boot handoff order when applicable)')
+    generic.add_argument('--require-frame', action='store_true', help='Exit nonzero unless the entry and a guest SRAM-verified frame are observed')
+    generic.add_argument('--device-touch-screen', action='store_true', help='Run experimental virtual touch/UART screen stimulus after the requested virtual duration')
+    generic.add_argument('--precise-input-start', action='store_true', help='Use a virtual timer to start the selected touch scenario at the exact requested virtual time')
+    generic.add_argument('--shared-iom', action='store_true', help='Use experimental shared IOM power model; physical behavior is unverified')
+    generic.add_argument('--stock24-cold-boot', action='store_true', help='Use stock 2.4 cold boot model with the faceclaw38 board and a boot image')
+    check_board = sub.add_parser('check-board', help='Compare board PC assumptions with a hash-pinned reference (static only)')
+    check_board.add_argument('--board', choices=('faceclaw38', 'stock23', 'stock24'), required=True)
+    check_board.add_argument('--reference', type=Path, required=True, help='Hash-pinned reference main image for the chosen board')
+    check_board.add_argument('--main-image', type=Path, required=True, help='Candidate main image')
+    check_board.add_argument('--main-offset', type=lambda value: int(value, 0), default=0, help='Explicit prefix offset to the raw main image')
+    check_boot = sub.add_parser('check-boot', help='Compare a boot fixture anchor with the reviewed stock boot')
+    check_boot.add_argument('--reference', type=Path, required=True, help='Reviewed stock 2.4 raw boot image')
+    check_boot.add_argument('--boot-image', type=Path, required=True, help='Candidate raw boot image')
+    frame_compare = sub.add_parser('compare-frame', help='Compare retained frame scenarios and their declared conditions')
+    frame_compare.add_argument('--left', type=Path, required=True)
+    frame_compare.add_argument('--right', type=Path, required=True)
+    frame_compare.add_argument('--expect', choices=('equal', 'different'), help='Require matching or differing pixels under matching conditions')
+    frame_compare.add_argument('--output', type=Path, required=True)
+    first_compare = sub.add_parser('compare-first-frame', help='Compare verified first detailed frames from generic probe captures')
+    first_compare.add_argument('--left', type=Path, required=True)
+    first_compare.add_argument('--right', type=Path, required=True)
+    first_compare.add_argument('--expect', choices=('equal', 'different'))
+    first_compare.add_argument('--output', type=Path, required=True)
+    clean_capture = sub.add_parser('clean-capture', help='Remove verified reproducible inputs from a completed unreferenced generic capture')
+    clean_capture.add_argument('--capture', type=Path, required=True)
+    clean_capture.add_argument('--main-image', type=Path, required=True, help='Original main source outside the capture')
+    clean_capture.add_argument('--boot-image', type=Path, help='Original boot image outside the capture; otherwise the boot copy is retained')
+    compare = sub.add_parser('compare-main', help='Compare two exploratory main-reset reports')
+    compare.add_argument('--left', type=Path, required=True, help='First report.json')
+    compare.add_argument('--right', type=Path, required=True, help='Second report.json')
+    compare.add_argument('--output', type=Path, required=True, help='New private output directory outside the repository')
+    init = sub.add_parser('setup', help='Import verified inputs into a new Docker volume')
+    init.add_argument('--source', type=Path, required=True, help='Directory containing pinned model and snapshot inputs')
+    init.add_argument('--profile', choices=['auto', 'imu', 'detailed', 'timed', 'stock'], default='auto')
+    init.add_argument('--boot-image', type=Path)
+    init.add_argument('--main-image', type=Path)
+    init.add_argument('--volume', default=DEFAULT_VOLUME)
+    doctor = sub.add_parser('doctor', help='Verify the Docker volume and pinned assets')
+    doctor.add_argument('--volume', default=DEFAULT_VOLUME)
+    doctor.add_argument('--boot-image', type=Path)
+    doctor.add_argument('--main-image', type=Path)
+    run = sub.add_parser('report', help='Run or audit a scenario and generate its HTML report')
+    run.add_argument('--volume', default=DEFAULT_VOLUME)
+    run.add_argument('--scenario', choices=SCENARIOS)
+    run.add_argument('--scenario-file', type=Path)
+    run.add_argument('--capture', type=Path)
+    run.add_argument('--boot-image', type=Path)
+    run.add_argument('--main-image', type=Path)
+    run.add_argument('--output', type=Path, help='New output directory outside the repository')
+    run.add_argument('--serve', action='store_true')
+    run.add_argument('--port', type=int, default=8765)
+    args = parser.parse_args()
+    try:
+        if args.command == 'scenarios':
+            for name, description in SCENARIOS.items():
+                print(f'{name:22} {description}')
+            return 0
+        if args.command in ('extract-main', 'extract-boot'):
+            from extract_evenota_main import extract
+            print(json.dumps(extract(args.package, args.output, 'main' if args.command == 'extract-main' else 'boot'), indent=2))
+            return 0
+        if args.command == 'environment':
+            from environment_diagnostics import diagnose
+            result = diagnose(args.renode_image)
+            print(json.dumps(result, indent=2))
+            return 0 if result['status'] == 'ready' else 1
+        if args.command == 'assets':
+            profile_file = select_profile(args.source or ROOT, args.profile)
+            if not profile_file:
+                raise ValueError('Selected profile is not available')
+            show_assets(json.loads(profile_file.read_text()))
+            return 0
+        if args.command == 'faceclaw38':
+            from faceclaw_main import run as run_faceclaw
+            print('Report:', run_faceclaw(args.main_image, args.output), flush=True)
+            return 0
+        if args.command == 'frame':
+            if not args.preflight and args.output is None:
+                raise ValueError('--output is required unless --preflight is selected')
+            if args.package_boot and (args.package is None or args.boot_image is not None):
+                raise ValueError('Cannot combine --package-boot with --boot-image or use it without --package')
+            if args.package is not None and args.main_offset != 0:
+                raise ValueError('Cannot combine --main-offset with --package')
+            if args.package is None:
+                if args.main_offset != 0:
+                    from generic_main_probe import inspect_image
+                    info = inspect_image(args.main_image, args.main_offset)
+                    source = args.main_image.read_bytes()
+                    if hashlib.sha256(source).hexdigest() != info['source_sha256']:
+                        raise ValueError('Main image changed while extracting payload')
+                    payload = source[args.main_offset:]
+                    args.frame_input = {'source_sha256': info['source_sha256'], 'payload_sha256': info['sha256'],
+                                        'source_size': info['source_size'], 'payload_size': info['size'], 'offset': info['offset']}
+                    output = args.output.expanduser().resolve() if args.output is not None else None
+                    output_preexisting = output is None or output.exists()
+                    with tempfile.TemporaryDirectory(prefix='blackwall-frame-offset-') as temporary:
+                        args.main_image = Path(temporary) / 'main.bin'
+                        args.main_image.write_bytes(payload)
+                        try:
+                            return run_frame(args)
+                        finally:
+                            if not output_preexisting and output.is_dir():
+                                (output / 'frame-input.json').write_text(json.dumps(args.frame_input, indent=2) + '\n')
+                return run_frame(args)
+            from extract_evenota_main import extract
+            output = args.output.expanduser().resolve() if args.output is not None else None
+            output_preexisting = output is None or output.exists()
+            with tempfile.TemporaryDirectory(prefix='blackwall-frame-package-') as temporary:
+                args.main_image = Path(temporary) / 'main.bin'
+                main_meta = extract(args.package, args.main_image)
+                package_meta = {key: main_meta[key] for key in ('package_sha256', 'component_sha256', 'raw_sha256')}
+                args.frame_input = package_meta
+                if args.package_boot:
+                    args.boot_image = Path(temporary) / 'boot.bin'
+                    boot_meta = extract(args.package, args.boot_image, 'boot')
+                    if boot_meta['package_sha256'] != main_meta['package_sha256']:
+                        raise ValueError('Package changed while extracting components')
+                    package_meta['boot_raw_sha256'] = boot_meta['raw_sha256']
+                try:
+                    return run_frame(args)
+                finally:
+                    if not output_preexisting and output.is_dir():
+                        (output / 'package-input.json').write_text(json.dumps(package_meta, indent=2) + '\n')
+        if args.command == 'frame-report':
+            from frame_workbench import build
+            print('Report:', build(args.capture, args.output), flush=True)
+            return 0
+        if args.command == 'probe-main':
+            from generic_main_probe import run as run_generic
+            output = args.output.expanduser().resolve() if args.output is not None else None
+            output_preexisting = output is not None and output.exists()
+            try:
+                if args.package_boot and (args.package is None or args.boot_image is not None):
+                    raise ValueError('Cannot combine --package-boot with --boot-image or use it without --package')
+                if (args.require_main_entry or args.require_frame) and (args.preflight or args.no_entry_observer):
+                    raise ValueError('Entry and frame requirements need execution with the entry observer enabled')
+                if args.package is not None and args.main_offset:
+                    raise ValueError('--main-offset cannot be combined with --package')
+                def invoke(main_image, boot_image):
+                    options = {'renode_image': args.renode_image} if args.renode_image else {}
+                    if args.device_touch_screen:
+                        options['device_touch_screen'] = True
+                    if args.precise_input_start:
+                        options['precise_input_start'] = True
+                    if args.reference_main is not None:
+                        options['reference_main'] = args.reference_main
+                    return run_generic(main_image, args.output, args.wall_seconds, args.board, args.rtc_profile, args.controller_profile, args.controller_version_limit, args.virtual_seconds, args.main_offset, boot_image, not args.no_entry_observer, args.preflight, args.shared_iom, args.stock24_cold_boot, **options)
+                if args.package is None:
+                    result = invoke(args.main_image, args.boot_image)
+                else:
+                    from extract_evenota_main import extract
+                    with tempfile.TemporaryDirectory(prefix='blackwall-package-') as temporary:
+                        main = Path(temporary) / 'main.bin'
+                        main_meta = extract(args.package, main)
+                        package_meta = {key: main_meta[key] for key in ('package_sha256', 'component_sha256', 'raw_sha256')}
+                        boot = args.boot_image
+                        if args.package_boot:
+                            boot = Path(temporary) / 'boot.bin'
+                            boot_meta = extract(args.package, boot, 'boot')
+                            if boot_meta['package_sha256'] != main_meta['package_sha256']:
+                                raise ValueError('Package changed while extracting components')
+                            package_meta['boot_raw_sha256'] = boot_meta['raw_sha256']
+                        try:
+                            result = invoke(main, boot)
+                        finally:
+                            report_path = output / 'report.json' if output is not None else None
+                            if report_path is not None and not output_preexisting and report_path.is_file():
+                                report_data = json.loads(report_path.read_text())
+                                report_data['package'] = package_meta
+                                report_path.write_text(json.dumps(report_data, indent=2) + '\n')
+                        if args.preflight:
+                            result['package'] = package_meta
+            except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
+                if not args.preflight and output is not None and not output_preexisting:
+                    try:
+                        from generic_probe_workbench import build, build_start_failure
+                        if (output / 'report.json').is_file():
+                            dashboard = build(output, output / 'dashboard')
+                        elif not output.exists():
+                            dashboard = build_start_failure(output, error, args.board,
+                                                            'boot-reset' if args.boot_image or args.package_boot else 'main-reset')
+                        else:
+                            dashboard = None
+                        if dashboard:
+                            print('Dashboard:', dashboard, flush=True)
+                    except (ValueError, OSError, RuntimeError, KeyError) as dashboard_error:
+                        print('Blackwall dashboard:', dashboard_error, file=sys.stderr)
+                raise
+            if args.preflight:
+                print(json.dumps(result, indent=2), flush=True)
+            else:
+                print('Report:', result, flush=True)
+                from generic_probe_workbench import build
+                print('Dashboard:', build(args.output, args.output / 'dashboard'), flush=True)
+                if args.require_frame:
+                    from generic_probe_workbench import load_capture_model
+                    model, _ = load_capture_model(args.output)
+                    if not model['passed']:
+                        print('Blackwall: required guest-backed frame was not verified: ' + model['boundary'], file=sys.stderr)
+                        return 1
+                if args.require_main_entry:
+                    from generic_main_probe import main_entry_requirement
+                    retained = json.loads((args.output / 'report.json').read_text())
+                    if not main_entry_requirement(retained['input'], retained['observation']):
+                        print('Blackwall: required main reset entry was not verified', file=sys.stderr)
+                        return 1
+            return 0
+        if args.command == 'check-board':
+            from board_anchor_audit import audit
+            result = audit(args.board, args.reference, args.main_image, args.main_offset)
+            print(json.dumps(result, indent=2), flush=True)
+            return 1 if result['counts']['different'] or result['counts']['outside-candidate'] else 0
+        if args.command == 'check-boot':
+            from boot_anchor_audit import audit
+            result = audit(args.reference, args.boot_image)
+            print(json.dumps(result, indent=2), flush=True)
+            return 0 if result['anchor']['status'] == 'same-offset' else 1
+        if args.command == 'compare-frame':
+            from frame_comparison import compare
+            report = compare(args.left, args.right, args.output, args.expect)
+            print('Report:', report, flush=True)
+            if args.expect is None:
+                return 0
+            outcome = json.loads((args.output.expanduser().resolve() / 'comparison.json').read_text())['expectation']['status']
+            return 0 if outcome == 'passed' else 1
+        if args.command == 'compare-first-frame':
+            from generic_first_frame_comparison import compare
+            report = compare(args.left, args.right, args.output, args.expect)
+            print('Report:', report, flush=True)
+            if args.expect is None:
+                return 0
+            outcome = json.loads((args.output.expanduser().resolve() / 'comparison.json').read_text())['expectation']['status']
+            return 0 if outcome == 'passed' else 1
+        if args.command == 'clean-capture':
+            from generic_capture_cleanup import clean
+            print(json.dumps(clean(args.capture, args.main_image, args.boot_image), indent=2), flush=True)
+            return 0
+        if args.command == 'compare-main':
+            from generic_main_probe import compare_files
+            print('Report:', compare_files(args.left, args.right, args.output), flush=True)
+            return 0
+        volume_name(args.volume)
+        if args.command == 'setup':
+            return setup(args)
+        if args.command == 'doctor':
+            return inspect_volume(args)
+        return report(args)
+    except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        print('Blackwall:', exc, file=sys.stderr)
+        return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,160 @@
+[
+  {
+    "gate": "P01",
+    "reviewer": "codex",
+    "evidence": {
+      "fixed-scope": [
+        {
+          "path": "docs/data/generic-cfw-boot-scope.json",
+          "sha256": "cf0885ae8e8eebb76b6cead8d4c57546eaba99457c5d02b5f464da9a9ab0167a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-boot-scope-plan.md",
+          "sha256": "76f4864b9192844a6e27aac8132c9acb0414b10138b2e129e34401e8e502e5d9"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "isolated-ledger": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-task-evidence.json",
+          "sha256": "aae63150091d983890ba33b9be099c5e4e6e67575bfdd8aaa1206330a2216294"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p01-acceptance.md",
+          "sha256": "ee554a6f76b40474b5903a5253b0c96c9a452a001ad49512072d94ef943cf006"
+        }
+      ],
+      "duplicate-control": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-progress-tracking.md",
+          "sha256": "ec6dcbb3cab3205432c6c0a5b28042da642c6cd8fcad4d0644f6493d5665e2ac"
+        }
+      ],
+      "dashboard": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ]
+    }
+  },
+  {
+    "gate": "P02",
+    "reviewer": "codex",
+    "evidence": {
+      "api-contract": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "5ee5d8747b6a7be78a4d5ee205fa91d4cb235f0de31b69eeda36627627a00c5e"
+        },
+        {
+          "path": "models/generic-main/run.py",
+          "sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39"
+        },
+        {
+          "path": "tests/test_generic_boot_fix.py",
+          "sha256": "ca68f2ae3da3b377e4a105cf02b40bd825a41c9ce0e96a6e9f8bf93c1383ea4a"
+        },
+        {
+          "path": "docs/data/p02-current-controls-recheck-2026-11-21.json",
+          "sha256": "95e5bab34b02c1e138daaeada02683785fd3963258d23e4d1911d05c8e279bd2"
+        },
+        {
+          "path": "docs/data/p02-current-controls-tests-2026-11-21.txt",
+          "sha256": "1c122f44bebb70eed072b8c4eeb58b7cdfa0057ad064f6a9aaead206b808471a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        }
+      ],
+      "six-entry-smoke": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "5ee5d8747b6a7be78a4d5ee205fa91d4cb235f0de31b69eeda36627627a00c5e"
+        },
+        {
+          "path": "docs/data/p02-current-matrix-2026-11-21.json",
+          "sha256": "d7dcf4671f991052c79974c976a49c92dbbc2e4ff58361813c667592d098c61f"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        }
+      ],
+      "observer-control": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "5ee5d8747b6a7be78a4d5ee205fa91d4cb235f0de31b69eeda36627627a00c5e"
+        },
+        {
+          "path": "docs/data/p02-current-matrix-2026-11-21.json",
+          "sha256": "d7dcf4671f991052c79974c976a49c92dbbc2e4ff58361813c667592d098c61f"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        }
+      ],
+      "failure-report": [
+        {
+          "path": "tools/generic_main_probe.py",
+          "sha256": "5ee5d8747b6a7be78a4d5ee205fa91d4cb235f0de31b69eeda36627627a00c5e"
+        },
+        {
+          "path": "tests/test_generic_boot_fix.py",
+          "sha256": "ca68f2ae3da3b377e4a105cf02b40bd825a41c9ce0e96a6e9f8bf93c1383ea4a"
+        },
+        {
+          "path": "tests/test_generic_capture_recovery.py",
+          "sha256": "541b6def3702364f68d861e9896de9c00b1162936a61b7b690d96901a2da2455"
+        },
+        {
+          "path": "docs/data/p02-current-controls-recheck-2026-11-21.json",
+          "sha256": "95e5bab34b02c1e138daaeada02683785fd3963258d23e4d1911d05c8e279bd2"
+        },
+        {
+          "path": "docs/data/p02-current-controls-tests-2026-11-21.txt",
+          "sha256": "1c122f44bebb70eed072b8c4eeb58b7cdfa0057ad064f6a9aaead206b808471a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p02-current-revalidation.md",
+          "sha256": "33fd444d8ad7bc2da9e34c6b941a9cc06c84f06e9fd8bc7635a0c879d95d65c4"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "original_report_sha256": "82239074d6f97cf5a0f09019e36c3eed3cdffd0cd5ab70efa9a52f5224319163",
+  "recovered_report_sha256": "9ae512d8913a4d419c562682764fd3b559a65212b649b22cacb320549b88a052",
+  "stop_reason": "virtual-limit",
+  "cleaned_inputs": [
+    "boot.bin",
+    "itcm-fill.bin",
+    "main.bin",
+    "sram-fill.bin"
+  ],
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 34777976832,
+    "free_before": 34769977344,
+    "removed_files": 4
+  },
+  "wrong_package": "rejected by original main source hash; no output created",
+  "generic_tests": 138,
+  "package_cli_tests": 2,
+  "limits": [
+    "Virtual one-second execution; not full boot or physical validation.",
+    "Package and component hashes do not prove origin."
+  ]
+}

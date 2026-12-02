@@ -1,0 +1,36 @@
+{
+  "scope": "generic exploratory workbench integration",
+  "runs": [
+    {
+      "label": "baseline",
+      "report_sha256": "7383e2119dfdafb551a704a5977872dca47b4a39e9148633a3f3c3ca954d45b4",
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "status": "Execution observed \u00b7 boot unverified",
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "main_reset_observed": true,
+      "sampled_events": 2
+    },
+    {
+      "label": "udf",
+      "report_sha256": "11e457f3eaa934fc03afcc69fda9490e8d87779a84590fa475f1f020b7b2c24d",
+      "main_sha256": "c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae",
+      "status": "Cpu fault",
+      "cpu_faults": {
+        "hfsr": 1073741824,
+        "cfsr": 65537
+      },
+      "main_reset_observed": true,
+      "sampled_events": 1
+    }
+  ],
+  "tests": 54,
+  "visual_check": "desktop browser: CPU fault, untimed reset and failure, asynchronous sample and no display data visible",
+  "limitations": [
+    "No frame appeared in these two bounded runs.",
+    "The mutated image was a disposable virtual-only control.",
+    "No new hardware or physical firmware access."
+  ]
+}

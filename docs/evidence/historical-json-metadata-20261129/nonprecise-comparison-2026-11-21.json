@@ -1,0 +1,27 @@
+{
+  "report_sha256": "35ff53773e95bc91ebded07ae117494ba915059e42b591de8dad622b6ec0e1ae",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "runtime_sha256": "87025bfd4aab8881352a6f7c4495dc1a35f0872da4105e6d949090a8f3c7a48c",
+  "precise_input_start": false,
+  "virtual_ticks": 30656600000,
+  "input_start_ticks": 30051600000,
+  "first_detailed": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "self_comparison": {
+    "conditions_match": true,
+    "different_pixels": 0,
+    "expectation": "passed",
+    "command_exit": 0
+  },
+  "generic_tests": 126,
+  "limits": [
+    "Self comparison verifies the CLI and provenance only, not cross-run determinism.",
+    "Virtual main-reset execution with synthetic stimulus, not physical boot."
+  ]
+}

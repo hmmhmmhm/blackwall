@@ -1,0 +1,355 @@
+{
+  "method": "Current Faceclaw39 main with three experimental board profiles and optional stock 2.4 boot; no touch scenario",
+  "results": [
+    {
+      "name": "p02-current-20261121-faceclaw38-main-1-1",
+      "board": "faceclaw38",
+      "entry": "main",
+      "virtual_seconds": 1,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1007813500,
+      "instructions": 10078135,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "main_first": 1,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1
+      },
+      "report_sha256": "43e516e78a3b267e6c1cf65b01ef4af687ea262447ee1b4d882141a9c6984ef5",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 37860024320,
+        "free_after": 37867778048,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-faceclaw38-boot-1-1",
+      "board": "faceclaw38",
+      "entry": "boot",
+      "virtual_seconds": 1,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1013051300,
+      "instructions": 10130513,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "main_first": 0,
+        "dropped_events": 0,
+        "context": null,
+        "boot_first": 1,
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        }
+      },
+      "report_sha256": "ec3e6d1ebbffa8503034a7b9d807ef6169fca9a2d45d3193b93dfee9daf3deaa",
+      "model_sha256": {
+        "strict.cs": "59311d777b321da78609a3c759bc827dd408b1b924aeea420549cec2919a6941",
+        "board.repl": "f2c21512164918b338a37242480d8692038e2163ba24efb13ced1884b62ecb20"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 37846802432,
+        "free_after": 37853671424,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-stock23-main-1-1",
+      "board": "stock23",
+      "entry": "main",
+      "virtual_seconds": 1,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1007623700,
+      "instructions": 10076237,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        },
+        "main_reset_hits": 1,
+        "main_first": 1
+      },
+      "report_sha256": "2323af82b83b8706a9c862bb2e6d81de0dc49ca5809367e9e50852e1ef5e1066",
+      "model_sha256": {
+        "strict.cs": "7d3e4bc078d620eecf63ac4bc50ba6ac2aa2b3dd69d4fd3781a87284fab08ee8",
+        "board.repl": "4ff16c4d0b90adc70bf3728becbedd9069e3804983a14162bb6f7ee37285b2bf"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 37835272192,
+        "free_after": 37843042304,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-stock23-boot-1-1",
+      "board": "stock23",
+      "entry": "boot",
+      "virtual_seconds": 1,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1036906700,
+      "instructions": 10369067,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "main_first": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        },
+        "context": null,
+        "boot_first": 1,
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "main_reset_hits": 0
+      },
+      "report_sha256": "29bdc17e5de16dcec9e7da2900641f250b2b8578fc101de39238179faed6fafb",
+      "model_sha256": {
+        "strict.cs": "59311d777b321da78609a3c759bc827dd408b1b924aeea420549cec2919a6941",
+        "board.repl": "466799e01f177cec9ff1989f95a79acaf9cd85f3e7bc989b77548a9c27fddcb9"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 37826809856,
+        "free_after": 37834723328,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-stock24-main-1-1",
+      "board": "stock24",
+      "entry": "main",
+      "virtual_seconds": 1,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1006798900,
+      "instructions": 10067989,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6298174
+        },
+        "main_reset_hits": 1
+      },
+      "report_sha256": "a8f9144a91d6328bb52ff383d28c932687dcf99de642c44938a054932f25ba02",
+      "model_sha256": {
+        "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 37806645248,
+        "free_after": 37814407168,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-stock24-boot-1-1",
+      "board": "stock24",
+      "entry": "boot",
+      "virtual_seconds": 1,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 1036678500,
+      "instructions": 10366785,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "context": null,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_first": 0,
+        "main_reset_hits": 0,
+        "boot_context": {
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "pc": 4402354,
+          "xpsr": 1090519040
+        },
+        "boot_first": 1
+      },
+      "report_sha256": "943fd035afd58df3c0b673d647f86e1a4b34f44118b637705a709a78c007e6d1",
+      "model_sha256": {
+        "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 37800853504,
+        "free_after": 37808766976,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-stock24-boot-8-1",
+      "board": "stock24",
+      "entry": "boot",
+      "virtual_seconds": 8,
+      "observer": true,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 8022463800,
+      "instructions": 80224638,
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "context": {
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680
+        },
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "boot_first": 1,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840
+        }
+      },
+      "report_sha256": "bb5430fd82c0797e6d9163be58156d2f17455ab904c5bf6ca40f58a9d911de9c",
+      "model_sha256": {
+        "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 37790339072,
+        "free_after": 37798252544,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "name": "p02-current-20261121-stock24-boot-8-0",
+      "board": "stock24",
+      "entry": "boot",
+      "virtual_seconds": 8,
+      "observer": false,
+      "classification": "execution-observed",
+      "stop_reason": "virtual-limit",
+      "virtual_ticks": 8094289600,
+      "instructions": 80942896,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "unhandled_accesses": [],
+      "entry_observation": null,
+      "report_sha256": "70f1496bbd62694f646ea5d9b5737da7fe8bf9f6b7a33a64444b3e1fd2d84522",
+      "model_sha256": {
+        "strict.cs": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+        "board.repl": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a"
+      },
+      "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 37778251776,
+        "free_after": 37786148864,
+        "boot_copy_retained": false
+      }
+    }
+  ],
+  "observer_control": {
+    "conditions_match": true,
+    "observer_saw_main_reset": true,
+    "observer_off_main_pc_samples": [
+      {
+        "instructions": 53425884,
+        "virtual_ticks": 5342500000,
+        "elapsed_seconds": 7.248,
+        "pc": 6404652
+      }
+    ],
+    "exact_reset_witnessed_without_observer": false,
+    "interpretation": "Samples are asynchronous; a main-region PC is not an exact reset hit or proof of instruction-identical paths."
+  },
+  "scope": "Bounded virtual smoke, not full boot or physical compatibility"
+}

@@ -1,0 +1,8 @@
+{
+  "previous_runner_sha256": "45cf8a14c489056cc2fe10d0d159544082f58415676e6c0530d69421bb5a0b93",
+  "current_runner_sha256": "77d664fbcfc1e2b8bdc7e6d9025e8275f67a80873b598e9b3b6d82ee5433965f",
+  "changes": "Unrecognized recorded errors classify as execution-error; missing selected touch result is recorded as scenario-failure. Other source text remains unchanged.",
+  "tests": "119 generic tests passed",
+  "negative_controls": "recovery-scenario-failure-cli-2026-11-21.json",
+  "limits": "Existing P02 virtual captures and their runtime/model hashes are unchanged; real CLI failure controls used copies of captured observations."
+}

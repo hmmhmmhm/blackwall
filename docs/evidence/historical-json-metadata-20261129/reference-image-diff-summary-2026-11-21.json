@@ -1,0 +1,193 @@
+{
+  "result": {
+    "report_sha256": "5bd216f908a205b24d850711da8a27a8a4bbedb7632cc1dcdb74d490ea3ecc47",
+    "data_sha256": "70a3cfe77c1438eeed38039a129b2d96ef2a2c96941be6398ab8e625ba69fc77",
+    "audit": {
+      "board": "faceclaw38",
+      "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "source_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "offset": 0,
+      "window_bytes": 32,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "windows": [
+        {
+          "property": "primaryHeaderReadPc",
+          "address": "0x47132c",
+          "status": "same-offset"
+        },
+        {
+          "property": "secondaryHeaderReadPc",
+          "address": "0x47140c",
+          "status": "same-offset"
+        },
+        {
+          "property": "readPc",
+          "address": "0x48a7a4",
+          "status": "same-offset"
+        },
+        {
+          "property": "readPc",
+          "address": "0x4dbf08",
+          "status": "same-offset"
+        },
+        {
+          "property": "cqStartupRetentionPc",
+          "address": "0x57ab2a",
+          "status": "same-offset"
+        },
+        {
+          "property": "fallPc",
+          "address": "0x54a54a",
+          "status": "same-offset"
+        },
+        {
+          "property": "risePc",
+          "address": "0x54a572",
+          "status": "same-offset"
+        },
+        {
+          "property": "headerPc",
+          "address": "0x54a264",
+          "status": "same-offset"
+        },
+        {
+          "property": "payloadPc",
+          "address": "0x54a388",
+          "status": "same-offset"
+        },
+        {
+          "property": "idlePc",
+          "address": "0x54a408",
+          "status": "same-offset"
+        },
+        {
+          "property": "writePc",
+          "address": "0x549fce",
+          "status": "same-offset"
+        },
+        {
+          "property": "writeConfirmPc",
+          "address": "0x549fdc",
+          "status": "same-offset"
+        },
+        {
+          "property": "replyWaitPc",
+          "address": "0x54a6a0",
+          "status": "same-offset"
+        },
+        {
+          "property": "applicationIdlePc",
+          "address": "0x4c9990",
+          "status": "same-offset"
+        },
+        {
+          "property": "applicationReplyDrainPc",
+          "address": "0x4c99fc",
+          "status": "same-offset"
+        },
+        {
+          "property": "uniformPc",
+          "address": "0x4824b0",
+          "status": "same-offset"
+        },
+        {
+          "property": "loopPc",
+          "address": "0x4824c6",
+          "status": "same-offset"
+        },
+        {
+          "property": "callerPc",
+          "address": "0x481c32",
+          "status": "same-offset"
+        },
+        {
+          "property": "startupPc",
+          "address": "0x44a962",
+          "status": "same-offset"
+        },
+        {
+          "property": "retentionStorePc",
+          "address": "0x4897fa",
+          "status": "same-offset"
+        },
+        {
+          "property": "retentionReturnPc",
+          "address": "0x44d670",
+          "status": "same-offset"
+        },
+        {
+          "property": "flushReadPc",
+          "address": "0x44d87e",
+          "status": "same-offset"
+        }
+      ],
+      "image_changes": {
+        "changed_bytes": 4,
+        "added_bytes": 18,
+        "removed_bytes": 0,
+        "ranges_total": 2,
+        "ranges": [
+          {
+            "kind": "changed",
+            "offset": "0x8c94e",
+            "address": "0x4c494e",
+            "length": 4
+          },
+          {
+            "kind": "added",
+            "offset": "0x3a7048",
+            "address": "0x7df048",
+            "length": 18
+          }
+        ],
+        "ranges_truncated": false
+      },
+      "compatibility": "unknown",
+      "executed": false,
+      "limitations": [
+        "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+        "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+        "PCs outside the main image, including bootloader addresses, are not included."
+      ]
+    },
+    "instructions": 10321289,
+    "cleanup": {
+      "event": "finished",
+      "removed_files": 3,
+      "free_before": 28094283776,
+      "free_after": 28102037504,
+      "boot_copy_retained": false
+    }
+  },
+  "test_suites": [
+    {
+      "suite": "test_board_anchor_audit.py",
+      "exit_code": 0,
+      "summary": "Ran 7 tests in 0.108s"
+    },
+    {
+      "suite": "test_generic_probe_workbench.py",
+      "exit_code": 0,
+      "summary": "Ran 27 tests in 0.509s"
+    },
+    {
+      "suite": "test_generic_main_probe.py",
+      "exit_code": 0,
+      "summary": "Ran 50 tests in 1.433s"
+    }
+  ],
+  "ui_verification": "Headless Chrome opened the generated dashboard, selected Firmware, and rendered both range addresses and changed-byte counts.",
+  "scope": "A one-second virtual execution of a reproducible modified candidate; no first-screen claim in this run.",
+  "limitations": [
+    "Ranges cover bytes of either code or data, not semantic changes or compatibility.",
+    "Up to 64 contiguous ranges are shown, while total range and byte counts cover the full image.",
+    "Reference and candidate bytes are not included in the report summary.",
+    "Virtual fixtures do not establish physical behavior."
+  ]
+}

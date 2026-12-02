@@ -1,0 +1,5 @@
+# P04 input audit after retention metadata change
+
+The current runner's read-only input audit accepted the retained stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly-derived main images. Their hashes, sizes and vectors matched the prior bounded input audit. A 160-byte prefix preserved the payload identity; a changed candidate remained accepted as unknown and was rejected by the pinned frame profile. All seven recorded malformed or inappropriate controls were rejected with the expected outcomes. [Results and current source hashes](../data/p04-retention-metadata-input-audit-2026-11-21.json).
+
+The generic test selection passed 159 tests. Package, extraction and package-preparation selections passed 15, 10 and 4 tests. Temporary synthetic files were removed by the audit's temporary-directory owner. This audit does not rerun package extraction on all four real packages, execute firmware, establish package authenticity or establish physical compatibility. Existing package-extraction and first-frame evidence retains its original source hashes. P04 is not credited: its full claim and the P03 public-checkout prerequisite remain to be reviewed.

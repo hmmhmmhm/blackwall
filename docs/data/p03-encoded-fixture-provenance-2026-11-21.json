@@ -1,0 +1,192 @@
+{
+  "candidate": "d5f19c2bbc4fa37adec556639e07fffc84e4dadc",
+  "changed_paths": 467,
+  "segments": [
+    {
+      "field": "aesInitializationHex",
+      "bytes": 1888,
+      "same_as_public_stock_model": true
+    },
+    {
+      "field": "advertisingInitializationHex",
+      "bytes": 141,
+      "same_as_public_stock_model": true
+    },
+    {
+      "field": "gafParametersHex",
+      "bytes": 153,
+      "same_as_public_stock_model": true,
+      "matches_published_default_profile": true
+    },
+    {
+      "field": "patchFeatureHex",
+      "bytes": 375,
+      "same_as_public_stock_model": true
+    },
+    {
+      "field": "patchDispatcherHex",
+      "bytes": 25,
+      "same_as_public_stock_model": true,
+      "exact_pinned_tdk_dispatcher_match": true
+    }
+  ],
+  "tdk_revision": "646f55a6ec119b59d9ebce47af660842b53e5506",
+  "tdk_license_sha256": "68bed9c72222b77b8744add292f524000661c6537d960adeaf740722b0b2637f",
+  "tdk_source_comparisons": [
+    {
+      "file": "edmp_prgm_ram_dispatch.h",
+      "source_sha256": "bf445322d08f6d95c98f827038b2f3e3b29444afe062c1a40bf18d5e5701fd53",
+      "array_bytes": 25,
+      "matches": {
+        "patchDispatcherHex": {
+          "exact": true,
+          "offset": 0
+        },
+        "patchFeatureHex": {
+          "exact": false,
+          "offset": -1
+        }
+      }
+    },
+    {
+      "file": "edmp_ram_b2s_image.h",
+      "source_sha256": "ed7a1a05cbba733c8b0222040fb5f8bb742bea7f7b488f4bb29ff4083e7a9801",
+      "array_bytes": 1310,
+      "matches": {
+        "patchDispatcherHex": {
+          "exact": false,
+          "offset": -1
+        },
+        "patchFeatureHex": {
+          "exact": false,
+          "offset": -1
+        }
+      }
+    },
+    {
+      "file": "edmp_prgm_ram_dispatch_over_gaf.h",
+      "source_sha256": "2b24756d2c6c8195775a42d402e351fd60d2e046d5ecd837ad48fcd31a23c0d3",
+      "array_bytes": 25,
+      "matches": {
+        "patchDispatcherHex": {
+          "exact": false,
+          "offset": -1
+        },
+        "patchFeatureHex": {
+          "exact": false,
+          "offset": -1
+        }
+      }
+    },
+    {
+      "file": "edmp_ram_b2s_over_gaf_image.h",
+      "source_sha256": "29a526bcfbc39b2b2acc8394ee722dffbddc6bd8c403ef698bc67fff58602340",
+      "array_bytes": 1310,
+      "matches": {
+        "patchDispatcherHex": {
+          "exact": false,
+          "offset": -1
+        },
+        "patchFeatureHex": {
+          "exact": false,
+          "offset": -1
+        }
+      }
+    },
+    {
+      "file": "edmp_ram_aid_image.h",
+      "source_sha256": "c6f9b7887f3176a699987f3940df822bdb2791326835d23b3c1dd87978ad8aea",
+      "array_bytes": 518,
+      "exact_match": false,
+      "contained_at": -1
+    },
+    {
+      "file": "edmp_ram_aid_over_gaf_image.h",
+      "source_sha256": "3ba6a4247b05be40ebe07f1c04c03e5e479c31c0fe8197a6ad761e18b560db77",
+      "array_bytes": 518,
+      "exact_match": false,
+      "contained_at": -1
+    },
+    {
+      "file": "edmp_ram_all_quat_image.h",
+      "source_sha256": "e1c4dfb5b96361085d46efbf550ae209f784bacac75fb6342e5d2e7c66453507",
+      "array_bytes": 312,
+      "exact_match": false,
+      "contained_at": -1
+    },
+    {
+      "file": "edmp_ram_mrm_image.h",
+      "source_sha256": "3fe257d6518859ff3afc20d1de7f519f46af757cc72f33f5da03d31bb434c2f7",
+      "array_bytes": 638,
+      "exact_match": false,
+      "contained_at": -1
+    }
+  ],
+  "tdk_feature_matching_blocks": [
+    {
+      "file": "edmp_ram_b2s_image.h",
+      "source_sha256": "ed7a1a05cbba733c8b0222040fb5f8bb742bea7f7b488f4bb29ff4083e7a9801",
+      "longest_block_bytes": 24,
+      "matched_block_total": 160,
+      "full_equal": false,
+      "full_contiguous_match": false
+    },
+    {
+      "file": "edmp_ram_b2s_over_gaf_image.h",
+      "source_sha256": "29a526bcfbc39b2b2acc8394ee722dffbddc6bd8c403ef698bc67fff58602340",
+      "longest_block_bytes": 24,
+      "matched_block_total": 146,
+      "full_equal": false,
+      "full_contiguous_match": false
+    },
+    {
+      "file": "edmp_ram_aid_image.h",
+      "source_sha256": "c6f9b7887f3176a699987f3940df822bdb2791326835d23b3c1dd87978ad8aea",
+      "longest_block_bytes": 76,
+      "matched_block_total": 351,
+      "full_equal": false,
+      "full_contiguous_match": false
+    },
+    {
+      "file": "edmp_ram_aid_over_gaf_image.h",
+      "source_sha256": "3ba6a4247b05be40ebe07f1c04c03e5e479c31c0fe8197a6ad761e18b560db77",
+      "longest_block_bytes": 76,
+      "matched_block_total": 343,
+      "full_equal": false,
+      "full_contiguous_match": false
+    },
+    {
+      "file": "edmp_ram_all_quat_image.h",
+      "source_sha256": "e1c4dfb5b96361085d46efbf550ae209f784bacac75fb6342e5d2e7c66453507",
+      "longest_block_bytes": 19,
+      "matched_block_total": 101,
+      "full_equal": false,
+      "full_contiguous_match": false
+    },
+    {
+      "file": "edmp_ram_mrm_image.h",
+      "source_sha256": "3fe257d6518859ff3afc20d1de7f519f46af757cc72f33f5da03d31bb434c2f7",
+      "longest_block_bytes": 19,
+      "matched_block_total": 59,
+      "full_equal": false,
+      "full_contiguous_match": false
+    }
+  ],
+  "identifier_check": {
+    "aes_transactions": 32,
+    "all_aes_command_key_fields_zero": true,
+    "known_device_mac_in_fields": {
+      "aesInitializationHex": false,
+      "advertisingInitializationHex": false,
+      "gafParametersHex": false,
+      "patchFeatureHex": false,
+      "patchDispatcherHex": false
+    },
+    "limit": "No known photographed MAC occurrence or nonzero command key does not prove absence of other sensitive content."
+  },
+  "limits": [
+    "Existing public data were not removed or modified.",
+    "No full exact upstream image match proves or disproves rights or provenance of the 375-byte feature data.",
+    "Pattern and known-identifier checks do not prove absence of sensitive material."
+  ]
+}

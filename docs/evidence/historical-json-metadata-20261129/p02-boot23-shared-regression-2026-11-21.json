@@ -1,0 +1,865 @@
+{
+  "runs": [
+    {
+      "board": "faceclaw38",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-faceclaw38-main-1-1-20261121-01/report.json",
+      "report_sha256": "1b681f7fc268b05b9e83c773db090eeee3948d433e6cacc960fb513cd0692276",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4423680
+        }
+      },
+      "samples": [
+        {
+          "pc": 6404648,
+          "elapsed_seconds": 0.184,
+          "instructions": 89000,
+          "virtual_ticks": 8900000
+        },
+        {
+          "pc": 6404648,
+          "elapsed_seconds": 1.206,
+          "instructions": 910552,
+          "virtual_ticks": 91000000
+        },
+        {
+          "pc": 6404648,
+          "elapsed_seconds": 2.259,
+          "instructions": 1952000,
+          "virtual_ticks": 195200000
+        },
+        {
+          "pc": 6404648,
+          "elapsed_seconds": 3.333,
+          "instructions": 2224000,
+          "virtual_ticks": 222400000
+        },
+        {
+          "pc": 6404648,
+          "elapsed_seconds": 4.389,
+          "instructions": 2515000,
+          "virtual_ticks": 251500000
+        },
+        {
+          "pc": 4432256,
+          "elapsed_seconds": 5.433,
+          "instructions": 4592000,
+          "virtual_ticks": 459200000
+        },
+        {
+          "pc": 4432272,
+          "elapsed_seconds": 6.458,
+          "instructions": 6758000,
+          "virtual_ticks": 675800000
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 7.515,
+          "instructions": 9241000,
+          "virtual_ticks": 924100000
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 35012300800,
+        "free_after": 35020038144,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "faceclaw38",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-faceclaw38-boot-1-1-20261121-01/report.json",
+      "report_sha256": "ba1f0bee7c4b9d24c1d529189fc0a054d04471e436f0976e491a4ef7b972b9f9",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        },
+        "boot_first": 1,
+        "context": null
+      },
+      "samples": [
+        {
+          "pc": 4399594,
+          "instructions": 289032,
+          "elapsed_seconds": 0.132,
+          "virtual_ticks": 28900000
+        },
+        {
+          "pc": 66,
+          "instructions": 2306000,
+          "elapsed_seconds": 1.162,
+          "virtual_ticks": 230600000
+        },
+        {
+          "pc": 66,
+          "instructions": 2776017,
+          "elapsed_seconds": 2.485,
+          "virtual_ticks": 277600000
+        },
+        {
+          "pc": 66,
+          "instructions": 3141609,
+          "elapsed_seconds": 3.535,
+          "virtual_ticks": 314100000
+        },
+        {
+          "pc": 66,
+          "instructions": 3431063,
+          "elapsed_seconds": 4.569,
+          "virtual_ticks": 343100000
+        },
+        {
+          "pc": 66,
+          "instructions": 3677000,
+          "elapsed_seconds": 5.722,
+          "virtual_ticks": 367700000
+        },
+        {
+          "pc": 66,
+          "instructions": 4789575,
+          "elapsed_seconds": 6.785,
+          "virtual_ticks": 478900000
+        },
+        {
+          "pc": 66,
+          "instructions": 7270000,
+          "elapsed_seconds": 7.829,
+          "virtual_ticks": 727000000
+        },
+        {
+          "pc": 66,
+          "instructions": 9386000,
+          "elapsed_seconds": 8.871,
+          "virtual_ticks": 938600000
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34995638272,
+        "free_after": 35003535360,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock23",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-stock23-main-1-1-20261121-01/report.json",
+      "report_sha256": "e7ae83a00df0d80742f891219be1640a5ffe6cd6b33319e36d0957bbf6361741",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1090519040
+        }
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.186,
+          "pc": 6404656,
+          "instructions": 81000,
+          "virtual_ticks": 8100000
+        },
+        {
+          "elapsed_seconds": 1.229,
+          "pc": 6404656,
+          "instructions": 1376664,
+          "virtual_ticks": 137600000
+        },
+        {
+          "elapsed_seconds": 2.273,
+          "pc": 6404648,
+          "instructions": 2446000,
+          "virtual_ticks": 244600000
+        },
+        {
+          "elapsed_seconds": 3.287,
+          "pc": 4432272,
+          "instructions": 4657000,
+          "virtual_ticks": 465700000
+        },
+        {
+          "elapsed_seconds": 4.3,
+          "pc": 4432262,
+          "instructions": 6944220,
+          "virtual_ticks": 694400000
+        },
+        {
+          "elapsed_seconds": 5.319,
+          "pc": 64,
+          "instructions": 8924635,
+          "virtual_ticks": 892400000
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34992074752,
+        "free_after": 34999713792,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock23",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-stock23-boot-1-1-20261121-01/report.json",
+      "report_sha256": "04baa555ad559176c45913a5e5af86ca8330192b39779e45fa5d64c506e4704d",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "context": null,
+        "main_first": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4259840,
+          "pc": 4402354
+        },
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0,
+        "boot_first": 1,
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "virtual_ticks": 16600000,
+          "pc": 4399590,
+          "instructions": 165908,
+          "elapsed_seconds": 0.141
+        },
+        {
+          "virtual_ticks": 187800000,
+          "pc": 66,
+          "instructions": 1878095,
+          "elapsed_seconds": 1.17
+        },
+        {
+          "virtual_ticks": 316600000,
+          "pc": 66,
+          "instructions": 3166829,
+          "elapsed_seconds": 2.188
+        },
+        {
+          "virtual_ticks": 534700000,
+          "pc": 66,
+          "instructions": 5347000,
+          "elapsed_seconds": 3.208
+        },
+        {
+          "virtual_ticks": 881300000,
+          "pc": 66,
+          "instructions": 8813161,
+          "elapsed_seconds": 4.236
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34989248512,
+        "free_after": 34997170176,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock24",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-stock24-main-1-1-20261121-01/report.json",
+      "report_sha256": "0fe25c91c95154270dfa597e31c20b70ff289ce72149b34ecb0e11e6e69cc229",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.222,
+          "virtual_ticks": 9900000,
+          "instructions": 98544,
+          "pc": 6404652
+        },
+        {
+          "elapsed_seconds": 1.316,
+          "virtual_ticks": 201100000,
+          "instructions": 2011000,
+          "pc": 6404656
+        },
+        {
+          "elapsed_seconds": 2.338,
+          "virtual_ticks": 461900000,
+          "instructions": 4619867,
+          "pc": 4432272
+        },
+        {
+          "elapsed_seconds": 3.375,
+          "virtual_ticks": 716900000,
+          "instructions": 7169000,
+          "pc": 4432272
+        },
+        {
+          "elapsed_seconds": 4.437,
+          "virtual_ticks": 913400000,
+          "instructions": 9134817,
+          "pc": 66
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34980249600,
+        "free_after": 34987995136,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-stock24-boot-1-1-20261121-01/report.json",
+      "report_sha256": "17aa5e2586c969694234de5a979e9a98a750c8f4638110d961e75d449f1bc822",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040
+        },
+        "boot_first": 1,
+        "context": null,
+        "main_first": 0,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0
+      },
+      "samples": [
+        {
+          "instructions": 135000,
+          "virtual_ticks": 13500000,
+          "pc": 4399586,
+          "elapsed_seconds": 0.192
+        },
+        {
+          "instructions": 1890529,
+          "virtual_ticks": 189000000,
+          "pc": 66,
+          "elapsed_seconds": 1.232
+        },
+        {
+          "instructions": 3076125,
+          "virtual_ticks": 307600000,
+          "pc": 66,
+          "elapsed_seconds": 2.253
+        },
+        {
+          "instructions": 4846000,
+          "virtual_ticks": 484600000,
+          "pc": 66,
+          "elapsed_seconds": 3.276
+        },
+        {
+          "instructions": 9226187,
+          "virtual_ticks": 922600000,
+          "pc": 66,
+          "elapsed_seconds": 4.319
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34972983296,
+        "free_after": 34980896768,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": true,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-stock24-boot-8-1-20261121-01/report.json",
+      "report_sha256": "d8dfb6757e61a480dd0ea63b48619357b065f5ea250d0aaf958b6d32a2177e0f",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "boot_reset_hits": 1,
+        "main_first": 2,
+        "boot_first": 1,
+        "context": {
+          "vector_table": 4423680,
+          "sp": 537393920,
+          "xpsr": 1627389952,
+          "pc": 6298174
+        },
+        "boot_context": {
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        }
+      },
+      "samples": [
+        {
+          "virtual_ticks": 17800000,
+          "elapsed_seconds": 0.151,
+          "instructions": 178272,
+          "pc": 4399590
+        },
+        {
+          "virtual_ticks": 165300000,
+          "elapsed_seconds": 1.177,
+          "instructions": 1653603,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 277600000,
+          "elapsed_seconds": 2.21,
+          "instructions": 2776000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 491100000,
+          "elapsed_seconds": 3.217,
+          "instructions": 4911000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 837100000,
+          "elapsed_seconds": 4.227,
+          "instructions": 8371000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 1172400000,
+          "elapsed_seconds": 5.245,
+          "instructions": 11724223,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 1379500000,
+          "elapsed_seconds": 6.31,
+          "instructions": 13795611,
+          "pc": 4393222
+        },
+        {
+          "virtual_ticks": 1618000000,
+          "elapsed_seconds": 7.326,
+          "instructions": 16180000,
+          "pc": 64
+        },
+        {
+          "virtual_ticks": 1933700000,
+          "elapsed_seconds": 8.358,
+          "instructions": 19337432,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 2236700000,
+          "elapsed_seconds": 9.383,
+          "instructions": 22367000,
+          "pc": 64
+        },
+        {
+          "virtual_ticks": 2450900000,
+          "elapsed_seconds": 10.41,
+          "instructions": 24509000,
+          "pc": 64
+        },
+        {
+          "virtual_ticks": 2777443400,
+          "elapsed_seconds": 11.437,
+          "instructions": 27774441,
+          "pc": 4313672
+        },
+        {
+          "virtual_ticks": 3031400000,
+          "elapsed_seconds": 12.457,
+          "instructions": 30314863,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 3387300000,
+          "elapsed_seconds": 13.482,
+          "instructions": 33873000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 3744600000,
+          "elapsed_seconds": 14.503,
+          "instructions": 37446000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 4035874300,
+          "elapsed_seconds": 15.517,
+          "instructions": 40358769,
+          "pc": 4342296
+        },
+        {
+          "virtual_ticks": 4304700000,
+          "elapsed_seconds": 16.549,
+          "instructions": 43047000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 4629350000,
+          "elapsed_seconds": 17.565,
+          "instructions": 46293500,
+          "pc": 4342284
+        },
+        {
+          "virtual_ticks": 4927500000,
+          "elapsed_seconds": 18.589,
+          "instructions": 49275408,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 5213700000,
+          "elapsed_seconds": 19.614,
+          "instructions": 52137000,
+          "pc": 6404648
+        },
+        {
+          "virtual_ticks": 5642400000,
+          "elapsed_seconds": 20.619,
+          "instructions": 56424192,
+          "pc": 4432266
+        },
+        {
+          "virtual_ticks": 6085200000,
+          "elapsed_seconds": 21.632,
+          "instructions": 60852759,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 6318000000,
+          "elapsed_seconds": 22.646,
+          "instructions": 63180000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 6704700000,
+          "elapsed_seconds": 23.667,
+          "instructions": 67047000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 6960600000,
+          "elapsed_seconds": 24.728,
+          "instructions": 69606000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 7176600000,
+          "elapsed_seconds": 25.73,
+          "instructions": 71766000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 7344300000,
+          "elapsed_seconds": 26.746,
+          "instructions": 73443000,
+          "pc": 64
+        },
+        {
+          "virtual_ticks": 7627300000,
+          "elapsed_seconds": 27.756,
+          "instructions": 76273016,
+          "pc": 64
+        },
+        {
+          "virtual_ticks": 7881600000,
+          "elapsed_seconds": 28.8,
+          "instructions": 78816000,
+          "pc": 64
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34955825152,
+        "free_after": 34963742720,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": true
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": false,
+      "exit_code": 0,
+      "report": "~/Library/Application Support/Blackwall/simulator/p02-boot23-shared-regression-stock24-boot-8-0-20261121-01/report.json",
+      "report_sha256": "ab7cd8f5179c20afa6ff608f9cae9826b5e0124e433b3b1fed2d6c1aea289841",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {},
+      "samples": [
+        {
+          "virtual_ticks": 22800000,
+          "elapsed_seconds": 0.137,
+          "pc": 4399590,
+          "instructions": 228604
+        },
+        {
+          "virtual_ticks": 238000000,
+          "elapsed_seconds": 1.161,
+          "pc": 66,
+          "instructions": 2380081
+        },
+        {
+          "virtual_ticks": 403600000,
+          "elapsed_seconds": 2.178,
+          "pc": 66,
+          "instructions": 4036811
+        },
+        {
+          "virtual_ticks": 554600000,
+          "elapsed_seconds": 3.259,
+          "pc": 66,
+          "instructions": 5546395
+        },
+        {
+          "virtual_ticks": 733400000,
+          "elapsed_seconds": 4.296,
+          "pc": 66,
+          "instructions": 7334000
+        },
+        {
+          "virtual_ticks": 919500000,
+          "elapsed_seconds": 5.33,
+          "pc": 66,
+          "instructions": 9195021
+        },
+        {
+          "virtual_ticks": 1294200000,
+          "elapsed_seconds": 6.353,
+          "pc": 66,
+          "instructions": 12942000
+        },
+        {
+          "virtual_ticks": 1430400000,
+          "elapsed_seconds": 7.401,
+          "pc": 66,
+          "instructions": 14304000
+        },
+        {
+          "virtual_ticks": 1819700000,
+          "elapsed_seconds": 8.42,
+          "pc": 64,
+          "instructions": 18197000
+        },
+        {
+          "virtual_ticks": 2142300000,
+          "elapsed_seconds": 9.436,
+          "pc": 64,
+          "instructions": 21423000
+        },
+        {
+          "virtual_ticks": 2457000000,
+          "elapsed_seconds": 10.461,
+          "pc": 66,
+          "instructions": 24570408
+        },
+        {
+          "virtual_ticks": 2749900000,
+          "elapsed_seconds": 11.48,
+          "pc": 66,
+          "instructions": 27499418
+        },
+        {
+          "virtual_ticks": 3014000000,
+          "elapsed_seconds": 12.489,
+          "pc": 66,
+          "instructions": 30140467
+        },
+        {
+          "virtual_ticks": 3377100000,
+          "elapsed_seconds": 13.498,
+          "pc": 66,
+          "instructions": 33771859
+        },
+        {
+          "virtual_ticks": 3822400000,
+          "elapsed_seconds": 14.505,
+          "pc": 66,
+          "instructions": 38224575
+        },
+        {
+          "virtual_ticks": 4110900000,
+          "elapsed_seconds": 15.513,
+          "pc": 66,
+          "instructions": 41109660
+        },
+        {
+          "virtual_ticks": 4441400000,
+          "elapsed_seconds": 16.523,
+          "pc": 4342280,
+          "instructions": 44414000
+        },
+        {
+          "virtual_ticks": 4797600000,
+          "elapsed_seconds": 17.572,
+          "pc": 66,
+          "instructions": 47976000
+        },
+        {
+          "virtual_ticks": 5223700000,
+          "elapsed_seconds": 18.584,
+          "pc": 6404652,
+          "instructions": 52237676
+        },
+        {
+          "virtual_ticks": 5901400000,
+          "elapsed_seconds": 19.596,
+          "pc": 4432270,
+          "instructions": 59014000
+        },
+        {
+          "virtual_ticks": 6455100000,
+          "elapsed_seconds": 20.626,
+          "pc": 66,
+          "instructions": 64551999
+        },
+        {
+          "virtual_ticks": 6797500000,
+          "elapsed_seconds": 21.665,
+          "pc": 66,
+          "instructions": 67975557
+        },
+        {
+          "virtual_ticks": 7184600000,
+          "elapsed_seconds": 22.68,
+          "pc": 66,
+          "instructions": 71846447
+        },
+        {
+          "virtual_ticks": 7563700000,
+          "elapsed_seconds": 23.695,
+          "pc": 66,
+          "instructions": 75637634
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34866638848,
+        "free_after": 34874531840,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": true
+    }
+  ],
+  "limitations": [
+    "One-second boot cases did not reach main reset; observer-off reset not directly observed.",
+    "Prior actual failure controls use earlier runner code with unchanged collector/classifier."
+  ]
+}

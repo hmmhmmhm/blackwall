@@ -1,0 +1,5 @@
+# P02 revalidation after boot identity reporting
+
+The runner now records a boot fixture image identity and an explicitly unknown compatibility status. The existing observer setup, process collection and failure classification were not changed. The earlier real pre-start, machine-stop and local-process timeout controls remain associated with their prior runner version; they are not claimed as new Docker timeout tests. [Prior controls](../data/p02-current-failure-controls-2026-11-21.json).
+
+The current runner passed 105 generic tests and reran six existing board/entry one-second virtual smokes and two eight-second observer controls. Each reached its sampled limit without a recorded model or CPU fault. The eight-second controls both recorded the pre-handoff marker; only the observer-on run directly recorded main reset. Short boot smokes did not reach main reset. [New execution evidence](../data/p02-boot-identity-regression-2026-11-21.json) and [tests](../data/p02-boot-identity-current-tests-2026-11-21.txt). This does not establish instruction-identical behavior or physical compatibility.

@@ -1,0 +1,36 @@
+{
+  "scope": "Availability review on 2026-11-29 of 974 removed input records in 271 local cleanup journals. This is not an inventory of all project inputs. Paths, input hashes, offsets and raw bytes are omitted.",
+  "record_count": 974,
+  "distinct_content_hashes": 22,
+  "availability": {
+    "current_matching_bytes": {
+      "records": 935,
+      "distinct_hashes": 11
+    },
+    "reconstructed_in_memory": {
+      "records": 38,
+      "distinct_hashes": 10,
+      "methods": [
+        "Seven records share an input reconstructed by a recorded one-byte mutation from locally retained inputs.",
+        "Eleven records share a boot component read from a locally retained package matching the historical package hash.",
+        "Ten records cover two visible-frame test inputs reconstructed from a retained source and historical branch and appended-code description.",
+        "Two records share a virtual failure-control input reproduced from a retained source and its historical one-byte change.",
+        "Two records share an appended-code virtual failure input reconstructed from a retained source and historical edit description.",
+        "Two records share an unreviewed boot-control input reproduced by a final-byte change to a retained source.",
+        "Two records share a virtual machine-stop control reconstructed by a recorded single-byte change to a retained source.",
+        "Two records use distinct one-byte virtual test mutations reproduced from retained base inputs and historical descriptions."
+      ]
+    },
+    "not_found_in_checked_scope": {
+      "records": 1,
+      "distinct_hashes": 1
+    }
+  },
+  "limitations": [
+    "Matches and reconstruction are dependent on local inputs available at check time; their provenance and future availability are not established.",
+    "Not found in the checked inventory and cold archive does not mean the inputs cannot exist elsewhere or be reconstructed by another route.",
+    "The checks do not establish full capture recoverability, authenticity, redistribution rights or physical-device behavior.",
+    "The reconstructed candidate and extracted boot component were not written or executed.",
+    "The package component check did not run the full extraction command or establish source rights."
+  ]
+}

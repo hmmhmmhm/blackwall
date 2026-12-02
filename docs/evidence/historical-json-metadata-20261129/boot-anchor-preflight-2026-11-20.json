@@ -1,0 +1,51 @@
+{
+  "scope": "static boot marker-PC comparison",
+  "cases": [
+    {
+      "case": "stock24",
+      "reference_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "candidate_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "reference_reset": 4402355,
+      "candidate_reset": 4402355,
+      "window_bytes": 32,
+      "anchor": {
+        "property": "marker-consumer-pc",
+        "address": "0x42e582",
+        "status": "same-offset"
+      },
+      "compatibility": "unknown",
+      "executed": false,
+      "limitations": [
+        "Only the marker-read PC window is compared; other boot and hardware assumptions are not checked.",
+        "Matching bytes do not establish ABI, boot or physical compatibility."
+      ],
+      "exit_code": 0
+    },
+    {
+      "case": "faceclaw-bundle",
+      "reference_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "candidate_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+      "reference_reset": 4402355,
+      "candidate_reset": 4402335,
+      "window_bytes": 32,
+      "anchor": {
+        "property": "marker-consumer-pc",
+        "address": "0x42e582",
+        "status": "different"
+      },
+      "compatibility": "unknown",
+      "executed": false,
+      "limitations": [
+        "Only the marker-read PC window is compared; other boot and hardware assumptions are not checked.",
+        "Matching bytes do not establish ABI, boot or physical compatibility."
+      ],
+      "exit_code": 1
+    }
+  ],
+  "limits": [
+    "Matching one window is not a compatibility verdict.",
+    "No firmware execution or hardware operation.",
+    "Temporary candidate file removed."
+  ],
+  "tests": "3 boot-anchor and 4 main board-anchor tests passed"
+}

@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "board": "stock24",
+      "reference": "stock24",
+      "candidate": "stock24",
+      "exit_code": 0,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "model_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+      "reference_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "candidate_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+    },
+    {
+      "board": "faceclaw38",
+      "reference": "faceclaw38",
+      "candidate": "faceclaw38",
+      "exit_code": 0,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "model_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "candidate_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f"
+    },
+    {
+      "board": "faceclaw38",
+      "reference": "faceclaw38",
+      "candidate": "faceclaw39",
+      "exit_code": 0,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "model_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "candidate_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+    },
+    {
+      "board": "faceclaw38",
+      "reference": "faceclaw38",
+      "candidate": "glassly",
+      "exit_code": 0,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "model_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "candidate_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe"
+    },
+    {
+      "board": "faceclaw38",
+      "reference": "faceclaw38",
+      "candidate": "stock24",
+      "exit_code": 1,
+      "counts": {
+        "same-offset": 0,
+        "different": 22,
+        "outside-candidate": 0
+      },
+      "model_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "candidate_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+    },
+    {
+      "board": "stock24",
+      "reference": "faceclaw38",
+      "candidate": "stock24",
+      "exit_code": 2,
+      "rejection": "reference does not match selected baseline"
+    },
+    {
+      "board": "stock23",
+      "reference": "stock23",
+      "candidate": "stock23",
+      "exit_code": 0,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "model_sha256": "4ff16c4d0b90adc70bf3728becbedd9069e3804983a14162bb6f7ee37285b2bf",
+      "reference_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "candidate_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "source_package_sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979"
+    }
+  ],
+  "note": "Static board-PC windows only; compatibility is unknown, runtime behavior and other assumptions are not established.",
+  "tests": {
+    "board_anchor": 5,
+    "boot_anchor": 3,
+    "generic_boot_fix": 14
+  },
+  "source_sha256": {
+    "tools/board_anchor_audit.py": "d693c3c118ddccee606cf2cfe161d2a1875e633b9d79c6a5f9873356adf5dd00",
+    "tools/boot_anchor_audit.py": "a99fc7d309665d18ad9f8cb7c2ee29797679e8aa3f0dac02ab08866c699d3e20",
+    "tools/generic_main_probe.py": "a139837fbbe43ecb14caa65657ab5d4142db4fb95e1dc4f231b54108a4ad6482"
+  }
+}

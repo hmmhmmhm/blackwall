@@ -1,0 +1,116 @@
+{
+  "cases": {
+    "stock24": {
+      "control": {
+        "pixels": {
+          "pixels": 165888,
+          "different_pixels": 0,
+          "same_bytes": true
+        },
+        "expectation": {
+          "expected": "equal",
+          "status": "passed"
+        },
+        "comparison_sha256": "0ec16ed1928e0d32d648889617f15f1360ac8769230cf5dd738293f266f8be44"
+      },
+      "mutation": {
+        "pixels": {
+          "pixels": 165888,
+          "different_pixels": 5147,
+          "same_bytes": false
+        },
+        "expectation": {
+          "expected": "different",
+          "status": "passed"
+        },
+        "comparison_sha256": "8b94f132175e9381d7881fef9b7ca16ab2b7d666d8b462919cc73ff7b211a48d"
+      },
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "report_sha256": "d33b2ca439b470cc9aee674a09376d7a43dfd9aa1ced8d0a24fcb6809d01b211"
+    },
+    "faceclaw39": {
+      "control": {
+        "pixels": {
+          "pixels": 165888,
+          "different_pixels": 0,
+          "same_bytes": true
+        },
+        "expectation": {
+          "expected": "equal",
+          "status": "passed"
+        },
+        "comparison_sha256": "ed2e99f0d91d5353f3cc67a6e784fe927e97e5db05f8a47843089a5d4f5271fb"
+      },
+      "mutation": {
+        "pixels": {
+          "pixels": 165888,
+          "different_pixels": 5147,
+          "same_bytes": false
+        },
+        "expectation": {
+          "expected": "different",
+          "status": "passed"
+        },
+        "comparison_sha256": "68e40869dbd990e071fbc1db10729cf98727ea62f1d01c4954203a8c4052c200"
+      },
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "report_sha256": "8b89382b40c3ed5a78d1fa54cab8582bfacbcbae62b801047c49004c1a303c2c"
+    },
+    "glassly": {
+      "control": {
+        "pixels": {
+          "pixels": 165888,
+          "different_pixels": 0,
+          "same_bytes": true
+        },
+        "expectation": {
+          "expected": "equal",
+          "status": "passed"
+        },
+        "comparison_sha256": "6287d2295370678d5e4f5054793c9a464c054cafc95f2847226832571837aefb"
+      },
+      "mutation": {
+        "pixels": {
+          "pixels": 165888,
+          "different_pixels": 5147,
+          "same_bytes": false
+        },
+        "expectation": {
+          "expected": "different",
+          "status": "passed"
+        },
+        "comparison_sha256": "cb3238c0f6a4f39a50ed01e8454f27febdf63bdd3f0fd51f7fb8d0ebbe9743e1"
+      },
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "report_sha256": "96cde8c96232246d9e67e9aea4a4a6992f8075253f041bbade4b3e27031883b2"
+    }
+  },
+  "faceclaw38_mutation": {
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5147,
+      "same_bytes": false
+    },
+    "expectation": {
+      "expected": "different",
+      "status": "passed"
+    },
+    "comparison_sha256": "75420f042cbebcdd04b54a7d96c85be7c4f9fe1ef6eeb1fcbf65f38539404c3b"
+  },
+  "scope": "same modeled direct-main runtime and synthetic touch/UART; not physical compatibility",
+  "hardware_accessed": false,
+  "cleanup_free_before_after": [
+    [
+      30189797376,
+      30197411840
+    ],
+    [
+      30197362688,
+      30205100032
+    ],
+    [
+      30204620800,
+      30212419584
+    ]
+  ]
+}

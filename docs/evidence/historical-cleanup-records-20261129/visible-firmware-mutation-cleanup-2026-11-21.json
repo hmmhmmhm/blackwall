@@ -1,0 +1,136 @@
+{
+  "removed": [
+    {
+      "name": "baseline.bin",
+      "size": 3829850,
+      "sha256": "e342978ebc5848adeb5f62af52741c2a88ac300cd42a60d9be559636a3427e7f"
+    },
+    {
+      "name": "main.bin",
+      "size": 3829850,
+      "sha256": "e342978ebc5848adeb5f62af52741c2a88ac300cd42a60d9be559636a3427e7f"
+    },
+    {
+      "name": "boot.bin",
+      "size": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "size": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "size": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    },
+    {
+      "name": "candidate.bin",
+      "size": 3829850,
+      "sha256": "1c0e7a172605abb6683e77197b1af1191159a6fd05273a37436903251dfc5d30"
+    },
+    {
+      "name": "main.bin",
+      "size": 3829850,
+      "sha256": "1c0e7a172605abb6683e77197b1af1191159a6fd05273a37436903251dfc5d30"
+    },
+    {
+      "name": "boot.bin",
+      "size": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "size": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "size": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    },
+    {
+      "name": "baseline2.bin",
+      "size": 3829850,
+      "sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd"
+    },
+    {
+      "name": "main.bin",
+      "size": 3829850,
+      "sha256": "b8df5fb2be3a0a3287be6f403f0e2707501eaa68436e1b4028c9aaf4371f11cd"
+    },
+    {
+      "name": "boot.bin",
+      "size": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "size": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "size": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    },
+    {
+      "name": "candidate2.bin",
+      "size": 3829850,
+      "sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006"
+    },
+    {
+      "name": "main.bin",
+      "size": 3829850,
+      "sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006"
+    },
+    {
+      "name": "boot.bin",
+      "size": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "size": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "size": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    },
+    {
+      "name": "fixture.elf",
+      "size": 3273408,
+      "sha256": "1fb8f3dcdcd5bbf71e4a5d7af2ddf0e111d6b0d23222722990f9da54c680b70b"
+    },
+    {
+      "name": "fixture2.elf",
+      "size": 3273408,
+      "sha256": "a58e8107bd8391d6c878af12dfdf9031ced970673a9ddd154db530ebdf183564"
+    },
+    {
+      "name": "hook.bin",
+      "size": 4,
+      "sha256": "965cd221cb28dcd6b35575e60ea9d8cee6fef7b9fc92f83f968f8bdb9cd07839"
+    },
+    {
+      "name": "hook2.bin",
+      "size": 4,
+      "sha256": "965cd221cb28dcd6b35575e60ea9d8cee6fef7b9fc92f83f968f8bdb9cd07839"
+    },
+    {
+      "name": "variant.bin",
+      "size": 18,
+      "sha256": "fb48c7adbe3aba9d037d4d36da3162cd43c69e965eb3dc5215093650ad4145c0"
+    },
+    {
+      "name": "variant2.bin",
+      "size": 18,
+      "sha256": "f5f633f618b67580374ce6c93cef2cf195a60d79f28cb382ee5b88fc00c76bc9"
+    }
+  ],
+  "bytes": 53513392,
+  "reason": "Reproducible virtual inputs and build outputs; source and evidence retained."
+}

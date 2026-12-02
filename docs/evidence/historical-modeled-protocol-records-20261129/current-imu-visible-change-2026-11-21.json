@@ -1,0 +1,106 @@
+{
+  "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "runtime_sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+  "model_sha256": {
+    "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "report_sha256": "13838be30f18bc124c3066b629819efd84395ec23b5fd05fd88ef8bfef1ecbcb",
+  "first_frame": {
+    "index": 3,
+    "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "imu_capture": {
+    "status": "captured",
+    "compatibility": "unknown",
+    "matches": 1,
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "guest_address": 536874912,
+    "provenance": "guest-request-at-observed-call"
+  },
+  "entry_observation": {
+    "boot_first": 1,
+    "boot_context": {
+      "pc": 4402354,
+      "xpsr": 1090519040,
+      "sp": 537393920,
+      "vector_table": 4259840
+    },
+    "main_reset_hits": 1,
+    "dropped_events": 0,
+    "context": {
+      "pc": 6298174,
+      "xpsr": 1627389952,
+      "sp": 537393920,
+      "vector_table": 4423680
+    },
+    "main_first": 2,
+    "boot_reset_hits": 1
+  },
+  "scenario": {
+    "accepted": true,
+    "reply_accepted": true,
+    "schedule_reply_accepted": true,
+    "start_ticks": 30000000000,
+    "requests": [
+      "01801000100001c60e0109070100000800030000000200010007cd",
+      "01801100140001c7720109080100000c00010000000100000000000000bd01"
+    ],
+    "followup_requests": [
+      "01801200100001067701090701000008000400000000000000c98c",
+      "01801300080002c08a0201010000000000c890"
+    ]
+  },
+  "comparisons": [
+    {
+      "sha256": "7e3c8b8327b5a2b864fcb861fdfc4610803e8b496dbf6b2863e6ae9a09ba32f6",
+      "conditions_match": true,
+      "pixels": {
+        "pixels": 165888,
+        "different_pixels": 5147,
+        "same_bytes": false
+      },
+      "expectation": {
+        "expected": "different",
+        "status": "passed"
+      }
+    },
+    {
+      "sha256": "f74231e882b50bf711f2f14bbd6ca223a1551e505692fb41f2748e6171777cfc",
+      "conditions_match": true,
+      "pixels": {
+        "pixels": 165888,
+        "different_pixels": 5147,
+        "same_bytes": false
+      },
+      "expectation": {
+        "expected": "equal",
+        "status": "failed"
+      }
+    }
+  ],
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 34702213120,
+    "free_before": 34694311936,
+    "removed_files": 4
+  },
+  "recovered_report_sha256": "292a6e91d7aaec79d88aaac0ff705f55664b181cd50a6fc234d3b95fc47ab939",
+  "limitations": [
+    "Virtual diagnostic mutation and simulated input; no physical device operation.",
+    "Same observed frame conditions do not prove identical internal state or observer noninterference."
+  ],
+  "candidate_cleanup": {
+    "free_before": 34703286272,
+    "free_after": 34710941696,
+    "source_package_verified": true,
+    "reproducible_candidate_hash_verified": true
+  }
+}

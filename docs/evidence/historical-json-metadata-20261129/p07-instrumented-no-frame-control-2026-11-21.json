@@ -1,0 +1,13 @@
+{
+  "report_sha256": "d09be4eda41b3d1bf94cb1d8daf6a4bfbee2ea47b4b42f62d2cc83d878eeec55",
+  "strict_sha256": "ebc741173e87f671f4322e88917c277199e10b4888e349af418a656539273b24",
+  "first_frame_instrumentation_present": true,
+  "display_captures": 0,
+  "first_frame_capture": null,
+  "first_frame_files_absent": true,
+  "model_boundary": "model-fault",
+  "screen": false,
+  "passed": false,
+  "main_reset_observed": false,
+  "scope": "retained boot model-fault negative before main entry; not a no-display running-main control or proof of instrumentation noninterference"
+}

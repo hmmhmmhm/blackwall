@@ -1,0 +1,9 @@
+# Generic CFW P01 acceptance
+
+P01 covers the fixed-scope tracker, not firmware boot readiness. The version 1 scope fixes 11 gates, their weights and dependencies, four firmware inputs and two entry modes. The original v3 scope is separate. The tracker rejects scope modification and evaluates prerequisites and evidence hashes again on each report.
+
+The isolated JSONL ledger records task IDs, timestamps, input fingerprints and hashes, owner, description, outcomes, reasons and evidence references. It serializes writes and rejects repeated active input and completed input without a repeat reason. Recovery is a recorded manual action: the operator must first inspect the actual process. Tests terminated owned subprocesses to check explicit recovery and lock release. These tests cover the current macOS host, not Windows or Docker recovery.
+
+The P01 acceptance run is identified by `cfw-db89a4e9c1e14c6db2cb0d39e4c04285`. Its command was `python3 -m unittest discover -s tests -p test_cfw_progress.py`; all 16 tests passed. `docs/data/generic-cfw-p01-task-evidence.json` retains the start/end records with local input paths removed; `generic-cfw-p01-test-output.txt` retains the test output. The complete local ledger, including input paths, remains ignored by Git. Evidence entries are reviewed for their actual meaning as well as integrity: file hashes alone cannot prove correctness.
+
+The dashboard generates JSON or Markdown and loads persisted reviewed claims by default. Tests verify the initial zero baseline, independent historical scope, dependency enforcement, withholding points for incomplete or changed evidence, and recalculation after a persisted claim's evidence is modified. Unverified and in-progress gates earn no points. The 5 points for P01 do not imply success in P02–P11 or any firmware execution claim.

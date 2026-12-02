@@ -1,0 +1,17 @@
+{
+  "scope": "Historical records with one private digest and one user-specific discussion omitted",
+  "files": [
+    {
+      "original_relative_path": "docs/data/deterministic-input-timer-prototype-2026-11-21.json",
+      "redacted_file": "deterministic-input-timer-prototype-2026-11-21.json",
+      "sha256": "952e4eeb3c59222b31815aa2278b96ef5472cb98ed14311e0d0a03d21cad5066",
+      "modified_field": "private_script_sha256"
+    },
+    {
+      "original_relative_path": "docs/data/fixture-redaction-boundary-2026-11-20.json",
+      "redacted_file": "fixture-redaction-boundary-2026-11-20.json",
+      "sha256": "df8b1f3301cde5801260f032808ee168a42e4277280ad873b3ba141ff3ac270e",
+      "modified_field": "policy"
+    }
+  ]
+}

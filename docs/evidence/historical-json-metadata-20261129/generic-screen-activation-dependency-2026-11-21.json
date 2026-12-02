@@ -1,0 +1,91 @@
+{
+  "window_bytes": 32,
+  "main_load_address": "0x438000",
+  "method": "SHA256 of 32 raw image bytes at each stock profile PC; equality only establishes equal bytes in this window.",
+  "images": {
+    "stock24": {
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "windows": {
+        "ui_dispatch": {
+          "pc": "0x4456e8",
+          "sha256": "7f862a5850f142b079efb426493e436976036499eeac7a147d9980f7d5266802"
+        },
+        "app1_callback": {
+          "pc": "0x4b7a58",
+          "sha256": "61849cfde3ea36446db0bf836bf4ce26a888ff87f01e5a929652892ce6a01bf4"
+        },
+        "renderer_entry": {
+          "pc": "0x4439a4",
+          "sha256": "c572a67da98f7f2bad1d294f98578a27368da567727de6e0b8e37c50fe57b16f"
+        },
+        "gpu_post_store": {
+          "pc": "0x560f6a",
+          "sha256": "99d5407a37abe2687db7c473025504d2a8add9500194f61e4ff8c9ccc2b216f0"
+        }
+      }
+    },
+    "faceclaw38": {
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "windows": {
+        "ui_dispatch": {
+          "pc": "0x4456e8",
+          "sha256": "d78bbb6336c99bd73bc8638a3576fee3ba65250f4c67b2b826ae20dfc6d38fc9"
+        },
+        "app1_callback": {
+          "pc": "0x4b7a58",
+          "sha256": "5904c86a2ac61c4bab80bb5779a74e5f9211e66250cb9c19780881bb09a14ebb"
+        },
+        "renderer_entry": {
+          "pc": "0x4439a4",
+          "sha256": "fd17511f37909c0319680260d20d47f3d176ce92d3a8f5e54cf201283cf10ba6"
+        },
+        "gpu_post_store": {
+          "pc": "0x560f6a",
+          "sha256": "7a488a608d6c76c3d33d062fa8bcd199e59a595b669fde24bdfa3fe4a68d6713"
+        }
+      }
+    },
+    "faceclaw39": {
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "windows": {
+        "ui_dispatch": {
+          "pc": "0x4456e8",
+          "sha256": "d78bbb6336c99bd73bc8638a3576fee3ba65250f4c67b2b826ae20dfc6d38fc9"
+        },
+        "app1_callback": {
+          "pc": "0x4b7a58",
+          "sha256": "5904c86a2ac61c4bab80bb5779a74e5f9211e66250cb9c19780881bb09a14ebb"
+        },
+        "renderer_entry": {
+          "pc": "0x4439a4",
+          "sha256": "fd17511f37909c0319680260d20d47f3d176ce92d3a8f5e54cf201283cf10ba6"
+        },
+        "gpu_post_store": {
+          "pc": "0x560f6a",
+          "sha256": "7a488a608d6c76c3d33d062fa8bcd199e59a595b669fde24bdfa3fe4a68d6713"
+        }
+      }
+    },
+    "glassly": {
+      "sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "windows": {
+        "ui_dispatch": {
+          "pc": "0x4456e8",
+          "sha256": "d78bbb6336c99bd73bc8638a3576fee3ba65250f4c67b2b826ae20dfc6d38fc9"
+        },
+        "app1_callback": {
+          "pc": "0x4b7a58",
+          "sha256": "5904c86a2ac61c4bab80bb5779a74e5f9211e66250cb9c19780881bb09a14ebb"
+        },
+        "renderer_entry": {
+          "pc": "0x4439a4",
+          "sha256": "fd17511f37909c0319680260d20d47f3d176ce92d3a8f5e54cf201283cf10ba6"
+        },
+        "gpu_post_store": {
+          "pc": "0x560f6a",
+          "sha256": "7a488a608d6c76c3d33d062fa8bcd199e59a595b669fde24bdfa3fe4a68d6713"
+        }
+      }
+    }
+  }
+}

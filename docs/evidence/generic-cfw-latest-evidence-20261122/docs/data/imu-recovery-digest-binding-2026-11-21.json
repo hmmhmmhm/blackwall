@@ -1,0 +1,29 @@
+{
+  "records": [
+    {
+      "capture": "imu-required-positive-20261121-01",
+      "report_sha256": "ada6371ed51b7f526ee60e2304628bc0b2e038f9260a4406b1f9923bdf2dc694",
+      "feature_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "recovery": null
+    },
+    {
+      "capture": "imu-digest-verified-recovery-20261121-01",
+      "report_sha256": "7b47931119d19968a8d46a0e79e62f0e36d95967ebb17d12d5978763778dff35",
+      "feature_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "recovery": {
+        "reconstructed": true,
+        "source_manifest_sha256": "2dbcdee0838f81754f7ef5aa8e07bf75084ae4dc92068cba220b850a3bcf2384",
+        "verified_cleaned_inputs": [
+          "itcm-fill.bin",
+          "main.bin",
+          "sram-fill.bin"
+        ],
+        "imu_capture_digest_reference": "original-report",
+        "note": "Reconstructed from retained observation; no new execution performed."
+      }
+    }
+  ],
+  "recovery_tests": 16,
+  "generic_tests": 136,
+  "note": "Generic suite preceded final added recovery assertions; focused suite was rerun."
+}

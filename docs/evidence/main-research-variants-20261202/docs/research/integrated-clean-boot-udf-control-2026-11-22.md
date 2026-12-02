@@ -1,0 +1,7 @@
+# Boot-reset failure control in the integrated local checkout
+
+The clean local checkout ran a Faceclaw 38-derived one-byte UDF candidate from the same stock 2.4 bootloader reset and recorded model settings as the successful Faceclaw 38 boot-frame control. Boot reset preceded main reset; the candidate then stopped with `cpu-lockup`. The command returned exit 2, the dashboard reported failure and no screen, and the comparison retained the different outcomes under matching recorded model settings. [Recorded contexts, diagnostics and hashes](../data/integrated-clean-boot-udf-control-2026-11-22.json).
+
+The touch scenario was scheduled but not attempted before the failure. Stop PC and fault registers are observed stop-state values, not proof that the stop PC is the faulting instruction. This intentionally modified input is a virtual negative control; it does not establish physical compatibility or the behavior of every invalid image. The candidate can be reconstructed using the exact original hash and byte change in [the direct-entry control](p08-current-direct-udf-failure-2026-11-22.md).
+
+Source-verified duplicate capture inputs and the reproducible candidate were removed after verification. Original firmware, reports and observations remain. Cleanup reported 7,897,088 additional free bytes, which can include concurrent activity. The local checkout shares a Git object store and does not satisfy P03's public checkout requirement. No physical hardware was accessed.

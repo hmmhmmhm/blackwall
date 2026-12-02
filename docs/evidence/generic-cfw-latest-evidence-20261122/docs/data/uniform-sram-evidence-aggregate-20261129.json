@@ -1,0 +1,15 @@
+{
+  "scope": "Read-only review on 2026-11-29 of selected local SRAM-named evidence files previously associated with an archive; not all memory evidence. Paths and raw bytes omitted.",
+  "files_checked": 45,
+  "byte_length": 3670016,
+  "content_observation": "Every file matched the SHA-256 of a buffer filled with byte 0xA5.",
+  "local_reference_screen": {
+    "filename_found_in_bounded_text_search": 45,
+    "digest_found_in_bounded_text_search": 45
+  },
+  "limitations": [
+    "Byte equality does not establish how an observation was produced, its physical-device origin, its rights or its experiment role.",
+    "The name and digest searches may match different text records and do not prove that any particular reference resolves to that file.",
+    "The evidence files were retained; this does not verify the complete experiment or authorize deletion."
+  ]
+}

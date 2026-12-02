@@ -1,0 +1,21 @@
+{
+  "scope": "Aggregate of a historical local generic CFW work journal; task-level details, identities, paths and timestamps are omitted.",
+  "events": {
+    "start": 424,
+    "finish": 423
+  },
+  "task_event_shapes": {
+    "one_start_and_one_finish": 423,
+    "one_start_without_finish": 1
+  },
+  "recorded_finish_outcomes": {
+    "deferred": 8,
+    "done": 410,
+    "failed": 5
+  },
+  "limitations": [
+    "Counts summarize self-reported journal entries, not independent verification of the underlying work.",
+    "A missing finish entry does not establish that work is running or incomplete.",
+    "The private original and its same-volume content copy remain outside this snapshot."
+  ]
+}

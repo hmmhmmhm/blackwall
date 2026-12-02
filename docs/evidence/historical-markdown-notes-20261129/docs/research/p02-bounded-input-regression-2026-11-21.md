@@ -1,0 +1,5 @@
+# Observer regression after bounded input reads
+
+After generic input and assertion changes, all six board × entry smoke runs and the stock24 boot observer-on/off pair were repeated with the existing Faceclaw 39 main and stock 2.4 boot fixtures. All eight reached their virtual limits with no recorded CPU faults, unsupported accesses, or memory policy violations. Main reset was observed in the direct-entry runs and in the eight-second observer-on run. The observer-off run sampled a PC inside the main image; that is not an exact reset observation or proof of identical execution.
+
+The generic test suites passed 73 tests, including pre-start and fault classification. Run hashes, context, samples and cleanup are recorded in [regression evidence](../data/p02-bounded-input-regression-2026-11-21.json); [test output](../data/p02-bounded-input-tests-2026-11-21.txt). This revalidates the P02 observer and reporting gate only. It does not establish full boot, display or physical hardware compatibility.

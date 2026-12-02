@@ -1,0 +1,13 @@
+# Guest UART output in first-frame comparisons
+
+The virtual touch scenario records guest UART transmissions as `requests` and `followup_requests`; its `reply_bytes` and `schedule_reply_bytes` are virtual responses injected into the guest. The first-frame comparator previously required the guest transmissions to be identical when deciding whether input conditions matched. That could classify a genuine firmware-output difference as an incomparable input condition even when the recorded injected responses and other selected inputs matched.
+
+The comparator now retains the recorded injected response bytes, input timing and scenario settings in its condition check. It reports the initial and follow-up guest transmissions separately in `guest_uart_requests`, with left/right data and equality; missing or invalid lists produce unknown equality. Because the virtual replies are derived from guest requests, different requests may also lead to different injected replies. When those replies differ, conditions still do not match; equal recorded inputs do not prove equal timing, internal state or physical behavior.
+
+A regression test confirms that a guest-request change with the same recorded inputs remains comparable and appears as a separate difference. A changed or missing injected reply remains incomparable. Eight comparator tests passed. Reprocessing the retained Faceclaw control and modified candidate reports still yielded matching conditions, 5,147 differing pixels and a passing `different` expectation; their initial and follow-up guest requests matched. No guest was re-executed. This improvement contributes to P08 but does not satisfy its remaining requirements or dependencies.
+
+## Incomplete and malformed scenario records
+
+Equal values alone are not enough to establish matching recorded conditions. The comparator now requires the successful touch/reply/cadence booleans, integer clock mode 2, nonempty even-length lowercase hexadecimal injected responses, two recorded initial guest requests and at least one recorded follow-up request, each nonempty even-length lowercase hexadecimal. Guest request contents remain outputs and are not required to match each other. These checks validate basic record shape, not packet CRC or authenticity. Missing or malformed records therefore cannot produce a matching-condition result merely because the same invalid value appears on both sides.
+
+Nine comparison tests passed, including false or malformed milestones, reply values and request lists. The retained control/modified Faceclaw comparison was reprocessed without guest execution; its conditions still matched and its expected 5,147-pixel difference passed. This does not establish unrecorded input timing or physical compatibility.

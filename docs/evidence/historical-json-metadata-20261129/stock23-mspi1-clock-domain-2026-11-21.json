@@ -1,0 +1,168 @@
+{
+  "trace": {
+    "stop_reason": "machine-stopped",
+    "pc": 5083326,
+    "virtual_ticks": 12375700000,
+    "unhandled_accesses": [
+      {
+        "name": "guard_iom7_tail",
+        "address": 1074139156,
+        "accesses": 1,
+        "operation": "read",
+        "value": 0
+      }
+    ],
+    "nor_diagnostic": {
+      "aborted": 1,
+      "status_read_transfers": 4728,
+      "last_array_address": 23818240,
+      "power_phase": "on",
+      "control": 0,
+      "read_id_transfers": 2306,
+      "tx_entries": 0,
+      "rx_entries": 0,
+      "starts": 8983,
+      "array_read_transfers": 751,
+      "recovering": false,
+      "busy": false,
+      "array_bytes_read": 264631,
+      "debug_abort": "starts=8983,completions=8982,aborts=0,command=6c,ready=True,power=on,clock_enabled=True,clock_selection=8,clock_old=a4234,clock_new=a4235,clock_epoch=5378,start_epoch=5377,fifo=16,control=10000464,ticks=12354881700",
+      "fifo_reads": 73816,
+      "debug_empty": "starts=8983,completions=8982,aborts=1,command=6c,ready=True,power=on,clock_enabled=True,clock_selection=8,clock_old=a4234,clock_new=a4235,clock_epoch=5388,start_epoch=5377,fifo=0,control=0,ticks=12375699100",
+      "completions": 8982
+    },
+    "cpu_faults": {
+      "cfsr": 0,
+      "hfsr": 0
+    }
+  },
+  "red_log_final": "other-module-change-preserves-transfer",
+  "unit_extra": {
+    "count": 30,
+    "passed": true,
+    "checks": [
+      "power-on",
+      "enable",
+      "id-start",
+      "other-valid-672309",
+      "other-preserved-672309",
+      "enable",
+      "id-start",
+      "other-valid-672303",
+      "other-preserved-672303",
+      "enable",
+      "id-start",
+      "other-valid-672305",
+      "other-preserved-672305",
+      "enable",
+      "id-start",
+      "other-valid-672307",
+      "other-preserved-672307",
+      "enable",
+      "id-start",
+      "unchanged-clock",
+      "unchanged-preserved",
+      "enable",
+      "id-start",
+      "disable-own",
+      "disabled-aborts",
+      "enable",
+      "id-start",
+      "own-away",
+      "own-return",
+      "changed-back-aborts"
+    ]
+  },
+  "runs": {
+    "stock23": {
+      "main_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "strict_sha256": "6c545eb735c90c6a17e91a1fc1fe2a08533b28630313232f1e88c4016665b858",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+      "virtual_ticks": 30605000000,
+      "nor_diagnostic": {
+        "busy": false,
+        "power_phase": "on",
+        "control": 0,
+        "debug_empty": "",
+        "rx_entries": 0,
+        "last_array_address": 23815424,
+        "starts": 9262,
+        "completions": 9262,
+        "debug_abort": "",
+        "recovering": false,
+        "read_id_transfers": 2306,
+        "tx_entries": 0,
+        "aborted": 0,
+        "fifo_reads": 83991,
+        "status_read_transfers": 4927,
+        "array_read_transfers": 781,
+        "array_bytes_read": 306695
+      },
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "frame_equal_guest": true,
+      "boot_and_main_observed": true
+    },
+    "stock24": {
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "strict_sha256": "6c545eb735c90c6a17e91a1fc1fe2a08533b28630313232f1e88c4016665b858",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+      "virtual_ticks": 30605000000,
+      "nor_diagnostic": {
+        "control": 0,
+        "debug_empty": "",
+        "power_phase": "on",
+        "last_array_address": 23816448,
+        "starts": 9444,
+        "tx_entries": 0,
+        "debug_abort": "",
+        "array_read_transfers": 820,
+        "completions": 9444,
+        "rx_entries": 0,
+        "read_id_transfers": 2306,
+        "recovering": false,
+        "fifo_reads": 96794,
+        "status_read_transfers": 5046,
+        "aborted": 0,
+        "array_bytes_read": 357431,
+        "busy": false
+      },
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "frame_equal_guest": true,
+      "boot_and_main_observed": true
+    },
+    "cfw39": {
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "strict_sha256": "6c545eb735c90c6a17e91a1fc1fe2a08533b28630313232f1e88c4016665b858",
+      "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+      "virtual_ticks": 30605000000,
+      "nor_diagnostic": {
+        "recovering": false,
+        "debug_empty": "",
+        "busy": false,
+        "starts": 9263,
+        "array_bytes_read": 306695,
+        "fifo_reads": 83992,
+        "control": 0,
+        "read_id_transfers": 2306,
+        "last_array_address": 23815424,
+        "tx_entries": 0,
+        "rx_entries": 0,
+        "completions": 9263,
+        "array_read_transfers": 781,
+        "power_phase": "on",
+        "debug_abort": "",
+        "aborted": 0,
+        "status_read_transfers": 4928
+      },
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "frame_equal_guest": true,
+      "boot_and_main_observed": true
+    }
+  },
+  "limits": [
+    "Clock-domain isolation is a virtual model hypothesis, not physical validation.",
+    "Red and green unit completions use direct method invocation.",
+    "Post-stop trace properties can affect emulation timing; no full observer noninterference proof.",
+    "Three finite scenarios and screen matches do not establish arbitrary firmware support."
+  ]
+}

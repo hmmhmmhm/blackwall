@@ -1,0 +1,46 @@
+{
+  "scope": "generic boot-reset lockup and non-fault control",
+  "runs": [
+    {
+      "capture": "generic-lockup-udf-fixed-20261121-01",
+      "sha256": "2cecafee9fdb4f9a11bc6b5f33d01d862fe4396abb9199791a3ea535f821116f",
+      "main_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "stop_reason": "cpu-lockup",
+      "lockup": true,
+      "cpu_faults": {
+        "cfsr": 65537,
+        "hfsr": 1073741824
+      },
+      "main_reset_hits": 1,
+      "instructions": 51818657
+    },
+    {
+      "capture": "generic-lockup-control-20261121-01",
+      "sha256": "9dbbf9dc8abf68cc21a7267d403e555281c5e82e6e85046ae60076e767fcac22",
+      "main_sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+      "stop_reason": "virtual-limit",
+      "lockup": false,
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "main_reset_hits": 1,
+      "instructions": 138760612
+    },
+    {
+      "capture": "generic-lockup-udf-20261121-01",
+      "sha256": "89e9590d344066167a42472b9f63a43af1fb6d1732820de7f76211e0d3a8f81f",
+      "main_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+      "stop_reason": "observation-invalid",
+      "lockup": null,
+      "cpu_faults": null,
+      "main_reset_hits": null,
+      "instructions": null
+    }
+  ],
+  "tests": "68 passed",
+  "limits": [
+    "Initial failure exposed rejected new stop reason, fixed and rerun.",
+    "Virtual scenario; no physical compatibility or frame claim."
+  ]
+}

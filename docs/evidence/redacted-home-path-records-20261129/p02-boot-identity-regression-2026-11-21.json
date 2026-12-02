@@ -1,0 +1,559 @@
+{
+  "runs": [
+    {
+      "board": "faceclaw38",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "e4da706ebcdde5c543d9769984fd5779602f748cd49187fb2bd0a2a578191981",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0,
+        "main_first": 1,
+        "main_reset_hits": 1
+      },
+      "samples": [
+        {
+          "virtual_ticks": 37800000,
+          "elapsed_seconds": 0.128,
+          "pc": 6404656,
+          "instructions": 378000
+        },
+        {
+          "virtual_ticks": 715200000,
+          "elapsed_seconds": 1.156,
+          "pc": 4432272,
+          "instructions": 7152041
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34560712704,
+        "free_after": 34568519680,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "faceclaw38",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "bab03d4d6f78453dae47c95082b5592964de2ab8acaa4aed51bd30ce9b0dcb06",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4259840
+        },
+        "boot_reset_hits": 1,
+        "context": null,
+        "main_first": 0,
+        "main_reset_hits": 0,
+        "boot_first": 1,
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "pc": 4399594,
+          "elapsed_seconds": 0.123,
+          "virtual_ticks": 39300000,
+          "instructions": 393000
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 1.142,
+          "virtual_ticks": 425000000,
+          "instructions": 4250000
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 2.173,
+          "virtual_ticks": 842700000,
+          "instructions": 8427773
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34551300096,
+        "free_after": 34559213568,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock23",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "5d82200c05e73b79b032a7cc7c40b240369803c4dab8ce29e06bb3b3b1dbf7fe",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_first": 1,
+        "main_reset_hits": 1,
+        "context": {
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "sp": 537393920
+        }
+      },
+      "samples": [
+        {
+          "instructions": 443800,
+          "pc": 6404652,
+          "virtual_ticks": 44400000,
+          "elapsed_seconds": 0.125
+        },
+        {
+          "instructions": 6027000,
+          "pc": 4432270,
+          "virtual_ticks": 602700000,
+          "elapsed_seconds": 1.15
+        },
+        {
+          "instructions": 9135395,
+          "pc": 66,
+          "virtual_ticks": 913500000,
+          "elapsed_seconds": 2.164
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34549858304,
+        "free_after": 34557620224,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock23",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "ee67b1e1a8c6c6cf9fb7d147a0e2a50fcbc8435a05b884701f124825a05364a7",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "context": null,
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "pc": 4402354,
+          "vector_table": 4259840
+        },
+        "boot_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_first": 1
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.121,
+          "instructions": 400484,
+          "virtual_ticks": 40000000,
+          "pc": 4399594
+        },
+        {
+          "elapsed_seconds": 1.137,
+          "instructions": 4328313,
+          "virtual_ticks": 432800000,
+          "pc": 66
+        },
+        {
+          "elapsed_seconds": 2.157,
+          "instructions": 8247973,
+          "virtual_ticks": 824800000,
+          "pc": 66
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34540011520,
+        "free_after": 34547920896,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock24",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "ae4dc47a62b013d827e1e2f135e350c20a7ec22e2154a0f489fe0b059a2e99a6",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "dropped_events": 0,
+        "main_first": 1,
+        "main_reset_hits": 1,
+        "context": {
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        }
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.136,
+          "pc": 6404656,
+          "instructions": 394396,
+          "virtual_ticks": 39400000
+        },
+        {
+          "elapsed_seconds": 1.161,
+          "pc": 4432266,
+          "instructions": 5249724,
+          "virtual_ticks": 524900000
+        },
+        {
+          "elapsed_seconds": 2.166,
+          "pc": 66,
+          "instructions": 9659465,
+          "virtual_ticks": 965900000
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34532667392,
+        "free_after": 34540425216,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "81ef51763609e91e371d15d803be64452decb56805342da89f76609b2cd418d9",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "boot_first": 1,
+        "main_first": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        },
+        "dropped_events": 0,
+        "context": null,
+        "main_reset_hits": 0,
+        "boot_reset_hits": 1
+      },
+      "samples": [
+        {
+          "virtual_ticks": 27600000,
+          "elapsed_seconds": 0.139,
+          "instructions": 276016,
+          "pc": 4399594
+        },
+        {
+          "virtual_ticks": 312500000,
+          "elapsed_seconds": 1.162,
+          "instructions": 3125039,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 619100000,
+          "elapsed_seconds": 2.165,
+          "instructions": 6191295,
+          "pc": 66
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34532773888,
+        "free_after": 34540687360,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": false
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": true,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "a5ead74719e00b235527be8632e084a6df7a5bb45e5d74ee9f588e9da97589b6",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "boot_reset_hits": 1,
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1627389952,
+          "sp": 537393920
+        },
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        },
+        "main_first": 2,
+        "boot_first": 1
+      },
+      "samples": [
+        {
+          "virtual_ticks": 26000000,
+          "pc": 4399586,
+          "elapsed_seconds": 0.143,
+          "instructions": 260312
+        },
+        {
+          "virtual_ticks": 306600000,
+          "pc": 66,
+          "elapsed_seconds": 1.167,
+          "instructions": 3066000
+        },
+        {
+          "virtual_ticks": 569100000,
+          "pc": 66,
+          "elapsed_seconds": 2.179,
+          "instructions": 5691209
+        },
+        {
+          "virtual_ticks": 896200000,
+          "pc": 66,
+          "elapsed_seconds": 3.189,
+          "instructions": 8961915
+        },
+        {
+          "virtual_ticks": 1538800000,
+          "pc": 66,
+          "elapsed_seconds": 4.198,
+          "instructions": 15387695
+        },
+        {
+          "virtual_ticks": 2393300000,
+          "pc": 64,
+          "elapsed_seconds": 5.232,
+          "instructions": 23933012
+        },
+        {
+          "virtual_ticks": 3073800000,
+          "pc": 66,
+          "elapsed_seconds": 6.24,
+          "instructions": 30738000
+        },
+        {
+          "virtual_ticks": 3914400000,
+          "pc": 66,
+          "elapsed_seconds": 7.267,
+          "instructions": 39144058
+        },
+        {
+          "virtual_ticks": 4590700000,
+          "pc": 66,
+          "elapsed_seconds": 8.292,
+          "instructions": 45907117
+        },
+        {
+          "virtual_ticks": 5446300000,
+          "pc": 6404652,
+          "elapsed_seconds": 9.332,
+          "instructions": 54463212
+        },
+        {
+          "virtual_ticks": 6500400000,
+          "pc": 66,
+          "elapsed_seconds": 10.34,
+          "instructions": 65004583
+        },
+        {
+          "virtual_ticks": 7268100000,
+          "pc": 66,
+          "elapsed_seconds": 11.357,
+          "instructions": 72681499
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34540158976,
+        "free_after": 34548068352,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": true
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": false,
+      "exit_code": 0,
+      "report": "<OMITTED_HOME_PATH>",
+      "report_sha256": "82f578184a19b24eb6454493961bc61dc7573c09464be8d460b9567efc757a06",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {},
+      "samples": [
+        {
+          "instructions": 689224,
+          "elapsed_seconds": 0.132,
+          "pc": 4399590,
+          "virtual_ticks": 68900000
+        },
+        {
+          "instructions": 5010000,
+          "elapsed_seconds": 1.147,
+          "pc": 66,
+          "virtual_ticks": 501000000
+        },
+        {
+          "instructions": 9046783,
+          "elapsed_seconds": 2.164,
+          "pc": 66,
+          "virtual_ticks": 904600000
+        },
+        {
+          "instructions": 16296688,
+          "elapsed_seconds": 3.191,
+          "pc": 66,
+          "virtual_ticks": 1629600000
+        },
+        {
+          "instructions": 25411000,
+          "elapsed_seconds": 4.211,
+          "pc": 64,
+          "virtual_ticks": 2541100000
+        },
+        {
+          "instructions": 32959000,
+          "elapsed_seconds": 5.231,
+          "pc": 64,
+          "virtual_ticks": 3295900000
+        },
+        {
+          "instructions": 40826926,
+          "elapsed_seconds": 6.236,
+          "pc": 66,
+          "virtual_ticks": 4082600000
+        },
+        {
+          "instructions": 47430673,
+          "elapsed_seconds": 7.239,
+          "pc": 66,
+          "virtual_ticks": 4743000000
+        },
+        {
+          "instructions": 56345000,
+          "elapsed_seconds": 8.242,
+          "pc": 4432256,
+          "virtual_ticks": 5634500000
+        },
+        {
+          "instructions": 66522000,
+          "elapsed_seconds": 9.246,
+          "pc": 66,
+          "virtual_ticks": 6652200000
+        },
+        {
+          "instructions": 74119000,
+          "elapsed_seconds": 10.249,
+          "pc": 64,
+          "virtual_ticks": 7411900000
+        }
+      ],
+      "stderr": "",
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34514849792,
+        "free_after": 34522767360,
+        "boot_copy_retained": false
+      },
+      "uart_go_to_app": true
+    }
+  ],
+  "limitations": [
+    "Short boot cases did not reach main reset; observer-off main reset is not directly observed.",
+    "Prior real failure controls remain tied to their earlier runner version."
+  ]
+}

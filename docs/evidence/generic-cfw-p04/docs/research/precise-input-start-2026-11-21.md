@@ -1,0 +1,9 @@
+# Precise virtual input start
+
+`probe-main --precise-input-start` now selects a separate one-shot Renode virtual timer when `--device-touch-screen` and an explicit virtual duration are supplied. The timer component is copied with a checked SHA-256 and included in the machine script; comparisons recheck the retained timer source and require matching timer and scenario start ticks. The default remains the sampled startup method. The precise path checks observed model, memory, CPU and GPU faults before injecting input and refuses a missing or inconsistent timer result.
+
+In separate original stock 2.4 boot → Faceclaw 39 and boot → Faceclaw 38 runs, the timer and accepted touch both recorded exactly `30,000,000,000` ticks. Each produced a first nonuniform frame matching its same-event guest read. Their retained comparison matched the recorded model, scenario, exact input time and packets, and all 165,888 first-screen pixels; its expected-equal assertion passed. This is a bounded virtual result, not proof of identical CPU/device state or physical compatibility.
+
+Negative runs confirmed: a host limit before the deadline did not fire the timer or inject touch and is classified `virtual-limit-not-reached`; an unready device at one second failed the scenario; and an earlier RTC model fault left the timer unfired and input unattempted. Timer source tampering was rejected by the comparator. A forced simultaneous device fault at the exact timer boundary has not yet been independently tested.
+
+Six default board/entry smoke runs and observer-enabled/disabled runs were repeated with no collected faults, and 120 related tests passed. The four-image input audit and its seven negative controls passed. Source-verified duplicate images and deterministic fills were removed; captures, models, reports and original inputs remain. [Evidence](../data/precise-input-start-2026-11-21.json). P03 public-checkout verification remains open.

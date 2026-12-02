@@ -1,0 +1,45 @@
+{
+  "commit": "70d0f4c0c935f0de7f3b279822994e748d93377c",
+  "cases": {
+    "stock": {
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "report_sha256": "0b487103f5f1458dc6ac019ad7b08b0a7c7d3792b78e0b9ef54d0a8ca9e040d8",
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "stop_reason": "virtual-limit"
+    },
+    "faceclaw38": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "report_sha256": "d3d6c1027d8308afd7776431f21a7766e26dfad853ff7fe8fed5f84ac914e863",
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "stop_reason": "virtual-limit",
+      "comparison_sha256": "0ec16ed1928e0d32d648889617f15f1360ac8769230cf5dd738293f266f8be44",
+      "different_pixels": 0
+    },
+    "faceclaw39": {
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "package_sha256": "2a31417f04cec16ecd4e4c3e575d89ce77fb3c5386b47cdb49b9753aaefb1c32",
+      "report_sha256": "083eeaf8efde937f627020671bca96bc6cfda10f6f9269eaf6013076de94a977",
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "stop_reason": "virtual-limit",
+      "comparison_sha256": "bef9f0374ebcd169bcf248853549234e75b49d3ab339416df85e060196cbdb7b",
+      "different_pixels": 0
+    },
+    "glassly": {
+      "main_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "package_sha256": "e6040ddfdebeb662f830aa974f45ff673491eeeabdab5c08a64d4c6be8907d1b",
+      "report_sha256": "c00122478ba5b72ec0686d5df8586bfaaf65b24f21643f4e818617513d103e7e",
+      "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "same_event_guest_match": true,
+      "stop_reason": "virtual-limit",
+      "comparison_sha256": "23dc1b35be19e4abe794b2eca2567f74c415c31239210ca969b0e3d5fb9c8df6",
+      "different_pixels": 0
+    }
+  },
+  "scope": "local shared-object clone, direct main, simulated touch/UART",
+  "hardware_accessed": false
+}

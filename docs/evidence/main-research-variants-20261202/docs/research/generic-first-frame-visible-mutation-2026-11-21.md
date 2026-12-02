@@ -1,0 +1,11 @@
+# Comparing first frames of a firmware mutation
+
+**Timing correction:** The original comparator did not check the recorded virtual input start time. The two runs started input at different virtual ticks, so the earlier expected-different assertion is **incomparable** under the corrected check. The 5,147-pixel difference remains an observation; this comparison alone does not establish its cause. See [the timing audit](first-frame-stimulus-timing-audit-2026-11-21.md).
+
+**Later rerun:** A new pair was executed with the precise timer and the same recorded input start time. Its expected-different comparison passed; see [the precise-input result](precise-visible-mutation-2026-11-21.md). The original pair remains incomparable.
+
+The previously documented Faceclaw 38-derived baseline and display-color mutation were reconstructed from the recorded bytes and independently matched their earlier input hashes. With the same stock 2.4 boot fixture, generic virtual touch/UART scenario, model and recorded stimulus packets, both reached boot and main reset and produced verified first nonuniform frames. The new `compare-first-frame` command found 5,147 different pixels out of 165,888. The expected-different assertion passed and an expected-equal assertion failed. Both raw frames matched same-event guest reads. [Evidence](../data/generic-first-frame-visible-mutation-2026-11-21.json).
+
+The comparison rechecks model, runtime, scenario and frame artifacts and refuses an expected result when recorded settings or packets differ. A deliberately modified guest snapshot was rejected. Two comparison tests passed. The new runs did not use a PC hook to independently prove execution of the modified call; the same mutation's execution was observed in the earlier [bounded reference scenario](visible-firmware-mutation-2026-11-21.md). Matched recorded settings and packets are not proof of instruction-identical execution or physical compatibility.
+
+The comparison report, lossless frame previews and difference image remain local. Verified duplicate input copies and deterministic fill files were removed; canonical source and captured evidence remain. The record includes actual free space before and after cleanup. This is partial P08 evidence, not completion of its four-firmware matched-condition and dependency requirements.

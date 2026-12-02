@@ -1,0 +1,16 @@
+{
+  "report_sha256": "06c1dbea360005cf9d383288ec974d572032dc52731b69b1ed04cb38be218f8d",
+  "audit_sha256": "08f6dc86f52c5fbf99c49981db1c8e5273aaddffaeacbabe8c0070f25fa9c3b7",
+  "predicate_sequence": 5,
+  "rejected_sequences": [
+    4,
+    6
+  ],
+  "sp_value": "0xdead0000",
+  "handoff_hits": 0,
+  "main_reset_hits": 0,
+  "dropped_events": 0,
+  "images_unchanged": true,
+  "subsequent_classification": "unsupported-model",
+  "scope": "historical virtual invalid-SP control; not a cross-version rejection or physical validation"
+}

@@ -1,0 +1,7 @@
+# Unknown firmware default and explicit execution
+
+A temporary one-byte mutation at offset `0x2000` of the retained stock 2.4 main image produced SHA-256 `77e19810d145df313dae1e35d7b71e91fefccc508283dd2abb7ed091185e5f6f`. With no `--board`, the current CLI rejected that unknown hash before execution, generated a pre-start failure report, and did not create a firmware copy. With explicit `--board shared-experimental`, the same input ran from direct main reset, observed the reset context and reached the two-second virtual limit without reported unsupported accesses. Report SHA-256 `b1f8c2518baca24f8042b9208f41aaab2690121058bbbd0ba5ba35cdc759cbe9`; the actual stop was 2.0239 virtual seconds. The mutation is a test input, not an independently developed firmware, and its use of an explicit fixture does not prove compatibility or complete boot.
+
+The temporary modified source was removed after the run; `clean-capture` removed three verified reproducible copies and its journal recorded 7,618,560 additional free bytes. Original package, reports and model evidence remain.
+
+Following the default-board code change, the progress evaluator reports 5/100: P02's prior claim references older hashes of probe/recovery code and tests. That is evidence invalidation, not proof that its previously observed virtual runs failed. P02 must be substantively revalidated for the changed behavior before its eight points can be restored; P03 remains independently unverified. Do not replace hashes without that review.

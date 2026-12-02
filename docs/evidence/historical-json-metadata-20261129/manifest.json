@@ -1,0 +1,880 @@
+{
+  "scope": "Historical JSON metadata, not independently rerun",
+  "files": [
+    {
+      "original_relative_path": "docs/data/appended-udf-failure-2026-11-21.json",
+      "sha256": "ddb1566d47d136062b5511a350e9f3fbf50401ef4d3cc0dc8e2de67a49863677",
+      "bytes": 1777
+    },
+    {
+      "original_relative_path": "docs/data/board-anchor-input-integrity-2026-11-21.json",
+      "sha256": "b95bd587b1d56113738bc84286540c1d2c808290d7c64ef2b3b21ca47ab610d5",
+      "bytes": 3351
+    },
+    {
+      "original_relative_path": "docs/data/board-anchor-preflight-audit-2026-11-20.json",
+      "sha256": "b31c5c7710996159a71f83d5b46fbe1f0a8c06bd0d799e7a43cc9818ac9b8aa1",
+      "bytes": 21151
+    },
+    {
+      "original_relative_path": "docs/data/board-fingerprint-real-input-2026-11-21.json",
+      "sha256": "8411e550c87cef21f70269473be960fe10ae2535371b53d157be04551ae071da",
+      "bytes": 1809
+    },
+    {
+      "original_relative_path": "docs/data/boot-anchor-preflight-2026-11-20.json",
+      "sha256": "a5d942cd2ee34f5519f306dc6d8497cd63ebd866ab7ba4ebbcefa43c86cb02ff",
+      "bytes": 1810
+    },
+    {
+      "original_relative_path": "docs/data/coldboot-board-fixture-comparison-2026-11-20.json",
+      "sha256": "6bc13c60dbfe2cef4d7cb717cba66180da4991c91c964f63f6118bbf6367f813",
+      "bytes": 3765
+    },
+    {
+      "original_relative_path": "docs/data/current-imu-udf-negative-2026-11-21.json",
+      "sha256": "e43b263d0a40624afcbdf31b04d886472e7d3567aa94855cf114c39a3d0d8697",
+      "bytes": 2860
+    },
+    {
+      "original_relative_path": "docs/data/evenota-direct-boot-2026-11-20.json",
+      "sha256": "d68bb37443ba0928e175dfee5c16a12db75010965f1d445f65d6670f1d0358a2",
+      "bytes": 1171
+    },
+    {
+      "original_relative_path": "docs/data/evenota-stock-boot-frame-2026-11-20.json",
+      "sha256": "a19135d1b4d1d1735ef4c917869e28d253da034074a44b42b6d1039de928b0a4",
+      "bytes": 1178
+    },
+    {
+      "original_relative_path": "docs/data/executed-changed-instruction-comparison-2026-11-20.json",
+      "sha256": "eded16dfe0f9b3d6c7371537ab5647cccc15104b1a6dd6cf3dcbfeea9a476875",
+      "bytes": 4087
+    },
+    {
+      "original_relative_path": "docs/data/faceclaw-evenota-stockboot-frame-2026-11-20.json",
+      "sha256": "16f5956fee25b9fc8deb5aba31d86b7f50ab6c5528ea3648b396d749c85a2e6d",
+      "bytes": 1402
+    },
+    {
+      "original_relative_path": "docs/data/faceclaw-raw-bootstrap-frame-2026-11-21.json",
+      "sha256": "44685c9b8ffd88db2f8690d0ace59ce201ea7243f10759624a802f6f8a6430b6",
+      "bytes": 1081
+    },
+    {
+      "original_relative_path": "docs/data/faceclaw39-candidate-frame-2026-11-21.json",
+      "sha256": "8f0ad72bbe602f93facd6455a2a7f1c759c43fcd409401482a0fa5df550cccde",
+      "bytes": 1727
+    },
+    {
+      "original_relative_path": "docs/data/first-frame-observer-control-2026-11-21.json",
+      "sha256": "af04706e101f68d32358359251bbdb488a05dc99a1d7a87b026320dc3407c531",
+      "bytes": 621
+    },
+    {
+      "original_relative_path": "docs/data/first-frame-stimulus-timing-audit-2026-11-21.json",
+      "sha256": "88ea65e73940407b5a6d04889ab1ee1b7ca442571c6a7a1cda9dac90eaf5353a",
+      "bytes": 1753
+    },
+    {
+      "original_relative_path": "docs/data/four-image-diff-audit-2026-11-21.json",
+      "sha256": "1e777e7c1bc85ae3671704802e2b87c2d05c823d591de2c8fbad7d40e4300f16",
+      "bytes": 32438
+    },
+    {
+      "original_relative_path": "docs/data/frame-comparison-reference-candidate-2026-11-20.json",
+      "sha256": "b300606d7460301babfda302d0bfcd62f78b6d5f88b3d957b5e9c907cb57f55a",
+      "bytes": 2911
+    },
+    {
+      "original_relative_path": "docs/data/frame-difference-visualization-2026-11-21.json",
+      "sha256": "af07f61b2c319ecc6cdef6247b7f58edc9cc9c56fa8d8ae6998e94118bc42ad0",
+      "bytes": 485
+    },
+    {
+      "original_relative_path": "docs/data/frame-entry-validation-2026-11-21.json",
+      "sha256": "dbf47c9b836ef3645f10ef6a375802ba0c4a714ac566eb439cd04ef6e11b39f7",
+      "bytes": 507
+    },
+    {
+      "original_relative_path": "docs/data/frame-prefix-input-2026-11-21.json",
+      "sha256": "1d002d0115776e77fb2b42c32143b6c90dbcd36b6db07026b8d44c54fadeb283",
+      "bytes": 1482
+    },
+    {
+      "original_relative_path": "docs/data/generic-boot23-mismatch-2026-11-21.json",
+      "sha256": "b228706aae00456f1e33fcadaffdfc080e75b818df1e0ad8c0da4818609b9f0f",
+      "bytes": 2175
+    },
+    {
+      "original_relative_path": "docs/data/generic-cfw-p02-context-report-evidence-2026-11-20.json",
+      "sha256": "394fbd5713aef201c68e041bd92c289129e07885db39f585e5c8558f106e1e62",
+      "bytes": 3647
+    },
+    {
+      "original_relative_path": "docs/data/generic-cfw-p02-direct-observer-evidence.json",
+      "sha256": "d58afd8b30bc4e6b70def004662444e202f4649815351096bc655be35f068c07",
+      "bytes": 4742
+    },
+    {
+      "original_relative_path": "docs/data/generic-cfw-p02-recheck-evidence.json",
+      "sha256": "c9078eebf4f8dd5761c64226635e59b0a3c43a1685335d00a86a0274b35d1234",
+      "bytes": 4049
+    },
+    {
+      "original_relative_path": "docs/data/generic-cfw-p02-sram-regression-2026-11-20.json",
+      "sha256": "5471af2365c319dbbeee4bdc3fca312653857c8da685bcae0ed49f654a2b562e",
+      "bytes": 4616
+    },
+    {
+      "original_relative_path": "docs/data/generic-dual-entry-observer-2026-11-21.json",
+      "sha256": "08497af85cd1feee576cffd72753fa8b72c1f646aafa8cc5371e5c563ae4f533",
+      "bytes": 6093
+    },
+    {
+      "original_relative_path": "docs/data/generic-first-frame-visible-mutation-2026-11-21.json",
+      "sha256": "fe5863623801fc5569438f4b788f027dd42f655ee476ca50e1c977eefb65fdcb",
+      "bytes": 3629
+    },
+    {
+      "original_relative_path": "docs/data/generic-gpio-board-mismatch-2026-11-20.json",
+      "sha256": "68a17b440eaa3a774d23ec837233c33611903744da803d4986a7a851c49f8578",
+      "bytes": 1997
+    },
+    {
+      "original_relative_path": "docs/data/generic-host-limit-report-2026-11-21.json",
+      "sha256": "8d0c9ed9a2ce5cfe75ee83a1e5273ee84e98631e5cbd75ec2bbdc26791944e85",
+      "bytes": 976
+    },
+    {
+      "original_relative_path": "docs/data/generic-input-bounded-read-2026-11-21.json",
+      "sha256": "d9f7a1045ac2d54fdb08750a2638f1c5b7fdc0f622aa00495d90341246523215",
+      "bytes": 405
+    },
+    {
+      "original_relative_path": "docs/data/generic-input-readiness-2026-11-21.json",
+      "sha256": "6b6c3300c083e033797357dce356e7f3ea16be205220f8462f7e2699d221d90d",
+      "bytes": 2187
+    },
+    {
+      "original_relative_path": "docs/data/generic-lockup-fault-2026-11-21.json",
+      "sha256": "6e896c4f09aa4d45c83b300c9198f6c2d10c2daa54a47d17edf85287b7eeb1fa",
+      "bytes": 1521
+    },
+    {
+      "original_relative_path": "docs/data/generic-lockup-matched-comparison-2026-11-21.json",
+      "sha256": "85ff57683cfcc9ccb1cafa1dc194ea933b4ffa8ee9314d41abcc098a2fc36065",
+      "bytes": 1423
+    },
+    {
+      "original_relative_path": "docs/data/generic-lockup-p02-regression-2026-11-21.json",
+      "sha256": "71a4e41fb51db3d4518051b766eebc366de4830d245cf6736d7e136eacab0790",
+      "bytes": 2744
+    },
+    {
+      "original_relative_path": "docs/data/generic-no-handoff-control-2026-11-20.json",
+      "sha256": "4eee703e0d48f2f9fc9c39cce93bd5840533fefafbdd47de251e21291952b17c",
+      "bytes": 1123
+    },
+    {
+      "original_relative_path": "docs/data/generic-probe-dashboard-2026-11-20.json",
+      "sha256": "0796d23aee5fbb3d9497625ac0787929430d550bb2fa370cb0fda3a2342df967",
+      "bytes": 1201
+    },
+    {
+      "original_relative_path": "docs/data/generic-reset-context-review-2026-11-20.json",
+      "sha256": "151e27eee1fa786d3d50642098dc20e4d313e5393573cee9a944f63008fd5141",
+      "bytes": 747
+    },
+    {
+      "original_relative_path": "docs/data/generic-screen-activation-dependency-2026-11-21.json",
+      "sha256": "8e2d5a6a57079d1d8f6fcec75cbfd0174a71ab5be71abacadf72bef5c6700e9d",
+      "bytes": 3192
+    },
+    {
+      "original_relative_path": "docs/data/generic-screen-pass-boundary-2026-11-20.json",
+      "sha256": "dec4450ac65c06160180b58ec25af6d0a6b47f79559aea2d56518ea63e994569",
+      "bytes": 783
+    },
+    {
+      "original_relative_path": "docs/data/generic-sram-provenance-2026-11-20.json",
+      "sha256": "ca35eabeb38ccfc3de265c97c3614878f60469d9135e19d6f4a9643927fad075",
+      "bytes": 1067
+    },
+    {
+      "original_relative_path": "docs/data/generic-udf-control-2026-11-20.json",
+      "sha256": "c47bebd0ae7f9ef0bf5dfcd8761ac4513ec32aca05c13e4e224864a650f976d4",
+      "bytes": 663
+    },
+    {
+      "original_relative_path": "docs/data/glassly-display-anchor-review-2026-11-20.json",
+      "sha256": "361c83b0669bf1d634fc6963d26368028970eec41256d09e880b1d9027dcc8d3",
+      "bytes": 10555
+    },
+    {
+      "original_relative_path": "docs/data/imu-fixture-layout-assessment-2026-11-21.json",
+      "sha256": "ef780933d209df80299df66e6227cb08e05ce738318b27bd27e0520f0c6289bf",
+      "bytes": 1249
+    },
+    {
+      "original_relative_path": "docs/data/imu-guest-buffer-faceclaw39-2026-11-21.json",
+      "sha256": "1f3592e170ca73f22ac1988f604713b96ef86188831095a672a1f30a3ed0d413",
+      "bytes": 1500
+    },
+    {
+      "original_relative_path": "docs/data/imu-redacted-template-validator-2026-11-21.json",
+      "sha256": "0499f75179411a9e352228d1a4579679ad113b5cb79d4cf833de84315d3bd5a9",
+      "bytes": 1126
+    },
+    {
+      "original_relative_path": "docs/data/independent-raster-command-control-2026-11-20.json",
+      "sha256": "84e52baf93e52ec53bc60e7d475798ff211bd6d01cbaa1377cdfb7e980ff2357",
+      "bytes": 795
+    },
+    {
+      "original_relative_path": "docs/data/integrated-clean-boot-udf-control-2026-11-22.json",
+      "sha256": "2cd5e50501ffd8d6cd4e34b8ebcf51768b4061717404ba478b8ae9597dbf99e5",
+      "bytes": 1930
+    },
+    {
+      "original_relative_path": "docs/data/nonprecise-comparison-2026-11-21.json",
+      "sha256": "51de0e00f2c271fcd1e216f810f8be0fdf0c87dd78fa571a989777e43c76b039",
+      "bytes": 925
+    },
+    {
+      "original_relative_path": "docs/data/p02-a8-regression-2026-11-21.json",
+      "sha256": "0ad749cfe4941315f7e5efeb2e1ec36821bfc3463eda5cefb47baf9edce06bac",
+      "bytes": 18073
+    },
+    {
+      "original_relative_path": "docs/data/p02-boot23-shared-regression-2026-11-21.json",
+      "sha256": "fe91e09e4fbc41acc8dc91b06f83f2b9276b64b884a70d171514f1ba972fc95f",
+      "bytes": 22582
+    },
+    {
+      "original_relative_path": "docs/data/p02-bounded-input-regression-2026-11-21.json",
+      "sha256": "b8c655193da929d67348c583b25445d34b8986c6e48e51633222741d0b96ca94",
+      "bytes": 20780
+    },
+    {
+      "original_relative_path": "docs/data/p02-coldboot-rtc-regression-2026-11-21.json",
+      "sha256": "58cde3c00875d690ca5c4994a89746d2c1a1b18dbb7e5fedd8be43370f049f2c",
+      "bytes": 9892
+    },
+    {
+      "original_relative_path": "docs/data/p02-failure-priority-regression-2026-11-21.json",
+      "sha256": "4d2d19f5a323d424c8883b176d279058b778ae38ccd9591278bddedd2e798c40",
+      "bytes": 15220
+    },
+    {
+      "original_relative_path": "docs/data/p02-first-frame-regression-2026-11-21.json",
+      "sha256": "ed34ce4fd4903cca3f646b78f1c6666147b30ad67aab2ab924dd3eb14fe37530",
+      "bytes": 9598
+    },
+    {
+      "original_relative_path": "docs/data/p02-shared-board-regression-2026-11-21.json",
+      "sha256": "c572adc4b864ab72a12397ff54a97e0f066738075ed0d1df76c93742b6cde0d2",
+      "bytes": 14614
+    },
+    {
+      "original_relative_path": "docs/data/p02-shared-report-regression-2026-11-21.json",
+      "sha256": "aaaf2cf2481038e7d5f0fdcd0c993e2ad77a89558393f7c3748e730cf29ca0e7",
+      "bytes": 14313
+    },
+    {
+      "original_relative_path": "docs/data/p02-stimulus-regression-2026-11-21.json",
+      "sha256": "511bf13e59da68f571ba63fcb2fdc3c3319db8b59eb2dc6843281af3dd517b9d",
+      "bytes": 9943
+    },
+    {
+      "original_relative_path": "docs/data/p02-touch-regression-2026-11-21.json",
+      "sha256": "74142b83bba375ece456754a8153640bc45e3058d7f48d595b93d61e02d719a9",
+      "bytes": 11437
+    },
+    {
+      "original_relative_path": "docs/data/p04-current-custom-package-smoke-2026-11-22.json",
+      "sha256": "b1dccb40d2789d121434f06abdfae649ee4a50d58fc536b921bb55daa2850b9c",
+      "bytes": 1292
+    },
+    {
+      "original_relative_path": "docs/data/p04-current-package-smoke-2026-11-22.json",
+      "sha256": "75285ed7a158192f16f40a462129ea8fcfe2d465e2065145ecc35034515c0bcc",
+      "bytes": 1292
+    },
+    {
+      "original_relative_path": "docs/data/p04-four-package-preflight-2026-11-21.json",
+      "sha256": "1a0ef5081d7deb8272db689e2401091e34b66370fab5e7ff5833800e5260ccec",
+      "bytes": 1553
+    },
+    {
+      "original_relative_path": "docs/data/p05-stock23024-exact-boot-marker-2026-11-22.json",
+      "sha256": "33c3c1e674d954fd11b699d7e4e64f2dcfbf8552730c4712aa8d02946649e37b",
+      "bytes": 2763
+    },
+    {
+      "original_relative_path": "docs/data/p05-unknown-board-selection-2026-11-21.json",
+      "sha256": "d8bf6ced8675d7bf5f99721432888cb8186ce6dd117eeb8c659801642e4e8429",
+      "bytes": 752
+    },
+    {
+      "original_relative_path": "docs/data/p06-faceclaw38-package-boot-23024-2026-11-22.json",
+      "sha256": "cc29cf6be6df29e4de4bb6af24688b44626a1aec7f9f1128a99ad5035c847a28",
+      "bytes": 1202
+    },
+    {
+      "original_relative_path": "docs/data/p06-guest-rejection-retained-2026-11-21.json",
+      "sha256": "007e418298eae96dcf1984ddc6ce9fb681c3f85cf8adc4b137e21b9a09850834",
+      "bytes": 529
+    },
+    {
+      "original_relative_path": "docs/data/p06-observer-first-frame-comparison-2026-11-21.json",
+      "sha256": "92af248d328a60042e83f14df376d124caa7bc8429e868090a7056719addb53a",
+      "bytes": 700
+    },
+    {
+      "original_relative_path": "docs/data/p06-own-package-boot-two-cfw-2026-11-22.json",
+      "sha256": "b923e33e606095530e724f3fb5d6931d868bfec6295267608045a0d9f9c52a70",
+      "bytes": 2613
+    },
+    {
+      "original_relative_path": "docs/data/p06-stock23024-boot-stock24-main-2026-11-22.json",
+      "sha256": "8af229ee883bb8ea31ef8777b10cb03103a2d4e453cdf8ba24777fd6df053320",
+      "bytes": 1239
+    },
+    {
+      "original_relative_path": "docs/data/p07-instrumented-no-frame-control-2026-11-21.json",
+      "sha256": "2b6f6609c74bef756cdec2a26723a1cd472edd54cd91f3375a34d6f61dc79ba6",
+      "bytes": 571
+    },
+    {
+      "original_relative_path": "docs/data/p07-running-main-no-frame-2026-11-21.json",
+      "sha256": "1dcf8b671cc178db4453f556f780eb1800787a6463671d2944aa8883cac0481a",
+      "bytes": 649
+    },
+    {
+      "original_relative_path": "docs/data/p08-current-direct-five-input-matrix-2026-11-21.json",
+      "sha256": "4b834cc027f7bf5fb6bca456c9c693ba2b1d4bf945eef876b9b155b0746cc90d",
+      "bytes": 3335
+    },
+    {
+      "original_relative_path": "docs/data/p08-current-direct-udf-failure-2026-11-22.json",
+      "sha256": "eee7756305640f93ba254f5de7e9931aa6b5e4d1103f6cfc53292e2886092752",
+      "bytes": 1591
+    },
+    {
+      "original_relative_path": "docs/data/p08-direct-current-mutation-2026-11-21.json",
+      "sha256": "59689c3dfc54c49674c4f770e3fc4598744e087dfc3fcdd2ad6379650805870a",
+      "bytes": 2168
+    },
+    {
+      "original_relative_path": "docs/data/package-capture-recovery-2026-11-21.json",
+      "sha256": "1061a5d6176514e1fe1f4fed0e99396d9b107f3564c4dd0ccb4d9d6d609102da",
+      "bytes": 1031
+    },
+    {
+      "original_relative_path": "docs/data/portable-stock24-main-frame-2026-11-20.json",
+      "sha256": "09b0c13229e792f259c56944e04d2215d5d0592bae9d5083521ffd1b586f4797",
+      "bytes": 965
+    },
+    {
+      "original_relative_path": "docs/data/probe-required-frame-2026-11-21.json",
+      "sha256": "ec41b419ea10518a129033ab9dbcce8f72f46df091f438ce02454b4f8df6b181",
+      "bytes": 873
+    },
+    {
+      "original_relative_path": "docs/data/probe-required-main-entry-2026-11-21.json",
+      "sha256": "3ea149684a15e6c7ceca1cb946d43edc55df14b200fd6ffe83e1b43a4e8f47cb",
+      "bytes": 2040
+    },
+    {
+      "original_relative_path": "docs/data/reference-candidate-boot-frame-2026-11-20.json",
+      "sha256": "1b367d26d851600bd12f2b64c64f07041f6a957da51efcb75c9f56743b7b2b29",
+      "bytes": 1689
+    },
+    {
+      "original_relative_path": "docs/data/reference-family-candidate-frame-2026-11-20.json",
+      "sha256": "d3b46f6a607af59ac032f8a95a471bde5a95f314cd87455be2e53bdb141085fc",
+      "bytes": 1274
+    },
+    {
+      "original_relative_path": "docs/data/reference-image-diff-summary-2026-11-21.json",
+      "sha256": "6107e2d61c6430c54be76a9bced553d9787a6d8adeab7ce473bee010051d4abf",
+      "bytes": 5709
+    },
+    {
+      "original_relative_path": "docs/data/rtc-fault-report-2026-11-21.json",
+      "sha256": "0999de9a7ef6a1af8037f30813f5eb34e7880b100a1915dbfa0678478d3e1799",
+      "bytes": 1069
+    },
+    {
+      "original_relative_path": "docs/data/shared-board-reference-diagnostic-2026-11-21.json",
+      "sha256": "855f5225313b9fa0001013c6d2c5704ba409931ca63ec98cdc7d4437f6d2bf4c",
+      "bytes": 2077
+    },
+    {
+      "original_relative_path": "docs/data/shared-board-retention-call-preflight-2026-11-21.json",
+      "sha256": "63ce1442911d62c97221ee82cd9603cab035d88c1a263f3f8b5c3422d06b730b",
+      "bytes": 1685
+    },
+    {
+      "original_relative_path": "docs/data/shared-current-four-direct-comparison-2026-11-21.json",
+      "sha256": "e51e8cd9aa4dc37643babe6c44732839d782f9258e3618fb7a590a504bf80b02",
+      "bytes": 1749
+    },
+    {
+      "original_relative_path": "docs/data/shared-family-faceclaw38-glassly-2026-11-21.json",
+      "sha256": "1de98a851eb5fb9fa14d3e6c39be005b7613f5d28113494d0a3df2ad3d23ac5d",
+      "bytes": 1778
+    },
+    {
+      "original_relative_path": "docs/data/startup-checkpoint-controls-2026-11-20.json",
+      "sha256": "91549f6400915fa002b280bae63b963c2a3a6f667f3837d209905c66676c24c7",
+      "bytes": 1233
+    },
+    {
+      "original_relative_path": "docs/data/stock-cross-version-boot-control-2026-11-20.json",
+      "sha256": "2237dca6b2709eee320b9f11be04e41a08c49db9b659f9e03e80bfc0c5cecd1c",
+      "bytes": 1474
+    },
+    {
+      "original_relative_path": "docs/data/stock-frame-boot-direct-2026-11-20.json",
+      "sha256": "45f00029235167aea68186dbb372cf3f88dd45f5e03df4fd47aa8c13494914f0",
+      "bytes": 873
+    },
+    {
+      "original_relative_path": "docs/data/stock-main-board-dedup-2026-11-21.json",
+      "sha256": "ac1d2a45f51465a9e5a624d04b6dceaab2b14fedc6380d09f2f34996f9e9c847",
+      "bytes": 1894
+    },
+    {
+      "original_relative_path": "docs/data/stock-main-reset-context-frame-2026-11-20.json",
+      "sha256": "616e3c59c2dfd312f9d335351375e063dbab21e1e6cb83da26515d94f71506db",
+      "bytes": 924
+    },
+    {
+      "original_relative_path": "docs/data/stock-main-whitespace-revalidation-2026-11-21.json",
+      "sha256": "10b0f931c5f28c2e6ddefc73baa530e57118aa520d9141d5f9105e4789985094",
+      "bytes": 2665
+    },
+    {
+      "original_relative_path": "docs/data/stock23-mspi1-clock-domain-2026-11-21.json",
+      "sha256": "c7e5391fd380049d2a9fb5ed1c4e71a13fc97f7a81a23790fd14fb678425ae81",
+      "bytes": 5527
+    },
+    {
+      "original_relative_path": "docs/data/touch-scenario-cli-negative-controls-2026-11-21.json",
+      "sha256": "6fe132b426742dd9145b7ef8b6ed985a2b42d5fba4bf7d17fef309cbd190c8b7",
+      "bytes": 3253
+    },
+    {
+      "original_relative_path": "docs/data/virtual-boot-reset-fault-control-2026-11-20.json",
+      "sha256": "a752d644e37e41071fa20aa23d1fda10a8ca116d836170fe8fbc7ed97c456f84",
+      "bytes": 761
+    },
+    {
+      "original_relative_path": "docs/data/appended-code-execution-frame-2026-11-20.json",
+      "sha256": "2690231807452bda1023df094440d64973935ac60bb88e96fb235d0d7d3c5aa6",
+      "bytes": 2000
+    },
+    {
+      "original_relative_path": "docs/data/appended-code-return-frame-2026-11-20.json",
+      "sha256": "d0a35f15f14db9b9f081a40afe964548e2cb5f1eb1660a75feefa2825ce214ec",
+      "bytes": 1686
+    },
+    {
+      "original_relative_path": "docs/data/appended-reference-frame-2026-11-20.json",
+      "sha256": "39275986f2acd12e1ec540505a733c27b83d3f0c75305e969e2bfcddcdc81589",
+      "bytes": 1378
+    },
+    {
+      "original_relative_path": "docs/data/cfw-main-reset-frame-observer-2026-11-20.json",
+      "sha256": "b7de315a2b757182b77c3a4477b9fbf9ee2051faaec0fa9a404487c94cdb4593",
+      "bytes": 3575
+    },
+    {
+      "original_relative_path": "docs/data/coldboot-rtc-profile-2026-11-21.json",
+      "sha256": "cd0ca158c50207f80cf1b7b64fe5786bb7a83218801f6367c748f7797a020910",
+      "bytes": 4020
+    },
+    {
+      "original_relative_path": "docs/data/cross-family-anchor-relocation-2026-11-21.json",
+      "sha256": "507a4411fde51c8ef84f544f6b79873ba4172617eaa54745b7cc3dc70798624f",
+      "bytes": 15056
+    },
+    {
+      "original_relative_path": "docs/data/direct-reset-observer-audit-2026-11-20.json",
+      "sha256": "b6a0b6955b140d3bf4a0602e718cd3933b99b64f2235b983d14247e600060b92",
+      "bytes": 2035
+    },
+    {
+      "original_relative_path": "docs/data/frame-preflight-2026-11-21.json",
+      "sha256": "3ae704b77d1315d41404bbb290927144bd03532eab9502d05f1bd62cc7fdf71d",
+      "bytes": 1503
+    },
+    {
+      "original_relative_path": "docs/data/generic-first-frame-boundary-2026-11-21.json",
+      "sha256": "3fd48685e5c8b416550d37a7bb79cd5117b8645e26f175e599aa19e38bbfa004",
+      "bytes": 3822
+    },
+    {
+      "original_relative_path": "docs/data/generic-first-frame-integration-2026-11-21.json",
+      "sha256": "11f246976a7e2ac3de082c45ab7ea8387d1ec9a7bb334ca97ea25f435d60e23e",
+      "bytes": 8502
+    },
+    {
+      "original_relative_path": "docs/data/generic-four-image-dual-entry-2026-11-21.json",
+      "sha256": "e2f4c36db497ba0cbd31e5c3de497915b2ff4589c09a60c02d0c624cb640786e",
+      "bytes": 10019
+    },
+    {
+      "original_relative_path": "docs/data/generic-prestart-failure-dashboard-2026-11-20.json",
+      "sha256": "1210de5e44bf3546e39710f1c20f2012ebb69a273d0928db692ef6c6bdc7351f",
+      "bytes": 1183
+    },
+    {
+      "original_relative_path": "docs/data/generic-touch-four-image-matrix-2026-11-21.json",
+      "sha256": "3294462c061271f83a5de6a59d0bf0869bcf9fb391020476ed5e6246b306e707",
+      "bytes": 13326
+    },
+    {
+      "original_relative_path": "docs/data/glassly-auto-selection-2026-11-21.json",
+      "sha256": "494cddf2def1ce54829a09ae7ae8fb258c8202379815ce5e2b507987ceff90ce",
+      "bytes": 7007
+    },
+    {
+      "original_relative_path": "docs/data/glassly-wake-source-audit-2026-11-20.json",
+      "sha256": "5e65667b59349aef06581fd8ac37bfc438b99f3907cdfef8e224fc5c948b76a8",
+      "bytes": 821
+    },
+    {
+      "original_relative_path": "docs/data/glassly-wake-stdlib-audit-2026-11-20.json",
+      "sha256": "a982ba67c077b8e8de859149283c092e9ac6b71d7b92acaf6155ceb93a950e7a",
+      "bytes": 1478
+    },
+    {
+      "original_relative_path": "docs/data/integrated-clean-23024-boot-frame-2026-11-22.json",
+      "sha256": "3845848dd8c5312d6bf8972615d397cd63531f24e52ef878c345fd84f9d7d0b3",
+      "bytes": 953
+    },
+    {
+      "original_relative_path": "docs/data/integrated-clean-four-boot-frames-2026-11-22.json",
+      "sha256": "c3612f0a8eb1d3ca7ed52ec357d42c08f0c6eb7b8fbd29e6fa99ba1c46a4512a",
+      "bytes": 4673
+    },
+    {
+      "original_relative_path": "docs/data/integrated-clean-four-mutation-comparisons-2026-11-22.json",
+      "sha256": "19467878c3b4621d2eaa8b441684fe342eeeeafd64a224eb02445b6ff4a66987",
+      "bytes": 1788
+    },
+    {
+      "original_relative_path": "docs/data/integrated-clean-four-package-frames-2026-11-22.json",
+      "sha256": "d62961a7092e628167c4afe252653f87e4e2dfc90731583e29189771acfd7673",
+      "bytes": 2401
+    },
+    {
+      "original_relative_path": "docs/data/local-review-update-2026-11-21.json",
+      "sha256": "fc36d76fcfb80d33a04987fe9e28e6b3667461282bf95f3f0095cc05fe491a0c",
+      "bytes": 1204
+    },
+    {
+      "original_relative_path": "docs/data/p03-current-package-clean-checkout-2026-11-21.json",
+      "sha256": "4333693d2805c89bee1e37b063d2c0215b694d6000191bcdd47786f78c75474d",
+      "bytes": 1810
+    },
+    {
+      "original_relative_path": "docs/data/p03-current-redacted-bootstrap-frame-2026-11-22.json",
+      "sha256": "b0ddb8540b35ae8e5cdd846555b68eaf6c998b4c80badcf74a4b7c5495c2af98",
+      "bytes": 2079
+    },
+    {
+      "original_relative_path": "docs/data/p03-development-overlay-2026-11-20.json",
+      "sha256": "b2d7afab9342a7b96a06c8cb8cb755b5483b32e93719c4230aab8dee551ce688",
+      "bytes": 2675
+    },
+    {
+      "original_relative_path": "docs/data/p03-evenota-clean-overlay-2026-11-20.json",
+      "sha256": "01a4abad2979ec990c2e21a4561135e14128c61b505e06f56421424488cc1eee",
+      "bytes": 4248
+    },
+    {
+      "original_relative_path": "docs/data/p03-imu-bootstrap-candidate-2026-11-22.json",
+      "sha256": "c548c3308226d9fc88c4077ee2eb5a4a19b660e891ac94943a02ef55772e3c45",
+      "bytes": 1139
+    },
+    {
+      "original_relative_path": "docs/data/p03-imu-bootstrap-final-checkout-2026-11-22.json",
+      "sha256": "6f0243bbb0bb72a09f72e7a97d8744f26e9d71aebb90e2d988c12dcdbbfb0571",
+      "bytes": 792
+    },
+    {
+      "original_relative_path": "docs/data/p03-imu-bootstrap-two-cfw-2026-11-22.json",
+      "sha256": "b8c4f7aa2941a6c4dbfbaf56b1c006c0e6b3446c8b2e70fe9123c1424b5c41d7",
+      "bytes": 1958
+    },
+    {
+      "original_relative_path": "docs/data/p03-latest-review-sync-2026-11-21.json",
+      "sha256": "b8ad66390846eae4e614be4b5d41e5d923edc87fdd517149932d054ec86f01a0",
+      "bytes": 1112
+    },
+    {
+      "original_relative_path": "docs/data/p03-local-candidate-default-boot-frame-2026-11-22.json",
+      "sha256": "3deef9c9a9c0db29f67ed1a6e8ce300746b0b5e38b843b99741765e87f8c8f27",
+      "bytes": 1393
+    },
+    {
+      "original_relative_path": "docs/data/p03-local-commit-frame-2026-11-20.json",
+      "sha256": "a50b1a216465037c455f3239be615f5e00f0ceb25dfff30b13c35ba538db9ca1",
+      "bytes": 1759
+    },
+    {
+      "original_relative_path": "docs/data/p03-portable-overlay-2026-11-20.json",
+      "sha256": "bd454484cbe2d9434a40067f26ad817e3a8c23f6096f44a079793d6857461cc4",
+      "bytes": 3721
+    },
+    {
+      "original_relative_path": "docs/data/p03-public-clean-faceclaw38-2026-11-21.json",
+      "sha256": "7a5bf6395ce65489a3a02b36aa57c6f1d661ccddf6738db3441589e8661e7ffd",
+      "bytes": 1537
+    },
+    {
+      "original_relative_path": "docs/data/p03-recovery-clean-clone-2026-11-21.json",
+      "sha256": "81f530e6ebc5a4f6e9406438a3223925c08b058efed8905f3f0aa6bf398cea0b",
+      "bytes": 1746
+    },
+    {
+      "original_relative_path": "docs/data/p03-redacted-capture-suite-2026-11-22.json",
+      "sha256": "e5f8eccba2222f3d994ca508a2a021d7d72a2c4251ffebba687bea42df1e1139",
+      "bytes": 1608
+    },
+    {
+      "original_relative_path": "docs/data/p04-custom-origin-evidence-2026-11-21.json",
+      "sha256": "b47d8be83ca31217fc85fd61e877de4f09ba80e3b8fb0c96f5d55a3f527a1d5c",
+      "bytes": 1155
+    },
+    {
+      "original_relative_path": "docs/data/p04-input-regression-current-2026-11-21.json",
+      "sha256": "ffed784acc9830a5dc07aca9ceffed3c4ef4266e783ecfe5d195e209b24f1f04",
+      "bytes": 2298
+    },
+    {
+      "original_relative_path": "docs/data/p04-retention-metadata-input-audit-2026-11-21.json",
+      "sha256": "15577cfe2011f66e17901b28079cae51cde9180b5c685297e3171180f6824046",
+      "bytes": 2770
+    },
+    {
+      "original_relative_path": "docs/data/p05-current-board-preflight-2026-11-21.json",
+      "sha256": "53d8621950ffa5d49e34fd0b74e3918ec8188b9de84c24827f18494ba83ec406",
+      "bytes": 3931
+    },
+    {
+      "original_relative_path": "docs/data/p05-marker-integrated-validation-2026-11-22.json",
+      "sha256": "6c792dc5582a6a8cce1b432287cf4c95e9bb25bf97b7d08372bcf6fb32396d30",
+      "bytes": 3423
+    },
+    {
+      "original_relative_path": "docs/data/p05-retention-off-control-2026-11-22.json",
+      "sha256": "6e721b807ebffe74459fd47021af6b7d547de11b3b078f891d4453f15713e2af",
+      "bytes": 2674
+    },
+    {
+      "original_relative_path": "docs/data/p06-current-reprocessed-boot-2026-11-21.json",
+      "sha256": "2bb8d21edf8dd398faab1073ba1771817442d0ad6fcb3aac62c81c83e18bee1a",
+      "bytes": 3180
+    },
+    {
+      "original_relative_path": "docs/data/p06-face38-direct-observer-control-2026-11-22.json",
+      "sha256": "6e4c0403c03be7664de8ce147a2871dcf05b0cb214a095c0b34bd05b355b4118",
+      "bytes": 1281
+    },
+    {
+      "original_relative_path": "docs/data/p06-retained-matrix-context-2026-11-21.json",
+      "sha256": "f00ee435e0413ddea5c23878d9db975d65d2ae8a2c080ce1e5da3d9f4b5d2d0e",
+      "bytes": 4044
+    },
+    {
+      "original_relative_path": "docs/data/p08-cfw-touch-anchor-audit-2026-11-22.json",
+      "sha256": "9061f29a4a57562990a1fd71d4697747db456ef5c882d10547989f7baaf95dfc",
+      "bytes": 3620
+    },
+    {
+      "original_relative_path": "docs/data/renode-lockup-fault-2026-11-21.json",
+      "sha256": "55f595431722b727bf3e82dd82648d83b845b4296693889face7ead1fe45a44a",
+      "bytes": 3274
+    },
+    {
+      "original_relative_path": "docs/data/shared-board-direct-main-2026-11-21.json",
+      "sha256": "68701b82aa021d1aae65720ed9e155451d9721943f0d01cc141fb4a0a58de3cc",
+      "bytes": 2487
+    },
+    {
+      "original_relative_path": "docs/data/shared-boot-imu-first-frame-2026-11-21.json",
+      "sha256": "5da62e05f1dd5bd57f5aba48de6bf27b6b4732cf62fffe013c844f7d2e66ba44",
+      "bytes": 2121
+    },
+    {
+      "original_relative_path": "docs/data/shared-clock-domain-cli-2026-11-21.json",
+      "sha256": "b8ad282a29c3325533c42f24fecdc81a2a2fda1051336b8ac9eb57f2534de49e",
+      "bytes": 5118
+    },
+    {
+      "original_relative_path": "docs/data/shared-clock-face38-glassly-regression-2026-11-21.json",
+      "sha256": "4d27a1b572fdaef6ac8a8e1c1663a3929b04ada6d2d826e74b499d42425ad17a",
+      "bytes": 2645
+    },
+    {
+      "original_relative_path": "docs/data/shared-current-visible-mutation-2026-11-21.json",
+      "sha256": "8c245bb96ef8483483a8bb3f1ce67dc88aa660a144d486bed1735e65770d161a",
+      "bytes": 3250
+    },
+    {
+      "original_relative_path": "docs/data/shared-stock23-nor-boundary-2026-11-21.json",
+      "sha256": "6b1e6cc3d56950d431b3ceec438d001a8bfa979a531bc442b3816cc912c33010",
+      "bytes": 2624
+    },
+    {
+      "original_relative_path": "docs/data/shared-udf-failure-diagnostics-2026-11-21.json",
+      "sha256": "6a44fafb4efae73e57a4b762695e2906f7fa119f613a1432c0468524d962b2a3",
+      "bytes": 1352
+    },
+    {
+      "original_relative_path": "docs/data/shared-visible-mutation-pc-observation-2026-11-21.json",
+      "sha256": "29c07c8595f46f4047a366364a96a833d7d6f05fbccd0301ff56a5260fb9f068",
+      "bytes": 2276
+    },
+    {
+      "original_relative_path": "docs/data/boot-fixture-identity-report-2026-11-21.json",
+      "sha256": "cd7c7094273bbf81e4e913a8ef59afa3f1639a0cf72641f9fcd983ddca17dd47",
+      "bytes": 1305
+    },
+    {
+      "original_relative_path": "docs/data/current-release-provenance-2026-11-21.json",
+      "sha256": "0d71ddbf3371161f9f4631b77445d320a5bd7d874d1a247dd081d7de0a02a97c",
+      "bytes": 3159
+    },
+    {
+      "original_relative_path": "docs/data/imu-feature-fixture-boot-2026-11-21.json",
+      "sha256": "c99f89046ddd244416c09c88082d9a105b95b40d453fb9e3503fa5bd44bf501f",
+      "bytes": 1483
+    },
+    {
+      "original_relative_path": "docs/data/imu-loader-auto-select-prototype-2026-11-21.json",
+      "sha256": "f1aca13cf2ff5d80de7898d13e05caefa2d7f4b54fcb101e5aec453372f9d8fa",
+      "bytes": 2687
+    },
+    {
+      "original_relative_path": "docs/data/redacted-source-test-runner-2026-11-21.json",
+      "sha256": "e3a0b714257c34340b2df5e8716e175e92a9a599bc3a7e347c40ed8a1f3275f5",
+      "bytes": 800
+    },
+    {
+      "original_relative_path": "docs/data/stock-direct-frame-reaudit-2026-11-20.json",
+      "sha256": "f8b547dfafd50beac139edb8d1d74c047166e743100ef7a761ab22002c998a00",
+      "bytes": 1116
+    },
+    {
+      "original_relative_path": "docs/data/stock-direct-frame-rerun-2026-11-20.json",
+      "sha256": "ffd43d3ca235cae8227d8c16b4378b684e0bc5e5810915625c29f81aa60cd0ca",
+      "bytes": 866
+    },
+    {
+      "original_relative_path": "docs/data/stock-direct-reset-frame-observer-2026-11-20.json",
+      "sha256": "0ed626fdddcfbf7d754185618ebcd7726dc2b673eb7acb88a85f0add5eb9918e",
+      "bytes": 1237
+    },
+    {
+      "original_relative_path": "docs/data/imu-fixture-manifest-binding-2026-11-21.json",
+      "sha256": "f8c5d7a83e8bf481644c6a0da80248d8d0966529a25d396cbad58aa8d9c5884f",
+      "bytes": 841
+    },
+    {
+      "original_relative_path": "docs/data/auto-observed-fixture-mutant-cycle-2026-11-21.json",
+      "sha256": "62823ca67b2d61725136617c5c28b201fbb7449a1894fa4249ed7c629113f99b",
+      "bytes": 1492
+    },
+    {
+      "original_relative_path": "docs/data/evenota-boot-extraction-2026-11-20.json",
+      "sha256": "20f98d37cbf8f66af7f34252c8aca4f79132df8bcaee550be4107f21541cf81a",
+      "bytes": 1397
+    },
+    {
+      "original_relative_path": "docs/data/evenota-main-extraction-2026-11-20.json",
+      "sha256": "317292efccafdf8d07949be43bd80a3e4b02bcf40ebed2a50524c5d75ebe605c",
+      "bytes": 1510
+    },
+    {
+      "original_relative_path": "docs/data/imu-feature-origin-cross-family-2026-11-21.json",
+      "sha256": "c771aca75a4734d56a70472aa6334051838a100659c396ebb9c3efaca774e415",
+      "bytes": 1916
+    },
+    {
+      "original_relative_path": "docs/data/imu-fixture-off-screen-2026-11-21.json",
+      "sha256": "61fa2e8d002828d46930d8e96dad7d2926adc7110b7a5d70cebf1b7827b86408",
+      "bytes": 2150
+    },
+    {
+      "original_relative_path": "docs/data/imu-guest-buffer-observer-prototype-2026-11-21.json",
+      "sha256": "b45f5009a3333a5143b9a59f9e43d73d85fa14a3e3adf479fb72f0a931e533ad",
+      "bytes": 2278
+    },
+    {
+      "original_relative_path": "docs/data/imu-loader-preflight-2026-11-21.json",
+      "sha256": "d62633248e5734a4fc95413131922443e4fd0122b7f5c743ca7bd06b33991300",
+      "bytes": 4059
+    },
+    {
+      "original_relative_path": "docs/data/imu-write-entry-signature-2026-11-21.json",
+      "sha256": "4286ea11848e24a8717a7841a26d9f9e74d4b3958af893f01f50fd05c069aa24",
+      "bytes": 1044
+    },
+    {
+      "original_relative_path": "docs/data/marker-preflight-live-report-2026-11-21.json",
+      "sha256": "c7c0e3f610a4450a1e06c3610cb1944c3e923a03c6208539177c4bd7766c3915",
+      "bytes": 1854
+    },
+    {
+      "original_relative_path": "docs/data/marker-setter-preflight-2026-11-21.json",
+      "sha256": "a6f91a72b27d17550f37f3b961442d170e8189050a97f91d82094fdaaa64aba2",
+      "bytes": 4385
+    },
+    {
+      "original_relative_path": "docs/data/mutated-imu-cleaned-reproduction-2026-11-21.json",
+      "sha256": "41ee0f250c60eaa071a319e289f32640424c4f05eb6ab5b37d49c8b44e7c60e2",
+      "bytes": 969
+    },
+    {
+      "original_relative_path": "docs/data/p05-main-marker-pc-bypass-2026-11-22.json",
+      "sha256": "f97598dc1fa8673d995e58428ae06b950acbc106651623727c52d26206195d3c",
+      "bytes": 2892
+    },
+    {
+      "original_relative_path": "docs/data/shared-board-report-integration-2026-11-21.json",
+      "sha256": "ebe7b09196705584771efaae58b4f32661d742f7fac678378226c9dae569fac8",
+      "bytes": 1932
+    },
+    {
+      "original_relative_path": "docs/data/shared-board-signature-preflight-2026-11-21.json",
+      "sha256": "12888f91c68f0066c19031d951bbce8bf65349b74cce9eeb627681683121f338",
+      "bytes": 5837
+    },
+    {
+      "original_relative_path": "docs/data/shared-custom-visible-frame-2026-11-21.json",
+      "sha256": "1a078468d696cbb581da5a5c0104326a535e87640769a07d6db97f175dcb7b56",
+      "bytes": 4135
+    },
+    {
+      "original_relative_path": "docs/data/controller-signature-prototype-2026-11-21.json",
+      "sha256": "0168699f78b2c9c6ff2de87b3f872b41615d75dcd4da33d3ded0fe6b09095fc4",
+      "bytes": 12242
+    },
+    {
+      "original_relative_path": "docs/data/imu-feature-fixture-override-2026-11-21.json",
+      "sha256": "40171ebeab91d60794454d1bdfea56f2f32a54d9a03e4136e7a2c7ae6827e6a6",
+      "bytes": 1592
+    },
+    {
+      "original_relative_path": "docs/data/iom6-peer-fixture-2026-11-21.json",
+      "sha256": "642324a5cd3b752b18d9f2c6d645b09a3db025d4502999203a693016c9d58cec",
+      "bytes": 3830
+    }
+  ]
+}

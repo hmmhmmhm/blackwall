@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "id": "generic-cfw-boot",
+  "version": 1,
+  "objective": "Reproducible virtual G2 firmware boot and display testing",
+  "metric": "verified-weighted-points",
+  "matrix": [
+    "stock24",
+    "faceclaw38",
+    "faceclaw39",
+    "glassly"
+  ],
+  "entry_modes": [
+    "main-reset",
+    "boot-reset"
+  ],
+  "gates": [
+    {
+      "id": "P01",
+      "description": "Establish versioned scope ledger and dashboard, exact matrix, baseline, evidence/reuse rules and interruption recovery; show 0% independently of v3.",
+      "depends": [],
+      "weight": 5,
+      "hours": [
+        3,
+        6,
+        12
+      ],
+      "acceptance": [
+        "fixed-scope",
+        "isolated-ledger",
+        "duplicate-control",
+        "recovery",
+        "dashboard"
+      ]
+    },
+    {
+      "id": "P02",
+      "description": "Repair observer/fixture API mismatch and preserve startup errors. Run 3 board families × 2 entry modes; compare observer enabled/disabled on the same input and distinguish pre-start failure, machine stop, and host timeout.",
+      "depends": [
+        "P01"
+      ],
+      "weight": 8,
+      "hours": [
+        5,
+        10,
+        20
+      ],
+      "acceptance": [
+        "api-contract",
+        "six-entry-smoke",
+        "observer-control",
+        "failure-report"
+      ]
+    },
+    {
+      "id": "P03",
+      "description": "Produce a reproducible public-checkout Renode/Docker environment; verify immutable image identity, model/asset provenance, setup diagnostics, and clean independent rebuild or documented pinned pull. Exercise supported host paths and record actual host/architecture coverage.",
+      "depends": [
+        "P01"
+      ],
+      "weight": 8,
+      "hours": [
+        4,
+        8,
+        16
+      ],
+      "acceptance": [
+        "pinned-image",
+        "clean-checkout",
+        "asset-provenance",
+        "host-evidence"
+      ]
+    },
+    {
+      "id": "P04",
+      "description": "Support explicit raw main and boot inputs, prefixes/containers where verified, bounded sizes/vectors, hashes and format errors. Separate reviewed profiles from unknown candidates; test real upstream Faceclaw and Glassly images and malformed controls without publishing firmware.",
+      "depends": [
+        "P02",
+        "P03"
+      ],
+      "weight": 10,
+      "hours": [
+        6,
+        12,
+        24
+      ],
+      "acceptance": [
+        "input-formats",
+        "validation",
+        "real-inputs",
+        "negative-controls"
+      ]
+    },
+    {
+      "id": "P05",
+      "description": "Define per-family board/firmware assumptions and compatibility preflight; remove unjustified fixed-PC coupling where supported or fail closed with actionable evidence. Validate selection and profile-negative controls, model hashes, and observer anchors; a match is not blanket ABI certification.",
+      "depends": [
+        "P02",
+        "P04"
+      ],
+      "weight": 12,
+      "hours": [
+        10,
+        20,
+        40
+      ],
+      "acceptance": [
+        "profile-assumptions",
+        "compatibility-preflight",
+        "model-integrity",
+        "negative-controls"
+      ]
+    },
+    {
+      "id": "P06",
+      "description": "Implement and verify main-reset and original bootloader-reset paths for the fixed matrix. Capture initial vectors, actual main reset PC/SP/VTOR and transition without forced branch, compare observer on/off, and test a boot/main mismatch and absent handoff.",
+      "depends": [
+        "P05"
+      ],
+      "weight": 12,
+      "hours": [
+        12,
+        24,
+        48
+      ],
+      "acceptance": [
+        "matrix-entry",
+        "handoff-context",
+        "observer-control",
+        "negative-controls"
+      ]
+    },
+    {
+      "id": "P07",
+      "description": "Reach and capture the first guest-derived 576×288 frame for each declared display-capable matrix input via documented scenario; distinguish natural boot from stimulus-driven activation and direct API/synthetic-caller tests. Verify frame provenance and negative/no-frame cases.",
+      "depends": [
+        "P05",
+        "P06"
+      ],
+      "weight": 15,
+      "hours": [
+        16,
+        32,
+        64
+      ],
+      "acceptance": [
+        "matrix-frames",
+        "frame-provenance",
+        "scenario-separation",
+        "negative-controls"
+      ]
+    },
+    {
+      "id": "P08",
+      "description": "Run stock and all three CFW inputs and a changed-code candidate with the same declared conditions; record per-entry/first-frame results and at least one meaningful app/input response. Detect an expected firmware change and an unintended regression; report incomparable configurations explicitly.",
+      "depends": [
+        "P06",
+        "P07"
+      ],
+      "weight": 12,
+      "hours": [
+        10,
+        20,
+        40
+      ],
+      "acceptance": [
+        "matrix-comparison",
+        "input-response",
+        "change-detection",
+        "regression-detection"
+      ]
+    },
+    {
+      "id": "P09",
+      "description": "Exercise invalid vector, missing/mismatched assets, unknown MMIO, boot interruption, timeout, non-boot, malformed input, and controlled virtual reset/storage boundaries. Reports must preserve first failure and avoid claiming physical recovery; no false PASS on missing evidence.",
+      "depends": [
+        "P04",
+        "P06"
+      ],
+      "weight": 8,
+      "hours": [
+        6,
+        12,
+        24
+      ],
+      "acceptance": [
+        "input-failures",
+        "runtime-failures",
+        "reset-storage",
+        "report-outcomes"
+      ]
+    },
+    {
+      "id": "P10",
+      "description": "Connect the user-facing HTML report to real captured frames, packet/events, device activity, stage transitions and failures; preserve origin and timestamps, provide mobile/desktop usability, and mark sampled/unknown data without invented activity.",
+      "depends": [
+        "P06",
+        "P07",
+        "P09"
+      ],
+      "weight": 6,
+      "hours": [
+        4,
+        8,
+        16
+      ],
+      "acceptance": [
+        "captured-data",
+        "time-and-origin",
+        "stage-and-failure",
+        "desktop-mobile"
+      ]
+    },
+    {
+      "id": "P11",
+      "description": "Complete clean-checkout end-to-end matrix, negative controls, documentation/CLI/scenario customization, secret/proprietary artifact audit, final acceptance review and repeatable cleanup. Publish only within existing authorization.",
+      "depends": [
+        "P03",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "weight": 4,
+      "hours": [
+        3,
+        6,
+        12
+      ],
+      "acceptance": [
+        "clean-checkout-matrix",
+        "negative-controls",
+        "documentation",
+        "privacy-audit",
+        "final-review"
+      ]
+    }
+  ]
+}

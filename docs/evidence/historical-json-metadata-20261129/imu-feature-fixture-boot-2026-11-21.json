@@ -1,0 +1,48 @@
+{
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "fixture": {
+    "source": "user-supplied",
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "compatibility": "unknown"
+  },
+  "report_sha256": "1965b31208d9d47bde69b1943bcca198a6fdfab756f01623e1102d972ca8de07",
+  "entry": {
+    "boot_reset_hits": 1,
+    "main_reset_hits": 1,
+    "dropped_events": 0,
+    "context": {
+      "sp": 537393920,
+      "vector_table": 4423680,
+      "pc": 6274622,
+      "xpsr": 1627389952
+    },
+    "boot_context": {
+      "sp": 537393920,
+      "vector_table": 4259840,
+      "pc": 4402354,
+      "xpsr": 1090519040
+    },
+    "main_first": 2,
+    "boot_first": 1
+  },
+  "first_detailed": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "stop_reason": "virtual-limit",
+  "virtual_ticks": 30605000000,
+  "cli_exit": 0,
+  "dashboard_fixture_identity_present": true,
+  "fixture_cleanup_free_delta": -8192,
+  "limits": [
+    "Virtual modeled boot starting at bootloader reset, not Boot ROM.",
+    "Touch and UART responses are synthetic; not physical timing or compatibility.",
+    "Fixture matches existing stock data; arbitrary fixtures are not validated by this run."
+  ]
+}

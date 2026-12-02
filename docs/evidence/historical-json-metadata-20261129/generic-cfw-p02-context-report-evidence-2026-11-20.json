@@ -1,0 +1,104 @@
+{
+  "scope": "P02 regression after reset context reporting change",
+  "runner_sha256": "f92b11e8d2945193c3e38623eadedc2f2d5e03ef7dfd1ab486a125a8f1746aff",
+  "runtime_sha256": "b23caf3989542e52ab9b89a49c41606c5cd718d9af33a8201026ff843eda752f",
+  "cases": [
+    {
+      "capture": "p02-context-report-faceclaw38-boot-1-obs-1-20261120-01",
+      "report_sha256": "a97a61101b0fcb41c2c2c8998f11c436dc36e9910ed711d62e041a83d9dcb263",
+      "entry": "boot-reset",
+      "board": "faceclaw38",
+      "observer": true,
+      "virtual_seconds": 1,
+      "stop_reason": "virtual-limit",
+      "instructions": 10232835,
+      "main_reset_hits": 0
+    },
+    {
+      "capture": "p02-context-report-faceclaw38-main-1-obs-1-20261120-01",
+      "report_sha256": "a9555da6a1ffdbc3ae000acf74e478bc3905eaf8a838217bb2e3ec024d559e69",
+      "entry": "main-reset",
+      "board": "faceclaw38",
+      "observer": true,
+      "virtual_seconds": 1,
+      "stop_reason": "virtual-limit",
+      "instructions": 10204963,
+      "main_reset_hits": 1
+    },
+    {
+      "capture": "p02-context-report-stock23-boot-1-obs-1-20261120-01",
+      "report_sha256": "245daba991affb49c67e6c85a58c2a3bd3efaa1bb86962919b1a6885025fca79",
+      "entry": "boot-reset",
+      "board": "stock23",
+      "observer": true,
+      "virtual_seconds": 1,
+      "stop_reason": "virtual-limit",
+      "instructions": 10158000,
+      "main_reset_hits": 0
+    },
+    {
+      "capture": "p02-context-report-stock23-main-1-obs-1-20261120-01",
+      "report_sha256": "5ba879fe0fcf1604fd700ce57de3b6a78873525121a9ccd54a5d5e193fd19925",
+      "entry": "main-reset",
+      "board": "stock23",
+      "observer": true,
+      "virtual_seconds": 1,
+      "stop_reason": "virtual-limit",
+      "instructions": 10011000,
+      "main_reset_hits": 1
+    },
+    {
+      "capture": "p02-context-report-stock24-boot-1-obs-1-20261120-01",
+      "report_sha256": "5952383d48516bb7551b6263a4573e1662373ccf50944832af71c6085f01ca7b",
+      "entry": "boot-reset",
+      "board": "stock24",
+      "observer": true,
+      "virtual_seconds": 1,
+      "stop_reason": "virtual-limit",
+      "instructions": 10250123,
+      "main_reset_hits": 0
+    },
+    {
+      "capture": "p02-context-report-stock24-boot-8-obs-0-20261120-01",
+      "report_sha256": "bdda0b3f3bd34ca466987b8c256cfe883c2271dc39fea2dac2e7c3bdef475c13",
+      "entry": "boot-reset",
+      "board": "stock24",
+      "observer": false,
+      "virtual_seconds": 8,
+      "stop_reason": "virtual-limit",
+      "instructions": 80557204,
+      "main_reset_hits": null
+    },
+    {
+      "capture": "p02-context-report-stock24-boot-8-obs-1-20261120-01",
+      "report_sha256": "27700578a32e176119e7568b23d3f4d9d5a34148f9012deaf25557b37a64eb79",
+      "entry": "boot-reset",
+      "board": "stock24",
+      "observer": true,
+      "virtual_seconds": 8,
+      "stop_reason": "virtual-limit",
+      "instructions": 80446996,
+      "main_reset_hits": 1
+    },
+    {
+      "capture": "p02-context-report-stock24-main-1-obs-1-20261120-01",
+      "report_sha256": "ae20d0f4a816a821af9b6061b356dbaac5e8dcfbb9303ced1c419dd53ec82247",
+      "entry": "main-reset",
+      "board": "stock24",
+      "observer": true,
+      "virtual_seconds": 1,
+      "stop_reason": "virtual-limit",
+      "instructions": 10107911,
+      "main_reset_hits": 1
+    }
+  ],
+  "observer_control": {
+    "conditions_match": true,
+    "observer_saw_main_reset": true,
+    "observer_off_main_pc_samples": [],
+    "exact_reset_witnessed_without_observer": false
+  },
+  "limitations": [
+    "Virtual fixtures and asynchronous samples; no proof of observer noninterference, physical behavior, or display."
+  ]
+}

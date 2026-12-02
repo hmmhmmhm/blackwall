@@ -1,0 +1,7 @@
+# Faceclaw 38 direct-entry observer control
+
+The current shared-board Faceclaw 38 direct-main control was compared with a new run that disabled the reset-entry observer. Both used the same main image, 30-second precise virtual touch/UART scenario and container. The retained board, model, runtime, probe and scenario files were byte-identical. Recorded inputs differ in `entry_observer` and in the newer `cpu_faults_required` reporting metadata; the latter is a host-side validation requirement, not a guest runtime change.
+
+The complete recorded touch scenario matched. Both reached the virtual limit with zero reported CPU fault registers, no reported unhandled accesses and no memory-policy violations. Their first detailed frames were byte-identical; the new frame also matched its same-event guest-memory capture. [Hashes and comparison evidence](../data/p06-face38-direct-observer-control-2026-11-22.json).
+
+With the entry observer disabled, the new run cannot independently prove reset entry or reset context. Matching these sampled outputs does not establish instruction-identical execution, complete noninterference, bootloader-reset behavior, or physical compatibility. This is additional bounded P06 evidence, not completion of the gate. Verified duplicate capture inputs were removed; source firmware, observations, reports and frames remain. Free-space measurements can include concurrent activity.

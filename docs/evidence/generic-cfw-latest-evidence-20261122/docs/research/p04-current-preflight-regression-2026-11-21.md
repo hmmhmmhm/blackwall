@@ -1,0 +1,5 @@
+# Current firmware input preflight regression
+
+The current input audit accepted retained stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly raw main images, and verified their vectors and hashes with the supplied stock boot image. Seven malformed or unsuitable cases were rejected, including a changed image against a pinned profile, invalid vectors, truncation, an oversized image and an invalid boot reset. A prefixed main and an unknown modified candidate were also handled as recorded. [Structured results](../data/p04-current-preflight-regression-2026-11-21.json).
+
+The generic input, package extraction and package-validation suites passed 72 tests. Prior independently recorded stock and Faceclaw package extraction evidence remains unchanged. This was preflight and synthetic-control verification, not firmware execution, package authenticity or physical compatibility. Temporary audit inputs were removed automatically; no source firmware was deleted. P04 remains gated on the public-environment prerequisite P03.

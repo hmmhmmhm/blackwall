@@ -1,0 +1,15 @@
+{
+  "scope": "Aggregate of a local generic CFW work ledger; no task IDs, descriptions, owners, paths, input hashes, or evidence text included. Counts describe recorded events, not independently verified test outcomes or current process state.",
+  "events": 847,
+  "start_events": 424,
+  "finish_events": 423,
+  "recorded_finish_outcomes": {
+    "deferred": 8,
+    "done": 410,
+    "failed": 5
+  },
+  "start_ids_without_recorded_finish": 1,
+  "finish_ids_without_recorded_start": 0,
+  "duplicate_start_or_finish_ids": 0,
+  "source_handling": "The source contains local paths and remains outside the repository pending privacy review. A same-machine private copy was verified; it is not an independent backup."
+}

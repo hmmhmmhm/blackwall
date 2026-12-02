@@ -1,0 +1,16 @@
+{
+  "scope": "stock frame failure dashboard",
+  "docker_negative": "actual Docker execution with nonexistent image and pull disabled; runner-error retained",
+  "negative_dashboard_passed": false,
+  "negative_screen": false,
+  "positive_control": "previously captured guest execution reprocessed, no new ARM run",
+  "positive_dashboard_passed": true,
+  "timed_events": 11,
+  "untimed_packets": 18,
+  "tests": 21,
+  "limitations": [
+    "No CPU or peripheral fault was induced in a live guest in this control.",
+    "No physical device accessed."
+  ],
+  "partial_cpu_fault_control": "unit test: preserved CPU fault and observed reset in failure dashboard"
+}

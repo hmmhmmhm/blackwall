@@ -1,0 +1,5 @@
+include @/work/strict.cs
+mach create "clock-unit"
+machine LoadPlatformDescription @/work/board.repl
+include @/work/test.py
+quit

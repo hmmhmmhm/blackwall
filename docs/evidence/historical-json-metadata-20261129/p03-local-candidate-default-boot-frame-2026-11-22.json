@@ -1,0 +1,46 @@
+{
+  "revision": "10eb6b847ccdc3f0c714bc9935d78275e379a289",
+  "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "fixture": {
+    "source": "board-default",
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "compatibility": "unknown"
+  },
+  "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+  "entry_observation": {
+    "boot_reset_hits": 1,
+    "context": {
+      "sp": 537393920,
+      "pc": 6274622,
+      "xpsr": 1627389952,
+      "vector_table": 4423680
+    },
+    "main_first": 2,
+    "boot_first": 1,
+    "main_reset_hits": 1,
+    "boot_context": {
+      "sp": 537393920,
+      "pc": 4402354,
+      "xpsr": 1090519040,
+      "vector_table": 4259840
+    },
+    "dropped_events": 0
+  },
+  "cpu_faults": {
+    "hfsr": 0,
+    "cfsr": 0
+  },
+  "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "guest_match": true,
+  "precise_timer": {
+    "fired_ticks": 30000000000,
+    "fired": true,
+    "target_ticks": 30000000000,
+    "ready": true
+  },
+  "report_sha256": "cf1f464147400b82a62e50f5cc8ae3a240991bb02ad9597ca39e9c1ec201c5e7",
+  "hardware_accessed": false
+}

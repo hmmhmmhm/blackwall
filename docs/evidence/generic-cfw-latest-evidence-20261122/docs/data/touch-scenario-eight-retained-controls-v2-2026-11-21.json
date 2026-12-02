@@ -1,0 +1,53 @@
+{
+  "runs": [
+    {
+      "capture": "direct-current-shared-stock24-20261121-02",
+      "report_sha256": "d33004b71113baec059023a73c9b591afcc68587d5cba6d1633baddb298869f8",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "direct-current-shared-faceclaw38-20261121-01",
+      "report_sha256": "b8490e8d3590f66ebfa598f0c39d8bd33b42b3f67c94e3e3a4a8d7feed59d1c3",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "direct-current-shared-faceclaw39-20261121-02",
+      "report_sha256": "abb9dc8f84513c13bb340d66cdb530bf53f0b3d8f6019545ddb998d7f7d47c53",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "direct-current-shared-glassly-20261121-01",
+      "report_sha256": "32a3e5f634b55662f55a645300d49d2374793d2b73183ef31277ca0105faed5b",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "report-recovery-output-20261121-03",
+      "report_sha256": "fe7ea72d9692b694f8bfbc11d1fc2d8c510c2ebf96b841f1d9bf9ec8ad1ab2f4",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "integrated-clock-face38-20261121-01",
+      "report_sha256": "24832a74e6483a768ff8061797846a310510f1505f2b934c8c7c61bc918ae139",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "p03-current-checkout-run-20261121-02",
+      "report_sha256": "3d1b6b00312b96b9c0c64f1ac433cc90e3644614a7d43a2fe5e1edb03f021e25",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    },
+    {
+      "capture": "integrated-clock-glassly-20261121-01",
+      "report_sha256": "3cd1b0ccd0f2a1cc8dbd5b633dcfb33fead055ead391cd78c9f217f018e573d0",
+      "boundary": "frame-guest-sram-verified",
+      "passed": true
+    }
+  ],
+  "note": "Previously recorded virtual runs reinterpreted with current scenario validation; no new execution."
+}

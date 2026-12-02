@@ -1,0 +1,1290 @@
+{
+  "source_sha256": "b196b0f8ace2dd58b086438512af8a0b7109747252e4a297c045b3204bb38f0f",
+  "base_row_count": 1728,
+  "records": [
+    {
+      "ts": "2026-11-20T06:30:10.556175+00:00",
+      "phase": "bw-0616",
+      "decision": "General raw G2 main firmware exploratory execution",
+      "why": "Evaluate new variants independently of reviewed version hashes",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-main-probe",
+      "input_sha256": "56d6ff747b663c1d05a4316a1164e9cf88c3dff680e1d79df2c7f5e4ae9bde4b",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/firmware_candidate.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T06:35:31.942148+00:00",
+      "phase": "bw-0616",
+      "decision": "Record work results",
+      "why": "Exploratory execution and diagnostics implemented; investigated images stop at strict power-register guard, boot and broad firmware support remain unverified",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-main-probe",
+      "input_sha256": "56d6ff747b663c1d05a4316a1164e9cf88c3dff680e1d79df2c7f5e4ae9bde4b",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/firmware_candidate.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T06:36:35.299443+00:00",
+      "phase": "bw-0617",
+      "decision": "Investigate shared power-register guard in generic main execution",
+      "why": "Identify evidence-based virtual board setup differences without silencing protections",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-main-power-guard",
+      "input_sha256": "dff2d9c9b9ab2fd145f1b366a2da9dc843228d40d1fa595ce4a5afe626a3525a",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/faceclaw38/strict.cs"
+      ]
+    },
+    {
+      "ts": "2026-11-20T06:45:50.148389+00:00",
+      "phase": "bw-0617",
+      "decision": "Record work results",
+      "why": "Identified and restored missing modeled MSPI1 retention wiring; stock and Faceclaw advance, but longer Faceclaw run reproducibly aborts and display remains unobserved",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-main-power-guard",
+      "input_sha256": "dff2d9c9b9ab2fd145f1b366a2da9dc843228d40d1fa595ce4a5afe626a3525a",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/faceclaw38/strict.cs"
+      ]
+    },
+    {
+      "ts": "2026-11-20T06:46:41.049231+00:00",
+      "phase": "bw-0618",
+      "decision": "Capture CPU system-control guard failures in generic firmware runs",
+      "why": "Trace reproducible Faceclaw abort without weakening the model",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-system-control-diagnostic",
+      "input_sha256": "62319b5b1fc1d3a0f89c3a0dd7380032d0c62bfac94b691442cc53ca9eef9d3d",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T06:54:01.605298+00:00",
+      "phase": "bw-0618",
+      "decision": "Record work results",
+      "why": "Identified RTC guard, enabled optional existing RTC model and verified commit; next controller ready boundary remains unresolved",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-system-control-diagnostic",
+      "input_sha256": "a275c8eacc686c6c4ba449924a52cd1a3e7319397ab8f40b3e6ad66e5622938a",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T06:54:53.303711+00:00",
+      "phase": "bw-0619",
+      "decision": "Investigate controller-ready stop during generic Faceclaw run",
+      "why": "Identify missing model contract without fabricating ready input",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-hci-ready-diagnostic",
+      "input_sha256": "a275c8eacc686c6c4ba449924a52cd1a3e7319397ab8f40b3e6ad66e5622938a",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:00:46.607845+00:00",
+      "phase": "bw-0619",
+      "decision": "Record work results",
+      "why": "Captured local-version request and validated bounded synthetic replies; repeated requests and display boot remain unresolved",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-hci-ready-diagnostic",
+      "input_sha256": "f23f367881fdbf6ace76a02f3ebcd343d35867f7257fb5ac2edde7db5fc53d2e",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:01:21.243751+00:00",
+      "phase": "bw-0620",
+      "decision": "Investigate repeated local version reads and application startup",
+      "why": "Determine real guest and virtual peer state before extending generic execution",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-hci-version-followup",
+      "input_sha256": "f23f367881fdbf6ace76a02f3ebcd343d35867f7257fb5ac2edde7db5fc53d2e",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:10:36.979769+00:00",
+      "phase": "bw-0620",
+      "decision": "Record work results",
+      "why": "Added run snapshots and comparisons and verified stock23 fixture variant; arbitrary firmware boot and display remain unresolved",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-hci-version-followup",
+      "input_sha256": "1bb6742e3e8870447a078a93b5e88df721371a0323e40a1f1d4df68228c18680",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:11:25.576946+00:00",
+      "phase": "bw-0621",
+      "decision": "Exercise generic main probe with a non-pinned custom firmware candidate",
+      "why": "Validate firmware loader behavior on an independently changed image",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-custom-variant",
+      "input_sha256": "3f5deaf3a3723a372c47e0dcb1fb4a96bb59551dd6eeda42e99c0e251f9aae2c",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:16:01.514848+00:00",
+      "phase": "bw-0621",
+      "decision": "Record work results",
+      "why": "Loaded a synthetic changed Faceclaw image and compared equal virtual targets; independent firmware and display boot remain unverified",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-custom-variant",
+      "input_sha256": "cc3706e7f57027837735c557db8b3d693f5c5d22aedd10d5b50fc6d683fcc826",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:16:59.317661+00:00",
+      "phase": "bw-0622",
+      "decision": "Investigate reusable instrumented screen test for compatible custom firmware",
+      "why": "Move beyond reset-only execution while preserving observer compatibility checks",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-screen-compatible",
+      "input_sha256": "31afe997ed2ab0b43da60def6a1fa5f84edcbbc34c81284a30001ddd73fac8e3",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/faceclaw_main.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:20:23.764579+00:00",
+      "phase": "bw-0622",
+      "decision": "Record work results",
+      "why": "Confirmed prefixed file contains the existing Faceclaw image and verified explicit offset extraction; independent CFW screen execution remains unverified",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-screen-compatible",
+      "input_sha256": "31afe997ed2ab0b43da60def6a1fa5f84edcbbc34c81284a30001ddd73fac8e3",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/faceclaw_main.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:21:11.028347+00:00",
+      "phase": "bw-0623",
+      "decision": "Check reusable display scenarios for changed firmware",
+      "why": "Assess whether instrumented firmware hooks can be applied without unsupported assumptions",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-display-compatibility",
+      "input_sha256": "56d6ff747b663c1d05a4316a1164e9cf88c3dff680e1d79df2c7f5e4ae9bde4b",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/firmware_candidate.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:28:56.048341+00:00",
+      "phase": "bw-0623",
+      "decision": "Record work results",
+      "why": "Built and compared Faceclaw 39 and Glassly-derived images offline at a bounded virtual target; screen and full boot remain unverified",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-display-compatibility",
+      "input_sha256": "56d6ff747b663c1d05a4316a1164e9cf88c3dff680e1d79df2c7f5e4ae9bde4b",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/firmware_candidate.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:29:44.068498+00:00",
+      "phase": "bw-0624",
+      "decision": "Observe Faceclaw 39 and Glassly beyond initial ten seconds",
+      "why": "Determine next firmware execution boundaries and display evidence under matched virtual conditions",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-cfw-longer-execution",
+      "input_sha256": "09316fe6c2a5d23f12aed957321b38760a67aee30083d2f534ad95dd8eb2ca80",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:37:25.098287+00:00",
+      "phase": "bw-0624",
+      "decision": "Record work results",
+      "why": "Added optional boot-reset entry and confirmed virtual main-reset entry for stock, Faceclaw 39 and Glassly; full boot and display remain unverified",
+      "evidence": "docs/research/generic-main-probe-2026-11-20.md",
+      "result": "deferred",
+      "task_key": "generic-cfw-longer-execution",
+      "input_sha256": "7872affdbc95b88a1a4760e1097ba803276a6a4f21f8838b355e35e009d9acf9",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:38:18.986618+00:00",
+      "phase": "bw-0625",
+      "decision": "Extend boot-reset CFW observations beyond ten virtual seconds",
+      "why": "Find first version-specific boundary and screen evidence under the same boot fixture",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-boot-longer",
+      "input_sha256": "7872affdbc95b88a1a4760e1097ba803276a6a4f21f8838b355e35e009d9acf9",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:48:07.779814+00:00",
+      "phase": "bw-0626",
+      "decision": "Define baseline zero weighted scope and agent effort estimate for generic CFW boot testing",
+      "why": "Replace misleading legacy percentage with an auditable delivery plan",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-cfw-scope-plan",
+      "input_sha256": "ac8f39b8ee04f88ef68d4c2880fef746394c1f28c2a1e8c5f13664fbec3f5419",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:50:36.800906+00:00",
+      "phase": "bw-0625",
+      "decision": "Record work results",
+      "why": "Execution stopped before emulation start because the family observer lacks CaptureCpuContext; retain logs as the P02 defect evidence",
+      "evidence": "[local reference omitted]",
+      "result": "failed",
+      "task_key": "generic-boot-longer",
+      "input_sha256": "7872affdbc95b88a1a4760e1097ba803276a6a4f21f8838b355e35e009d9acf9",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:51:09.416086+00:00",
+      "phase": "bw-0626",
+      "decision": "Record work results",
+      "why": "Documented fixed 11-gate zero-based scope, evidence rules, acceptance matrix, and 79/158/316-hour agent estimate; no development executed",
+      "evidence": "docs/firmware/generic-cfw-boot-scope-plan.md",
+      "result": "done",
+      "task_key": "generic-cfw-scope-plan",
+      "input_sha256": "ac8f39b8ee04f88ef68d4c2880fef746394c1f28c2a1e8c5f13664fbec3f5419",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T07:54:48.111424+00:00",
+      "phase": "bw-0627",
+      "decision": "Create fixed weighted scope tracker for generic CFW boot testing",
+      "why": "Track verified P01–P11 gates from zero independently of historical v3",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-cfw-progress-p01",
+      "input_sha256": "7400791b9b79e1b645d144640d2896f65d57ae9ff5186020c49fb062a2b4e5c6",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/firmware/generic-cfw-boot-scope-plan.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:00:41.518115+00:00",
+      "phase": "bw-0627",
+      "decision": "Added fixed scope and evidence-integrity evaluator with six behavior tests; P01 remains incomplete",
+      "why": "Keep the new 0/100 baseline separate and withhold points for incomplete or altered evidence",
+      "evidence": "tests/test_cfw_progress.py",
+      "result": "in-progress",
+      "task_key": "generic-cfw-progress-p01",
+      "input_sha256": "7400791b9b79e1b645d144640d2896f65d57ae9ff5186020c49fb062a2b4e5c6",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/firmware/generic-cfw-boot-scope-plan.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:02:50.630800+00:00",
+      "phase": "bw-0627",
+      "decision": "Added task ledger, duplicate prevention, explicit interruption recovery and CLI; documentation and ten tests",
+      "why": "Record work and avoid repeating a matching active or completed run without a reason",
+      "evidence": "docs/firmware/generic-cfw-progress-tracking.md",
+      "result": "in-progress",
+      "task_key": "generic-cfw-progress-p01",
+      "input_sha256": "7400791b9b79e1b645d144640d2896f65d57ae9ff5186020c49fb062a2b4e5c6",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/firmware/generic-cfw-boot-scope-plan.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:04:22.310275+00:00",
+      "phase": "bw-0627",
+      "decision": "Added generated Markdown dashboard; tested simultaneous starts and corrupt ledger fail-closed; ignored private ledger by default",
+      "why": "Make progress inspectable and protect task tracking against duplication and accidental private path publication",
+      "evidence": "tests/test_cfw_progress.py",
+      "result": "in-progress",
+      "task_key": "generic-cfw-progress-p01",
+      "input_sha256": "7400791b9b79e1b645d144640d2896f65d57ae9ff5186020c49fb062a2b4e5c6",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/firmware/generic-cfw-boot-scope-plan.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:06:14.558941+00:00",
+      "phase": "bw-0628",
+      "decision": "Fix family observer API and distinguish runner errors; run a bounded virtual smoke test",
+      "why": "Remove known pre-start failure before matrix validation",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:07:08.685614+00:00",
+      "phase": "bw-0628",
+      "decision": "Family boot fixture now supports CPU context capture; bounded virtual Faceclaw39 boot executed 13789605 instructions then stopped on an unhandled guard write before main reset",
+      "why": "Retain real execution evidence and do not misclassify the remaining model fault as boot success",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:08:00.644633+00:00",
+      "phase": "bw-0628",
+      "decision": "Identified 0x40021004 request as ADC power boundary; family fixture retains older buck prerequisite while stock24 model includes previously researched cold-start behavior",
+      "why": "Compare same firmware against the stock board before selecting a model integration strategy",
+      "evidence": "docs/bootloader/original-boot-adc-cold-contract.md",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:08:38.909107+00:00",
+      "phase": "bw-0628",
+      "decision": "With the same boot and Faceclaw39 main, stock24 board passed the earlier ADC boundary and ran 46726000 instructions without unhandled accesses; host limit before main reset",
+      "why": "Model selection accounts for this observed boundary; it does not establish Faceclaw compatibility or frame success",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:10:00.616827+00:00",
+      "phase": "bw-0629",
+      "decision": "Compare stock24 virtual boot with main-reset observer enabled and disabled",
+      "why": "Check that observation hooks do not alter a bounded run",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:11:50.458548+00:00",
+      "phase": "bw-0629",
+      "decision": "Added explicit observer on/off option and settings-aware comparison; two stock24 runs reached a sampled one-second virtual limit without faults, before the main-reset hook",
+      "why": "Retain initial controls without treating an untriggered observer as a completed noninterference test",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:12:10.868304+00:00",
+      "phase": "bw-0629",
+      "decision": "Extend enabled/disabled stock24 boot comparison to eight virtual seconds because the first one-second runs never reached the main-reset hook",
+      "why": "Assess observer behavior when the observed address can actually be reached",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:13:25.168143+00:00",
+      "phase": "bw-0629",
+      "decision": "Eight-second paired stock24 virtual runs reached their sampled limits without CPU or model faults; enabled observer captured one Faceclaw39 main-reset hit, disabled run cannot directly prove that hit",
+      "why": "Keep observer evidence distinct from inferred equivalent execution; compare sampled states without asserting instruction-exact equivalence",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:13:50.334141+00:00",
+      "phase": "bw-0628",
+      "decision": "Run six board and entry-mode smoke combinations using the same Faceclaw39 main and stock boot image",
+      "why": "Establish fixture and API coverage, retaining startup failures and actual guest outcomes",
+      "evidence": "tests/test_generic_boot_fix.py",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:15:55.775833+00:00",
+      "phase": "bw-0628",
+      "decision": "Six board-by-entry smoke runs each reached a sampled one-second virtual limit without CPU or unhandled-access faults; boot-reset runs had not yet reached main reset",
+      "why": "Document initial fixture coverage without treating short runs as boot or compatibility success",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:16:14.222613+00:00",
+      "phase": "bw-0628",
+      "decision": "Documented six-case smoke evidence, reproduction commands, and limits of the observer comparison",
+      "why": "Make the experiment reusable without publishing firmware or private paths",
+      "evidence": "docs/research/generic-observer-matrix-2026-11-20.md",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:17:09.935470+00:00",
+      "phase": "bw-0630",
+      "decision": "Reproduce reviewed Faceclaw38 touch-driven guest frame using the pinned fixture",
+      "why": "Establish a supported positive control before integrating explicit frame scenarios into generic testing",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "faceclaw38-reviewed-frame-reproduction",
+      "input_sha256": "55ec7de527ec3d0604f50a897eeb17d2f8ab0c10e9ab8a041de6e175a05ba65f",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/faceclaw38/run.py",
+        "models/faceclaw38/touch-profile.json",
+        "tools/faceclaw_main.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:19:19.925271+00:00",
+      "phase": "bw-0630",
+      "decision": "Reproduced pinned Faceclaw38 touch-driven guest frame: 5553 nonzero pixels, 120 draws, zero reported GPU or CPU faults",
+      "why": "Retain a concrete positive control and explicitly separate its input and rate assumptions from generic and unstimulated boot",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "faceclaw38-reviewed-frame-reproduction",
+      "input_sha256": "55ec7de527ec3d0604f50a897eeb17d2f8ab0c10e9ab8a041de6e175a05ba65f",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/faceclaw38/run.py",
+        "models/faceclaw38/touch-profile.json",
+        "tools/faceclaw_main.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:21:13.170390+00:00",
+      "phase": "bw-0628",
+      "decision": "Separate host timeout, runner error, missing observation and malformed observation without fabricating guest instruction counts",
+      "why": "Preserve meaningful failure diagnostics at the host/guest boundary",
+      "evidence": "tests/test_generic_boot_fix.py",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:21:52.957395+00:00",
+      "phase": "bw-0628",
+      "decision": "Confirmed revised observation validation with a real Faceclaw38 main-reset Docker run reaching its one-second virtual limit",
+      "why": "Verify valid guest observations still generate reports after adding host failure classification",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:22:57.017961+00:00",
+      "phase": "bw-0627",
+      "decision": "Verified owned worker termination, explicit ledger recovery before retry, and automatic release of a lock held by a terminated process on macOS",
+      "why": "Test interruption handling with real processes rather than only ledger state",
+      "evidence": "tests/test_cfw_progress.py",
+      "result": "in-progress",
+      "task_key": "generic-cfw-progress-p01",
+      "input_sha256": "7400791b9b79e1b645d144640d2896f65d57ae9ff5186020c49fb062a2b4e5c6",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/firmware/generic-cfw-boot-scope-plan.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:25:02.477270+00:00",
+      "phase": "bw-0627",
+      "decision": "Record work results",
+      "why": "P01 acceptance reviewed against fixed scope; all 16 tracker tests passed and independently persisted evidence recalculates 5/100 points",
+      "evidence": "docs/firmware/generic-cfw-p01-acceptance.md",
+      "result": "done",
+      "task_key": "generic-cfw-progress-p01",
+      "input_sha256": "7400791b9b79e1b645d144640d2896f65d57ae9ff5186020c49fb062a2b4e5c6",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/firmware/generic-cfw-boot-scope-plan.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:26:26.589634+00:00",
+      "phase": "bw-0629",
+      "decision": "Add non-invasive UART marker summary and rerun observer-disabled eight-second case to seek an independent boot-stage witness",
+      "why": "The previous disabled run could not directly witness entry; UART marker is only a pre-handoff indicator",
+      "evidence": "models/generic-main/run.py",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:28:32.489716+00:00",
+      "phase": "bw-0629",
+      "decision": "Enabled and disabled runs both retained UART1 GO TO APP marker and reached eight virtual seconds without reported faults; enabled run observed one main-reset hit",
+      "why": "Document independent pre-handoff evidence without claiming disabled-run reset entry or exact noninterference",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:33:34.970682+00:00",
+      "phase": "bw-0631",
+      "decision": "Remove verified reproducible A5 fill inputs from terminated virtual runs and rehydrate source files",
+      "why": "Recover workspace storage while preserving evidence and original firmware",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-storage-cleanup",
+      "input_sha256": "90dccf7d8b86880b9051023c40e10c801c95be15940bccfb1233b4bca02128cf",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/research/renode-public-image-check-2026-11-20.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:34:25.806801+00:00",
+      "phase": "bw-0631",
+      "decision": "Record work results",
+      "why": "Deleted 432 hash-verified A5 fill artifacts from removed owned containers; preserved canonical firmware, reports and snapshots, and rehydrated working sources",
+      "evidence": "[local reference omitted]",
+      "result": "done",
+      "task_key": "generic-storage-cleanup",
+      "input_sha256": "90dccf7d8b86880b9051023c40e10c801c95be15940bccfb1233b4bca02128cf",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "docs/research/renode-public-image-check-2026-11-20.md"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:34:43.207645+00:00",
+      "phase": "bw-0628",
+      "decision": "Report invalid or missing expected guest display captures as invalid-frame instead of successful execution",
+      "why": "Prevent false success when the GPU reports a frame that cannot be rendered or validated",
+      "evidence": "tests/test_generic_boot_fix.py",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:36:40.608867+00:00",
+      "phase": "bw-0628",
+      "decision": "Classify machine stops and CPU/model faults even when no guest instructions were recorded, retaining distinct zero-execution and host error outcomes",
+      "why": "Do not hide an observed failure behind a zero-instruction summary",
+      "evidence": "tests/test_generic_boot_fix.py",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:38:36.563688+00:00",
+      "phase": "bw-0629",
+      "decision": "Verified identical recorded fixture and image hashes; observer-off run independently sampled PC 0x43a18e inside Faceclaw39 main mapping at virtual tick 5677000000",
+      "why": "Use existing sampled evidence to establish main-region execution without claiming the exact reset or instruction-identical paths",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-observer-control",
+      "input_sha256": "45adc996f5117e2cdb9a6ac5c23d6475851652867ea257ae72e2ab13bd3fddf2",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:40:06.569843+00:00",
+      "phase": "bw-0628",
+      "decision": "Add explicit observer pre-start error marker and verify collector handling; prepare a virtual negative control using the previously failing older observer fixture",
+      "why": "Distinguish proven pre-start observer setup failures from later missing output without assuming where unmarked failures occurred",
+      "evidence": "tests/test_generic_boot_fix.py",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:40:24.754772+00:00",
+      "phase": "bw-0628",
+      "decision": "First pre-start negative control stopped during setup because its previous generated fill files had been cleaned; no emulator ran",
+      "why": "Regenerate the documented deterministic A5 fill files for the next attempt",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "c1f36c8e81734e982782a57c5ad1c43206ace0d6f44b34da0c77d6be1f9b12eb",
+      "event": "progress",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:42:46.230181+00:00",
+      "phase": "bw-0628",
+      "decision": "Record work results",
+      "why": "P02 API repair, six entry smokes and separate pre-start, machine-stop and timeout controls reviewed",
+      "evidence": "docs/firmware/generic-cfw-p02-acceptance.md",
+      "result": "done",
+      "task_key": "generic-boot-observer-fix",
+      "input_sha256": "fee0691a691217dd03669c39c0f53bb639135ff51356e55d099d61caa75b9d16",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-20T08:43:05.329029+00:00",
+      "phase": "bw-0629",
+      "decision": "Record work results",
+      "why": "Compared same-input observer-on and observer-off runs and retained their bounded independent evidence",
+      "evidence": "docs/firmware/generic-cfw-p02-acceptance.md",
+      "result": "done",
+      "task_key": "generic-observer-control",
+      "input_sha256": "e9ef7ab9f0e4f3846c1493910b1079d54e40a3a44a1c57b0bab771adffd1de68",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "models/generic-main/run.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T05:42:36.221896+00:00",
+      "phase": "bw-0632",
+      "decision": "Audit archive and remove safely regenerable repository Python caches",
+      "why": "Free storage without losing inputs or evidence",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "storage-safe-cache-cleanup-20261121",
+      "input_sha256": "b6bc2df575344ef35772f0fa1d4272603bd97373239b723a003237e0210f68d3",
+      "event": "start",
+      "scope_ids": "E01",
+      "inputs": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-21T05:43:22.866267+00:00",
+      "phase": "bw-0632",
+      "decision": "Record work results",
+      "why": "Removed only Python caches with retained sources; manifest includes measured free-space change",
+      "evidence": "[local reference omitted]",
+      "result": "done",
+      "task_key": "storage-safe-cache-cleanup-20261121",
+      "input_sha256": "b6bc2df575344ef35772f0fa1d4272603bd97373239b723a003237e0210f68d3",
+      "event": "finish",
+      "scope_ids": "E01",
+      "inputs": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:28:57.520163+00:00",
+      "phase": "bw-0633",
+      "decision": "Audit and safely remove regenerable caches while preserving experiment evidence",
+      "why": "Reduce storage use without losing active inputs or unique evidence / Reverification: Recheck current state after prior cleanup and new experiments",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "storage-cleanup-review-20261121",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "start",
+      "scope_ids": "E01",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-21T07:32:50.891701+00:00",
+      "phase": "bw-0633",
+      "decision": "Record work results",
+      "why": "Removed only verified regenerable bytecode; archived historical captures retained pending current content, restoration and reference checks. Detailed private records in storage-cleanup-20261120.",
+      "evidence": "AGENTS.md",
+      "result": "deferred",
+      "task_key": "storage-cleanup-review-20261121",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "finish",
+      "scope_ids": "E01",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:08:00.584893+00:00",
+      "phase": "bw-0634",
+      "decision": "Reject mixed failures from IMU bootstrap diagnostics",
+      "why": "Require evidence matching the isolated synthetic IOM4 stop",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "imu-bootstrap-mixed-failure-validation",
+      "input_sha256": "f52638f07c440735d36e816352b3f37a19c9184928abf0ef9ce4d3495baadd0f",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_imu_bootstrap_diagnostic.py",
+        "tools/imu_bootstrap_diagnostic.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:09:40.125172+00:00",
+      "phase": "bw-0634",
+      "decision": "Record work results",
+      "why": "29 reproduced false accepts; 212 focused and adjacent tests passed; replayed 11 retained report and export pairs across checkout and historical modes. Temporary test directories removed automatically.",
+      "evidence": "tests/test_imu_bootstrap_diagnostic.py; docs/data/p03-imu-bootstrap-final-checkout-2026-11-22.json",
+      "result": "done",
+      "task_key": "imu-bootstrap-mixed-failure-validation",
+      "input_sha256": "7af8bf97959dca67eb9b1e01f40622fb1b7fec00fb3c505e00e084c4fa9bc7ca",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_imu_bootstrap_diagnostic.py",
+        "tools/imu_bootstrap_diagnostic.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:12:47.235158+00:00",
+      "phase": "bw-0635",
+      "decision": "Preserve generic probe execution errors when report rendering also fails",
+      "why": "Keep the primary execution error and retained JSON visible to the CLI",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-probe-p09-render-failure",
+      "input_sha256": "3eebfde06009d9371fa768782fe6140424c8f45cde8a75a73e4c606c35938114",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_generic_probe_workbench.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:15:14.568663+00:00",
+      "phase": "bw-0635",
+      "decision": "Record work results",
+      "why": "Reproduced primary error masking; seven CLI result combinations and all 187 generic tests pass. No hardware was used. Test capture directories were removed automatically and the 3336-byte temporary test log was removed.",
+      "evidence": "tests/test_generic_probe_workbench.py",
+      "result": "done",
+      "task_key": "generic-probe-p09-render-failure",
+      "input_sha256": "e6759c5d4f1c0f2e3e6bbcdaade0a412298b667cde566e8c1569ebb7f5730acc",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_generic_probe_workbench.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:17:28.770310+00:00",
+      "phase": "bw-0636",
+      "decision": "Preserve execution status when capture reads fail",
+      "why": "Capture read errors currently escape before execution status and report creation",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-capture-read-errors",
+      "input_sha256": "9cadb62340eea1bb1b0833b6afc592d8e12e775f04ee3b14e865c0e9ad9d6338",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_generic_capture_recovery.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:20:09.777145+00:00",
+      "phase": "bw-0636",
+      "decision": "Record work results",
+      "why": "Reproduced capture metadata and content read failures; 30 injected combinations preserve primary execution errors and withhold unverified capture evidence. All 189 generic tests passed. Temporary test capture directories were removed automatically, bytecode writes were disabled, and no persistent test artifacts or hardware operations were created.",
+      "evidence": "tests/test_generic_capture_recovery.py; tests/test_generic_probe_workbench.py",
+      "result": "done",
+      "task_key": "generic-capture-read-errors",
+      "input_sha256": "b0ee717c8675762fa670092428bc13cf6258b324347bdf4ce46c6f9f96e153f8",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_generic_capture_recovery.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:22:38.709113+00:00",
+      "phase": "bw-0637",
+      "decision": "Require verification of reported IMU capture exports",
+      "why": "Missing, short, linked, or ambiguous exports previously allowed success after a capture claim",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "generic-claimed-imu-capture-validation",
+      "input_sha256": "0a1ce7620d03715b77a1e00584f7aeed30b84d54b9137b464bb0c19ed20b7cca",
+      "event": "start",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_generic_main_probe.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-21T17:22:53.040285+00:00",
+      "phase": "bw-0637",
+      "decision": "Record work results",
+      "why": "Four claimed capture cases failed before the fix. Seven regression scenarios now preserve independently verified guest SRAM frame evidence while distinguishing invalid claims from absent observations. All 189 generic tests and 9 IMU bootstrap tests passed. Temporary captures removed automatically; bytecode writes disabled.",
+      "evidence": "tests/test_generic_main_probe.py",
+      "result": "done",
+      "task_key": "generic-claimed-imu-capture-validation",
+      "input_sha256": "0a1ce7620d03715b77a1e00584f7aeed30b84d54b9137b464bb0c19ed20b7cca",
+      "event": "finish",
+      "scope_ids": "E04",
+      "inputs": [
+        "tests/test_generic_main_probe.py",
+        "tools/generic_main_probe.py"
+      ]
+    },
+    {
+      "ts": "2026-11-28T15:27:45.620429+00:00",
+      "phase": "bw-0638",
+      "decision": "Classify local Blackwall materials for Git retention or verified cleanup",
+      "why": "Preserve useful project work and reclaim storage under the agreed scope",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "start",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T15:44:49.341999+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved seven review commits locally and verified removal of a duplicate workspace and Python caches",
+      "why": "Keep unpublished work while removing verified redundant material; 775 untracked files remain under publication review",
+      "evidence": "[local reference omitted]; [local reference omitted]; [local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T15:50:26.918255+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved ten path-redacted historical test reports and their English index in local commit f75b198",
+      "why": "Compared normalized reports with original output and reviewed existing divergent Git histories without publishing them",
+      "evidence": "[local reference omitted]; [local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T15:53:32.655260+00:00",
+      "phase": "bw-0638",
+      "decision": "Added five more path-redacted historical test reports and updated the English index in local commit cbde57a",
+      "why": "Retain useful test evidence while keeping the referenced original reports",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:01:16.787635+00:00",
+      "phase": "bw-0638",
+      "decision": "Verified cold archive contents and identified local references across archived experiment folders",
+      "why": "Protect historical evidence while separating review candidates; most folder names are referenced in repository or local reports",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:07:22.184793+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved four verified pinned upstream licenses and their English index in local commit 4eb6342",
+      "why": "Retain exact source notices while licensing of other materials remains under review",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:09:35.880588+00:00",
+      "phase": "bw-0638",
+      "decision": "Addressed independent review of redacted evidence and license indexes in local commit 29bcfd0",
+      "why": "Clarify the added redaction disclosure and link evidence from a tracked index",
+      "evidence": "docs/research/redacted-test-evidence-2026-11.md",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:11:55.973833+00:00",
+      "phase": "bw-0638",
+      "decision": "Verified archived content and links and performed an isolated restore comparison for 74 review folders",
+      "why": "Retain folders with inbound symlink dependencies; timestamp precision and metadata fidelity remain unresolved",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:12:56.138727+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved the existing local-log privacy rules in commit d4643fa",
+      "why": "Keep personal progress logs out of public Git without excluding other evidence",
+      "evidence": ".gitignore",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:15:22.599894+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved the standalone fixture provenance tool, synthetic tests and English usage document in local commit 9d932f7",
+      "why": "Retain useful self-contained code and verify it without the existing worktree or real firmware",
+      "evidence": "tools/audit_fixture_provenance.py; tests/test_fixture_provenance.py",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:16:44.752399+00:00",
+      "phase": "bw-0638",
+      "decision": "Corrected fixture audit duplicate handling and clarified output and input formats in local commit 47d80a2",
+      "why": "Independent review identified an ambiguity and overstated privacy and provenance claims",
+      "evidence": "tests/test_fixture_provenance.py; docs/research/fixture-fingerprint-audit.md",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:18:29.411893+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved standalone static firmware anchor comparison, synthetic tests and English guide in local commit f5bf007",
+      "why": "Keep independently runnable project tooling while separating static matches from compatibility claims",
+      "evidence": "tools/compare_firmware_anchors.py; tests/test_firmware_anchor_compare.py",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:19:59.968634+00:00",
+      "phase": "bw-0638",
+      "decision": "Clarified static anchor selection and checked restoration of nanosecond modification times",
+      "why": "Independent review identified a numeric-range heuristic, and archive restoration needs separate timestamp metadata",
+      "evidence": "docs/research/firmware-anchor-comparison.md; [local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:21:43.308319+00:00",
+      "phase": "bw-0638",
+      "decision": "Preserved guest frame PNG conversion and synthetic tests in local commit d028df2",
+      "why": "Keep independently usable frame tooling without bundling firmware or captures",
+      "evidence": "tools/frame_a8.py; tests/test_frame_a8.py",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:22:23.173119+00:00",
+      "phase": "bw-0638",
+      "decision": "Removed one verified empty historical experiment directory",
+      "why": "No contents or scanned inbound references were present; its archive entry is retained",
+      "evidence": "[local reference omitted]",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:23:37.694087+00:00",
+      "phase": "bw-0638",
+      "decision": "Clarified the guest frame input format after review in local commit 33d0721",
+      "why": "Document row order and bytes-only input; verify retained tools from the committed tree",
+      "evidence": "docs/research/guest-frame-png.md",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    },
+    {
+      "ts": "2026-11-28T16:36:07.172831+00:00",
+      "phase": "bw-0638",
+      "decision": "Reviewed the sanitized source archive in an isolated worktree, checked private-path exclusions and historical evidence hashes, and tested report time handling.",
+      "why": "Preserve useful work while keeping unresolved provenance and private local paths out of a public Git history.",
+      "evidence": "",
+      "result": "in-progress",
+      "task_key": "local-materials-git-retention-audit-20261129",
+      "input_sha256": "0e0d253c8bf860c1c6838b686267e0fa9a4dc499d50fbe52cf2bda7feaaf9c00",
+      "event": "progress",
+      "scope_ids": "E16",
+      "inputs": [
+        "AGENTS.md",
+        "ALIGNS.md"
+      ]
+    }
+  ]
+}

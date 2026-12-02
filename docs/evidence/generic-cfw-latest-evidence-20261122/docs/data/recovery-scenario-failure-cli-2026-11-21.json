@@ -1,0 +1,20 @@
+{
+  "source_observation_sha256": "36bfce3c45ffd367ddaa263d31ecf4318ef86a74255dc88635fbec555e938d43",
+  "controls": [
+    {
+      "case": "missing-touch",
+      "exit_code": 2,
+      "classification": "scenario-failure",
+      "dashboard_created": true,
+      "source_observation_unchanged": true
+    },
+    {
+      "case": "recorded-error",
+      "exit_code": 2,
+      "classification": "execution-error",
+      "dashboard_created": true,
+      "source_observation_unchanged": true
+    }
+  ],
+  "note": "Actual CLI used copies of a retained virtual run; errors were injected into observation copies. No firmware was executed."
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Exact local tool and test versions; not integrated into the review checkout",
+  "files": [
+    {
+      "original_relative_path": "tools/boot_anchor_audit.py",
+      "sha256": "a99fc7d309665d18ad9f8cb7c2ee29797679e8aa3f0dac02ab08866c699d3e20",
+      "bytes": 2119
+    },
+    {
+      "original_relative_path": "tests/test_boot_anchor_audit.py",
+      "sha256": "d4ef8e5527aa2463b4f7f60866d242a91993aa9e2cda6e9af0c881cd93b2de7f",
+      "bytes": 1212
+    },
+    {
+      "original_relative_path": "tools/imu_loader_preflight.py",
+      "sha256": "c633a80dab5621f787de80e48eb1cb8c02abe597c9394b935b23cf1f86a73323",
+      "bytes": 2042
+    },
+    {
+      "original_relative_path": "tests/test_imu_loader_preflight.py",
+      "sha256": "9b0d7c7aa20fe9ecaf74772c2ee34400f94d8356bc2e6d1287945f1fff51e239",
+      "bytes": 2238
+    }
+  ]
+}

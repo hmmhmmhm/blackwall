@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "name": "first-frame-mutation-timing-audit-20261121-01",
+      "report_sha256": "b37ae81e972dae5311722a732f84b5b5b96942cc55c83ec086c2c3fffe49b67f",
+      "left_start_ticks": 20131900000,
+      "right_start_ticks": 20132300000,
+      "difference_us": 400,
+      "different_pixels": 5147,
+      "expectation": {
+        "expected": "different",
+        "status": "incomparable"
+      }
+    },
+    {
+      "name": "first-frame-38-timing-audit-20261121-01",
+      "report_sha256": "b75bb5145a35d3ad216ce6bdaae146ae22d515884c0a4028cfe24ff76f7edc86",
+      "left_start_ticks": 30082300000,
+      "right_start_ticks": 30043273000,
+      "difference_us": 39027,
+      "different_pixels": 0,
+      "expectation": {
+        "expected": "equal",
+        "status": "incomparable"
+      }
+    },
+    {
+      "name": "first-frame-glassly-timing-audit-20261121-01",
+      "report_sha256": "62dca5f8e95159bc450b051a76e0db467f6b9f4d384dbc84f03acbaf966cd8c0",
+      "left_start_ticks": 30082300000,
+      "right_start_ticks": 30058000000,
+      "difference_us": 24300,
+      "different_pixels": 0,
+      "expectation": {
+        "expected": "equal",
+        "status": "incomparable"
+      }
+    }
+  ],
+  "test_passed": 38,
+  "policy": "Exact virtual input start ticks must be present, nonnegative integers and equal; no unvalidated timing tolerance.",
+  "previous_comparison_status": "Superseded: prior comparator ignored input start times. Old raw pixel comparisons and historical files are preserved.",
+  "limitations": [
+    "Equal recorded input times do not prove identical internal state or instruction-level execution.",
+    "Existing earlier comparison results must not be treated as causal assertions under the corrected policy."
+  ]
+}

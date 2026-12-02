@@ -1,0 +1,42 @@
+{
+  "real_capture": "generic-no-handoff-20261121-01",
+  "journal_sha256": "5966e25bc0989d826b0bedbb4abf63468b66aa1779bf81127f5c8afa17d2d076",
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 30955438080,
+    "free_before": 30947688448,
+    "removed_files": 4
+  },
+  "removed": [
+    {
+      "bytes": 3831792,
+      "event": "removed",
+      "name": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+    },
+    {
+      "bytes": 3670016,
+      "event": "removed",
+      "name": "sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "bytes": 262144,
+      "event": "removed",
+      "name": "itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    },
+    {
+      "bytes": 10,
+      "event": "removed",
+      "name": "boot.bin",
+      "sha256": "ba2b806194828c6697645887cc96efe7e5a17959ada80488a3f66342d12d45c0"
+    }
+  ],
+  "original_inputs_preserved": true,
+  "referenced_capture_rejected": true,
+  "real_unreferenced_synthetic_fixture": "passed and repeat was idempotent",
+  "cleanup_tests": 6,
+  "note": "Free-space delta is system-wide during the operation, not proof that all changed space was caused only by deletion."
+}

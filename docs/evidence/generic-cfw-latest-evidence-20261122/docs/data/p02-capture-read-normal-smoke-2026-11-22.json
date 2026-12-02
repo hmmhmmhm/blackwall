@@ -1,0 +1,10 @@
+{
+  "report_sha256": "fee17792c57e0bc392cae2f5c00907342d7893fc51239e5d7822f8359931f60d",
+  "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+  "board_sha256": "87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555",
+  "instructions": 10209423,
+  "stop_reason": "virtual-limit",
+  "cleanup_journal": "removed",
+  "physical_hardware_accessed": false
+}

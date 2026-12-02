@@ -1,0 +1,608 @@
+{
+  "initial_free_bytes": 14154432512,
+  "pre_cleanup_free_bytes": 13514817536,
+  "post_cleanup_free_bytes": 13589905408,
+  "observed_delta_bytes": 75087872,
+  "removed": [
+    {
+      "path": "p02-readiness-faceclaw38-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-faceclaw38-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-faceclaw38-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-faceclaw38-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-faceclaw38-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-faceclaw38-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-faceclaw38-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock23-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock23-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock23-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock23-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock23-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock23-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock23-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-on-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-off-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-off-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-off-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "p02-readiness-stock24-boot-off-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "generic-input-readiness-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "generic-input-readiness-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "generic-input-readiness-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "generic-input-readiness-matched-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792,
+      "type": "verified duplicate firmware"
+    },
+    {
+      "path": "generic-input-readiness-matched-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016,
+      "type": "synthetic 0xa5 fill"
+    },
+    {
+      "path": "generic-input-readiness-matched-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144,
+      "type": "synthetic 0xa5 fill"
+    }
+  ],
+  "removed_bytecode_cache": [
+    {
+      "path": "__pycache__/blackwallcpython-314.pyc",
+      "bytes": 26511
+    },
+    {
+      "path": "tools/__pycache__/blackwall_report.cpython-314.pyc",
+      "bytes": 33099
+    },
+    {
+      "path": "tools/__pycache__/inspect_ambiq_target.cpython-314.pyc",
+      "bytes": 19843
+    },
+    {
+      "path": "tools/__pycache__/simulator_prefetch.cpython-314.pyc",
+      "bytes": 2193
+    },
+    {
+      "path": "tools/__pycache__/simulator_delay.cpython-314.pyc",
+      "bytes": 1459
+    },
+    {
+      "path": "tools/__pycache__/generic_main_probe.cpython-314.pyc",
+      "bytes": 43437
+    },
+    {
+      "path": "tools/__pycache__/faceclaw_main.cpython-314.pyc",
+      "bytes": 10566
+    },
+    {
+      "path": "tools/__pycache__/run_original_boot_screen.cpython-314.pyc",
+      "bytes": 54250
+    },
+    {
+      "path": "tools/__pycache__/boot_anchor_audit.cpython-314.pyc",
+      "bytes": 2880
+    },
+    {
+      "path": "tools/__pycache__/generic_probe_workbench.cpython-314.pyc",
+      "bytes": 12664
+    },
+    {
+      "path": "tools/__pycache__/frame_workbench.cpython-314.pyc",
+      "bytes": 19096
+    },
+    {
+      "path": "tools/__pycache__/environment_diagnostics.cpython-314.pyc",
+      "bytes": 4772
+    },
+    {
+      "path": "tools/__pycache__/stock_boot_frame.cpython-314.pyc",
+      "bytes": 4552
+    },
+    {
+      "path": "tools/__pycache__/firmware_candidate.cpython-314.pyc",
+      "bytes": 12260
+    },
+    {
+      "path": "tools/__pycache__/verify_iom_shared_power.cpython-314.pyc",
+      "bytes": 7415
+    },
+    {
+      "path": "tools/__pycache__/iom_shared_power_model.cpython-314.pyc",
+      "bytes": 5225
+    },
+    {
+      "path": "tools/__pycache__/sustained_resource_samples.cpython-314.pyc",
+      "bytes": 2500
+    },
+    {
+      "path": "tools/__pycache__/simulator_mcu_clock.cpython-314.pyc",
+      "bytes": 5224
+    },
+    {
+      "path": "tools/__pycache__/compare_firmware_anchors.cpython-314.pyc",
+      "bytes": 4580
+    },
+    {
+      "path": "tools/__pycache__/board_anchor_audit.cpython-314.pyc",
+      "bytes": 7424
+    },
+    {
+      "path": "tools/__pycache__/simulator_trim_fixture.cpython-314.pyc",
+      "bytes": 3647
+    },
+    {
+      "path": "tools/__pycache__/command_list_export.cpython-314.pyc",
+      "bytes": 4681
+    },
+    {
+      "path": "tools/__pycache__/simulator_buck_start.cpython-314.pyc",
+      "bytes": 6245
+    },
+    {
+      "path": "tools/__pycache__/simulator_info_fixture.cpython-314.pyc",
+      "bytes": 3500
+    },
+    {
+      "path": "tools/__pycache__/probe_gaf_frozen_core.cpython-314.pyc",
+      "bytes": 20331
+    },
+    {
+      "path": "tools/__pycache__/native_replay.cpython-314.pyc",
+      "bytes": 15277
+    },
+    {
+      "path": "tools/__pycache__/simulator_watchdog.cpython-314.pyc",
+      "bytes": 4908
+    },
+    {
+      "path": "tools/__pycache__/simulator_vddf_tempco.cpython-314.pyc",
+      "bytes": 2899
+    },
+    {
+      "path": "tools/__pycache__/audit_sustained_completion.cpython-314.pyc",
+      "bytes": 26154
+    },
+    {
+      "path": "tools/__pycache__/probe_runtime_reconnect.cpython-314.pyc",
+      "bytes": 9078
+    },
+    {
+      "path": "tools/__pycache__/volume_storage.cpython-314.pyc",
+      "bytes": 12858
+    },
+    {
+      "path": "tools/__pycache__/simulator_coreldo.cpython-314.pyc",
+      "bytes": 3274
+    },
+    {
+      "path": "tools/__pycache__/pinned_main.cpython-314.pyc",
+      "bytes": 2065
+    },
+    {
+      "path": "tools/__pycache__/run_native_candidate.cpython-314.pyc",
+      "bytes": 55699
+    },
+    {
+      "path": "tools/__pycache__/blackwall_package.cpython-314.pyc",
+      "bytes": 12363
+    },
+    {
+      "path": "tools/__pycache__/audit_assets.cpython-314.pyc",
+      "bytes": 5743
+    },
+    {
+      "path": "tools/__pycache__/project_progress.cpython-314.pyc",
+      "bytes": 31301
+    },
+    {
+      "path": "tools/__pycache__/frame_comparison.cpython-314.pyc",
+      "bytes": 14620
+    },
+    {
+      "path": "tools/__pycache__/run_boot_validation.cpython-314.pyc",
+      "bytes": 22160
+    },
+    {
+      "path": "tools/__pycache__/revalidate_research_assets.cpython-314.pyc",
+      "bytes": 5434
+    },
+    {
+      "path": "tools/__pycache__/audit_fixture_provenance.cpython-314.pyc",
+      "bytes": 5731
+    },
+    {
+      "path": "tools/__pycache__/audit_glassly_wake.cpython-314.pyc",
+      "bytes": 6315
+    },
+    {
+      "path": "tools/__pycache__/check_bootloader_compatibility.cpython-314.pyc",
+      "bytes": 5065
+    },
+    {
+      "path": "tools/__pycache__/probe_frozen_peer_disconnect.cpython-314.pyc",
+      "bytes": 18596
+    },
+    {
+      "path": "tools/__pycache__/native_process_recovery.cpython-314.pyc",
+      "bytes": 9515
+    },
+    {
+      "path": "tools/__pycache__/simulator_registers.cpython-314.pyc",
+      "bytes": 39567
+    },
+    {
+      "path": "tools/__pycache__/verify_iom_shared_stock.cpython-314.pyc",
+      "bytes": 5860
+    },
+    {
+      "path": "tools/__pycache__/extract_evenota_main.cpython-314.pyc",
+      "bytes": 4018
+    },
+    {
+      "path": "tools/__pycache__/simulator_clocks.cpython-314.pyc",
+      "bytes": 3756
+    },
+    {
+      "path": "tools/__pycache__/run_sustained_screen.cpython-314.pyc",
+      "bytes": 58305
+    },
+    {
+      "path": "tools/__pycache__/simulator_icache.cpython-314.pyc",
+      "bytes": 2055
+    },
+    {
+      "path": "tools/__pycache__/simulator_scenarios.cpython-314.pyc",
+      "bytes": 5236
+    },
+    {
+      "path": "tools/__pycache__/cfw_progress.cpython-314.pyc",
+      "bytes": 20220
+    },
+    {
+      "path": "tools/__pycache__/faceclaw39_frame_experiment.cpython-314.pyc",
+      "bytes": 49229
+    },
+    {
+      "path": "tools/__pycache__/simulator_memldo.cpython-314.pyc",
+      "bytes": 2410
+    },
+    {
+      "path": "tools/__pycache__/run_renode_m55_probe.cpython-314.pyc",
+      "bytes": 11196
+    },
+    {
+      "path": "tools/__pycache__/run_post_screen_lifecycle.cpython-314.pyc",
+      "bytes": 44193
+    },
+    {
+      "path": "tools/__pycache__/observer_control_audit.cpython-314.pyc",
+      "bytes": 4579
+    },
+    {
+      "path": "tools/__pycache__/stock_main_frame.cpython-314.pyc",
+      "bytes": 21350
+    },
+    {
+      "path": "tests/__pycache__/test_package.cpython-314.pyc",
+      "bytes": 14472
+    },
+    {
+      "path": "tests/__pycache__/test_glassly_source_audit.cpython-314.pyc",
+      "bytes": 3795
+    },
+    {
+      "path": "tests/__pycache__/test_generic_boot_fix.cpython-314.pyc",
+      "bytes": 16081
+    },
+    {
+      "path": "tests/__pycache__/test_project_progress.cpython-314.pyc",
+      "bytes": 21802
+    },
+    {
+      "path": "tests/__pycache__/test_frame_comparison.cpython-314.pyc",
+      "bytes": 7910
+    },
+    {
+      "path": "tests/__pycache__/test_boot_validation.cpython-314.pyc",
+      "bytes": 8994
+    },
+    {
+      "path": "tests/__pycache__/test_lifecycle_reset_observer.cpython-314.pyc",
+      "bytes": 3522
+    },
+    {
+      "path": "tests/__pycache__/test_generic_main_probe.cpython-314.pyc",
+      "bytes": 46813
+    },
+    {
+      "path": "tests/__pycache__/test_sustained_completion.cpython-314.pyc",
+      "bytes": 10300
+    },
+    {
+      "path": "tests/__pycache__/test_command_list_export.cpython-314.pyc",
+      "bytes": 2522
+    },
+    {
+      "path": "tests/__pycache__/test_cfw_progress.cpython-314.pyc",
+      "bytes": 21974
+    },
+    {
+      "path": "tests/__pycache__/test_sustained_resource_samples.cpython-314.pyc",
+      "bytes": 3471
+    },
+    {
+      "path": "tests/__pycache__/test_board_anchor_audit.cpython-314.pyc",
+      "bytes": 6359
+    },
+    {
+      "path": "tests/__pycache__/test_stock_main_frame.cpython-314.pyc",
+      "bytes": 14148
+    },
+    {
+      "path": "tests/__pycache__/test_original_boot_screen.cpython-314.pyc",
+      "bytes": 15603
+    },
+    {
+      "path": "tests/__pycache__/test_iom_shared_stock.cpython-314.pyc",
+      "bytes": 3502
+    },
+    {
+      "path": "tests/__pycache__/test_blackwall_report.cpython-314.pyc",
+      "bytes": 12941
+    },
+    {
+      "path": "tests/__pycache__/test_stock_boot_frame.cpython-314.pyc",
+      "bytes": 5219
+    },
+    {
+      "path": "tests/__pycache__/test_sustained_screen.cpython-314.pyc",
+      "bytes": 8310
+    },
+    {
+      "path": "tests/__pycache__/test_fixture_provenance.cpython-314.pyc",
+      "bytes": 2850
+    },
+    {
+      "path": "tests/__pycache__/test_cli_encoding.cpython-314.pyc",
+      "bytes": 1724
+    },
+    {
+      "path": "tests/__pycache__/test_volume_storage.cpython-314.pyc",
+      "bytes": 15361
+    },
+    {
+      "path": "tests/__pycache__/test_bootloader_compatibility.cpython-314.pyc",
+      "bytes": 2501
+    },
+    {
+      "path": "tests/__pycache__/test_environment_diagnostics.cpython-314.pyc",
+      "bytes": 11738
+    },
+    {
+      "path": "tests/__pycache__/test_generic_probe_workbench.cpython-314.pyc",
+      "bytes": 29254
+    },
+    {
+      "path": "tests/__pycache__/test_observer_control_audit.cpython-314.pyc",
+      "bytes": 3048
+    },
+    {
+      "path": "tests/__pycache__/test_faceclaw_main.cpython-314.pyc",
+      "bytes": 6634
+    },
+    {
+      "path": "tests/__pycache__/test_frame_cli.cpython-314.pyc",
+      "bytes": 27953
+    },
+    {
+      "path": "tests/__pycache__/test_firmware_anchor_compare.cpython-314.pyc",
+      "bytes": 2916
+    },
+    {
+      "path": "tests/__pycache__/test_frame_workbench.cpython-314.pyc",
+      "bytes": 19558
+    },
+    {
+      "path": "tests/__pycache__/test_boot_anchor_audit.cpython-314.pyc",
+      "bytes": 3142
+    },
+    {
+      "path": "tests/__pycache__/test_faceclaw39_experiment.cpython-314.pyc",
+      "bytes": 39349
+    },
+    {
+      "path": "tests/__pycache__/test_extract_main.cpython-314.pyc",
+      "bytes": 11820
+    }
+  ],
+  "archive_original_sha256": "c091e669f5f1ecd9fc8d782583a6f57431b766c39c9f4295d5d3f406a0500ec5",
+  "preserved": "Canonical firmware, device dumps, reports, archive, all historical candidate directories and runtime environments remain.",
+  "reproduce": "Rerun blackwall probe-main using original images and recorded command; generated fill files are 0xa5 repeated 3670016/262144 bytes. Python recreates .pyc automatically.",
+  "final_free_bytes": 15374626816,
+  "archive_check": {
+    "sha256_matches_previous": true,
+    "zstd_integrity": "passed",
+    "restored_sample_types": [
+      "json",
+      "bin",
+      "png"
+    ],
+    "sample_hashes_match": true,
+    "snapshot_entries": 165609,
+    "metadata_unchanged": 165608,
+    "changed_metadata_entries": 1,
+    "new_entries": 2,
+    "full_current_content_rehash": false,
+    "reference_scan": "Historical git audit found 38 candidate directories in committed docs; current broad docs/tools/models scan interrupted and incomplete."
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "event": "start",
+    "task": "cfw-db89a4e9c1e14c6db2cb0d39e4c04285",
+    "key": "p01-acceptance",
+    "fingerprint": "24fbe6107170b9057aacb1f92e80f138163fc6fdde7b974cdfb3ffee383d579c",
+    "owner": "codex",
+    "description": "Verify P01: python3 -m unittest discover -s tests -p test_cfw_progress.py",
+    "repeat_reason": "",
+    "inputs": [
+      {
+        "sha256": "cf0885ae8e8eebb76b6cead8d4c57546eaba99457c5d02b5f464da9a9ab0167a"
+      },
+      {
+        "sha256": "76f4864b9192844a6e27aac8132c9acb0414b10138b2e129e34401e8e502e5d9"
+      },
+      {
+        "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+      },
+      {
+        "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+      }
+    ],
+    "time": "2026-11-20T08:24:00.714503+00:00"
+  },
+  {
+    "event": "finish",
+    "task": "cfw-db89a4e9c1e14c6db2cb0d39e4c04285",
+    "outcome": "done",
+    "evidence": "docs/data/generic-cfw-p01-test-output.txt",
+    "reason": "16 tracking tests passed; scope, evidence integrity, duplicate controls, interruption recovery, dashboard and persisted claims checked on macOS",
+    "time": "2026-11-20T08:24:22.463519+00:00"
+  }
+]

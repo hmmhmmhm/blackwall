@@ -23,6 +23,12 @@ Explore firmware boot, display changes, and virtual hardware events in one place
 
 ## Getting started
 
+> This review snapshot preserves historical project documentation and evidence.
+> The [functional verification dashboard](docs/project-dashboard.md) records an
+> earlier assessment and should not be used as current completion status without
+> revalidating its evidence. The commands below have not been revalidated
+> end to end for this snapshot.
+
 > **Current support:** The stock 2.4 hardware model is included, its initial memory patterns are generated automatically, and the pinned Renode image is available as a public container. You must provide the two matching stock firmware files.
 >
 > The stock boot report accepts only its pinned G2 2.4 bootloader and main image. The separate Faceclaw 38 command below starts at the main firmware reset vector; it does not run the stock bootloader. Arbitrary custom firmware is not yet supported.
@@ -99,6 +105,8 @@ python3 blackwall report --scenario-file scenarios/screen-boot.json --serve
 | `python3 blackwall assets --source /path/to/support-files` | Show required file paths and hashes |
 | `python3 blackwall setup --source /path/to/support-files` | Store verified inputs in a new Docker volume |
 | `python3 blackwall doctor` | Check the Docker volume and input files |
+| `python3 blackwall environment` | Check Docker and the local Renode image; see [environment diagnostics](docs/research/environment-diagnostics.md) |
+| `python3 blackwall frame-report --capture CAPTURE --output OUTPUT` | Render retained virtual frame evidence |
 | `python3 blackwall scenarios` | List built-in scenarios |
 | `python3 blackwall report --serve` | Generate a report and start a local server |
 | `python3 blackwall report --help` | Show firmware, output, and other options |

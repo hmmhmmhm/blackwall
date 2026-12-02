@@ -1,0 +1,95 @@
+{
+  "faceclaw_component_hashes": {
+    "activation.cs": {
+      "sha256": "3dea34f8c0be5bcc9e3b5ea548a1be5a80d74dc6942f92bad8c06c9f3e6140f5",
+      "match": true
+    },
+    "board.repl": {
+      "sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "match": true
+    },
+    "probe.resc": {
+      "sha256": "ba1f50bac7f8f4db9897db79df22184b1588b0bf8ea43986595c0c8c53817feb",
+      "match": true
+    },
+    "run.py": {
+      "sha256": "d852a1390bf6d2e2f1b967ae88654a6d540a70adf9b02053f5529ea41e595908",
+      "match": true
+    },
+    "strict.cs": {
+      "sha256": "45f01e572d6076b1d14b982e44937e7bde45b35fc981de4f7208f23dc7b67598",
+      "match": true
+    },
+    "touch-profile.json": {
+      "sha256": "5b90c0397ebdaf8dbbae1730260c645a00065c7cd690bcd3a28f6a623ae64fcf",
+      "match": true
+    }
+  },
+  "stock_component_hashes": {
+    "strict.cs": {
+      "path": "models/stock24/strict.cs",
+      "sha256": "71cdb6ac17748ecb53dfc63c67c0997b88899eba42eed14e2f3891f44e7770dd",
+      "match": true
+    },
+    "board.repl": {
+      "path": "models/stock24/board.repl",
+      "sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+      "match": true
+    },
+    "input-delay.cs": {
+      "path": "models/stock24/input-delay.cs",
+      "sha256": "1ff813b73620994df5b86f206b1bc5187228f30888f621fda468201952b56c54",
+      "match": true
+    },
+    "screen-observer.cs": {
+      "path": "tools/renode-complete-screen-observer.cs",
+      "sha256": "c40cae4c3e24edf147ec862fb02a5d09f3de33280e7b6bd3ac2ee0114a747f5b",
+      "match": true
+    },
+    "probe.resc": {
+      "path": "models/stock24/probe.resc",
+      "sha256": "b027accd6e6a3f1cc27dedad418ba9eba7d7a586b41c69f4980b90b567452400",
+      "match": true
+    },
+    "run.py": {
+      "path": "tools/renode-original-boot-runtime.py",
+      "sha256": "27f18515c2465348ecf36791891fe277d3329089969cba7041c40a9fffa958e4",
+      "match": true
+    }
+  },
+  "generic_model_files": [
+    {
+      "path": "models/generic-main/run.py",
+      "sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+      "tracked": false
+    },
+    {
+      "path": "models/generic-main/device-touch.py",
+      "sha256": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+      "tracked": false
+    },
+    {
+      "path": "models/generic-main/precise-start.cs",
+      "sha256": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d",
+      "tracked": false
+    }
+  ],
+  "notice_files": [
+    "NOTICE.md",
+    "licenses/renode.txt",
+    "licenses/g2-bootloader-patch.txt",
+    "licenses/tdk-invensense-edmp-memmap.txt",
+    "licenses/think-silicon-nema-headers.txt"
+  ],
+  "top_level_license_candidates": [],
+  "readme_cli_flags_verified": [
+    "--board",
+    "--reference-main"
+  ],
+  "limits": [
+    "Component hash matches establish identity, not ownership or complete redistribution rights.",
+    "Third-party notices were checked for presence, not exhaustively audited.",
+    "No top-level project license was identified among standard filenames; this does not determine legal rights.",
+    "No code or firmware was published."
+  ]
+}

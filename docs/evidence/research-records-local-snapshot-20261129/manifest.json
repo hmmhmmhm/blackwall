@@ -1,0 +1,25 @@
+{
+  "scope": "Byte-exact local research records; historical claims not independently revalidated",
+  "files": [
+    {
+      "original_relative_path": "docs/research/p03-full-candidate-pattern-review-2026-11-21.md",
+      "sha256": "1623048bb3147a82894efd2d0e54ccebaa21643f6c07eb4b4fa9844b8d1198cc",
+      "bytes": 1679
+    },
+    {
+      "original_relative_path": "docs/research/p03-diagnostic-clean-clone-2026-11-21.md",
+      "sha256": "c3771575852f79908d0554150192c3e26b8cadd14dc411554209edd56eda8db8",
+      "bytes": 1216
+    },
+    {
+      "original_relative_path": "docs/research/p03-review-branch-history-pattern-scan-2026-11-21.md",
+      "sha256": "a4cf34d007ce32291b5aef5837e66dd6f91624ae983082b367406e0c70c372eb",
+      "bytes": 922
+    },
+    {
+      "original_relative_path": "docs/hardware/sensors-input/imu-edmp-patch-loader-contract.md",
+      "sha256": "09898d351da55f79b710199e097001720082386de39a34508383cfcc82ff0cc5",
+      "bytes": 5546
+    }
+  ]
+}

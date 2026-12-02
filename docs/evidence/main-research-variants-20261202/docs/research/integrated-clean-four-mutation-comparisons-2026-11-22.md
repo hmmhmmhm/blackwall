@@ -1,0 +1,5 @@
+# Compare the clean-checkout frames with a retained mutation
+
+Using the comparator from local commit `70d0f4c0c935f0de7f3b279822994e748d93377c`, each of the four clean-checkout package frames was compared with the previously retained Faceclaw 38-derived visible mutation frame. The comparator verified matching recorded model, runtime, timing and synthetic stimulus conditions for each pair. Each differed by 5,147 of 165,888 pixels and passed the expected-different check. A deliberately incorrect expected-equal check failed and the command returned exit code 1. [Comparison hashes and results](../data/integrated-clean-four-mutation-comparisons-2026-11-22.json).
+
+The mutation capture was produced by the earlier current-runtime run, not by this clean checkout; the comparison verifies the recorded relevant conditions, not identical complete execution histories. This is a visual mutation control, not proof of an application-level response, physical behavior or full firmware equivalence. No guest was rerun and no physical hardware was accessed for this comparison. P08 and its prerequisites remain incomplete.

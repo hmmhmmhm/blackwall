@@ -1,0 +1,23 @@
+{
+  "scope": "Aggregate transcribed from one historical local candidate privacy sample audit. Values are recorded claims, not an independently rerun scan or a current security or publication clearance. File paths, identifiers, specific matched values, and media hashes are omitted.",
+  "tracked_files_reported": 2081,
+  "text_pattern_matched_file_counts": {
+    "absolute_home": 0,
+    "mac_address": 0,
+    "device_serial": 7,
+    "private_key": 0,
+    "credential_prefix": 0,
+    "email": 0
+  },
+  "serial_pattern_review": {
+    "unique_value_count": 2,
+    "all_recorded_values_have_mock_marker": true
+  },
+  "selected_binary_extension_matches_reported": 0,
+  "media_metadata_entries": 16,
+  "sensitive_metadata_indicator_counts": {
+    "no_match": 14,
+    "not_recorded": 2
+  },
+  "limitations": "The source is a bounded historical audit. It does not establish current privacy, image-pixel review coverage, firmware provenance, licensing, or distribution rights. Two media entries do not record this indicator."
+}

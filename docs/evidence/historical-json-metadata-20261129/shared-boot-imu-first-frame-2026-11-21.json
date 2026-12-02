@@ -1,0 +1,70 @@
+{
+  "report_sha256": "9080ebe5114473fb75b40b61ca804a74c396fdb7c27c3701ae7cd8a69482d477",
+  "recovered_report_sha256": "5fcb3b7c89983928eba891761487105cc3dcc80180cc8dd042f336292d02b9f9",
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "91041a9b07f903113ef4e57ab70fd63e4cb30a73b42d9bedd695ac6451f58a9d",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "runtime_sha256": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+  "entry_observation": {
+    "main_first": 2,
+    "boot_first": 1,
+    "dropped_events": 0,
+    "boot_reset_hits": 1,
+    "context": {
+      "pc": 6298174,
+      "sp": 537393920,
+      "vector_table": 4423680,
+      "xpsr": 1627389952
+    },
+    "main_reset_hits": 1,
+    "boot_context": {
+      "pc": 4402354,
+      "sp": 537393920,
+      "vector_table": 4259840,
+      "xpsr": 1090519040
+    }
+  },
+  "first_detailed": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "imu_capture": {
+    "status": "captured",
+    "compatibility": "unknown",
+    "matches": 1,
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "guest_address": 536874912,
+    "provenance": "guest-request-at-observed-call"
+  },
+  "scenario": {
+    "start_ticks": 30000000000,
+    "accepted": true,
+    "reply_accepted": true
+  },
+  "stop_reason": "virtual-limit",
+  "cpu_faults": {
+    "cfsr": 0,
+    "hfsr": 0
+  },
+  "unhandled_accesses": [],
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 34858266624,
+    "free_before": 34850492416,
+    "removed_files": 4
+  },
+  "recovery_reference": "original-report",
+  "limits": [
+    "Virtual touch and UART stimulus; no physical device.",
+    "Observer enabled; no general noninterference or compatibility conclusion."
+  ]
+}

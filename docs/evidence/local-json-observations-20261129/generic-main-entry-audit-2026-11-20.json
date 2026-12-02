@@ -1,0 +1,14 @@
+{
+  "scope": "report presentation for previously recorded virtual execution",
+  "tests": {
+    "generic_main_probe": 35,
+    "generic_boot_fix": 9
+  },
+  "retained_reports": {
+    "generic-boot-faceclaw39-20s-20261120-01": "observed",
+    "p02-recheck-stock24-boot-1s-obs-1-20261120-01": "not-observed",
+    "generic-udf-control-baseline-20261120-01": "not-instrumented"
+  },
+  "observation": "observed requires matching captured PC; no-hit is bounded to recorded run; direct main reset is not instrumented",
+  "gate_credit": "none"
+}

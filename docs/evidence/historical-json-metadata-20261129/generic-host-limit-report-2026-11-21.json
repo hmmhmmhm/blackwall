@@ -1,0 +1,28 @@
+{
+  "report_sha256": "1d6174795a667083986e2e3de46e0e7616959691521900f9f20aaf2f8f16facc",
+  "input_main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "input_boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "requested_host_seconds": 1,
+  "requested_virtual_seconds": 120,
+  "observed_virtual_ticks": 382267500,
+  "boot_reset_hits": 1,
+  "main_reset_hits": 0,
+  "stop_reason": "host-limit",
+  "expected_cli_exit": 2,
+  "dashboard_boundary": "virtual-limit-not-reached",
+  "dashboard_passed": false,
+  "screen": false,
+  "updated_dashboard_checked": true,
+  "tests_passed": 82,
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 31059374080,
+    "free_before": 31051468800,
+    "removed_files": 4
+  },
+  "limitations": [
+    "Host-limit termination, not a forced Docker process timeout.",
+    "Single virtual negative control; physical boot behavior is not tested."
+  ]
+}

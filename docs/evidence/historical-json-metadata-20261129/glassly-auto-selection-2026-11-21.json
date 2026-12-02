@@ -1,0 +1,216 @@
+{
+  "result": {
+    "report_path": "~/Library/Application Support/Blackwall/simulator/glassly-auto-reference-frame-20261121-01/report.json",
+    "report_sha256": "fd85d833c186bbca09b8508575033bf9519fccf00e0c271dfec21795426cffaa",
+    "input_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+    "board": "faceclaw38",
+    "selection": "exact-main-sha256",
+    "board_anchor_audit": {
+      "board": "faceclaw38",
+      "board_sha256": "a49cff74fa410454ce274bd8d05f5b392f26128a1541fce501fe35015db7207c",
+      "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "candidate_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "source_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+      "offset": 0,
+      "window_bytes": 32,
+      "counts": {
+        "same-offset": 22,
+        "different": 0,
+        "outside-candidate": 0
+      },
+      "windows": [
+        {
+          "property": "primaryHeaderReadPc",
+          "address": "0x47132c",
+          "status": "same-offset"
+        },
+        {
+          "property": "secondaryHeaderReadPc",
+          "address": "0x47140c",
+          "status": "same-offset"
+        },
+        {
+          "property": "readPc",
+          "address": "0x48a7a4",
+          "status": "same-offset"
+        },
+        {
+          "property": "readPc",
+          "address": "0x4dbf08",
+          "status": "same-offset"
+        },
+        {
+          "property": "cqStartupRetentionPc",
+          "address": "0x57ab2a",
+          "status": "same-offset"
+        },
+        {
+          "property": "fallPc",
+          "address": "0x54a54a",
+          "status": "same-offset"
+        },
+        {
+          "property": "risePc",
+          "address": "0x54a572",
+          "status": "same-offset"
+        },
+        {
+          "property": "headerPc",
+          "address": "0x54a264",
+          "status": "same-offset"
+        },
+        {
+          "property": "payloadPc",
+          "address": "0x54a388",
+          "status": "same-offset"
+        },
+        {
+          "property": "idlePc",
+          "address": "0x54a408",
+          "status": "same-offset"
+        },
+        {
+          "property": "writePc",
+          "address": "0x549fce",
+          "status": "same-offset"
+        },
+        {
+          "property": "writeConfirmPc",
+          "address": "0x549fdc",
+          "status": "same-offset"
+        },
+        {
+          "property": "replyWaitPc",
+          "address": "0x54a6a0",
+          "status": "same-offset"
+        },
+        {
+          "property": "applicationIdlePc",
+          "address": "0x4c9990",
+          "status": "same-offset"
+        },
+        {
+          "property": "applicationReplyDrainPc",
+          "address": "0x4c99fc",
+          "status": "same-offset"
+        },
+        {
+          "property": "uniformPc",
+          "address": "0x4824b0",
+          "status": "same-offset"
+        },
+        {
+          "property": "loopPc",
+          "address": "0x4824c6",
+          "status": "same-offset"
+        },
+        {
+          "property": "callerPc",
+          "address": "0x481c32",
+          "status": "same-offset"
+        },
+        {
+          "property": "startupPc",
+          "address": "0x44a962",
+          "status": "same-offset"
+        },
+        {
+          "property": "retentionStorePc",
+          "address": "0x4897fa",
+          "status": "same-offset"
+        },
+        {
+          "property": "retentionReturnPc",
+          "address": "0x44d670",
+          "status": "same-offset"
+        },
+        {
+          "property": "flushReadPc",
+          "address": "0x44d87e",
+          "status": "same-offset"
+        }
+      ],
+      "compatibility": "unknown",
+      "executed": false,
+      "limitations": [
+        "Static configured PC properties only; model code, runtime observer, RAM bindings and unlisted assumptions are not audited.",
+        "Same bytes do not prove ABI or boot compatibility; a difference does not alone prove incompatibility.",
+        "PCs outside the main image, including bootloader addresses, are not included."
+      ]
+    },
+    "model_sha256": {
+      "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+      "board.repl": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107"
+    },
+    "entry": {
+      "boot_context": {
+        "pc": 4402354,
+        "sp": 537393920,
+        "vector_table": 4259840,
+        "xpsr": 1090519040
+      },
+      "dropped_events": 0,
+      "boot_first": 1,
+      "boot_reset_hits": 1,
+      "main_reset_hits": 1,
+      "context": {
+        "pc": 6298174,
+        "sp": 537393920,
+        "vector_table": 4423680,
+        "xpsr": 1627389952
+      },
+      "main_first": 2
+    },
+    "timer": {
+      "fired_ticks": 30000000000,
+      "fired": true,
+      "target_ticks": 30000000000,
+      "ready": true
+    },
+    "frame": {
+      "index": 3,
+      "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+      "size": 165888,
+      "minimum": 0,
+      "maximum": 7,
+      "same_event_guest_match": true
+    },
+    "cleanup": {
+      "event": "finished",
+      "removed_files": 4,
+      "free_before": 28091674624,
+      "free_after": 28099641344,
+      "boot_copy_retained": false
+    }
+  },
+  "previous_runner_sha256": "7896b4ff94262199ca559d7e0b3d48a8ed1be34419f297aab833cec991ae7dee",
+  "current_runner_sha256": "17621e0daa8a45a3590e46661da1a9001f144be36d7c44ca9d20e593c745991b",
+  "source_change": "One new exact-image entry in auto-board mapping; previous runner reconstructed byte-for-byte by removing that entry.",
+  "p02_reuse": "Prior P02 matrix selected explicit board values, so this auto-only mapping addition is not read in those paths; retained previous matrix and observer evidence, and reran the four relevant test suites.",
+  "tests": [
+    {
+      "suite": "test_generic_boot_fix.py",
+      "exit_code": 0,
+      "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.014s\n\nOK\n"
+    },
+    {
+      "suite": "test_observer_control_audit.py",
+      "exit_code": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "suite": "test_generic_main_probe.py",
+      "exit_code": 0,
+      "output": "..................................................\n----------------------------------------------------------------------\nRan 50 tests in 1.315s\n\nOK\n"
+    },
+    {
+      "suite": "test_board_anchor_audit.py",
+      "exit_code": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.073s\n\nOK\n"
+    }
+  ],
+  "limitations": [
+    "Exact input only; selected board and PC windows do not prove general compatibility.",
+    "Stock boot and device inputs are virtual fixtures; no physical hardware was tested."
+  ]
+}

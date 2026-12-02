@@ -1,0 +1,5 @@
+# Faceclaw 38 and Glassly after the shared clock correction
+
+The current shared experimental board was run separately with the original Faceclaw 38 main image and one Glassly main image, using the reviewed stock 2.4 virtual boot fixture and the same exact 30-second virtual input scenario. Both runs observed boot reset followed by main reset, generated HTML reports, and produced first detailed frames matching same-event guest memory. Neither recorded an unhandled access or CPU fault. Each first detailed frame matched the corresponding capture from the earlier shared-board revision. [Structured evidence](../data/shared-clock-face38-glassly-regression-2026-11-21.json).
+
+A matching frame and limited observations do not prove identical internal execution, physical timing, complete boot, or arbitrary firmware compatibility. Original input images, models, reports and captures remain; verified input copies and deterministic fills were removed with per-run cleanup records. No physical hardware was accessed.

@@ -1,6 +1,6 @@
 # External sources, comparisons, and other research
 
-This directory contains 38 documents.
+This index lists selected documents.
 
 [Documentation index](../README.md)
 
@@ -10,9 +10,12 @@ This directory contains 38 documents.
 - [current model comparison](current-model-comparison.md)
 - [even g2 protocol review](even-g2-protocol-review.md)
 - [even realities decomp review](even-realities-decomp-review.md)
+- [firmware anchor comparison](firmware-anchor-comparison.md)
+- [fixture fingerprint audit](fixture-fingerprint-audit.md)
 - [frozen sensor delayed disconnect](frozen-sensor-delayed-disconnect.md)
 - [g2 chip location and 3d preview](g2-chip-location-and-3d-preview.md)
 - [g2emu comparison](g2emu-comparison.md)
+- [guest frame PNG conversion](guest-frame-png.md)
 - [icm45608 sdk source review](icm45608-sdk-source-review.md)
 - [input acceptance](input-acceptance.md)
 - [m0 architecture proposal](m0-architecture-proposal.md)
@@ -32,6 +35,7 @@ This directory contains 38 documents.
 - [public readme draft](public-readme-draft.md)
 - [public release readiness review](public-release-readiness-review.md)
 - [public scope and visualization research](public-scope-and-visualization-research.md)
+- [redacted historical test evidence](redacted-test-evidence-2026-11.md)
 - [safety first roadmap](safety-first-roadmap.md)
 - [scoped observer suspension](scoped-observer-suspension.md)
 - [spot classification research](spot-classification-research.md)

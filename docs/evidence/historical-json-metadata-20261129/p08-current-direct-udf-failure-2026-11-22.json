@@ -1,0 +1,49 @@
+{
+  "comparison": {
+    "same_model": true,
+    "left": {
+      "sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "source_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "offset": 0,
+      "board": "shared-experimental",
+      "status": "execution-observed",
+      "instructions": 152966703,
+      "virtual_ticks": 30605000000,
+      "display_detail_reported": true,
+      "frame_observed": true,
+      "main_entry": "observed",
+      "boot_entry": "not-applicable",
+      "reset_context": "verified"
+    },
+    "right": {
+      "sha256": "c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae",
+      "source_sha256": "c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae",
+      "offset": 0,
+      "board": "shared-experimental",
+      "status": "cpu-lockup",
+      "instructions": 3191,
+      "virtual_ticks": 108500000,
+      "display_detail_reported": false,
+      "frame_observed": false,
+      "main_entry": "observed",
+      "boot_entry": "not-applicable",
+      "reset_context": "verified"
+    }
+  },
+  "comparison_sha256": "7ac5dc313137e61daeb84293dc92b5387b7f788cfc6832d31728e87cc01fe8d4",
+  "report_sha256": "fa6a4b2d3f17de807185432e0b95a5293a8a41952250c0fb7ff5e79b8360f838",
+  "cpu_faults": {
+    "hfsr": 1073741824,
+    "cfsr": 65537
+  },
+  "observed_stop_pc": 4026531838,
+  "scenario": {
+    "attempted": false,
+    "error": "Startup did not reach the requested virtual limit"
+  },
+  "hardware_accessed": false,
+  "cleanup_free_before_after": [
+    30155411456,
+    30163177472
+  ]
+}

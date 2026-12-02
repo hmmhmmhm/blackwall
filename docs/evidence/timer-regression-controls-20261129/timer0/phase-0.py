@@ -1,0 +1,2 @@
+check('clear-held-over-time',t.Timer0Counter==0)
+w(0x200,0x120);w(0x200,0x121)

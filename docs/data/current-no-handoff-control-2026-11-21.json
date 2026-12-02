@@ -1,0 +1,21 @@
+{
+  "synthetic_boot_sha256": "ba2b806194828c6697645887cc96efe7e5a17959ada80488a3f66342d12d45c0",
+  "synthetic_boot_hex": "00fb072009004100fee7",
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "report_sha256": "104dd1d58f0c79a7f3eed270153c931ebaa74bcbb4d17537335015c006ac95b2",
+  "runtime_sha256": "87025bfd4aab8881352a6f7c4495dc1a35f0872da4105e6d949090a8f3c7a48c",
+  "boot_reset_hits": 1,
+  "main_reset_hits": 0,
+  "dropped_events": 0,
+  "stop_reason": "virtual-limit",
+  "virtual_ticks": 1022200000,
+  "boundary": "main-reset-not-observed",
+  "dashboard_passed": false,
+  "screen": false,
+  "cli_exit": 1,
+  "synthetic_source_cleanup_free_delta": -8192,
+  "limits": [
+    "Synthetic self-loop, not a real bootloader or physical recovery.",
+    "No conclusion about actual hardware firmware compatibility."
+  ]
+}

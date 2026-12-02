@@ -1,0 +1,57 @@
+{
+  "scope": "Historical records with local paths and one private-output digest omitted",
+  "files": [
+    {
+      "original_relative_path": "docs/data/p02-auto-selection-recheck-2026-11-21.json",
+      "redacted_file": "p02-auto-selection-recheck-2026-11-21.json",
+      "sha256": "08a96998d2179dc52c055abe9aafe89ac444842e958fe93b5b516bd317cc90d7",
+      "redactions": {
+        "home_paths": 8,
+        "path_explanations": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/p02-boot-identity-regression-2026-11-21.json",
+      "redacted_file": "p02-boot-identity-regression-2026-11-21.json",
+      "sha256": "ed15e5b97f34d091744b69a3e94fea9f51de59373f8951f3546dfdf9b2498f02",
+      "redactions": {
+        "home_paths": 8
+      }
+    },
+    {
+      "original_relative_path": "docs/data/reference-audit-integration-2026-11-21.json",
+      "redacted_file": "reference-audit-integration-2026-11-21.json",
+      "sha256": "03568f1e2c252c35c950f9f1b6b12e7feeaa6ba06f4b0a792506209b477b1213",
+      "redactions": {
+        "home_paths": 9,
+        "path_explanations": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/report-failure-recorder-2026-11-21.json",
+      "redacted_file": "report-failure-recorder-2026-11-21.json",
+      "sha256": "c7f5464f1eee22ceee1b0795b364b4d389330454e5b93e2ed384251232ae8a61",
+      "redactions": {
+        "home_paths": 2,
+        "private_digests": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/mspi0-stock-fixture-2026-11-21.json",
+      "redacted_file": "mspi0-stock-fixture-2026-11-21.json",
+      "sha256": "924b90f6ce2d24b24121078d70781111bfe583aef9a0f96a237f8a7e1d4ed075",
+      "redactions": {
+        "home_paths": 2,
+        "path_explanations": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/two-feature-peer-prototype-2026-11-21.json",
+      "redacted_file": "two-feature-peer-prototype-2026-11-21.json",
+      "sha256": "e9128062cc62760f55e6122affc00199db3f58a163595c32aa2c04e35f988a0b",
+      "redactions": {
+        "home_paths": 12
+      }
+    }
+  ]
+}

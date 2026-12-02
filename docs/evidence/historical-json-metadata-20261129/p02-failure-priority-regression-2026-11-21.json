@@ -1,0 +1,504 @@
+{
+  "runs": [
+    {
+      "name": "p02-fault-priority-faceclaw38-main-on-1s-20261121-01",
+      "report_sha256": "f1cf012d7cb42a48f9a6a26238bc0f6f52ad32a4bc8e8694ca753b4a4b477651",
+      "entry": {
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6298174
+        },
+        "main_reset_hits": 1,
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "instructions": 452232,
+          "elapsed_seconds": 0.122,
+          "virtual_ticks": 45200000,
+          "pc": 6404656
+        },
+        {
+          "instructions": 6156011,
+          "elapsed_seconds": 1.143,
+          "virtual_ticks": 615600000,
+          "pc": 4432262
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-faceclaw38-boot-on-1s-20261121-01",
+      "report_sha256": "45de5e4b313f8d70a71b9ec0dae0ea375bed3b76c5f03602fd77556693784768",
+      "entry": {
+        "main_reset_hits": 0,
+        "context": null,
+        "boot_first": 1,
+        "boot_reset_hits": 1,
+        "main_first": 0,
+        "dropped_events": 0,
+        "boot_context": {
+          "pc": 4402354,
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040
+        }
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.133,
+          "pc": 4399594,
+          "instructions": 532352,
+          "virtual_ticks": 53200000
+        },
+        {
+          "elapsed_seconds": 1.152,
+          "pc": 66,
+          "instructions": 4317219,
+          "virtual_ticks": 431700000
+        },
+        {
+          "elapsed_seconds": 2.169,
+          "pc": 66,
+          "instructions": 8020439,
+          "virtual_ticks": 802000000
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-stock23-main-on-1s-20261121-01",
+      "report_sha256": "10bad1af0c759fbd2ac86083e2389c80abf665aa10817a824158fc11dea7707b",
+      "entry": {
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1090519040
+        },
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.12,
+          "pc": 6404656,
+          "instructions": 445416,
+          "virtual_ticks": 44500000
+        },
+        {
+          "elapsed_seconds": 1.136,
+          "pc": 4432272,
+          "instructions": 7486251,
+          "virtual_ticks": 748600000
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-stock23-boot-on-1s-20261121-01",
+      "report_sha256": "e8cd68b5409f90b69dd4b8bd00295473029d6273dbc77902c59a2bbd1a3463ef",
+      "entry": {
+        "boot_context": {
+          "xpsr": 1090519040,
+          "vector_table": 4259840,
+          "pc": 4402354,
+          "sp": 537393920
+        },
+        "context": null,
+        "main_first": 0,
+        "main_reset_hits": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.127,
+          "pc": 4399590,
+          "instructions": 399800,
+          "virtual_ticks": 40000000
+        },
+        {
+          "elapsed_seconds": 1.151,
+          "pc": 66,
+          "instructions": 4031809,
+          "virtual_ticks": 403100000
+        },
+        {
+          "elapsed_seconds": 2.19,
+          "pc": 66,
+          "instructions": 7349000,
+          "virtual_ticks": 734900000
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-stock24-main-on-1s-20261121-01",
+      "report_sha256": "9e71e97d5af8e603798e70ebb0660d8551c4cf34b765794fe99f14481487df27",
+      "entry": {
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "sp": 537393920
+        },
+        "main_first": 1,
+        "main_reset_hits": 1,
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.126,
+          "pc": 6404656,
+          "instructions": 386800,
+          "virtual_ticks": 38700000
+        },
+        {
+          "elapsed_seconds": 1.138,
+          "pc": 4432256,
+          "instructions": 7219000,
+          "virtual_ticks": 721900000
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-stock24-boot-on-1s-20261121-01",
+      "report_sha256": "b954ff58c74e07ac77119d6e0f2d5c2d94610e0a71048ed9c261ed52d4ca8310",
+      "entry": {
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        },
+        "dropped_events": 0,
+        "boot_first": 1,
+        "main_reset_hits": 0,
+        "main_first": 0,
+        "context": null
+      },
+      "samples": [
+        {
+          "instructions": 322000,
+          "elapsed_seconds": 0.122,
+          "pc": 4399594,
+          "virtual_ticks": 32200000
+        },
+        {
+          "instructions": 3453021,
+          "elapsed_seconds": 1.15,
+          "pc": 66,
+          "virtual_ticks": 345300000
+        },
+        {
+          "instructions": 6353641,
+          "elapsed_seconds": 2.167,
+          "pc": 66,
+          "virtual_ticks": 635300000
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-stock24-boot-on-8s-20261121-01",
+      "report_sha256": "738f7179fb51396656900a1124dbb822da39ba137cd08df1ba37c6c008f26609",
+      "entry": {
+        "main_first": 2,
+        "context": {
+          "pc": 6298174,
+          "xpsr": 1627389952,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "boot_reset_hits": 1,
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_first": 1,
+        "boot_context": {
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "sp": 537393920,
+          "vector_table": 4259840
+        }
+      },
+      "samples": [
+        {
+          "pc": 4399594,
+          "elapsed_seconds": 0.129,
+          "virtual_ticks": 55900000,
+          "instructions": 558808
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 1.159,
+          "virtual_ticks": 438300000,
+          "instructions": 4383599
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 2.185,
+          "virtual_ticks": 825500000,
+          "instructions": 8255127
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 3.208,
+          "virtual_ticks": 1562000000,
+          "instructions": 15619921
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 4.229,
+          "virtual_ticks": 2670300000,
+          "instructions": 26702920
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 5.236,
+          "virtual_ticks": 3673800000,
+          "instructions": 36738000
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 6.241,
+          "virtual_ticks": 4603000000,
+          "instructions": 46030279
+        },
+        {
+          "pc": 4432256,
+          "elapsed_seconds": 7.244,
+          "virtual_ticks": 5733000000,
+          "instructions": 57330000
+        },
+        {
+          "pc": 66,
+          "elapsed_seconds": 8.248,
+          "virtual_ticks": 6929600000,
+          "instructions": 69296000
+        },
+        {
+          "pc": 64,
+          "elapsed_seconds": 9.251,
+          "virtual_ticks": 7979600000,
+          "instructions": 79796000
+        }
+      ]
+    },
+    {
+      "name": "p02-fault-priority-stock24-boot-off-8s-20261121-01",
+      "report_sha256": "db7a97baae1f9b8bac744a5e9cceec831df11dbfa19f32299af6bf2a66ccb2bf",
+      "entry": null,
+      "samples": [
+        {
+          "pc": 4399594,
+          "instructions": 588000,
+          "elapsed_seconds": 0.126,
+          "virtual_ticks": 58800000
+        },
+        {
+          "pc": 66,
+          "instructions": 5536103,
+          "elapsed_seconds": 1.159,
+          "virtual_ticks": 553600000
+        },
+        {
+          "pc": 66,
+          "instructions": 10223839,
+          "elapsed_seconds": 2.185,
+          "virtual_ticks": 1022300000
+        },
+        {
+          "pc": 66,
+          "instructions": 16423000,
+          "elapsed_seconds": 3.212,
+          "virtual_ticks": 1642300000
+        },
+        {
+          "pc": 4347174,
+          "instructions": 27769644,
+          "elapsed_seconds": 4.232,
+          "virtual_ticks": 2776971300
+        },
+        {
+          "pc": 66,
+          "instructions": 37726000,
+          "elapsed_seconds": 5.25,
+          "virtual_ticks": 3772600000
+        },
+        {
+          "pc": 66,
+          "instructions": 47183619,
+          "elapsed_seconds": 6.263,
+          "virtual_ticks": 4718300000
+        },
+        {
+          "pc": 4432256,
+          "instructions": 59880000,
+          "elapsed_seconds": 7.278,
+          "virtual_ticks": 5988000000
+        },
+        {
+          "pc": 66,
+          "instructions": 72326739,
+          "elapsed_seconds": 8.294,
+          "virtual_ticks": 7232600000
+        }
+      ]
+    }
+  ],
+  "tests": 83,
+  "runtime_sha256": "0d8e832ed156f1764c30eca9a893adc7d643685cb86aab7ad21997d30b66206a",
+  "probe_sha256": "a139837fbbe43ecb14caa65657ab5d4142db4fb95e1dc4f231b54108a4ad6482",
+  "replayed_control": "Retained alternate-boot model-fault report plus synthetic later frame error: model-fault primary and frame error retained.",
+  "cleanup": [
+    {
+      "path": "p02-fault-priority-faceclaw38-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-faceclaw38-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-faceclaw38-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-faceclaw38-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-faceclaw38-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-fault-priority-faceclaw38-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-faceclaw38-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-stock23-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-stock23-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-stock23-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-stock23-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-stock23-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-fault-priority-stock23-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-stock23-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-stock24-main-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-stock24-main-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-stock24-main-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-1s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-1s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-1s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-1s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-on-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-off-8s-20261121-01/main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "bytes": 3831792
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-off-8s-20261121-01/boot.bin",
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "bytes": 149773
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-off-8s-20261121-01/sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "bytes": 3670016
+    },
+    {
+      "path": "p02-fault-priority-stock24-boot-off-8s-20261121-01/itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "bytes": 262144
+    }
+  ],
+  "free_before": 31094460416,
+  "free_after": 31157288960
+}

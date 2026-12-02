@@ -1,0 +1,19 @@
+{
+  "records": [
+    {
+      "file": "inspect_nema_batch_profile.py",
+      "sha256": "5f09ab4be80ed0d96a42ee2168a1a5c02a18e6d4d4dea43edab988ab8709a25f",
+      "local_occurrences_in_reviewed_group": 70
+    },
+    {
+      "file": "check_recovery_set.py",
+      "sha256": "19ae172bc453fb5815b516c5828d00ac71ba5a8ba20fcfd95b9dfbd571e097f4",
+      "local_occurrences_in_reviewed_group": 70
+    },
+    {
+      "file": "setup_simulator.py",
+      "sha256": "f0a6265f18a89b7aaf66c7f026f4d69badb298ef1dd0003f96d471c95a394327",
+      "local_occurrences_in_reviewed_group": 68
+    }
+  ]
+}

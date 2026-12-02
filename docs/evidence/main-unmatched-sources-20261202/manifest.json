@@ -1,0 +1,13 @@
+{
+  "scope": "Historical source variants; bounded automated screen; originals retained",
+  "files": [
+    {
+      "source": "tests/test_shared_board_preflight.py",
+      "sha256": "e4e3818ed37ca09e13e90b2878c4945a111c47c2b18cfc36366cc5d521defe5a"
+    },
+    {
+      "source": "tools/shared_board_preflight.py",
+      "sha256": "e41ded84e2d9c4e4282d3c82355d31b092afe581095d7a671da463c6dad4b25c"
+    }
+  ]
+}

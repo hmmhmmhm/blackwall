@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "capture": "imu-required-negative-20261121-01",
+      "report_sha256": "ffe7f40713c62d45588758e75fac994c5499ec59ded2294bf7e5d6172cb19e01",
+      "observation": {
+        "status": "not-observed",
+        "compatibility": "unknown",
+        "matches": 0
+      },
+      "stop_reason": "virtual-limit",
+      "cli_exit_code": 1,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34880344064,
+        "free_after": 34888187904,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "capture": "imu-required-positive-20261121-01",
+      "report_sha256": "ada6371ed51b7f526ee60e2304628bc0b2e038f9260a4406b1f9923bdf2dc694",
+      "observation": {
+        "status": "captured",
+        "compatibility": "unknown",
+        "matches": 1,
+        "size": 375,
+        "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+        "guest_address": 536882320,
+        "provenance": "guest-request-at-observed-call"
+      },
+      "stop_reason": "virtual-limit",
+      "cli_exit_code": 0,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34887696384,
+        "free_after": 34895290368,
+        "boot_copy_retained": false
+      }
+    }
+  ],
+  "generic_tests": 135,
+  "test_output_sha256": "c0d8565176e574fb6675ef647f11212a2e782bb46c7dd8d601bc0aedeeddb622",
+  "test_scope": "generic suites; current code",
+  "host": "macOS ARM64; cached Docker image",
+  "limits": [
+    "virtual model only",
+    "captured bytes do not prove physical compatibility"
+  ]
+}

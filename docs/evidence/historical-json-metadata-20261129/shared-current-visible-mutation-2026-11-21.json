@@ -1,0 +1,100 @@
+{
+  "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "model_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "runtime_sha256": "027d27d60934e2c9fd9df0b9e7ea1341006e173e5ff14c0a573d03504b4e9c39",
+  "report_sha256": "ecf55204e1af9ffccd677c0db4856d7fcaeab3f52ed7ab49bedcd94ca47f2299",
+  "entry_observation": {
+    "boot_reset_hits": 1,
+    "boot_context": {
+      "sp": 537393920,
+      "pc": 4402354,
+      "vector_table": 4259840,
+      "xpsr": 1090519040
+    },
+    "context": {
+      "sp": 537393920,
+      "pc": 6298174,
+      "vector_table": 4423680,
+      "xpsr": 1627389952
+    },
+    "boot_first": 1,
+    "main_reset_hits": 1,
+    "main_first": 2,
+    "dropped_events": 0
+  },
+  "first_detailed": {
+    "index": 3,
+    "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "comparison": {
+    "conditions_match": true,
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 5147,
+      "same_bytes": false
+    },
+    "stimulus_start_ticks": {
+      "left": 30000000000,
+      "right": 30000000000
+    },
+    "left": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "first_frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "right": {
+      "main_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+      "first_frame": {
+        "index": 3,
+        "sha256": "cfd9b6a5274584c28fa17b18775d607b56d8926b16bb658416f77993dd30d4ae",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      }
+    },
+    "limitations": [
+      "Matched recorded settings and packets do not establish instruction-identical execution.",
+      "First detailed frames are modeled device completions, not physical timing or compatibility."
+    ],
+    "expectation": {
+      "expected": "different",
+      "status": "passed"
+    }
+  },
+  "comparison_sha256": "7e3c8b8327b5a2b864fcb861fdfc4610803e8b496dbf6b2863e6ae9a09ba32f6",
+  "capture_cleanup": {
+    "event": "finished",
+    "removed_files": 4,
+    "free_before": 37075554304,
+    "free_after": 37083467776,
+    "boot_copy_retained": false
+  },
+  "candidate_cleanup": {
+    "candidate_sha256": "d2e585dada489e51b7d02027db1508f409f02213599e692d9f8b4823f9094006",
+    "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+    "free_before": 37083467776,
+    "status": "removed",
+    "free_after": 37087293440,
+    "free_delta": 3825664
+  },
+  "equal_negative": {
+    "status": "failed",
+    "comparison_sha256": "f74231e882b50bf711f2f14bbd6ca223a1551e505692fb41f2748e6171777cfc"
+  }
+}

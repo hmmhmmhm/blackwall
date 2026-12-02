@@ -1,0 +1,5 @@
+# Comparing a recovered first-frame report
+
+Previously, a report recovered from a cleaned capture could display its first frame but `compare-first-frame` failed because the retained model files were missing. Recovery now copies the hash-verified board, strict model, runtime, probe and selected input/timer scripts to its new report directory. Firmware images and deterministic fills are not copied. The source capture remains unchanged.
+
+A real retained stock boot-to-screen capture was recovered after cleanup, then compared with its source. Both validated their frame evidence, recorded conditions matched, all 165,888 pixels matched and the expected-equal check passed. A modified recovered board was rejected by its component hash. The generic suite passed 132 tests. [Evidence](../data/recovered-frame-comparison-2026-11-21.json). This comparison checks reconstruction of the same execution, not determinism across independent runs; the board may contain private fixture data. Temporary tamper-test files were automatically removed. No physical hardware was accessed.

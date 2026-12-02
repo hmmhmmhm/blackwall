@@ -1,0 +1,140 @@
+{
+  "scope": "Byte-exact local source snapshots; not integrated or independently tested",
+  "files": [
+    {
+      "original_relative_path": "tests/test_board_anchor_audit.py",
+      "sha256": "7f77960a6f73f211e82b72b2d7dafe208784c654a6096fcb10997b6ce78071d7",
+      "bytes": 8245
+    },
+    {
+      "original_relative_path": "tests/test_faceclaw39_experiment.py",
+      "sha256": "7961e3d8c88094a5a49db4aae1fad32cf4c8fdc47fa96bd1b0dc01dc271d9d5b",
+      "bytes": 22259
+    },
+    {
+      "original_relative_path": "tests/test_first_frame_observer_audit.py",
+      "sha256": "6c4a36b80e33f5ada1ea059caa60804e27287eab6f3b4c591065b1e8240f315f",
+      "bytes": 3094
+    },
+    {
+      "original_relative_path": "tests/test_frame_cli.py",
+      "sha256": "a4180a7904d9784fe1d258bec6bf4ee7a55b410b3f1598ec11701d3c0e58c513",
+      "bytes": 14007
+    },
+    {
+      "original_relative_path": "tests/test_frame_workbench.py",
+      "sha256": "0a75f72b7de6a0c08a11355bd9a7c780e200697d9df8a0c1a13a8a863157b91b",
+      "bytes": 8891
+    },
+    {
+      "original_relative_path": "tests/test_generic_first_frame.py",
+      "sha256": "c615ffd528de51d6bda0bfb7cbb0e0c6c2e700a98eee225bdbb49f693cd6322e",
+      "bytes": 3217
+    },
+    {
+      "original_relative_path": "tests/test_glassly_source_audit.py",
+      "sha256": "d4f16578a452e8e257560a7d28a8152900b0a75bc4e1e8cd66265b6dc3fa2510",
+      "bytes": 1532
+    },
+    {
+      "original_relative_path": "tests/test_imu_base_template.py",
+      "sha256": "b10d17da4280cea4ab3550ef8114d2c633e9296795bc1643cc2670488e609080",
+      "bytes": 1567
+    },
+    {
+      "original_relative_path": "tests/test_iom_shared_stock.py",
+      "sha256": "c0899e12faddd23e5cd7d4515705eff9d8bc423430bbaf2f9f1e24297e7b3cce",
+      "bytes": 1355
+    },
+    {
+      "original_relative_path": "tests/test_lifecycle_reset_observer.py",
+      "sha256": "36b3f327dce0f59ac00cbc3fbdcfc868e3b3291f0b87444e799909cb5f2d4bbc",
+      "bytes": 1644
+    },
+    {
+      "original_relative_path": "tests/test_shared_board_assembly.py",
+      "sha256": "34e2b38fa8d7eec99ad7a5b774391acdcb14c9028fca870528b09fd9c199bcd6",
+      "bytes": 4231
+    },
+    {
+      "original_relative_path": "tests/test_stock_boot_frame.py",
+      "sha256": "5ef1a2b306c1fc9f24cfe0c37bfe0c9358af3c0e7cfaac038cb28ae111e4851b",
+      "bytes": 2215
+    },
+    {
+      "original_relative_path": "tools/audit_glassly_wake.py",
+      "sha256": "413dec4529149858cf46c8a3c135f0fb9221b116a02d9b24ca6b7fa431bd15d1",
+      "bytes": 4011
+    },
+    {
+      "original_relative_path": "tools/board_anchor_fingerprint.py",
+      "sha256": "76f36b5701a070329897f9ae677578d2b3c8e152d26077d6603df26edd4cfccb",
+      "bytes": 1560
+    },
+    {
+      "original_relative_path": "tools/first_frame_observer_audit.py",
+      "sha256": "740a226609ea6966d171d2a7ebe6374f42c87d4279f4befa03d997f9e7742082",
+      "bytes": 4358
+    },
+    {
+      "original_relative_path": "tools/frame_workbench.py",
+      "sha256": "6437562e26e8375f202f1eee80f22da407b04e43daa9482df05272fddb540415",
+      "bytes": 10502
+    },
+    {
+      "original_relative_path": "tools/generic_first_frame.py",
+      "sha256": "e19244bba0f3a2076f577973e546dac0a20e7e0ba1dc8c02ccd552a388e89404",
+      "bytes": 4079
+    },
+    {
+      "original_relative_path": "tools/stock_boot_frame.py",
+      "sha256": "6edea92401d11001fd6b64803f044689cf442a3265948e184bd5e013f3d377ea",
+      "bytes": 2386
+    },
+    {
+      "original_relative_path": "tools/test_redacted_source.py",
+      "sha256": "2155a77b1526a7c9655aab8f68d69d6af9e02f23265b4d08909a4ed5d2e555a3",
+      "bytes": 4115
+    },
+    {
+      "original_relative_path": "tools/verify_iom_shared_stock.py",
+      "sha256": "e0a666491c751713d277695a23ea7b3433602fb2cfe03bc9b3b7ca08e7dd2399",
+      "bytes": 2937
+    },
+    {
+      "original_relative_path": "tests/test_imu_bootstrap_diagnostic.py",
+      "sha256": "3e3d3baa927a2f6b9a53b6dd6d04182f5b6bf28c02c46554523e98649240b0c6",
+      "bytes": 12440
+    },
+    {
+      "original_relative_path": "tests/test_redacted_source_runner.py",
+      "sha256": "28060aeafd27d3182a8436939071646f5a06e697f818c19ff425fe5fa71ab93c",
+      "bytes": 3826
+    },
+    {
+      "original_relative_path": "tests/test_stock_main_frame.py",
+      "sha256": "24ad87fad362e78454aa71d4000aae26108d450de4ca45481aea1733aca4f4f2",
+      "bytes": 6982
+    },
+    {
+      "original_relative_path": "tools/faceclaw39_frame_experiment.py",
+      "sha256": "63ab9eab6391439f27ad87f9300a905dbcb9b79d81dd34acab0f66207e57120d",
+      "bytes": 36731
+    },
+    {
+      "original_relative_path": "tools/imu_bootstrap_diagnostic.py",
+      "sha256": "2c5cc9a9a51909292910ded295e760c57f6f13ee0d1a20416d559ddf901e06f5",
+      "bytes": 15933
+    },
+    {
+      "original_relative_path": "tools/shared_board.py",
+      "sha256": "ed0fd51e42aafbb2034ab283216ffe7ea56c5584db9ab9ecd3a82a5348cb8162",
+      "bytes": 5396
+    },
+    {
+      "original_relative_path": "tools/stock_main_frame.py",
+      "sha256": "1bfe649b17c6a421b93cc6a4abbc79388ece8555617886ccbe8780fdcf52f28c",
+      "bytes": 13031
+    }
+  ]
+}

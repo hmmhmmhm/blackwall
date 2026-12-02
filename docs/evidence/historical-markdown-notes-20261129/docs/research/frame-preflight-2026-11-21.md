@@ -1,0 +1,5 @@
+# Static frame preflight
+
+`blackwall frame --preflight` checks selected inputs without starting the emulator, and does not require an output directory. Stock checks cover the reviewed main hash and reset vector and, when supplied, the reviewed boot image and boot profile. Faceclaw-family checks run the existing reviewed static fixture preparation in an automatically removed temporary directory, including selected model and anchor checks. The result explicitly reports `executed: false` and `compatibility: unknown`; it does not test Docker or prove that a frame will be produced. Explicit input offsets and package hashes are included when provided.
+
+A reviewed stock 2.4 pair and a synthetic prefixed reference-family input passed real preflight commands with Docker absent from `PATH`; a changed parser anchor was rejected. The frame CLI, experiment, stock frame and extraction suites passed 65 tests. [Evidence](../data/frame-preflight-2026-11-21.json). No emulator or physical device was used.

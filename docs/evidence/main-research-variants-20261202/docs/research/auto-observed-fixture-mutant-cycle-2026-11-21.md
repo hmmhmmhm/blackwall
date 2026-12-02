@@ -1,0 +1,7 @@
+# Reusing an automatically observed guest IMU buffer
+
+A reproducible single-byte stock-derived main mutation was scanned by the private prototype, which selected the unique known write-function candidate. The actual guest call supplied destination `0x1600`, length 375 and a bounded guest SRAM pointer; the observer captured its buffer before the existing model rejected the mismatching default fixture at 240 transferred bytes. The captured buffer's hash matched the independently constructed changed fixture from the prior controlled experiment.
+
+A separate normal CLI run of the same modified main explicitly supplied the captured file through `--imu-feature-fixture`. It transferred all 375 bytes and produced a first detailed frame matching same-event guest SRAM after the virtual touch/UART scenario. Comparison with the previous run using the independently constructed fixture found matching recorded conditions and zero differing pixels. [Evidence](../data/auto-observed-fixture-mutant-cycle-2026-11-21.json).
+
+This is a controlled stock-derived mutation, not an independent custom release. Static prefix selection and the read-only hook do not prove ABI or noninterference for unknown images. No data was automatically applied and the prototype is not part of the default CLI. Original firmware, private observed buffer, prototype sources, reports and comparison remain; verified duplicate inputs and the disposable clone were removed. No physical device was accessed.

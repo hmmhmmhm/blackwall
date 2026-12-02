@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "3da2f1bb17bf40a3d4dce64a5ccfbe27411241f5a5740630267723d461e4a62c",
+  "archive_files": 2128,
+  "archive_member_hashes_verified": true,
+  "source_files_unchanged": true,
+  "test_counts": {
+    "generic": 139,
+    "imu_base": 4,
+    "shared_board": 17,
+    "board_anchor": 9,
+    "package_cli": 2,
+    "imu_loader": 3,
+    "runner": 1
+  },
+  "total_tests": 175,
+  "test_log_sha256": "2496012c2ecb684ed9c4f6f315ba1ba1d6e3d7695ec39caaa55bee6ba098df93",
+  "missing_and_wrong_base_rejected": true,
+  "copy_cleanup": {
+    "free_before": 34393284608,
+    "free_after": 34427645952
+  },
+  "limits": [
+    "Tests run on a temporary hydrated copy, not directly against redacted board files.",
+    "Private archive, not a published release; history and provenance are not resolved."
+  ]
+}

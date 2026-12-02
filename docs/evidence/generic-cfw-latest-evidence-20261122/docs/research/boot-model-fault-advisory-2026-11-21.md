@@ -1,0 +1,5 @@
+# Boot model fault advisory
+
+The workbench now adds a diagnostic in its Tools panel only for the retained observed combination: exact stock 2.4 boot and Faceclaw 38 main hashes, Faceclaw board, boot-reset entry, both experimental model options explicitly disabled, main reset not observed, and a recorded guarded write to `0x40021004`. It notes that a previous virtual run reached a frame with `--shared-iom` and `--stock24-cold-boot` together. It does not enable either setting, attribute causality to one option, or claim compatibility.
+
+Reprocessing the retained failure report produced the advisory; reprocessing the unrelated stock 2.3 boot mismatch report did not. Regression controls also suppress it for another main or boot hash, an enabled option, or a read instead of the recorded write. The current 155 generic tests passed. Neither report was re-executed. The prior P02 workbench and test hashes changed; P02's existing virtual execution evidence is reused with these presentation-only controls, not treated as new runtime evidence.

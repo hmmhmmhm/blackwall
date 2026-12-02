@@ -1,0 +1,494 @@
+{
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "candidate_sha256": "33576ba6fabeeec616d2283611873f4e33b81c7fcefa7ac9de2c5ad1049f50fe",
+  "window": 32,
+  "anchors": {
+    "isr": {
+      "address": 5600528,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        1176848
+      ],
+      "truncated": false
+    },
+    "callback": {
+      "address": 5741512,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        1317832
+      ],
+      "truncated": false
+    },
+    "message_builder": {
+      "address": 5436040,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        1012360
+      ],
+      "truncated": false
+    },
+    "producer": {
+      "address": 5435986,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        1012306
+      ],
+      "truncated": false
+    },
+    "handler": {
+      "address": 5357684,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        934004
+      ],
+      "truncated": false
+    },
+    "handler_read_return": {
+      "address": 5357708,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        934028
+      ],
+      "truncated": false
+    },
+    "handler_epilogue": {
+      "address": 5358924,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        935244
+      ],
+      "truncated": false
+    },
+    "handler_caller_return": {
+      "address": 5436248,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        1012568
+      ],
+      "truncated": false
+    },
+    "proximity_notify": {
+      "address": 4906286,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        482606
+      ],
+      "truncated": false
+    },
+    "slider_dispatch": {
+      "address": 5108324,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        684644
+      ],
+      "truncated": false
+    },
+    "wake.wake_gate": {
+      "address": 4619628,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        195948
+      ],
+      "truncated": false
+    },
+    "wake.request_producer": {
+      "address": 4630130,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        206450
+      ],
+      "truncated": false
+    },
+    "wake.scheduler_call_target": {
+      "address": 8207360,
+      "status": "moved-unique",
+      "same_offset": false,
+      "match_offsets": [
+        3790204
+      ],
+      "truncated": false
+    },
+    "wake.sync_start": {
+      "address": 4890234,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        466554
+      ],
+      "truncated": false
+    },
+    "wake.finish_return": {
+      "address": 4627944,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        204264
+      ],
+      "truncated": false
+    },
+    "wake.ui.dispatch": {
+      "address": 4472474,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        48794
+      ],
+      "truncated": false
+    },
+    "wake.ui.call_site": {
+      "address": 4478608,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        54928
+      ],
+      "truncated": false
+    },
+    "wake.ui.return_site": {
+      "address": 4478612,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        54932
+      ],
+      "truncated": false
+    },
+    "wake.ui.callback": {
+      "address": 4904932,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        481252
+      ],
+      "truncated": false
+    },
+    "wake.ui_producer": {
+      "address": 4480536,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        56856
+      ],
+      "truncated": false
+    },
+    "wake.hook_fallback": {
+      "address": 8207486,
+      "status": "missing",
+      "same_offset": false,
+      "match_offsets": [],
+      "truncated": false
+    },
+    "ui.producer": {
+      "address": 4481484,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        57804
+      ],
+      "truncated": false
+    },
+    "ui.put": {
+      "address": 4469400,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        45720
+      ],
+      "truncated": false
+    },
+    "ui.put_call": {
+      "address": 4481650,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        57970
+      ],
+      "truncated": false
+    },
+    "ui.get": {
+      "address": 4469526,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        45846
+      ],
+      "truncated": false
+    },
+    "ui.writer": {
+      "address": 4659516,
+      "status": "ambiguous",
+      "same_offset": true,
+      "match_offsets": [
+        235836,
+        236068
+      ],
+      "truncated": false
+    },
+    "ui.reader": {
+      "address": 4659748,
+      "status": "ambiguous",
+      "same_offset": true,
+      "match_offsets": [
+        235836,
+        236068
+      ],
+      "truncated": false
+    },
+    "ui.writer_inner": {
+      "address": 4659544,
+      "status": "ambiguous",
+      "same_offset": true,
+      "match_offsets": [
+        235864,
+        236096
+      ],
+      "truncated": false
+    },
+    "ui.reader_inner": {
+      "address": 4659776,
+      "status": "ambiguous",
+      "same_offset": true,
+      "match_offsets": [
+        235864,
+        236096
+      ],
+      "truncated": false
+    },
+    "ui.parser": {
+      "address": 4474890,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        51210
+      ],
+      "truncated": false
+    },
+    "ui.parser_boundary": {
+      "address": 4474954,
+      "status": "missing",
+      "same_offset": false,
+      "match_offsets": [],
+      "truncated": false
+    },
+    "ui.consumer_parser_call": {
+      "address": 4479974,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        56294
+      ],
+      "truncated": false
+    },
+    "flow.callback": {
+      "address": 5109390,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        685710
+      ],
+      "truncated": false
+    },
+    "flow.prox_callback": {
+      "address": 4906848,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        483168
+      ],
+      "truncated": false
+    },
+    "flow.helper": {
+      "address": 5109736,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686056
+      ],
+      "truncated": false
+    },
+    "flow.helper_target": {
+      "address": 5108646,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        684966
+      ],
+      "truncated": false
+    },
+    "flow.epilogue": {
+      "address": 5110294,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686614
+      ],
+      "truncated": false
+    },
+    "flow.uart_get_return": {
+      "address": 4627518,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        203838
+      ],
+      "truncated": false
+    },
+    "flow.reply": {
+      "address": 4623720,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        200040
+      ],
+      "truncated": false
+    },
+    "flow.timeout": {
+      "address": 4624188,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        200508
+      ],
+      "truncated": false
+    },
+    "flow.forward": {
+      "address": 8214564,
+      "status": "moved-unique",
+      "same_offset": false,
+      "match_offsets": [
+        3816536
+      ],
+      "truncated": false
+    },
+    "flow.receive": {
+      "address": 4622924,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        199244
+      ],
+      "truncated": false
+    },
+    "flow.event_dispatch": {
+      "address": 4472956,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        49276
+      ],
+      "truncated": false
+    },
+    "flow.event_return": {
+      "address": 4473012,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        49332
+      ],
+      "truncated": false
+    },
+    "flow.receive_return": {
+      "address": 5630658,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        1206978
+      ],
+      "truncated": false
+    },
+    "flow.paired_gate": {
+      "address": 5109994,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686314
+      ],
+      "truncated": false
+    },
+    "flow.paired_return": {
+      "address": 5109998,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686318
+      ],
+      "truncated": false
+    },
+    "flow.paired_target": {
+      "address": 5109108,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        685428
+      ],
+      "truncated": false
+    },
+    "flow.ready_gate": {
+      "address": 5110064,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686384
+      ],
+      "truncated": false
+    },
+    "flow.ready_return": {
+      "address": 5110068,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686388
+      ],
+      "truncated": false
+    },
+    "flow.ready_target": {
+      "address": 4649336,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        225656
+      ],
+      "truncated": false
+    },
+    "flow.ui_call": {
+      "address": 5110288,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        686608
+      ],
+      "truncated": false
+    },
+    "flow.ui_target": {
+      "address": 4633464,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        209784
+      ],
+      "truncated": false
+    },
+    "getter": {
+      "address": 5375086,
+      "status": "same-offset",
+      "same_offset": true,
+      "match_offsets": [
+        951406
+      ],
+      "truncated": false
+    }
+  },
+  "warning": "Static byte matches do not prove execution, ABI compatibility or safe hook reuse."
+}

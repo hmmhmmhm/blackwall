@@ -1,0 +1,110 @@
+{
+  "scope": "Historical cleanup records; no current cleanup or recoverability claim",
+  "files": [
+    {
+      "original_relative_path": "docs/data/appended-code-execution-cleanup-2026-11-20.json",
+      "sha256": "de2bbda9c8899e75b8e414d088058886bfa396dc3cea3dc7c28c9e575201763d",
+      "bytes": 896
+    },
+    {
+      "original_relative_path": "docs/data/appended-code-return-cleanup-2026-11-20.json",
+      "sha256": "7e3ce68281e7f759960a98e292dae0ac96c6890f9bdcd2ec723bb39d623ac9e2",
+      "bytes": 895
+    },
+    {
+      "original_relative_path": "docs/data/appended-reference-frame-cleanup-2026-11-20.json",
+      "sha256": "a621ee282c2c2a1e18895ffb43b8b9831925f50f3c62989288cefbf5c053cb67",
+      "bytes": 763
+    },
+    {
+      "original_relative_path": "docs/data/appended-udf-failure-cleanup-2026-11-21.json",
+      "sha256": "3641c6526031bd6ffd5b077752551555871aa34be26491bfeccd913e1eab4fb2",
+      "bytes": 894
+    },
+    {
+      "original_relative_path": "docs/data/faceclaw39-candidate-cleanup-2026-11-21.json",
+      "sha256": "da3d069bb2846f7e4c84b5a8be18c6421d403d1432694dcbc56cc5da53b5066c",
+      "bytes": 1015
+    },
+    {
+      "original_relative_path": "docs/data/frame-prefix-input-cleanup-2026-11-21.json",
+      "sha256": "cec159d4117592c99804771db0a9854fe1392bac36f52136a93cf1132dcbcf18",
+      "bytes": 889
+    },
+    {
+      "original_relative_path": "docs/data/generic-capture-safe-cleanup-2026-11-21.json",
+      "sha256": "994a87b5312154cc4f67aaa7ecd0a3244a1e72e4a2437e08944f286764da4796",
+      "bytes": 1322
+    },
+    {
+      "original_relative_path": "docs/data/generic-cfw-p02-context-report-cleanup-2026-11-20.json",
+      "sha256": "43156b7428db127594a31e903909d2b0677f0279a9272383a78c10baf32716a4",
+      "bytes": 2902
+    },
+    {
+      "original_relative_path": "docs/data/generic-dual-entry-cleanup-2026-11-21.json",
+      "sha256": "c6af3758a37bf14fbd4c0ec61f086508f433708bb6eca930edc6be1ca9fc99a2",
+      "bytes": 5012
+    },
+    {
+      "original_relative_path": "docs/data/generic-four-image-dual-entry-cleanup-2026-11-21.json",
+      "sha256": "e4bef2d01ee8076b5cd9e0a1d4c34a5fc498de8798c93a09fa7d5f27a30862b6",
+      "bytes": 4279
+    },
+    {
+      "original_relative_path": "docs/data/generic-lockup-cleanup-2026-11-21.json",
+      "sha256": "ea222ecd3b88b5c8fe5aa821f95479fc2d5f7ae14d70bad532079bea5a80a77b",
+      "bytes": 6538
+    },
+    {
+      "original_relative_path": "docs/data/generic-lockup-matched-cleanup-2026-11-21.json",
+      "sha256": "47c48b085eeb6ff3b5173ee4e39c129601fa2b07ed1133a1a8dfa11126e3e986",
+      "bytes": 871
+    },
+    {
+      "original_relative_path": "docs/data/iom6-peer-fixture-cleanup-2026-11-21.json",
+      "sha256": "d60cb64516aa22ff86cc744f476da23df514b731691d49e35d98a2bba9f83f6b",
+      "bytes": 3393
+    },
+    {
+      "original_relative_path": "docs/data/mspi0-stock-fixture-cleanup-2026-11-21.json",
+      "sha256": "644d99936b3f8f955bcafe9254a0a805ff92f955bf72b2d03d4db156ee427c1e",
+      "bytes": 1827
+    },
+    {
+      "original_relative_path": "docs/data/p03-local-commit-cleanup-2026-11-20.json",
+      "sha256": "d1691316f58f41a391a6bc73e98b126adb727e35df95e58b8ddf0610c56dcc66",
+      "bytes": 714
+    },
+    {
+      "original_relative_path": "docs/data/p03-local-commit-frame-cleanup-2026-11-20.json",
+      "sha256": "bb321e70e16eb1a4dfbfb9149f6d8d7314053b68993ec2acabb1e42a51c948d7",
+      "bytes": 713
+    },
+    {
+      "original_relative_path": "docs/data/renode-lockup-fault-cleanup-2026-11-21.json",
+      "sha256": "ec5bd1fe204fc6bc754c2acb1816a8ab5ff2dcd66993d68fcfeca3d21bc713a9",
+      "bytes": 1640
+    },
+    {
+      "original_relative_path": "docs/data/sleep-stock-fixture-cleanup-2026-11-21.json",
+      "sha256": "1da6acbd1a400eb2966dfea05f8f090a32663d061809b2e6bc401a4364660078",
+      "bytes": 3283
+    },
+    {
+      "original_relative_path": "docs/data/startup-halt-investigation-cleanup-2026-11-21.json",
+      "sha256": "9e09b0166e79d3bd89140c0d5456023e80fac8d586985220fdacc05abf2bc664",
+      "bytes": 1480
+    },
+    {
+      "original_relative_path": "docs/data/storage-safe-cleanup-2026-11-21.json",
+      "sha256": "558a7daffda62306678bb2a30c7866769be34e19a495e8aadf6f3171ca6f5fc4",
+      "bytes": 19118
+    },
+    {
+      "original_relative_path": "docs/data/visible-firmware-mutation-cleanup-2026-11-21.json",
+      "sha256": "418b7d0b458cb940f86fa2de2cb002ac69f4e292686642cf95f497a717b2633e",
+      "bytes": 3950
+    }
+  ]
+}

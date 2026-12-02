@@ -1,0 +1,9 @@
+# Exact stock 2.3.0.24 boot marker model
+
+The original stock 2.3.0.24 boot image with SHA-256 `52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b` reaches a 32-bit read at `0x42e56e`, with `r0` addressing `0x7fe000`. Static examination found the same register, read width and marker comparison structure as the separately reviewed stock 2.3.2.14 and 2.4 consumers at their respective addresses. This is a bounded code comparison, not evidence that every part of the bootloader or device behaves identically.
+
+On `shared-experimental` only, the exact boot hash now selects `0x42e56e` for the existing read-only marker fixture. The assembled board is checked against SHA-256 `87e4219828fd88c4b3a375effaff48e2af1ff607f1f78bb5585139664b592555`. Modified or unknown boot images and other boards do not receive this new fixture. Existing stock 2.3.2.14 and 2.4 selection remains separate; compatibility is still reported as `unknown`.
+
+Using the exact image, a matched stock 2.3.0.24 package and a separate stock 2.4 main image each ran from boot reset to observed main reset and a guest-memory-matched first detailed frame with the 30-second synthetic touch/UART scenario. This resolves the earlier guarded marker boundary for those two modeled runs, but does not prove physical compatibility or full boot. [Report hashes, contexts and frame results](../data/p05-stock23024-exact-boot-marker-2026-11-22.json).
+
+The generic, boot and shared-board host selections passed 182, 32 and 17 tests. Independent review checked exact-hash selection, unchanged known variants, unknown-image rejection, source-copy revalidation and final board hash. Capture duplicates and the verified temporary extracted boot were removed; original packages, reports and frames remain. Cleanup reported 7,823,360 and 7,770,112 additional free bytes, potentially including concurrent activity. No physical hardware was accessed. P05 remains incomplete.

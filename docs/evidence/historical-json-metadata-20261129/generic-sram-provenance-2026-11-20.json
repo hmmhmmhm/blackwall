@@ -1,0 +1,19 @@
+{
+  "scope": "generic paused-SRAM frame provenance implementation",
+  "runtime_sha256": "b23caf3989542e52ab9b89a49c41606c5cd718d9af33a8201026ff843eda752f",
+  "runner_sha256": "7383308a2eba8c47f36b02dee58c60070e398096d15866ae6841c7940e88b1a4",
+  "report_sha256": "fb0a40ab9aad4aa88baf8975cf9543c36aed23072ef88eb13ec0f744cd7ca9db",
+  "no_frame_run": {
+    "observation": "virtual-limit",
+    "boundary": "frame-not-observed",
+    "passed": false
+  },
+  "composite_check": "A retained guest frame and its recorded SRAM slice from a separate frame scenario matched in a report-model harness; a one-byte altered slice was rejected. The harness combined data and was not an actual generic run.",
+  "tests": "10 generic observer, 35 generic input and 12 report tests passed",
+  "limits": [
+    "The new snapshot branch has not been observed in a real generic frame-producing run.",
+    "Frame capture and paused snapshot occur at different times; mismatched bytes remain unverified.",
+    "The bounded P02 tests did not produce frames.",
+    "Virtual execution only."
+  ]
+}

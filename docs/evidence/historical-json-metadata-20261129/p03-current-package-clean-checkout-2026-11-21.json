@@ -1,0 +1,55 @@
+{
+  "candidate_commit": "4354b292d6541a37e6a72aa6a0fb48ebbe8dac9a",
+  "checkout": "independent local clone of unpublished candidate",
+  "tests": {
+    "shared_board": 16,
+    "boot_reporting": 4,
+    "generic": 105
+  },
+  "package_sha256": "26b6067665a441b779c47f6b95427b8b4bb5f502aaf527466dadce628aeb00b2",
+  "input_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+  "boot_sha256": "22a2b98e606b4d296e957a3a8b600a2158497638d79485c817c2025536329ba7",
+  "model_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "fe5882e58b5428f6a1b03cc30373b30dd3d698aa6859ca74981bdd148e076d5f"
+  },
+  "boot_fixture": {
+    "marker_consumer_pc": "0x42e572",
+    "assumption": "stock 2.3.2.14 marker fixture; other revisions are unverified",
+    "image_review": "exact-reviewed-image",
+    "compatibility": "unknown"
+  },
+  "frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "frame_equal_guest": true,
+  "entry": {
+    "boot_first": 1,
+    "boot_context": {
+      "vector_table": 4259840,
+      "pc": 4402338,
+      "sp": 537393920,
+      "xpsr": 1090519040
+    },
+    "main_first": 2,
+    "dropped_events": 0,
+    "context": {
+      "vector_table": 4423680,
+      "pc": 6393898,
+      "sp": 537393920,
+      "xpsr": 1627389952
+    },
+    "boot_reset_hits": 1,
+    "main_reset_hits": 1
+  },
+  "input_ticks": 30000000000,
+  "virtual_ticks": 30605000000,
+  "unhandled_accesses": [],
+  "cpu_faults": {
+    "cfsr": 0,
+    "hfsr": 0
+  },
+  "limits": [
+    "Local candidate and cached image; not a final public checkout or fresh registry pull.",
+    "Host is macOS ARM64; no native Linux or Windows host test.",
+    "Synthetic input and model do not establish physical compatibility or complete boot."
+  ]
+}

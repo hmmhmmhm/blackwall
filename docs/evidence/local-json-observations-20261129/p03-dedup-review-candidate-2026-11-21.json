@@ -1,0 +1,23 @@
+{
+  "candidate_commit": "be72a7f837f51930b7fba8e15331ab63d7c9f5ba",
+  "parent": "0f6c94fbbb7681b48faecfa8566e692f874e8dd4",
+  "prior_candidate": "d5f19c2bbc4fa37adec556639e07fffc84e4dadc",
+  "tests": {
+    "generic": 122,
+    "stock_main_frame": 9,
+    "frame_cli": 20,
+    "shared_board": 16,
+    "package": 13,
+    "extract_main": 8,
+    "cfw_progress": 16
+  },
+  "changed_files_scanned": 472,
+  "basic_secret_scan_findings": 0,
+  "duplicate_main_board_added": false,
+  "published": false,
+  "limitations": [
+    "Existing public base board contains embedded data with unresolved provenance.",
+    "Pattern scan is not a comprehensive privacy or license audit.",
+    "Project license and publication require separate decisions."
+  ]
+}

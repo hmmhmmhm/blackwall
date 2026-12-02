@@ -1,0 +1,53 @@
+{
+  "scope": "Historical records and bounded comparison to an existing modeled virtual-input record",
+  "files": [
+    {
+      "original_relative_path": "docs/data/coldboot-30s-cfw-matrix-2026-11-21.json",
+      "sha256": "b370b40fdd484682de22fad7675ac0189a451eb455759dbc058f49c4f7d2ba49",
+      "bytes": 7913,
+      "matched_hex_values": 12
+    },
+    {
+      "original_relative_path": "docs/data/coldboot-controller-version-2026-11-21.json",
+      "sha256": "972771f41e78f734b29aa306dc1a3d0a1af39cfb1ba181044b21ffde6d154cc7",
+      "bytes": 3324,
+      "matched_hex_values": 6
+    },
+    {
+      "original_relative_path": "docs/data/current-boot-imu-matrix-2026-11-21.json",
+      "sha256": "19d8955961a13eaa49088af2595e182f17db2ca9e9214ec06e22f2584e034b4f",
+      "bytes": 10173,
+      "matched_hex_values": 18
+    },
+    {
+      "original_relative_path": "docs/data/precise-stock24-board-boundary-2026-11-21.json",
+      "sha256": "be9101cd02bb12634cb7594d8f8e4a7715d6809dd758bde325d83ded8f21316c",
+      "bytes": 6460,
+      "matched_hex_values": 6
+    },
+    {
+      "original_relative_path": "docs/data/precise-visible-mutation-2026-11-21.json",
+      "sha256": "d2a15b22b94dd8fa6afd5ed3819d0d183a4f045a4b54cf4c7a2e2f58e9c6eb4a",
+      "bytes": 6581,
+      "matched_hex_values": 12
+    },
+    {
+      "original_relative_path": "docs/data/shared-board-cli-reproducibility-2026-11-21.json",
+      "sha256": "d5dd500f1f4973714eb4608d51df374094fd3f6df58642d9677b756d76c4782a",
+      "bytes": 5768,
+      "matched_hex_values": 12
+    },
+    {
+      "original_relative_path": "docs/data/current-imu-visible-change-2026-11-21.json",
+      "sha256": "5e4b4d58ad5c62d621a0e98311ec1d8e0bd85fc24743823816ad591f7c3417cc",
+      "bytes": 3231,
+      "matched_hex_values": 4
+    },
+    {
+      "original_relative_path": "docs/data/generic-device-touch-screen-2026-11-21.json",
+      "sha256": "6b83c35e7eb4d80647c644d6bb6405a69ae248003ee2fa54135701b0aa633bc3",
+      "bytes": 1678,
+      "matched_hex_values": 5
+    }
+  ]
+}

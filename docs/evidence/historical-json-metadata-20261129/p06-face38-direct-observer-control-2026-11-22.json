@@ -1,0 +1,40 @@
+{
+  "component_sha256": {
+    "strict.cs": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+    "board.repl": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475",
+    "run.py": "cd5b664b71fae87b162512e23807f87da85d8496a869c76413796128cdfaf540",
+    "probe.resc": "0e539723359059aac79926278c266b37547dcd2b07d2703f37a0c225dc49fdb9",
+    "device-touch.py": "6593ae074b1470f7819ba1960e7216755d0dcf34fd56f11a241e6efab0543746",
+    "precise-start.cs": "5ad4fdff9004c584e4c62a54f684aecfbeaf350b9bd149d450b94cc3ebb63c4d"
+  },
+  "input_difference_keys": [
+    "cpu_faults_required",
+    "entry_observer"
+  ],
+  "report_sha256": {
+    "on": "04b5c26b6346db96737d90cc11e4582d7014b13d775771f5dbe5e71ed7e6f065",
+    "off": "ee966895407d10d49c262aadc826fc60f4e2f233ef31a451828bd98a640be4a8"
+  },
+  "first_frame_sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+  "same_touch_scenario": true,
+  "off_guest_frame_matches": true,
+  "stop_reason": {
+    "on": "virtual-limit",
+    "off": "virtual-limit"
+  },
+  "cpu_faults": {
+    "on": {
+      "hfsr": 0,
+      "cfsr": 0
+    },
+    "off": {
+      "cfsr": 0,
+      "hfsr": 0
+    }
+  },
+  "cleanup_free_before_after": [
+    30131744768,
+    30139498496
+  ],
+  "hardware_accessed": false
+}

@@ -1,0 +1,36 @@
+{
+  "removed": [
+    {
+      "name": "candidate.bin",
+      "bytes": 3831798,
+      "sha256": "c8c346604e788a0033121c0742a43f76013baa13d30c13f8eaa6dc293add6101"
+    },
+    {
+      "name": "patch.json",
+      "bytes": 154577,
+      "sha256": "8d86ce01c41758ca9c16882b6e9a046e496f7d3d867aa5bd67f9d5ea0b782eb1"
+    },
+    {
+      "name": "main.bin",
+      "bytes": 3831798,
+      "sha256": "c8c346604e788a0033121c0742a43f76013baa13d30c13f8eaa6dc293add6101"
+    },
+    {
+      "name": "boot.bin",
+      "bytes": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "bytes": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "bytes": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    }
+  ],
+  "bytes": 11900106,
+  "reason": "Reproducible virtual inputs; source firmware and reports retained."
+}

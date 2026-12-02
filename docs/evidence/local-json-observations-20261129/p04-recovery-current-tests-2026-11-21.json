@@ -1,0 +1,34 @@
+[
+  {
+    "suite": "test_generic_main_probe.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 50 tests in 1.263s",
+      "OK"
+    ]
+  },
+  {
+    "suite": "test_extract_main.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 8 tests in 0.883s",
+      "OK"
+    ]
+  },
+  {
+    "suite": "test_package.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 13 tests in 0.002s",
+      "OK"
+    ]
+  },
+  {
+    "suite": "test_generic_capture_recovery.py",
+    "returncode": 0,
+    "summary": [
+      "Ran 7 tests in 0.045s",
+      "OK"
+    ]
+  }
+]

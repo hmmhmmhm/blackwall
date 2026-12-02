@@ -1,0 +1,66 @@
+{
+  "scope": "virtual boot, execution of appended candidate address, guest frame",
+  "main_sha256": "f0caa11595ef3d973c2bbd16b1845913380fc2d57633a6ee319579592997ad9a",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "reference_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "change": {
+    "original_pc": "0x601a6c",
+    "original": "aff30080",
+    "branch": "ddf1ecba",
+    "appended_pc": "0x7df048",
+    "appended": "00bf22f611bd",
+    "declared_return_pc": "0x601a70"
+  },
+  "entries": [
+    {
+      "label": "boot-reset",
+      "first": 1,
+      "hits": 1,
+      "context": {
+        "sp": 537393920,
+        "pc": 4402354,
+        "vtor": 4259840
+      }
+    },
+    {
+      "label": "main-reset",
+      "first": 2,
+      "hits": 1,
+      "context": {
+        "sp": 537393920,
+        "pc": 6298174,
+        "vtor": 4423680
+      }
+    }
+  ],
+  "custom_points": [
+    {
+      "label": "custom-start",
+      "first": 3,
+      "hits": 1,
+      "address": 6298220
+    },
+    {
+      "label": "custom-end",
+      "first": 4,
+      "hits": 1,
+      "address": 8253512
+    }
+  ],
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offsets": [
+    1378320
+  ],
+  "witness_sha256": "ee09f8906ee6a286bbcd68613e377b336c292de89f991d9a5155188a5e04c623",
+  "runtime_sha256": "3506fd393ab8d47d8d8d6a689023f265662cd1b80e1b9b577dd585951cc3ffff",
+  "model_sha256": {
+    "strict.cs": "30e23459eee94bdaa222a59c323bff462a74a830d0f3f11b9afb5769095c312c",
+    "board.repl": "17c3761b686aa5fe501f79c96a8b54d8b5a0ed16cc50a04325ff37cc1fc1191c",
+    "probe.resc": "269544ec4c4170ca0ef7fedc4d8095b9a2835633fbd26a2e59db98c93a2dbc4f"
+  },
+  "limits": [
+    "The return PC was not directly observed; successful later frame does not prove exact return sequence.",
+    "Virtual touch and UART replies; no physical hardware.",
+    "Checked reference layout only, not arbitrary firmware compatibility."
+  ]
+}

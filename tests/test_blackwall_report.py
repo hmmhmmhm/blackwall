@@ -20,6 +20,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(model['points'],[{'name':'boot-reset','pc':42,'sequence':1}])
             self.assertEqual(model['replies'][0]['time_us'],50)
             self.assertNotIn('time_us',model['requests'][0])
+            self.assertEqual(model['untimed_packets'], ['UART0 / ch1 TX / time unavailable: 02 (identifier 3)'])
             self.assertFalse(model['screen'])
             self.assertFalse((root/'out'/'screen.png').exists())
 

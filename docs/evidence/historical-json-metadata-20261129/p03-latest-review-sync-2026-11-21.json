@@ -1,0 +1,39 @@
+{
+  "review_commit": "d1e820051c5b3de66d4fcba342aa3c1fbe227323",
+  "published": false,
+  "fresh_local_clone": true,
+  "host": "macOS ARM64 with Linux ARM64 Docker",
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "main_reset_hits": 1,
+  "entry_context": {
+    "vector_table": 4423680,
+    "xpsr": 1090519040,
+    "pc": 6298174,
+    "sp": 537393920
+  },
+  "report_sha256": "6bf8b37c8db337f1492e271d79b1bf08a8dbf71e7f657ba843f4618bf43ca664",
+  "tests": {
+    "generic": 72,
+    "faceclaw39": 31,
+    "environment": 12
+  },
+  "test_location": "review checkout before cloning",
+  "removed": [
+    {
+      "name": "main.bin",
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "size": 3831792
+    },
+    {
+      "name": "sram-fill.bin",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "size": 3670016
+    },
+    {
+      "name": "itcm-fill.bin",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "size": 262144
+    }
+  ],
+  "temporary_clone_removed": true
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Historical records with instruction-byte fields omitted; not a reconstruction recipe",
+  "files": [
+    {
+      "original_relative_path": "docs/data/reference-visible-frame-2026-11-21.json",
+      "redacted_file": "reference-visible-frame-2026-11-21.json",
+      "sha256": "098494fd7370445daba519bb0f4fb33e9783f2911a147836dcc7c9a533c3f7cb",
+      "omitted_fields": {
+        "reference_bytes": 1,
+        "candidate_bytes": 1,
+        "appended_bytes": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/visible-firmware-mutation-2026-11-21.json",
+      "redacted_file": "visible-firmware-mutation-2026-11-21.json",
+      "sha256": "8545bdcf70b68deccf901a0936b17a26add82dc8db5d7896f3e4d88082b7cc6e",
+      "omitted_fields": {
+        "baseline_call": 1,
+        "candidate_call": 1,
+        "appended_code": 1
+      }
+    }
+  ]
+}

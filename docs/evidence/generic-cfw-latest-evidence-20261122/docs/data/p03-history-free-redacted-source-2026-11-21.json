@@ -1,0 +1,86 @@
+{
+  "archive_sha256": "9ddf0d18ecab818eb8268608ffff8bb9fc878d5eb72708965357f86a236bd9d6",
+  "archive_bytes": 8982400,
+  "archive_files": 2126,
+  "archive_member_hashes_verified": true,
+  "git_history_included": false,
+  "fixture_literal_checks": "full hex, raw bytes and one 64-byte segment absent",
+  "archive_preflight": {
+    "executed": false,
+    "compatibility": "unknown",
+    "board_sha256": "2340b699e8d5ce6ed3f9462ea22f4ad03326648dd3d5d74e91deffc2a979d475"
+  },
+  "run_report_sha256": "64406cd73edf1667a6361f009bfffa3aa46fd8a2125576ce2027e5bf15ad430a",
+  "recovered_report_sha256": "dca74cdf8a6c16d801f59f1a5c688952613faf5ba8145bb2e04dae143800bdde",
+  "entry": {
+    "dropped_events": 0,
+    "boot_reset_hits": 1,
+    "boot_context": {
+      "pc": 4402354,
+      "vector_table": 4259840,
+      "xpsr": 1090519040,
+      "sp": 537393920
+    },
+    "context": {
+      "pc": 6274622,
+      "vector_table": 4423680,
+      "xpsr": 1627389952,
+      "sp": 537393920
+    },
+    "boot_first": 1,
+    "main_reset_hits": 1,
+    "main_first": 2
+  },
+  "first_frame": {
+    "index": 3,
+    "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+    "size": 165888,
+    "minimum": 0,
+    "maximum": 7,
+    "same_event_guest_match": true
+  },
+  "imu_capture": {
+    "status": "captured",
+    "compatibility": "unknown",
+    "matches": 1,
+    "size": 375,
+    "sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+    "guest_address": 536882320,
+    "provenance": "guest-request-at-observed-call"
+  },
+  "cleanup": {
+    "boot_copy_retained": false,
+    "event": "finished",
+    "free_after": 34444161024,
+    "free_before": 34436399104,
+    "removed_files": 4
+  },
+  "limitations": [
+    "Private local review artifact, not an approved publication.",
+    "Bounded literal scan is not comprehensive privacy or license review.",
+    "Based on local 17bfed0 with selected current files overlaid, not the entire worktree."
+  ],
+  "redacted_generic_tests": {
+    "count": 139,
+    "failures": 1,
+    "errors": 15,
+    "result": "failed as expected without base fixture wiring in legacy tests"
+  },
+  "hydrated_copy_tests": {
+    "reviewer": "GPT-6 Luna",
+    "tests": 160,
+    "subtests": 61,
+    "result": "passed",
+    "scope": "separate temporary copy with all three templates restored using verified base fixture",
+    "raw_log_retained": false
+  },
+  "standalone_anchor_redacted": {
+    "result": "passed using --imu-base-fixture",
+    "scope": "standalone script; static only"
+  },
+  "temporary_cleanup": {
+    "free_before": 34361348096,
+    "free_after": 34430238720,
+    "archive_and_member_hashes_verified": true
+  }
+}

@@ -1,0 +1,7 @@
+# Boot entry observer and first-frame comparison
+
+The retained stock 2.4 observer-on boot run was compared with a new observer-off run using the same package, boot image, shared model, runtime, container, 30-second virtual limit and precise touch/UART scenario. The recorded input objects differed only in `entry_observer`; the complete recorded touch scenario objects were equal. Both stopped at the virtual limit without reported CPU faults or unhandled accesses. Both first detailed frames matched their own same-event guest SRAM snapshots and were byte-identical: 165,888 bytes, SHA-256 `81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2`. [Comparison evidence](../data/p06-observer-first-frame-comparison-2026-11-21.json).
+
+The enabled observer recorded boot reset followed by main reset. The disabled observer cannot establish the exact reset contexts or ordering, even though the modeled output was reached. Identical recorded settings, touch events and selected frame do not prove instruction-identical execution or complete observer noninterference. The two runs used synthetic virtual touch and peripheral responses and do not prove physical behavior.
+
+The new off-run report and frame remain under the local simulator directory. `clean-capture` removed four verified reproducible copies; it recorded 7,729,152 additional free bytes, potentially affected by concurrent activity. P06 still requires its remaining fixed-matrix and handoff-negative evidence, including a mismatch that reaches the modeled guest handoff decision.

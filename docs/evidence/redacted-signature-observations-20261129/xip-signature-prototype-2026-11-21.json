@@ -1,0 +1,250 @@
+{
+  "runs": [
+    {
+      "name": "xip-signature-stock-prototype-20261121-01",
+      "summary_sha256": "a50417ad6b49ecaac9ff121a6ad6d0a38e1b6ba5ec7655b1e0f22b3027a5bdd1",
+      "summary": {
+        "variant": "stock",
+        "input_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "strict_sha256": "6c582e8d8f542a2bb89a8f50b7425fb39c81e5f483549a0fc09c7374ce2b885c",
+        "gpio": {
+          "reads": 5,
+          "last_pc": 4810380,
+          "touch_reads": 1,
+          "last_pin": 156
+        },
+        "xip": {
+          "reads": 2,
+          "last_pc": 4677940
+        },
+        "stop_reason": "machine-stopped",
+        "faults": [
+          {
+            "accesses": 1,
+            "address": 1074094644,
+            "name": "iom6",
+            "operation": "cq-external-flags-unknown",
+            "value": 0
+          }
+        ],
+        "pc": 5774978,
+        "virtual_ticks": 11736700000,
+        "entry": {
+          "boot_context": {
+            "vector_table": 4259840,
+            "sp": 537393920,
+            "pc": 4402354,
+            "xpsr": 1090519040
+          },
+          "dropped_events": 0,
+          "boot_reset_hits": 1,
+          "context": {
+            "vector_table": 4423680,
+            "sp": 537393920,
+            "pc": 6274622,
+            "xpsr": 1627389952
+          },
+          "main_reset_hits": 1,
+          "boot_first": 1,
+          "main_first": 2
+        }
+      },
+      "board_sha256": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107",
+      "observation_sha256": "d7e077f5548f92c2af2f93fe38f53805a0d5f2e006d770b389251073e62a953a"
+    },
+    {
+      "name": "xip-signature-mutant-prototype-20261121-01",
+      "summary_sha256": "9980e67d726cbf9e73bb61c6f64a1d08722107ab32fda50eec22a67704b67793",
+      "summary": {
+        "variant": "mutant",
+        "input_sha256": "fcc87758ca8b1f9a9167e90984ff123b54e14caaba92eb9c04a937d455ed8c14",
+        "strict_sha256": "6c582e8d8f542a2bb89a8f50b7425fb39c81e5f483549a0fc09c7374ce2b885c",
+        "gpio": {
+          "reads": 5,
+          "touch_reads": 0,
+          "last_pin": 156,
+          "last_pc": 4810380
+        },
+        "xip": {
+          "reads": 0,
+          "last_pc": 0
+        },
+        "stop_reason": "machine-stopped",
+        "faults": [
+          {
+            "name": "xip_guard",
+            "operation": "read",
+            "value": 0,
+            "accesses": 1,
+            "address": 2148532224
+          }
+        ],
+        "pc": 4677722,
+        "virtual_ticks": 11424300000,
+        "entry": {
+          "main_first": 2,
+          "dropped_events": 0,
+          "boot_reset_hits": 1,
+          "boot_first": 1,
+          "boot_context": {
+            "xpsr": 1090519040,
+            "vector_table": 4259840,
+            "sp": 537393920,
+            "pc": 4402354
+          },
+          "context": {
+            "xpsr": 1627389952,
+            "vector_table": 4423680,
+            "sp": 537393920,
+            "pc": 6274622
+          },
+          "main_reset_hits": 1
+        }
+      },
+      "board_sha256": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107",
+      "observation_sha256": "5f1057505aad5c39ffbfee52e951bb163df5f50f77d4a48ea64797ca87011b04"
+    },
+    {
+      "name": "xip-signature-cfw-prototype-20261121-01",
+      "summary_sha256": "d3de623241859e271056b0227ea1632cbf1e4094c226c31f98274df8b0f649c6",
+      "summary": {
+        "variant": "cfw",
+        "input_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+        "strict_sha256": "6c582e8d8f542a2bb89a8f50b7425fb39c81e5f483549a0fc09c7374ce2b885c",
+        "gpio": {
+          "last_pin": 156,
+          "touch_reads": 1,
+          "last_pc": 4761508,
+          "reads": 5
+        },
+        "xip": {
+          "last_pc": 4658188,
+          "reads": 2
+        },
+        "stop_reason": "virtual-limit",
+        "faults": [],
+        "pc": 4511878,
+        "virtual_ticks": 15329900000,
+        "entry": {
+          "dropped_events": 0,
+          "context": {
+            "xpsr": 1627389952,
+            "sp": 537393920,
+            "pc": 6298174,
+            "vector_table": 4423680
+          },
+          "main_reset_hits": 1,
+          "boot_context": {
+            "xpsr": 1090519040,
+            "sp": 537393920,
+            "pc": 4402354,
+            "vector_table": 4259840
+          },
+          "boot_first": 1,
+          "main_first": 2,
+          "boot_reset_hits": 1
+        }
+      },
+      "board_sha256": "16f2b96a5e6093060b973dd8a1a037b3d75c10271b3dd816108fe7bc7a550107",
+      "observation_sha256": "0b868772a18cf0c2db0c0dec424d51f02dd68805cadd3f7f619c0f428902d236"
+    }
+  ],
+  "instruction_signature_hex": "<OMITTED_UNREVIEWED_HEX>",
+  "control_equal_fields": [
+    "gpio_signature_probe",
+    "unhandled_accesses",
+    "cpu_faults",
+    "lockup",
+    "memory_policy_violations",
+    "controller",
+    "display",
+    "system_control",
+    "rtc excluding date"
+  ],
+  "cleanup": {
+    "removed": [
+      {
+        "capture": "xip-signature-stock-prototype-20261121-01",
+        "name": "main.bin",
+        "bytes": 3700068,
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+      },
+      {
+        "capture": "xip-signature-stock-prototype-20261121-01",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "xip-signature-stock-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "xip-signature-stock-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      },
+      {
+        "capture": "xip-signature-mutant-prototype-20261121-01",
+        "name": "main.bin",
+        "bytes": 3700068,
+        "sha256": "fcc87758ca8b1f9a9167e90984ff123b54e14caaba92eb9c04a937d455ed8c14"
+      },
+      {
+        "capture": "xip-signature-mutant-prototype-20261121-01",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "xip-signature-mutant-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "xip-signature-mutant-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      },
+      {
+        "capture": "xip-signature-cfw-prototype-20261121-01",
+        "name": "main.bin",
+        "bytes": 3831792,
+        "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+      },
+      {
+        "capture": "xip-signature-cfw-prototype-20261121-01",
+        "name": "boot.bin",
+        "bytes": 149773,
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+      },
+      {
+        "capture": "xip-signature-cfw-prototype-20261121-01",
+        "name": "sram-fill.bin",
+        "bytes": 3670016,
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+      },
+      {
+        "capture": "xip-signature-cfw-prototype-20261121-01",
+        "name": "itcm-fill.bin",
+        "bytes": 262144,
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+      }
+    ],
+    "free_before": 29289893888,
+    "free_after": 29313359872,
+    "originals_and_diagnostics_preserved": true
+  },
+  "limitations": [
+    "Missing-font sentinel is a synthetic diagnostic, not actual external font data.",
+    "The single one-byte instruction-tamper control is not exhaustive.",
+    "CFW comparison covers selected fields at sampled stopping points, not full noninterference.",
+    "Private prototype only; no hardware or production model changes.",
+    "Stock stopped at later IOM6 boundary and did not reach a screen."
+  ]
+}

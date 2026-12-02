@@ -1,0 +1,14 @@
+{
+  "scope": "Read-only check on 2026-11-29 of 154 locally inventoried capture input manifests selected from the pending classification, not all project captures. Local paths, hashes and input bytes are omitted.",
+  "manifests_checked": 154,
+  "input_entries": {
+    "present_regular_file_sha256_matches": 1102,
+    "absent_with_matching_completed_cleanup_record": 522
+  },
+  "limitations": [
+    "Checks compare same-directory simple names and SHA-256 values; they do not authenticate the input or the cleanup journal.",
+    "A matching cleanup record does not establish that the original input remains available or that the full capture is recoverable.",
+    "The source captures and private per-file audit are not included in this snapshot.",
+    "No firmware or hardware execution was performed."
+  ]
+}

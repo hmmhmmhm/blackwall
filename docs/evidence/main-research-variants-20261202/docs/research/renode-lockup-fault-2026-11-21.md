@@ -1,0 +1,7 @@
+# Cortex-M lockup startup detection
+
+Renode 1.17.0 includes a Cortex-M NVIC lockup signal. The version's [pinned NVIC source](https://github.com/renode/renode-infrastructure/blob/066a7f13c052215632d469c995c89aea37c573b1/src/Emulator/Cores/Arm-M/NVIC.cs) exposes `Lockup` separately from CPU `IsHalted`. The first-frame startup loop now stops waiting when that signal is asserted and retains its state in the checkpoint. A lockup is classified as `cpu-lockup` even when fault register bits are clear; this does not classify ordinary lack of progress or all exceptions as a lockup.
+
+In one virtual appended-UDF run, the signal asserted, and the 90-second configured startup wait ended at a reported 21 seconds. The original run classified the captured condition as `cpu-fault`; reprocessing its retained checkpoint with the current classifier produced `cpu-lockup`. A matching non-fault candidate did not assert lockup and produced an independently SRAM-verified frame. The frame experiment, workbench, comparison and CLI suites passed 62 tests. [Recorded evidence](../data/renode-lockup-fault-2026-11-21.json).
+
+These two runs do not cover all recoverable exceptions, resets, timing conditions or physical behavior. Polling cadence and host speed affect observed timing; prior runs used different wait limits and are not a controlled speed benchmark. The change does not establish full P09 completion.

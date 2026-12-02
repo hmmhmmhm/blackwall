@@ -1,0 +1,7 @@
+# Clean and recover captures using a firmware package
+
+`clean-capture` and `recover-main` accept `--package` as an alternative to `--main-image`. `--package-boot` explicitly selects the boot component from the same package; a separate boot image remains supported. Components are extracted into a private temporary directory and the existing recorded input hash checks still apply. During cleanup, the original package digest is checked before cleanup and before every deletion; a changed package stops cleanup. The temporary extracts are removed afterward.
+
+Using the retained stock 2.4 package, the current CLI executed a one-second virtual run, verified and removed four duplicate inputs/fills, and reconstructed its report using only the package. A different Faceclaw package was rejected by the original main hash and no output directory was created. Two CLI tests cover temporary component lifetime and a package change between component extractions; cleanup tests cover source changes before cleanup and immediately before a deletion. The generic suite passed 138 tests, and the package CLI tests passed separately. [Evidence](../data/package-capture-recovery-2026-11-21.json).
+
+The package and original inputs remain local. Cleanup recorded 7,999,488 bytes of increased volume free space; concurrent activity may affect this measurement. The one-second run does not establish full boot, package authenticity, or physical compatibility. Recovery reconstructs saved observations rather than running firmware.

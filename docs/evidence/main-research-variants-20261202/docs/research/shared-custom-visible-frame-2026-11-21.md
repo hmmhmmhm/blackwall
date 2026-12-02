@@ -1,0 +1,7 @@
+# Virtual custom image and frame comparison on the shared board
+
+The previously documented Faceclaw 38-derived virtual image was reconstructed from the retained reference: the original call at `0x4c494e` was redirected to a small appended grayscale-masking function. Its reconstructed SHA-256 was checked against the prior experiment. This image was used only as an emulator input.
+
+The shared experimental board ran the candidate from the supplied boot image through observed boot and main reset to the exact 30-second virtual input scenario. Its first detailed frame matched its same-event guest memory. The comparator compared that frame with the retained shared-board Faceclaw 38 reference run: the recorded model and scenario settings, packet bytes and input time matched, while 5,147 of 165,888 pixels differed. `--expect different` passed and `--expect equal` returned failure. [Structured evidence](../data/shared-custom-visible-frame-2026-11-21.json).
+
+No custom call-site hook was used in these runs. The observed frame difference does not independently prove the exact modified instruction path, identical internal state, arbitrary firmware compatibility or physical behavior. The source reference remains; the temporary candidate was verified against its reproducible byte changes and removed after the duplicate capture inputs. Reports, comparison images, frame captures and cleanup records remain privately.

@@ -1,0 +1,57 @@
+{
+  "base_board_sha256": "84c94e1e2196e3f29766a07068585f7572aa6c0b5e0fdf78419e3684f4e4f72a",
+  "derived_board_sha256": "942bb063e5c8f992e1fc8e08f839a5288b730cb99fc7e99424df1cf882766ad8",
+  "frame_witness_sha256": "da92eaf10900d7d0a3c74f67a48a05a785377d2e925e1d28e1eda9aa1d3beb2b",
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "reset": {
+    "hits": 1,
+    "address": 6274622,
+    "snapshot": null,
+    "label": "main-reset",
+    "context": {
+      "vtor": 4423680,
+      "pc": 6274622,
+      "sp": 537393920
+    },
+    "first_sequence": 1
+  },
+  "frame_valid": true,
+  "standalone_clone_had_duplicate_board": false,
+  "tests": {
+    "stock_main_frame": 9,
+    "frame_cli": 20
+  },
+  "input_cleanup": {
+    "status": "finished",
+    "targets": [
+      {
+        "name": "main.bin",
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "size": 3700068,
+        "inode": 358852786
+      },
+      {
+        "name": "sram-fill.bin",
+        "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+        "size": 3670016,
+        "inode": 358852787
+      },
+      {
+        "name": "itcm-fill.bin",
+        "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+        "size": 262144,
+        "inode": 358852788
+      }
+    ],
+    "free_before": 36769755136,
+    "restoration": "main from verified stock input; fills are A5 bytes of recorded lengths",
+    "free_after": 36777377792,
+    "free_delta": 7622656
+  },
+  "temporary_clone_cleanup_observed_free_delta": 63873024,
+  "limits": [
+    "The already-public source board still contains the feature fixture; this change avoids adding another copy only.",
+    "Virtual main-reset scenario; not physical boot or compatibility."
+  ]
+}

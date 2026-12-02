@@ -1,0 +1,62 @@
+{
+  "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "inspection": {
+    "executed": false,
+    "compatibility": "unknown",
+    "signatures": [
+      {
+        "name": "mspi0-retention-read",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4dbf08"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "normal-sleep-flush",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d87e"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-store",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x4897fa"
+        ],
+        "addresses_truncated": false
+      },
+      {
+        "name": "retention-return",
+        "status": "unique-aligned-match",
+        "aligned_count": 1,
+        "addresses": [
+          "0x44d670"
+        ],
+        "addresses_truncated": false
+      }
+    ],
+    "retention_call": {
+      "status": "target-matches-store-function",
+      "target": "0x4897c4",
+      "expected_target": "0x4897c4"
+    },
+    "limitations": [
+      "Only four selected static signatures are inspected; other model assumptions are not covered.",
+      "Matching bytes do not prove execution path, ABI, hardware behavior, or boot compatibility.",
+      "Existing fixed-PC paths may not require matching signatures."
+    ],
+    "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "source_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "offset": 0
+  },
+  "frame_validation": "guest-sram-match",
+  "dashboard_data_contains_inspection": true,
+  "dashboard_visible_interaction_tested": false,
+  "note": "Dashboard data presence and renderer source checked; no browser-driven visual validation."
+}

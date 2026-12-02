@@ -1,0 +1,26 @@
+{
+  "removed": [
+    {
+      "name": "main.bin",
+      "bytes": 3831792,
+      "sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648"
+    },
+    {
+      "name": "boot.bin",
+      "bytes": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "sram-fill.bin",
+      "bytes": 3670016,
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd"
+    },
+    {
+      "name": "itcm-fill.bin",
+      "bytes": 262144,
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55"
+    }
+  ],
+  "bytes": 7913725,
+  "reason": "Reproducible input copies; canonical images and report retained."
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Historical observations with selected raw hexadecimal fields omitted",
+  "files": [
+    {
+      "original_relative_path": "docs/data/imu-fault-snapshot-prototype-2026-11-21.json",
+      "redacted_file": "imu-fault-snapshot-prototype-2026-11-21.json",
+      "sha256": "5a7ef010e0eda8df18b059ef42bbde510978e55c8a85080a95314034a031912d",
+      "omitted_fields": {
+        "last_write_hex": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/imu-feature-matched-firmware-mutation-2026-11-21.json",
+      "redacted_file": "imu-feature-matched-firmware-mutation-2026-11-21.json",
+      "sha256": "3c42c8bd11443e1a61c5e418bada918681d67e430fa662ad4bff355731a05fbe",
+      "omitted_fields": {
+        "last_write_hex": 2
+      }
+    },
+    {
+      "original_relative_path": "docs/data/iom6-signature-prototype-2026-11-21.json",
+      "redacted_file": "iom6-signature-prototype-2026-11-21.json",
+      "sha256": "f0aa418713a8a4d10760b8fd9674e5575b6aecc9ff9e1666003f05987ba09efc",
+      "omitted_fields": {
+        "instruction_signature_hex": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/gpio-signature-prototype-2026-11-21.json",
+      "redacted_file": "gpio-signature-prototype-2026-11-21.json",
+      "sha256": "fb12aeb036c81329c779e3b43dab0a8628c8dd12484329b880d65f70d3829e82",
+      "omitted_fields": {
+        "signature_hex": 1
+      }
+    },
+    {
+      "original_relative_path": "docs/data/xip-signature-prototype-2026-11-21.json",
+      "redacted_file": "xip-signature-prototype-2026-11-21.json",
+      "sha256": "94217ae149ab9a51d09b4dc2f8ab2e109330529482df921e35848f7c8723b8ee",
+      "omitted_fields": {
+        "instruction_signature_hex": 1
+      }
+    }
+  ]
+}

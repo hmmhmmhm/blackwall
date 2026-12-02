@@ -1,0 +1,7 @@
+# Current firmware input regression
+
+The current CLI was checked without executing the guest using three retained EVENOTA packages: stock 2.4, stock 2.3, and Faceclaw 38. In each case package, extracted main and boot hashes were recorded, the reported package hash was compared to the supplied file, and preflight explicitly returned `executed: false` and `compatibility: unknown`. The hashes and vectors are in the [structured result](../data/p04-input-regression-current-2026-11-21.json).
+
+Five temporary malformed raw main inputs were rejected: truncated data, unaligned initial stack, non-Thumb reset vector, reset outside the image, and oversized input. The current `test_generic_main_probe.py`, `test_extract_main.py`, `test_package.py` and `test_package_capture_cli.py` suites passed 55, 8, 13 and 2 tests respectively. These counts describe this run; counts in older reports describe their earlier source revisions and should not be combined.
+
+This bounded regression does not re-establish the provenance of every Faceclaw or Glassly input, retest the previous four-image raw audit, prove boot compatibility, or validate physical devices. The latest P04 claim still points to earlier hashes of `blackwall`, `generic_main_probe.py` and `test_generic_main_probe.py`; simply replacing them would not verify all acceptance criteria. P04 also requires P03, which remains unverified. Temporary malformed files and package-extraction copies were cleaned by their temporary-directory owners.

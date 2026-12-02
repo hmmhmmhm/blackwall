@@ -1,0 +1,25 @@
+{
+  "scope": "repository model stock 2.4 direct main-reset display",
+  "execution_succeeded": true,
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "main_reset": {
+    "hits": 1,
+    "snapshot": null,
+    "first_sequence": 1,
+    "address": 6274622,
+    "label": "main-reset"
+  },
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "guest_sram_offset": 1219040,
+  "initial_dashboard": "automatically generated from live run",
+  "trace_dashboard": "regenerated from same retained touch capture after reporting change",
+  "recorded_timed_events": 11,
+  "untimed_packets": 18,
+  "tests_passed": 18,
+  "limitations": [
+    "Single pinned stock 2.4 main image; no bootloader path in this command.",
+    "Virtual touch and controller inputs are modeled.",
+    "Stock failure report is not yet an HTML dashboard.",
+    "No public clean-checkout verification or physical device validation."
+  ]
+}

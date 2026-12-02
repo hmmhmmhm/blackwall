@@ -1,0 +1,299 @@
+{
+  "runs": [
+    {
+      "board": "faceclaw38",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "eb358e3863706f09fd7b191f69c328ff233f9e20be3c709e7e35518d6e819b99",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "main_reset_hits": 1,
+        "main_first": 1,
+        "dropped_events": 0,
+        "context": {
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        }
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34946134016,
+        "free_after": 34953871360,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "faceclaw38",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "c4a7ad6be4c9d71ba21073f2e6eb71a2a4240c18caf3b8ffbc53ee84cc8d074f",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_first": 0,
+        "context": null,
+        "main_reset_hits": 0,
+        "dropped_events": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "vector_table": 4259840
+        }
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34940620800,
+        "free_after": 34948513792,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "stock23",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "5eafe57e29864dbccc0696bfd68933e5144b3ebd057bab369a5f43eac6795c00",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "main_first": 1,
+        "main_reset_hits": 1
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34929467392,
+        "free_after": 34937229312,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "stock23",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "90f2550ba2a09e273e525f2f961e02f625d64b4f7c386ba01b524a9bee2e8c9c",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "main_reset_hits": 0,
+        "context": null,
+        "boot_first": 1,
+        "main_first": 0,
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "vector_table": 4259840
+        },
+        "dropped_events": 0,
+        "boot_reset_hits": 1
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34917347328,
+        "free_after": 34925244416,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "stock24",
+      "entry": "main",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "99568e4c31a2657221528095b80f8001e4f4867d02bcec9d155e6fb5f12f19ae",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "hfsr": 0,
+        "cfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "context": {
+          "sp": 537393920,
+          "vector_table": 4423680,
+          "pc": 6298174,
+          "xpsr": 1090519040
+        },
+        "dropped_events": 0,
+        "main_first": 1,
+        "main_reset_hits": 1
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 3,
+        "free_before": 34917322752,
+        "free_after": 34925080576,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 1,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "9c7acda63deb1efca9718f8b65b25ded9cf4c83f56ba5c5a77740d6f6c100f90",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "main_reset_hits": 0,
+        "context": null,
+        "main_first": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "dropped_events": 0,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        }
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34900344832,
+        "free_after": 34908246016,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "4dec2a4e8950f58883c9942a2855f28ca025af8aa238d836b3e87178bd630998",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": {
+        "boot_context": {
+          "pc": 4402354,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4259840
+        },
+        "main_reset_hits": 1,
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_first": 2,
+        "context": {
+          "pc": 6298174,
+          "sp": 537393920,
+          "xpsr": 1627389952,
+          "vector_table": 4423680
+        }
+      },
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34897874944,
+        "free_after": 34905772032,
+        "boot_copy_retained": false
+      }
+    },
+    {
+      "board": "stock24",
+      "entry": "boot",
+      "seconds": 8,
+      "observer": false,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "[local report path redacted]",
+      "report_sha256": "def008be33a1ff5ab1867394a5507586524f44cb7d01e052b866526cb5ccc692",
+      "status": "virtual-limit",
+      "faults": [],
+      "cpu_faults": {
+        "cfsr": 0,
+        "hfsr": 0
+      },
+      "lockup": false,
+      "entry_observation": null,
+      "uart_go_to_app": false,
+      "cleanup": {
+        "event": "finished",
+        "removed_files": 4,
+        "free_before": 34886008832,
+        "free_after": 34893905920,
+        "boot_copy_retained": false
+      }
+    }
+  ]
+}

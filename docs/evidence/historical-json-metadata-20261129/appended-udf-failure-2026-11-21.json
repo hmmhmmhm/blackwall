@@ -1,0 +1,63 @@
+{
+  "scope": "executed appended UDF failure and retained diagnostic reanalysis",
+  "candidate_sha256": "5b6b0868eeaaf9080760b7852980675b925c8297aa49db1ac11992458ca271be",
+  "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+  "failure": "cpu-fault",
+  "stage": "startup-checkpoint",
+  "checkpoint": {
+    "paused_before_host": false,
+    "pc": 4026531838,
+    "held": false,
+    "instructions": 51818657,
+    "cfsr": 65537,
+    "host_wait_seconds": 120,
+    "virtual_ticks": 120510252200,
+    "hfsr": 1073741824
+  },
+  "entry": {
+    "boot-reset": {
+      "hits": 1,
+      "first": 1,
+      "label": "boot-reset",
+      "context": {
+        "vtor": 4259840,
+        "pc": 4402354,
+        "sp": 537393920
+      }
+    },
+    "main-reset": {
+      "hits": 1,
+      "first": 2,
+      "label": "main-reset",
+      "context": {
+        "vtor": 4423680,
+        "pc": 6298174,
+        "sp": 537393920
+      }
+    }
+  },
+  "custom_pc_observations": {
+    "start": {
+      "hits": 1,
+      "address": 8253512,
+      "label": "custom-start",
+      "first": 3
+    },
+    "end": {
+      "hits": 0,
+      "address": 6298224,
+      "label": "custom-end",
+      "first": 0
+    },
+    "ordered": false
+  },
+  "dashboard_failure": "cpu-fault \u00b7 startup-checkpoint \u00b7 last observed configured PC 0x7df048 \u00b7 Expected original main hold \u00b7 PC 0xeffffffe, CFSR 0x10001, HFSR 0x40000000",
+  "frame_valid": false,
+  "command_exit": 1,
+  "witness_sha256": "07be13c52a85d21aabcee18bcb677d55bf41852abe6fbdbfb9229108e5027de9",
+  "limits": [
+    "Last configured observation is not necessarily the precise faulting instruction.",
+    "Original run waited 120 host seconds before reporting the CPU fault.",
+    "Virtual fixture; no hardware access."
+  ]
+}

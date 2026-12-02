@@ -1,0 +1,46 @@
+{
+  "report_sha256": "cb2d5fd5a871dd77b37106cc730bc92e6a13ff957d2ab043269f037a0eca7327",
+  "experimental_runtime_sha256": "8884cd10eb1feef7a0dcf291a2dff87798a0b27661bbd92005e1216df7992f36",
+  "firmware_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+  "main_reset_hits": 1,
+  "input_sequence": {
+    "reply_bytes": "01801000010000039f0a078001801100010000c3a20a0780",
+    "released": true,
+    "schedule_reply_accepted": true,
+    "display_timer": true,
+    "start_ticks": 20298800000,
+    "ready": true,
+    "tx_before": 16,
+    "pc_unchanged": true,
+    "followup_timer": true,
+    "attempted": true,
+    "requests": [
+      "01801000100001c60e0109070100000800030000000200010007cd",
+      "01801100140001c7720109080100000c00010000000100000000000000bd01"
+    ],
+    "accepted": true,
+    "reply_accepted": true,
+    "clock_mode": 2,
+    "display_detail": true,
+    "display_captures": 9,
+    "followup_requests": [
+      "01801200100001067701090701000008000400000000000000c98c",
+      "01801300080002c08a0201010000000000c890"
+    ],
+    "cadence_registers_time_unchanged": true,
+    "deadline_fired": true,
+    "tx_after": 18
+  },
+  "frame_sha256": "497aa2ad1181212885145cc2bfa5790be5def3707ecce55d40f40d22bb1b2b11",
+  "frame_min": 0,
+  "frame_max": 128,
+  "frame_bytes": 165888,
+  "guest_sram_match": true,
+  "screen_png_sha256": "c0784618bfc6a69276c36d23c27d0bd63fc74c1098150a840e50239fcff10de4",
+  "unhandled_accesses": [],
+  "cpu_faults": {
+    "hfsr": 0,
+    "cfsr": 0
+  },
+  "scope": "Isolated experimental generic runner; virtual touch, UART replies, modeled peripherals and 167 MIPS cadence. Not production scenario or physical hardware."
+}

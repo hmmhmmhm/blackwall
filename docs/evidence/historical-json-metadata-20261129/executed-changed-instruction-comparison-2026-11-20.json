@@ -1,0 +1,129 @@
+{
+  "scope": "observed changed instructions with paired boot-to-frame virtual experiments",
+  "baseline_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+  "candidate_sha256": "868fc823f8d3fb919017e240ac80fd539cec50c296950af630d00297ddf98003",
+  "change": {
+    "address": "0x601a6c",
+    "before": "aff30080 (Thumb NOP.W)",
+    "after": "00bf00bf (two Thumb NOP instructions)",
+    "following_pc": "0x601a70",
+    "changed_byte_offsets": [
+      1874540,
+      1874541,
+      1874543
+    ]
+  },
+  "comparison": {
+    "conditions_match": true,
+    "different_conditions": [],
+    "left": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "frame_valid": true,
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "entry": {
+        "boot-reset": {
+          "hits": 1,
+          "first": 1,
+          "context": {
+            "sp": 537393920,
+            "pc": 4402354,
+            "vtor": 4259840
+          },
+          "label": "boot-reset"
+        },
+        "main-reset": {
+          "hits": 1,
+          "first": 2,
+          "context": {
+            "sp": 537393920,
+            "pc": 6298174,
+            "vtor": 4423680
+          },
+          "label": "main-reset"
+        }
+      },
+      "custom_pc_observations": {
+        "start": {
+          "hits": 1,
+          "address": 6298220,
+          "first": 3,
+          "label": "custom-start"
+        },
+        "end": {
+          "hits": 1,
+          "address": 6298224,
+          "first": 4,
+          "label": "custom-end"
+        },
+        "ordered": true
+      },
+      "virtual_ticks": 13729432000,
+      "touch_accepted": true,
+      "display_reply_accepted": true
+    },
+    "right": {
+      "main_sha256": "868fc823f8d3fb919017e240ac80fd539cec50c296950af630d00297ddf98003",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "frame_valid": true,
+      "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+      "entry": {
+        "boot-reset": {
+          "label": "boot-reset",
+          "hits": 1,
+          "context": {
+            "vtor": 4259840,
+            "sp": 537393920,
+            "pc": 4402354
+          },
+          "first": 1
+        },
+        "main-reset": {
+          "label": "main-reset",
+          "hits": 1,
+          "context": {
+            "vtor": 4423680,
+            "sp": 537393920,
+            "pc": 6298174
+          },
+          "first": 2
+        }
+      },
+      "custom_pc_observations": {
+        "start": {
+          "label": "custom-start",
+          "hits": 1,
+          "address": 6298220,
+          "first": 3
+        },
+        "end": {
+          "label": "custom-end",
+          "hits": 1,
+          "address": 6298224,
+          "first": 4
+        },
+        "ordered": true
+      },
+      "virtual_ticks": 13729684000,
+      "touch_accepted": true,
+      "display_reply_accepted": true
+    },
+    "pixels": {
+      "pixels": 165888,
+      "different_pixels": 0,
+      "same_bytes": true
+    },
+    "limitations": [
+      "Only declared settings and validated artifacts are compared; timing and unmodeled state may differ.",
+      "Matching conditions or pixels do not prove causal equivalence or physical-device compatibility.",
+      "Captured frames are final observed buffers, not necessarily first draw times."
+    ]
+  },
+  "tests": "24 frame experiment, 13 frame CLI and 5 comparison tests passed",
+  "interpretation": "Both observer points were hit in order in both runs; the replacement instructions occupy the only bytes between the two candidate observation points. No register or PC writes were added by the observer.",
+  "limits": [
+    "One behavior-preserving instruction replacement; this does not establish arbitrary code compatibility.",
+    "Equal frames do not establish all application behavior.",
+    "Virtual touch and UART stimuli; no physical hardware validation."
+  ]
+}

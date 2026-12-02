@@ -1,0 +1,82 @@
+{
+  "results": [
+    {
+      "name": "stock",
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "selected_pc": "0x556586",
+      "report_sha256": "30211ba47f2a0c9b754b27b509a8cf806697ea132d08a6f55b10499022968723",
+      "capture": {
+        "address": 536882320,
+        "captured": true,
+        "matches": 1,
+        "error": ""
+      },
+      "buffer_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      },
+      "no_hook_comparison": {
+        "stop_reason": true,
+        "virtual_ticks": true,
+        "pc": true,
+        "cpu_faults": true,
+        "unhandled_accesses": true,
+        "memory_policy_violations": true,
+        "first_frame_capture": true,
+        "device_touch_scenario": true
+      }
+    },
+    {
+      "name": "faceclaw39",
+      "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+      "selected_pc": "0x52272e",
+      "report_sha256": "9fada74e85dbf670cc117c0befc565c0e3e075f7c57f8f6c4618943c714fee1f",
+      "capture": {
+        "address": 536874912,
+        "captured": true,
+        "matches": 1,
+        "error": ""
+      },
+      "buffer_sha256": "16e4e9a482563c57ff82bec369464e0094d4a92140840edcaee738e201615ba7",
+      "frame": {
+        "index": 3,
+        "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+        "size": 165888,
+        "minimum": 0,
+        "maximum": 7,
+        "same_event_guest_match": true
+      },
+      "no_hook_comparison": {
+        "stop_reason": true,
+        "virtual_ticks": true,
+        "pc": true,
+        "cpu_faults": true,
+        "unhandled_accesses": true,
+        "memory_policy_violations": true,
+        "first_frame_capture": true,
+        "device_touch_scenario": true
+      }
+    }
+  ],
+  "prototype_manifest_sha256": "4fc06f10c315911e1ed7eb73b2c2c3d7151663341f0accc738829a48d9d20837",
+  "selector_controls": [
+    "missing rejected",
+    "ambiguous rejected",
+    "odd address rejected",
+    "valid unique accepted"
+  ],
+  "cleanup_free_before": 35009978368,
+  "cleanup_free_after": 35074965504,
+  "cleanup_free_delta": 64987136,
+  "limits": [
+    "Unique 32-byte prefix is not proof of ABI or semantic identity.",
+    "Only two exact image versions have virtual dynamic evidence.",
+    "Hooked and unhooked selected outcomes do not prove full noninterference.",
+    "No automatic fixture application or physical device validation."
+  ]
+}

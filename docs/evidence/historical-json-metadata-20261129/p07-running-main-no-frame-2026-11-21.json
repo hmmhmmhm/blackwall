@@ -1,0 +1,16 @@
+{
+  "report_sha256": "76482494812d6fbc8c430a017ecc8cb733b0f781639fc48def0cb9b77da73750",
+  "strict_sha256": "f7d6668554ac945d658f0473be9e3bafe3683c2766a4c7d5f777691b73079198",
+  "main_reset_hits": 1,
+  "boot_before_main": true,
+  "virtual_ticks": 10883634600,
+  "virtual_target_ticks": 30000000000,
+  "stop_reason": "host-limit",
+  "touch_attempted": false,
+  "display_captures": 0,
+  "first_frame_files_absent": true,
+  "model_boundary": "virtual-limit-not-reached",
+  "passed": false,
+  "screen": false,
+  "scope": "one host-limited virtual run; instrumentation present, no scheduled touch; not physical behavior or proof of all no-frame cases"
+}

@@ -1,0 +1,5 @@
+# Generic report on invalid frame evidence
+
+A generic run may have a retained `report.json` but a missing or corrupt screen artifact. Previously, generating its workbench dashboard could fail while validating that artifact, leaving no workbench explanation. The CLI now attempts a failure-only dashboard if frame evidence validation fails. It marks `artifact-validation-failed`, never displays the invalid screen, and retains any already recorded execution failure as a separate observed boundary. The CLI remains nonzero when a nominally successful run cannot validate its dashboard evidence; it does not convert a corrupt frame into a pass. If the report itself is unreadable or a dashboard cannot be written, fallback is not guaranteed.
+
+Forty workbench tests passed, including a simulated IOM4 failure with corrupt frame data and a nominal execution with corrupt frame data. A disposable copy of a retained Faceclaw frame report was also given a corrupt screen: normal rendering rejected it and the fallback generated a failure-only dashboard. The original report and frame were not modified. No firmware was executed for this check.

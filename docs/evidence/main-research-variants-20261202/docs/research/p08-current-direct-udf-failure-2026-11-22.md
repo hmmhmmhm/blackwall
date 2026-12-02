@@ -1,0 +1,7 @@
+# Direct-entry failure control on the current runtime
+
+A Faceclaw 38-derived virtual candidate with a one-byte change at the main reset instruction was executed with the same recorded shared-board model, runtime, direct entry and 30-second virtual touch scenario as the successful Faceclaw 38 control. The comparator reported matching model settings. The original reached a guest-validated first frame; the candidate observed main reset and then stopped with `cpu-lockup`, without a frame. The command returned exit status 2. [Comparison and observation hashes](../data/p08-current-direct-udf-failure-2026-11-22.json).
+
+The failed run recorded stop PC `0xeffffffe`, CFSR `0x10001` and HFSR `0x40000000`. These are observed stop-state values, not a claim that the stop PC is the faulting instruction. The virtual touch scenario was not attempted because execution stopped before its scheduled time. This is a deliberate negative control, not a claim about physical hardware or an unexpected fault in the original firmware. It does not establish full P08 or P09 acceptance.
+
+To reconstruct the deleted candidate, take the retained Faceclaw 38 input with SHA-256 `4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f` and set file byte `0x1c9a3f` to `0xde`; the resulting SHA-256 must be `c5fb9bc938ba0ce6c512dd16a2af92134be563d3ff68424c8779764e5e39f7ae`. Capture duplicates and the checked reproducible candidate were removed; original inputs, reports and observations remain. Cleanup free-space measurements may include concurrent activity.

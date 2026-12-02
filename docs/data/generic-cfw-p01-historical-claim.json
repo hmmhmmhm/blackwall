@@ -1,0 +1,74 @@
+[
+  {
+    "gate": "P01",
+    "reviewer": "codex",
+    "evidence": {
+      "fixed-scope": [
+        {
+          "path": "docs/data/generic-cfw-boot-scope.json",
+          "sha256": "cf0885ae8e8eebb76b6cead8d4c57546eaba99457c5d02b5f464da9a9ab0167a"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-boot-scope-plan.md",
+          "sha256": "76f4864b9192844a6e27aac8132c9acb0414b10138b2e129e34401e8e502e5d9"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "isolated-ledger": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-task-evidence.json",
+          "sha256": "aae63150091d983890ba33b9be099c5e4e6e67575bfdd8aaa1206330a2216294"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-p01-acceptance.md",
+          "sha256": "ee554a6f76b40474b5903a5253b0c96c9a452a001ad49512072d94ef943cf006"
+        }
+      ],
+      "duplicate-control": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        },
+        {
+          "path": "docs/firmware/generic-cfw-progress-tracking.md",
+          "sha256": "ec6dcbb3cab3205432c6c0a5b28042da642c6cd8fcad4d0644f6493d5665e2ac"
+        }
+      ],
+      "dashboard": [
+        {
+          "path": "tools/cfw_progress.py",
+          "sha256": "75007ebc36872430d1db90ee91f02735b7f38065432a754d3f704f9911722c97"
+        },
+        {
+          "path": "tests/test_cfw_progress.py",
+          "sha256": "90462603680923720ed103afc9f6933c1dcbc5524b0ce443dc14040643d4fccf"
+        },
+        {
+          "path": "docs/data/generic-cfw-p01-test-output.txt",
+          "sha256": "8993d068a97d9ac485bf37f9618396a78168b1676eee350e86ca4cc409643036"
+        }
+      ]
+    }
+  }
+]

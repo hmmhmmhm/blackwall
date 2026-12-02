@@ -1,5 +1,19 @@
 # g2emu and Blackwall Comparison
 
+## Historical overlap recheck — 2026-11-20
+
+A local recheck identified commit `dcbce06c25869dcb3b6a7221609b08e174423bb6`
+as the reviewed g2emu revision. The retained clone still has that commit checked
+out and contains an MIT license. This does not establish the current upstream
+revision.
+
+Both projects use Renode to run ARM firmware and display captured output. The
+recheck proposed considering g2emu's stream, raster, and replay components for
+reuse with their license and attribution. No integration or same-input live
+comparison was performed in that recheck. Its runtime patches and nudges should
+not be presented as evidence of an unmodified boot path; any future integration
+must identify interventions or use an unmodified path.
+
 bw-0551 · 2026-11-17. At the user's request, the full project was cloned and investigated. The comparison considers G2 hardware emulation for CFW testing. **Blackwall has deeper boot, device-path, and regression-validation foundations, while g2emu has a more developed integrated desktop UI and recording/replay tools.** This judgment is based on the pinned sources and retained Blackwall evidence below; it is not an overall performance score or ranking of physical accuracy.
 
 ## Investigation basis

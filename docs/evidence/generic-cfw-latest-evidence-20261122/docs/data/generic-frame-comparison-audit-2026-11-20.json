@@ -1,0 +1,14 @@
+{
+  "scope": "exploratory report comparison; no hardware access",
+  "root_cause": "display.has_detail was interpreted as an observed frame without checking capture failure",
+  "checks": {
+    "generic_main_probe_tests": 34,
+    "generic_boot_fix_tests": 9,
+    "retained_baseline_status": "execution-observed",
+    "retained_mutant_status": "cpu-fault",
+    "missing_capture_control": "invalid-frame and frame_observed=false",
+    "legacy_detail_without_validation": "unknown"
+  },
+  "capture_validation": "format only; no guest SRAM provenance assertion",
+  "gate_credit": "none"
+}

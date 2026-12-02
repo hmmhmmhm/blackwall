@@ -1,0 +1,49 @@
+{
+  "packages": {
+    "stock-2.4.0.24.bin": {
+      "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "stack": 537393920,
+      "reset": 6274623,
+      "package_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "boot_sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    "stock-2.3.0.24.bin": {
+      "main_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "stack": 537393920,
+      "reset": 6298175,
+      "package_sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b"
+    },
+    "faceclaw-38-research-only.bin": {
+      "main_sha256": "4118af85ebb8e634493a61a3ce4a62ae37451e17cea6d0b8b08465f29538dd8f",
+      "stack": 537393920,
+      "reset": 6298175,
+      "package_sha256": "4aac023f49ec6965186d9106e328a516f20a2915ab400d561f662f984023a432",
+      "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b"
+    }
+  },
+  "negative_controls": {
+    "truncated": 2,
+    "bad-stack": 2,
+    "non-thumb": 2,
+    "reset-outside": 2,
+    "oversized": 2
+  },
+  "tests": {
+    "test_generic_main_probe.py": 55,
+    "test_extract_main.py": 8,
+    "test_package.py": 13,
+    "test_package_capture_cli.py": 2
+  },
+  "scope": "static preflight only; no guest execution or physical compatibility",
+  "source_sha256": {
+    "blackwall": "b36ae29c7cf27ac572c4cd5e2301a07688f1dee471f49862434d9df9b2e5822b",
+    "tools/generic_main_probe.py": "1333d4397e4200bdb30553e6c54e8ec9fc2f2a644526b8b8ed748b6741a2ed53",
+    "tools/extract_evenota_main.py": "a1f1d9edfdc0c4b721207e72da70433a5ebec788c5b8e243d0344aea7cd16a3a",
+    "tools/blackwall_package.py": "0e68e622edb56341ae3b91da966d6b1dcc3739ced5196a4ca159cc37e6439913",
+    "tests/test_generic_main_probe.py": "d34b8dc11bd90901f13728ce5151812f8e13ca68c253803fb2e772e015260f0f",
+    "tests/test_extract_main.py": "8ae782cb15ae5b03170f31d74c5a92cfc1b4919107585f8e970f9d313ab0f944",
+    "tests/test_package.py": "ef122affe3777b48e60bb6d732fdfba01132d8233b9857b0f8f3746149a0bebd",
+    "tests/test_package_capture_cli.py": "65f0506ffa899fe5670e0203bd30ef47c8cbeb2ef15074e76a374d9f53f602a1"
+  }
+}

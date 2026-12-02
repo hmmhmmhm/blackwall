@@ -1,0 +1,82 @@
+{
+  "control_run": "<OMITTED_HOME_PATH>",
+  "experimental_run": "<OMITTED_HOME_PATH>",
+  "control_board_sha256": "a7ff7cd6667f9b2ae1a28ecbfd38a95526c39425c606af790fae15724f313bb6",
+  "board_sha256": "285a6ef10f9522ac024aeb8f1e350c0b26107682aa36a9d9e01bb95c6e10feab",
+  "model_sha256": "94fe6b0cbeb2ac327fe55e9c1e6f05d29fdfa1d88872fc398ee658c7f10526a9",
+  "observation_sha256": "f05769e89f8818b72861eb50b4ac279757ed69aea39734751606d96f032ffc16",
+  "result": {
+    "marker_signature_probe": {
+      "reads": 4,
+      "setter_reads": 2,
+      "startup_reads": 1,
+      "last_pc": 4732766
+    },
+    "controller": {
+      "local_version_commands": 0,
+      "replies": 60,
+      "cs_known": true,
+      "cs_high": true,
+      "local_version_replies": 0,
+      "ready_level": 0,
+      "command_limit": 59,
+      "commands": 59,
+      "phase": "application-idle-no-rx",
+      "last_read_pc": 5099988,
+      "peer_state": "Complete"
+    },
+    "unhandled_accesses": [
+      {
+        "value": 0,
+        "operation": "read",
+        "address": 1207894016,
+        "accesses": 1,
+        "name": "guard_iom7_tail"
+      }
+    ],
+    "stop_reason": "machine-stopped",
+    "pc": 4514158,
+    "virtual_ticks": 12461700000,
+    "display": {
+      "fault": "",
+      "nonzero": 0,
+      "draws": 0,
+      "rejections": 0,
+      "captures": 0,
+      "has_detail": false
+    },
+    "entry_observation": {
+      "context": {
+        "vector_table": 4423680,
+        "pc": 6274622,
+        "sp": 537393920,
+        "xpsr": 1627389952
+      },
+      "dropped_events": 0,
+      "main_reset_hits": 1,
+      "boot_context": {
+        "vector_table": 4259840,
+        "pc": 4402354,
+        "sp": 537393920,
+        "xpsr": 1090519040
+      },
+      "main_first": 2,
+      "boot_first": 1,
+      "boot_reset_hits": 1
+    },
+    "cpu_faults": {
+      "hfsr": 0,
+      "cfsr": 0
+    },
+    "lockup": false,
+    "board_sha256": "285a6ef10f9522ac024aeb8f1e350c0b26107682aa36a9d9e01bb95c6e10feab"
+  },
+  "changed_property": "mspi0_config.readPc from 0x4dbf08 to 0x4e92dc, as in existing stock24-main board",
+  "limitations": [
+    "Synthetic model and cleared marker profile; not physical hardware verification.",
+    "Configured addresses are input specific and cannot generalize to unknown firmware.",
+    "No screen captured."
+  ],
+  "cleanup": "mspi0-stock-fixture-cleanup-2026-11-21.json",
+  "path_representation": "Home-relative paths were omitted from this copy."
+}

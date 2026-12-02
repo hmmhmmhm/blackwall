@@ -1,0 +1,9 @@
+{
+  "previous_runner_sha256": "4b1a71b47f113f52905d0e89c5783d9ef8499d3a869d503fb8292401dcefb969",
+  "current_runner_sha256": "45cf8a14c489056cc2fe10d0d159544082f58415676e6c0530d69421bb5a0b93",
+  "previous_test_sha256": "541b6def3702364f68d861e9896de9c00b1162936a61b7b690d96901a2da2455",
+  "current_test_sha256": "b9478594f84d202e7b84fc22f54765c6a7d3472cb197c646ee492be65030fc38",
+  "change": "Frame validation diagnostics no longer replace an earlier failure detail; existing runner and test behavior outside the two added frame error branches remains unchanged.",
+  "generic_tests": "116 passed",
+  "scope": "Real P02 matrix and failure controls retain their earlier code/runtime provenance."
+}

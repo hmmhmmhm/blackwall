@@ -1,0 +1,444 @@
+{
+  "cases": [
+    {
+      "name": "p02-touch-faceclaw38-main-on-1s-20261121-01",
+      "report_sha256": "4dc09f83d353679178c9fa96ec8fdae3f3b5617d1120fe89cf9996d8bbfb0318",
+      "entry": {
+        "context": {
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "pc": 6298174,
+          "sp": 537393920
+        },
+        "main_first": 1,
+        "main_reset_hits": 1,
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.141,
+          "pc": 6404656,
+          "instructions": 210000,
+          "virtual_ticks": 21000000
+        },
+        {
+          "elapsed_seconds": 1.158,
+          "pc": 6404648,
+          "instructions": 2687000,
+          "virtual_ticks": 268700000
+        },
+        {
+          "elapsed_seconds": 2.169,
+          "pc": 4432262,
+          "instructions": 5960000,
+          "virtual_ticks": 596000000
+        },
+        {
+          "elapsed_seconds": 3.186,
+          "pc": 66,
+          "instructions": 9199787,
+          "virtual_ticks": 919900000
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-faceclaw38-boot-on-1s-20261121-01",
+      "report_sha256": "4c2e5f75f9db2145bd005cbc9ee34cffeae114756941d4fdeba4445d24086065",
+      "entry": {
+        "dropped_events": 0,
+        "boot_first": 1,
+        "context": null,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "vector_table": 4259840
+        },
+        "main_reset_hits": 0,
+        "main_first": 0
+      },
+      "samples": [
+        {
+          "instructions": 387968,
+          "elapsed_seconds": 0.135,
+          "pc": 4399586,
+          "virtual_ticks": 38800000
+        },
+        {
+          "instructions": 3237849,
+          "elapsed_seconds": 1.162,
+          "pc": 66,
+          "virtual_ticks": 323700000
+        },
+        {
+          "instructions": 5560000,
+          "elapsed_seconds": 2.183,
+          "pc": 66,
+          "virtual_ticks": 556000000
+        },
+        {
+          "instructions": 8932363,
+          "elapsed_seconds": 3.208,
+          "pc": 66,
+          "virtual_ticks": 893200000
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-stock23-main-on-1s-20261121-01",
+      "report_sha256": "2b1c6a6996079ee96fa691104a3f1aaebf1e64165b6bf18384a4faa9b6bf2867",
+      "entry": {
+        "dropped_events": 0,
+        "context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "main_reset_hits": 1,
+        "main_first": 1
+      },
+      "samples": [
+        {
+          "instructions": 473496,
+          "elapsed_seconds": 0.134,
+          "pc": 6404652,
+          "virtual_ticks": 47300000
+        },
+        {
+          "instructions": 4220000,
+          "elapsed_seconds": 1.179,
+          "pc": 4432270,
+          "virtual_ticks": 422000000
+        },
+        {
+          "instructions": 8379201,
+          "elapsed_seconds": 2.26,
+          "pc": 4759476,
+          "virtual_ticks": 837900000
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-stock23-boot-on-1s-20261121-01",
+      "report_sha256": "d841ccae7253005a7c9d692b5d421d4ea0be53b8b41ff8b2cce117d1915c91d1",
+      "entry": {
+        "boot_reset_hits": 1,
+        "main_reset_hits": 0,
+        "context": null,
+        "main_first": 0,
+        "boot_first": 1,
+        "dropped_events": 0,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        }
+      },
+      "samples": [
+        {
+          "virtual_ticks": 37600000,
+          "instructions": 376000,
+          "pc": 4399594,
+          "elapsed_seconds": 0.13
+        },
+        {
+          "virtual_ticks": 383900000,
+          "instructions": 3839000,
+          "pc": 66,
+          "elapsed_seconds": 1.147
+        },
+        {
+          "virtual_ticks": 641300000,
+          "instructions": 6413653,
+          "pc": 66,
+          "elapsed_seconds": 2.158
+        },
+        {
+          "virtual_ticks": 991700000,
+          "instructions": 9917000,
+          "pc": 66,
+          "elapsed_seconds": 3.177
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-stock24-main-on-1s-20261121-01",
+      "report_sha256": "569018ad2f0ff0dd13fd9491c7153b6b3f94ac1fed033939797ffb1dc7d75d88",
+      "entry": {
+        "main_reset_hits": 1,
+        "context": {
+          "pc": 6298174,
+          "vector_table": 4423680,
+          "xpsr": 1090519040,
+          "sp": 537393920
+        },
+        "main_first": 1,
+        "dropped_events": 0
+      },
+      "samples": [
+        {
+          "virtual_ticks": 27400000,
+          "pc": 6404652,
+          "elapsed_seconds": 0.156,
+          "instructions": 274336
+        },
+        {
+          "virtual_ticks": 332800000,
+          "pc": 4432272,
+          "elapsed_seconds": 1.192,
+          "instructions": 3328200
+        },
+        {
+          "virtual_ticks": 845000000,
+          "pc": 66,
+          "elapsed_seconds": 2.21,
+          "instructions": 8450973
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-stock24-boot-on-1s-20261121-01",
+      "report_sha256": "50747d13e7d9e12684ee1c59ff7ce8c0e2bf7eaa98ad0e0ef1551fb5aba51ca3",
+      "entry": {
+        "context": null,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "vector_table": 4259840,
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "pc": 4402354
+        },
+        "boot_first": 1,
+        "main_first": 0,
+        "dropped_events": 0,
+        "main_reset_hits": 0
+      },
+      "samples": [
+        {
+          "virtual_ticks": 23000000,
+          "elapsed_seconds": 0.134,
+          "instructions": 229892,
+          "pc": 4399586
+        },
+        {
+          "virtual_ticks": 292100000,
+          "elapsed_seconds": 1.144,
+          "instructions": 2921000,
+          "pc": 66
+        },
+        {
+          "virtual_ticks": 578200000,
+          "elapsed_seconds": 2.171,
+          "instructions": 5782000,
+          "pc": 66
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-stock24-boot-on-8s-20261121-01",
+      "report_sha256": "07ab21c5ba9fd0b2853fd8d008c4631305d15322b7b570972db3d3333bd6cb74",
+      "entry": {
+        "context": {
+          "xpsr": 1627389952,
+          "pc": 6298174,
+          "sp": 537393920,
+          "vector_table": 4423680
+        },
+        "boot_first": 1,
+        "boot_context": {
+          "xpsr": 1090519040,
+          "pc": 4402354,
+          "sp": 537393920,
+          "vector_table": 4259840
+        },
+        "dropped_events": 0,
+        "main_reset_hits": 1,
+        "boot_reset_hits": 1,
+        "main_first": 2
+      },
+      "samples": [
+        {
+          "elapsed_seconds": 0.131,
+          "pc": 4399586,
+          "virtual_ticks": 30900000,
+          "instructions": 309092
+        },
+        {
+          "elapsed_seconds": 1.179,
+          "pc": 66,
+          "virtual_ticks": 280500000,
+          "instructions": 2805009
+        },
+        {
+          "elapsed_seconds": 2.209,
+          "pc": 66,
+          "virtual_ticks": 558400000,
+          "instructions": 5584877
+        },
+        {
+          "elapsed_seconds": 3.238,
+          "pc": 66,
+          "virtual_ticks": 917800000,
+          "instructions": 9177723
+        },
+        {
+          "elapsed_seconds": 4.26,
+          "pc": 66,
+          "virtual_ticks": 1559700000,
+          "instructions": 15597000
+        },
+        {
+          "elapsed_seconds": 5.293,
+          "pc": 64,
+          "virtual_ticks": 2252200000,
+          "instructions": 22522000
+        },
+        {
+          "elapsed_seconds": 6.296,
+          "pc": 66,
+          "virtual_ticks": 3034300000,
+          "instructions": 30343000
+        },
+        {
+          "elapsed_seconds": 7.304,
+          "pc": 66,
+          "virtual_ticks": 3672200000,
+          "instructions": 36722000
+        },
+        {
+          "elapsed_seconds": 8.308,
+          "pc": 66,
+          "virtual_ticks": 4302100000,
+          "instructions": 43021000
+        },
+        {
+          "elapsed_seconds": 9.312,
+          "pc": 66,
+          "virtual_ticks": 4930200000,
+          "instructions": 49302356
+        },
+        {
+          "elapsed_seconds": 10.314,
+          "pc": 4432262,
+          "virtual_ticks": 5765600000,
+          "instructions": 57656000
+        },
+        {
+          "elapsed_seconds": 11.32,
+          "pc": 66,
+          "virtual_ticks": 6604200000,
+          "instructions": 66042000
+        },
+        {
+          "elapsed_seconds": 12.326,
+          "pc": 6404764,
+          "virtual_ticks": 7307400000,
+          "instructions": 73074282
+        }
+      ]
+    },
+    {
+      "name": "p02-touch-stock24-boot-off-8s-20261121-01",
+      "report_sha256": "add88372e82c5ca7cb25b5d20dd1c4a2e630a96e36797a57d2cee1ac1cafcdb1",
+      "entry": null,
+      "samples": [
+        {
+          "pc": 4399594,
+          "instructions": 339000,
+          "elapsed_seconds": 0.278,
+          "virtual_ticks": 33900000
+        },
+        {
+          "pc": 66,
+          "instructions": 1994315,
+          "elapsed_seconds": 1.343,
+          "virtual_ticks": 199400000
+        },
+        {
+          "pc": 66,
+          "instructions": 4660319,
+          "elapsed_seconds": 2.36,
+          "virtual_ticks": 466000000
+        },
+        {
+          "pc": 66,
+          "instructions": 7265000,
+          "elapsed_seconds": 3.405,
+          "virtual_ticks": 726500000
+        },
+        {
+          "pc": 4393058,
+          "instructions": 13795729,
+          "elapsed_seconds": 4.436,
+          "virtual_ticks": 1379500000
+        },
+        {
+          "pc": 66,
+          "instructions": 20867464,
+          "elapsed_seconds": 5.464,
+          "virtual_ticks": 2086700000
+        },
+        {
+          "pc": 4351802,
+          "instructions": 28214691,
+          "elapsed_seconds": 6.485,
+          "virtual_ticks": 2821469100
+        },
+        {
+          "pc": 66,
+          "instructions": 35223000,
+          "elapsed_seconds": 7.509,
+          "virtual_ticks": 3522300000
+        },
+        {
+          "pc": 4262252,
+          "instructions": 40101306,
+          "elapsed_seconds": 8.529,
+          "virtual_ticks": 4010100000
+        },
+        {
+          "pc": 66,
+          "instructions": 45695897,
+          "elapsed_seconds": 9.557,
+          "virtual_ticks": 4569500000
+        },
+        {
+          "pc": 4322244,
+          "instructions": 51762234,
+          "elapsed_seconds": 10.577,
+          "virtual_ticks": 5176213900
+        },
+        {
+          "pc": 4432266,
+          "instructions": 58727000,
+          "elapsed_seconds": 11.588,
+          "virtual_ticks": 5872700000
+        },
+        {
+          "pc": 66,
+          "instructions": 67015861,
+          "elapsed_seconds": 12.598,
+          "virtual_ticks": 6701500000
+        },
+        {
+          "pc": 5148802,
+          "instructions": 73040246,
+          "elapsed_seconds": 13.619,
+          "virtual_ticks": 7304000000
+        },
+        {
+          "pc": 64,
+          "instructions": 79281000,
+          "elapsed_seconds": 14.637,
+          "virtual_ticks": 7928100000
+        }
+      ]
+    }
+  ],
+  "tests": 77,
+  "runtime_sha256": "615fc247396484707dbcdc8491c6098db6ecc83318de272f5f4e5dc77663f758",
+  "generic_sha256": "333b48a9c0551ffcd6c1b574affe49f4665621319f957b06c59246575878dc3d"
+}

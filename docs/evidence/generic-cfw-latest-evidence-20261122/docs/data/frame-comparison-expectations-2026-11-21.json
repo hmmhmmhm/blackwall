@@ -1,0 +1,50 @@
+{
+  "scope": "expected frame equality and difference under declared conditions",
+  "runs": [
+    {
+      "case": "different",
+      "expectation": {
+        "expected": "different",
+        "status": "passed"
+      },
+      "conditions_match": true,
+      "different_pixels": 5155,
+      "comparison_sha256": "e1bfc441fbc4d8d439212c72001903bd5a4cfbeac59fd3316fa143570904b262"
+    },
+    {
+      "case": "wrong-expectation",
+      "expectation": {
+        "expected": "equal",
+        "status": "failed"
+      },
+      "conditions_match": true,
+      "different_pixels": 5155,
+      "comparison_sha256": "111ac55bb9d8490a3b4e0b1eefd6041d016159af56e5ee25cedab28f655c2fec"
+    },
+    {
+      "case": "incomparable",
+      "expectation": {
+        "expected": "equal",
+        "status": "incomparable"
+      },
+      "conditions_match": false,
+      "different_pixels": 0,
+      "comparison_sha256": "7e6c655d0e8c5224aac817854ac90a3191f4902e724fd60af085aec09a72a74e"
+    },
+    {
+      "case": "equal",
+      "expectation": {
+        "expected": "equal",
+        "status": "passed"
+      },
+      "conditions_match": true,
+      "different_pixels": 0,
+      "comparison_sha256": "c537b8aa3ce9997687930e6b16f09bfcc3e873ede754a460121897d44699c539"
+    }
+  ],
+  "tests": "42 passed",
+  "limits": [
+    "Missing-frame handling tested with unit control.",
+    "Pixel expectations alone do not prove complete firmware correctness or physical behavior."
+  ]
+}

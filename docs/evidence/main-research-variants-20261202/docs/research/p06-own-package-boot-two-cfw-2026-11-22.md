@@ -1,0 +1,9 @@
+# Faceclaw 39 and Glassly package boot and first frame
+
+The retained locally patched Faceclaw 39-derived and Glassly-derived packages were each run using their own stock 2.3.0.24 boot component and main component on the shared experimental model. Earlier first-frame results for these two main images used a separately supplied stock 2.4 boot image; the package-only runs here are a different tested combination. The package builds are local derivatives, not independently reproduced upstream releases.
+
+For each virtual run the boot reset was observed before the main reset. Following the selected synthetic touch/UART scenario at a 30-second virtual duration, the first detailed 576 × 288 frame matched its corresponding guest-memory capture. Reported CPU fault registers and collected unhandled accesses were zero. Both frames had the same SHA-256; that fact alone does not establish that the two firmware implementations or all later behavior are identical. [Input, model, entry and frame evidence](../data/p06-own-package-boot-two-cfw-2026-11-22.json).
+
+Each run used `python3 blackwall probe-main --package PACKAGE --package-boot --board shared-experimental --device-touch-screen --virtual-seconds 30 --wall-seconds 120 --require-frame --output NEW_PRIVATE_DIRECTORY`. These are stimulus-driven experimental-model observations, not an unstimulated boot, complete Boot ROM boot, or physical compatibility result.
+
+The packages, reports and frames remain in private storage. Four source-verified input/fill copies per capture were removed using `blackwall clean-capture --package PACKAGE --package-boot`. Cleanup journals recorded free-space increases of 7,897,088 and 7,958,528 bytes respectively, potentially including concurrent activity. No physical hardware was accessed. P06 and P07 remain subject to their other acceptance criteria and prerequisites.

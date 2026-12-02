@@ -1,0 +1,7 @@
+# Stock firmware under the CFW board fixture
+
+With the same stock 2.4 boot image, CFW-family board, explicit RTC/controller settings and 30-second precise-input scenario used for the CFW runs, stock 2.4 main reached boot reset and main reset, then stopped at virtual time 10.9989 seconds on GPIO read `0x40010414` at PC `0x49668c`. The timer had not fired and no touch input was attempted. Existing analysis identifies this read as GPIO156 role selection; the Faceclaw board configures that limited adapter's `readPc` as `0x48a7a4`, whereas the stock board uses `0x49668c`. The adapter's `TrySample` requires the configured PC, making this mismatch a source-supported explanation for the strict boundary. Other guard conditions were not independently excluded.
+
+A separate run with the stock24 board reached the 30-second precise touch and produced a first nonuniform frame matching its same-event guest read. Comparing it to the Faceclaw 39 capture found zero different pixels but correctly returned **incomparable**, because their recorded model settings differ. Neither the first failure nor the matching pixels proves physical incompatibility or compatibility.
+
+[Evidence](../data/precise-stock24-board-boundary-2026-11-21.json). Both reports and frames remain; source-verified duplicate input and fill files were removed. A common-model comparison requires an explicitly reviewed multi-family GPIO and remaining peripheral contract; substituting a family-specific board while claiming identical settings would be incorrect.

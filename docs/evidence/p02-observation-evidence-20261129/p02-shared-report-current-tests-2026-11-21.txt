@@ -1,0 +1,19 @@
+..............................................................................Report: <temporary-path>
+Dashboard: <temporary-path>
+Blackwall: required guest-backed frame was not verified: frame-not-observed
+Report: <temporary-path>
+Dashboard: <temporary-path>
+.Report: <temporary-path>
+Dashboard: <temporary-path>
+Blackwall: required main reset entry was not verified
+Report: <temporary-path>
+Dashboard: <temporary-path>
+...Report: <temporary-path>
+Dashboard: <temporary-path>
+Dashboard: <temporary-path>
+Blackwall: cpu fault
+.....................
+----------------------------------------------------------------------
+Ran 103 tests in 1.503s
+
+OK

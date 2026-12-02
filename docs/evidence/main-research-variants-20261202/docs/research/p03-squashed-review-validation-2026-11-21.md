@@ -1,0 +1,7 @@
+# Local public-review candidate validation
+
+Local commit `d5f19c2bbc4fa37adec556639e07fffc84e4dadc` is a single commit on public base `0f6c94fbbb7681b48faecfa8566e692f874e8dd4`. It combines the current implementation and selected evidence without adding the later external-project comparison paragraph; the previously public comparison remains unchanged. Prior local review commits remain preserved in separate local repositories. This is not a force-push or a change to the public repository.
+
+A fresh local clone passed 175 tests across the generic runner, shared-board, package, extraction and progress suites. Using the reviewed stock 2.4 boot and Faceclaw 39 main images, the shared experimental board observed boot reset then main reset and produced the stimulated first detailed frame matching same-event guest memory. [Evidence](../data/p03-squashed-review-validation-2026-11-21.json). This is macOS ARM64 with Docker, not a public-checkout or physical-device validation.
+
+A bounded scan of all 467 changed files found no binary blobs or matches to the checked device identifier, personal path and credential patterns. It is not an exhaustive semantic, attribution or licensing review. The temporary checkout and verified duplicate inputs were removed; original images, report and review candidate remain. The project's own license selection and explicit approval of any external publication remain separate. P03 remains unverified until its public-checkout and other criteria are satisfied.

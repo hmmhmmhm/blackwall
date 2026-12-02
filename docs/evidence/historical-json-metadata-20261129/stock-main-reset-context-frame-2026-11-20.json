@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-20",
+  "experiment": "stock direct-main reset context and guest framebuffer in one virtual run",
+  "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+  "reset_context": {
+    "pc": 6274622,
+    "vtor": 4423680,
+    "sp": 537393920
+  },
+  "reset_hits": 1,
+  "frame_sha256": "5bed2a24ac17aa73a627552376d35af5c27988fd57e60e12faa7c29b55403501",
+  "frame_bytes": 165888,
+  "guest_sram_offset": 1219040,
+  "verification": "Reset PC and SP match the supplied image vector table; frame bytes match the captured guest SRAM slice and SHA-256.",
+  "tests": "18 stock-main-frame, frame-cli and stock-boot-frame tests passed",
+  "limitations": [
+    "Direct main entry; this run does not establish bootloader execution.",
+    "Virtual input and emulated peripherals; no physical hardware validation.",
+    "This result does not establish compatibility with arbitrary firmware."
+  ]
+}

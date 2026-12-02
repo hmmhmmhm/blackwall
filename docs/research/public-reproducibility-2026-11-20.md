@@ -19,3 +19,19 @@
 - Test coverage includes stock profile and volume checks, Faceclaw image/vector and result rejection, and ASCII-only CLI output. No physical device was connected.
 
 The public commands do not yet support arbitrary firmware, other Faceclaw versions, or a verified stock-bootloader-to-Faceclaw handoff. Firmware and private device backups are not published.
+
+## Historical public checkout recheck
+
+A local record reports a fresh shallow checkout of public commit
+`0f6c94fbbb7681b48faecfa8566e692f874e8dd4` on macOS ARM64. It records
+successful `setup`, `doctor`, and `report --scenario normal` runs with a
+new Docker volume and separately supplied pinned stock inputs. It also records
+exit code 2 and setup guidance for an absent-volume `doctor` check. The image
+layers were already cached, so this was not a clean-cache download.
+
+The retained audit report independently confirms that the recorded normal
+scenario has `execution_passed` and `passed` set to true; this review did not
+repeat the commands or independently verify the other recorded results. The
+recheck concerns that commit and host, not current behavior, Linux, Windows,
+other firmware, or physical-device compatibility. Source reports and captures
+remain local. P03 still requires its remaining acceptance evidence and review.

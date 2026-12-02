@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "name": "coldboot-rtc-profile-20261121-01",
+      "report_sha256": "dfec2760c7ce68fe65b50d8632bd758958c6e3bdd9acb05201e53f51c16b1882",
+      "virtual_seconds": 20,
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "9e1aeb5b57798b66651de3ff9c3388300661b2bdf12ed371d1a3f83764106c87"
+      },
+      "rtc_profile": "independent-weekday",
+      "entry_observation": {
+        "dropped_events": 0,
+        "boot_reset_hits": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "xpsr": 1090519040,
+          "vector_table": 4259840,
+          "pc": 4402354
+        },
+        "main_reset_hits": 1,
+        "context": {
+          "sp": 537393920,
+          "xpsr": 1627389952,
+          "vector_table": 4423680,
+          "pc": 6298174
+        },
+        "boot_first": 1,
+        "main_first": 2
+      },
+      "rtc": {
+        "writes": 1,
+        "commits": 0,
+        "last_error": "none",
+        "date": "2000-01-01T00:00:20.81"
+      },
+      "unhandled_accesses": [],
+      "stop_reason": "virtual-limit",
+      "first_frame_capture": {
+        "FirstPacked": {
+          "index": 1,
+          "sha256": "89d111e13da934fd2c233e48ca07bcae7c41da0d26b6423c0c47d40dca38bede",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 0,
+          "same_event_guest_match": true
+        },
+        "FirstDetailed": {
+          "index": 3,
+          "sha256": "81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2",
+          "size": 165888,
+          "minimum": 0,
+          "maximum": 7,
+          "same_event_guest_match": true
+        }
+      },
+      "cleanup": {
+        "boot_copy_retained": false,
+        "event": "finished",
+        "free_after": 31278870528,
+        "free_before": 31270969344,
+        "removed_files": 4
+      }
+    },
+    {
+      "name": "coldboot-rtc-profile-30s-20261121-01",
+      "report_sha256": "4348087f3b0e8294b192ba5d36c7e65e6ffebe3e276ebfab23ad39793b2d8685",
+      "virtual_seconds": 30,
+      "model_sha256": {
+        "strict.cs": "f53ef2dd355341bb77cb4dc34f2cfc5b63c82a160af89a757bbaad39c75cf764",
+        "board.repl": "9e1aeb5b57798b66651de3ff9c3388300661b2bdf12ed371d1a3f83764106c87"
+      },
+      "rtc_profile": "independent-weekday",
+      "entry_observation": {
+        "boot_reset_hits": 1,
+        "boot_first": 1,
+        "main_reset_hits": 1,
+        "boot_context": {
+          "sp": 537393920,
+          "pc": 4402354,
+          "xpsr": 1090519040,
+          "vector_table": 4259840
+        },
+        "main_first": 2,
+        "context": {
+          "sp": 537393920,
+          "pc": 6298174,
+          "xpsr": 1627389952,
+          "vector_table": 4423680
+        },
+        "dropped_events": 0
+      },
+      "rtc": {
+        "last_error": "none",
+        "writes": 5,
+        "commits": 1,
+        "date": "2000-01-01T00:00:21.70"
+      },
+      "unhandled_accesses": [
+        {
+          "name": "guard",
+          "value": 0,
+          "address": 1073808400,
+          "accesses": 1,
+          "operation": "read"
+        }
+      ],
+      "stop_reason": "machine-stopped",
+      "first_frame_capture": null,
+      "cleanup": {
+        "boot_copy_retained": false,
+        "event": "finished",
+        "free_after": 31288143872,
+        "free_before": 31280238592,
+        "removed_files": 4
+      }
+    }
+  ],
+  "firmware_static": {
+    "main_sha256": "f9d754ea1a7a3695e52607dfaf9ce9a1a23b13f0e82522797a086a58e508c648",
+    "address": "0x4e87e8",
+    "instruction": "str r6, [r0]",
+    "qualification": "Static instruction matches recorded stop PC and prior writer analysis; this alone does not prove the cause of firmware time setting."
+  },
+  "tests_passed": 81,
+  "rtc_proof": "In the 30-second target run, one modeled RTC commit completed before a different unsupported read stopped execution at 21.8166 virtual seconds.",
+  "source_sha256": "8fcc220aea94d82b356995feaf9c116be9af3524bb76b5960335af552a546684"
+}

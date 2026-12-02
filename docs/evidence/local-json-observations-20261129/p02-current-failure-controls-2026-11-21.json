@@ -1,0 +1,33 @@
+{
+  "pre_start": {
+    "stop_reason": "pre-start-failure",
+    "stage": "observer-setup",
+    "machine_started": false
+  },
+  "host_timeout": {
+    "stop_reason": "host-timeout",
+    "command": "owned local Python sleeping; timeout 0.25 seconds",
+    "instructions_observed": false
+  },
+  "machine_stop": {
+    "stop_reason": "machine-stopped",
+    "classification": "model-fault",
+    "unhandled_accesses": [
+      {
+        "value": 2779096485,
+        "accesses": 1,
+        "operation": "write",
+        "name": "guard_iom7_tail",
+        "address": 1074139416
+      }
+    ],
+    "instructions": 92913105,
+    "virtual_image_mutation": "stock main one byte at 0x4e92e4 xor 1",
+    "report_generated": true
+  },
+  "limitations": [
+    "Pre-start failure uses a deliberately altered virtual observer method in an isolated model.",
+    "Host timeout used an owned local process through the same collection code, not a Docker timeout.",
+    "Machine stop used a deliberately modified virtual main image; this does not validate physical hardware."
+  ]
+}

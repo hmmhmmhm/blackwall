@@ -1,0 +1,25 @@
+Local temporary paths redacted; test result text retained.
+..........................................................Report: [redacted-temporary-path]
+Dashboard: [redacted-temporary-path]
+Blackwall: required guest-backed frame was not verified: frame-not-observed
+Report: [redacted-temporary-path]
+Dashboard: [redacted-temporary-path]
+.Report: [redacted-temporary-path]
+Dashboard: [redacted-temporary-path]
+Blackwall: required main reset entry was not verified
+Report: [redacted-temporary-path]
+Dashboard: [redacted-temporary-path]
+...Report: [redacted-temporary-path]
+Dashboard: [redacted-temporary-path]
+Dashboard: [redacted-temporary-path]
+Blackwall: cpu fault
+...............
+----------------------------------------------------------------------
+Ran 77 tests in 0.966s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

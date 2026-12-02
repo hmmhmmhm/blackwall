@@ -1,0 +1,24 @@
+include @/work/strict.cs
+mach create "timer0-shared"
+machine LoadPlatformDescription @/work/board.repl
+sysbus LoadBinary @/work/spin.bin 0x10000
+cpu VectorTableOffset 0x10000
+include @/work/setup.py
+include @/work/advance-0.py
+include @/work/phase-0.py
+include @/work/advance-1.py
+include @/work/phase-1.py
+include @/work/advance-2.py
+include @/work/phase-2.py
+include @/work/advance-3.py
+include @/work/phase-3.py
+include @/work/advance-4.py
+include @/work/phase-4.py
+include @/work/advance-5.py
+include @/work/phase-5.py
+include @/work/advance-6.py
+include @/work/phase-6.py
+include @/work/advance-7.py
+include @/work/phase-7.py
+include @/work/result.py
+quit

@@ -1,0 +1,47 @@
+{
+  "input": {
+    "main_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+    "boot_sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+    "boot_fixture": {
+      "marker_consumer_pc": null,
+      "marker_state": "disabled-unreviewed",
+      "assumption": "unreviewed boot marker consumer disabled; unsupported reads remain guarded",
+      "image_review": "unreviewed-image",
+      "compatibility": "unknown"
+    }
+  },
+  "report_sha256": "c94c5860e9a9553c685050db6d1a0c8021bf4e62098f3928c5573e2dbf3d418c",
+  "entry_observation": {
+    "boot_first": 1,
+    "context": null,
+    "boot_reset_hits": 1,
+    "main_reset_hits": 0,
+    "main_first": 0,
+    "boot_context": {
+      "vector_table": 4259840,
+      "xpsr": 1090519040,
+      "sp": 537393920,
+      "pc": 4402334
+    },
+    "dropped_events": 0
+  },
+  "stop_pc": 4384110,
+  "unhandled_accesses": [
+    {
+      "operation": "read",
+      "address": 8380416,
+      "accesses": 1,
+      "name": "guard_mram_tail",
+      "value": 0
+    }
+  ],
+  "cpu_faults": {
+    "cfsr": 0,
+    "hfsr": 0
+  },
+  "virtual_ticks": 5132600000,
+  "dashboard_boundary": "model-fault",
+  "passed": false,
+  "screen": false,
+  "hardware_accessed": false
+}

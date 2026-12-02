@@ -1,0 +1,14 @@
+{
+  "input_conditions_match": true,
+  "model_diff_is_first_frame_only": true,
+  "runtime_diff_is_export_only": true,
+  "observable_scenario_equal": true,
+  "sampled_outcome_equal": true,
+  "final_frame_hash_equal": true,
+  "off_report_sha256": "e8090b890e4bb39542e5990c73e861d3ec9c612972d5fc74963998881680a7e7",
+  "on_report_sha256": "3681615112127f72cbc73d4bae742c0d66184033ed29db1042e65fafb8a9971e",
+  "limitations": [
+    "Sampled stops and outputs cannot prove instruction-identical execution or complete observer noninterference.",
+    "Virtual peripherals and host timing do not establish physical behavior."
+  ]
+}

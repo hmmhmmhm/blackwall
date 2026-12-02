@@ -1,0 +1,7 @@
+# Independent fallback candidate boot and frame
+
+The local fallback source archive SHA-256 `0035961a110aa0de4dfd2136f30f67f77bb06242b402e8402f411efbbc7232b9` was independently extracted into a temporary source directory. From that directory, the retained stock 2.4 package was run with its packaged boot image, `--board shared-experimental`, a 30-second virtual limit, 120-second host limit, `--device-touch-screen --precise-input-start --require-frame`. No IMU fixture option was supplied; the candidate's existing default was used.
+
+The report observed boot reset before main reset and reached the first detailed modeled frame at completion index 3; its SHA-256 `81200ab102c507de6a5853a33086958d16bcb93168ff631ee76b6c8c391adba2` matched its same-event guest SRAM read. Execution stopped at 30.605 virtual seconds. Report SHA-256 `4a3966530364c94da29c008ffb790d3352b7252e801edc4f35fbe9d07e3107e7`. The input package, report and frame remain local; four verified reproducible input copies were removed by `clean-capture`, with 7,778,304 additional free bytes recorded, potentially affected by concurrent activity. The temporary source extraction was removed.
+
+This is an isolated local-archive execution on macOS ARM64 with the cached pinned container and an explicit synthetic touch/UART scenario. It is not a public checkout, uncached pull, physical Boot ROM or device test, nor proof of natural startup. P03 still requires its published-revision and provenance review and supported-host evidence; no gate is claimed complete by this run.

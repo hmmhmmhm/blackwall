@@ -1,0 +1,28 @@
+{
+  "observed_on": "2026-11-29",
+  "scope": "Previously pending indexed files with these two exact basenames only. Each file was read and checked for a uniform byte. This is not an inventory of all captures.",
+  "groups": [
+    {
+      "name": "itcm-fill.bin",
+      "bytes": 262144,
+      "fill_byte_hex": "a5",
+      "sha256": "b9b8561490d31103a2783ddcbf67ffcb6aa02b1aa71a9800aad615aeb20c8c55",
+      "files_checked": 81
+    },
+    {
+      "name": "sram-fill.bin",
+      "bytes": 3670016,
+      "fill_byte_hex": "a5",
+      "sha256": "392ed4b29e6313b1f531663893b348dd68e9fa5a56f989505236a0bca186c8fd",
+      "files_checked": 81
+    }
+  ],
+  "capture_directories": 81,
+  "files_named_by_colocated_probe_script": 160,
+  "files_without_colocated_probe_script": 2,
+  "limits": [
+    "The files initialize a virtual memory model; they are not a complete guest memory capture.",
+    "Many existing probe scripts and other evidence refer to these files; all originals were retained.",
+    "Matching uniform bytes do not establish that deleting a file or replacing it in a capture is safe."
+  ]
+}

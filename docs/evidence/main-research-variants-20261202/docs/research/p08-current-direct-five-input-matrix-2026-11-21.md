@@ -1,0 +1,7 @@
+# Five-input comparison on the current direct-entry runtime
+
+Stock 2.4, Faceclaw 38, Faceclaw 39 and Glassly-derived images and a Faceclaw 38-derived visible mutation ran from main reset on the same shared experimental board, runtime and 30-second precise virtual touch/UART scenario. The Faceclaw 38 control and mutation were retained from the immediately preceding current-runtime experiment; the other three were newly executed. Each execution reported main entry and a guest-memory-validated first detailed frame.
+
+The comparator found matching recorded conditions. The three other original images matched the Faceclaw 38 control across all 165,888 pixels; each differed from the mutation by 5,147 pixels. The Faceclaw 38 control also differed from the mutation by 5,147 pixels. All declared equality and difference checks passed. [Input and report hashes, comparison results, and cleanup observations](../data/p08-current-direct-five-input-matrix-2026-11-21.json).
+
+This demonstrates comparison of these particular first screens under a synthetic input scenario; it does not establish equivalence of firmware behavior, physical compatibility, bootloader-reset behavior, or every application response. It does not by itself complete P08 or its prerequisites. No physical device was accessed. Verified duplicate capture inputs were removed; original images, reports, frames and comparisons remain. Reported free-space changes may include concurrent system activity.

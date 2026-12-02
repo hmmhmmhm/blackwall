@@ -1,0 +1,9 @@
+# Local integration candidate and independent checkout
+
+Local review commit `17bfed0261528d207b5c4c8b41d6c2e8b3ebc8f6` adds 23 selected current code, documentation, and test files to prior local candidate `121cd3c128388792a834d90024f6fe97d6e6467c`. It includes package-based cleanup/recovery, optional IMU feature observation, capture integrity checks, and observer-aware comparison. This is a partial local review candidate, not the complete current worktree or a published revision. Firmware images and device backups were not added.
+
+The candidate checkout passed 139 generic tests, two package CLI tests, 17 shared-board tests, three IMU loader tests, and eight board-anchor tests. A separately cloned clean checkout verified all 23 selected file hashes. With a separately supplied stock 2.4 package, it observed boot and main reset, captured the IMU request and a first nonuniform guest-backed frame under the explicit 30-second virtual touch/UART scenario, then cleaned duplicate inputs and reconstructed the report directly from the package. [Hashes and observations](../data/p03-integrated-candidate-2026-11-21.json). Tests were run in the candidate checkout; the independent clone was used for the execution and recovery check.
+
+This is macOS ARM64 with cached Linux ARM64 Docker layers, not a public current checkout or native Linux/Windows validation. It does not establish complete boot or physical compatibility. The bounded scan of the 23 selected files did not find absolute home paths, MAC-shaped values, private-key headers, or common GitHub token patterns; it is not a complete privacy or licensing audit. The distribution basis of the existing IMU fixture remains unresolved. P03 remains unverified.
+
+The independent clone was removed after its commit and selected file hashes were checked; the local candidate, original package, reports and frames remain. Cleanup journal and measured free-space changes are recorded in the evidence.
