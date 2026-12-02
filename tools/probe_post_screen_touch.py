@@ -295,14 +295,15 @@ def input_profile(mode):
         hardware_accessed=False, guest_writes=False)
 
 
-def make_variant(run_dir, profile_path, mode):
+def make_variant(run_dir, profile_path, mode, private_root=None):
     from run_original_boot_screen import derive, read_json, write_json, validate_profile
+    private_root = Path(private_root or PRIVATE).expanduser().resolve()
     profile = read_json(profile_path)
     validate_profile(profile)
     components = variant_components(read_json(BASE))
 
     # Derive through the reviewed original boot launcher, then replace only private copies.
-    derive(profile_path, PRIVATE, run_dir, 'normal')
+    derive(profile_path, private_root, run_dir, 'normal')
     for name in ('strict.cs', 'board.repl', 'input-delay.cs', 'run.py'):
         (run_dir / name).write_bytes(components[name])
     write_json(run_dir / INPUT_PROFILE_NAME, input_profile(mode))
@@ -311,7 +312,7 @@ def make_variant(run_dir, profile_path, mode):
     variant_profile = manifest['profile']
     for name in ('strict.cs', 'board.repl', 'input-delay.cs', 'run.py'):
         variant_profile['components'][name] = dict(origin='private', path=name, sha256=sha(run_dir / name))
-    variant_profile['provenance']['reference'] = 'private:post-screen-touch-bw0622/variant-source.json'
+    variant_profile['provenance']['reference'] = 'repo:tools/probe_post_screen_touch.py'
     manifest['profile'] = variant_profile
     manifest['profile_sha256'] = sha_bytes((json.dumps(variant_profile, ensure_ascii=False, indent=2) + '\n').encode())
     manifest['components'] = {name: sha(run_dir / name) for name in manifest['components']}
@@ -330,12 +331,13 @@ def make_variant(run_dir, profile_path, mode):
     return manifest
 
 
-def create_assets(output):
+def create_assets(output, private_root=None):
+    private_root = Path(private_root or PRIVATE).expanduser().resolve()
     base = json.loads(BASE.read_text())
     asset_dir = output / 'assets'
     asset_dir.mkdir(mode=0o700, parents=True)
-    boot_source = PRIVATE / base['assets']['boot']['path']
-    main_source = PRIVATE / base['assets']['main']['path']
+    boot_source = private_root / base['assets']['boot']['path']
+    main_source = private_root / base['assets']['main']['path']
     for key, source in [('boot', boot_source), ('main', main_source)]:
         digest, size = PINNED[key]
         if sha(source) != digest or source.stat().st_size != size:
@@ -349,7 +351,7 @@ def create_assets(output):
             raise ValueError(f'Generated {key} fill differs from its pinned hash')
     profile = base
     for key, name in [('boot', 'boot.bin'), ('main', 'main.bin'), ('sram', 'sram-fill.bin'), ('itcm', 'itcm-fill.bin')]:
-        profile['assets'][key]['path'] = str((asset_dir / name).relative_to(PRIVATE))
+        profile['assets'][key]['path'] = str((asset_dir / name).relative_to(private_root))
     profile_path = output / 'base-profile.json'
     write_json(profile_path, profile)
     return profile_path, asset_dir
@@ -517,11 +519,12 @@ def _audit_pair(output, baseline, audit_root):
     return results
 
 
-def execute_pair(output, profile_path):
+def execute_pair(output, profile_path, private_root=None):
     from run_original_boot_screen import run as run_boot
+    private_root = Path(private_root or PRIVATE).expanduser().resolve()
     for mode in ('control', 'touch'):
         run_dir = output / mode
-        make_variant(run_dir, profile_path, mode)
+        make_variant(run_dir, profile_path, mode, private_root)
         if not run_boot(run_dir):
             raise RuntimeError(f'Original stock24 boot path failed in {mode} control; inspect preserved outputs')
 
@@ -533,27 +536,28 @@ def main():
     parser.add_argument('--audit-existing', action='store_true', help='Audit retained paired outputs without running Renode')
     parser.add_argument('--baseline', type=Path, help='Optional retained untouched stock24 normal run to audit alongside the pair')
     args = parser.parse_args()
+    private_root = PRIVATE.resolve()
     baseline = args.baseline.expanduser().resolve() if args.baseline else None
-    if baseline is not None and (not baseline.is_dir() or not baseline.is_relative_to(PRIVATE)):
+    if baseline is not None and (not baseline.is_dir() or not baseline.is_relative_to(private_root)):
         raise ValueError('Baseline must be a retained private run under the Blackwall support directory')
     output = args.output.expanduser().resolve()
-    if (output.exists() and not args.audit_existing) or not output.is_relative_to(PRIVATE) or output.is_relative_to(ROOT):
+    if (output.exists() and not args.audit_existing) or not output.is_relative_to(private_root) or output.is_relative_to(ROOT):
         raise ValueError('Output must be a new private directory under the Blackwall support directory')
     if args.audit_existing:
         output = args.output.expanduser().resolve()
-        if not output.is_dir() or not output.is_relative_to(PRIVATE) or output.is_relative_to(ROOT):
+        if not output.is_dir() or not output.is_relative_to(private_root) or output.is_relative_to(ROOT):
             raise ValueError('Audit input must be an existing private output directory')
         result = audit_pair(output, baseline)
     else:
         output.mkdir(mode=0o700, parents=True)
-        profile_path, _ = create_assets(output)
+        profile_path, _ = create_assets(output, private_root)
         if args.derive_only:
             for mode in ('control', 'touch'):
-                make_variant(output / mode, profile_path, mode)
+                make_variant(output / mode, profile_path, mode, private_root)
             print(json.dumps(dict(derived=True, output=str(output), profile_schema=2,
                 profile_id='stock24-original-boot-screen-v1', modes=['control','touch'])))
             return 0
-        execute_pair(output, profile_path)
+        execute_pair(output, profile_path, private_root)
         result = audit_pair(output, baseline)
     print(json.dumps(dict(passed=bool(result.get('passed', False)), output=str(output),
         report=str(output / 'post-screen-touch-audit.json'))))

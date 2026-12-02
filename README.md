@@ -109,6 +109,7 @@ python3 blackwall report --scenario-file scenarios/screen-boot.json --serve
 | `python3 blackwall frame-report --capture CAPTURE --output OUTPUT` | Render retained virtual frame evidence |
 | `python3 blackwall scenarios` | List built-in scenarios |
 | `python3 blackwall report --serve` | Generate a report and start a local server |
+| `python3 blackwall report --scenario post-screen-touch --serve` | Run and compare fresh stock baseline, no-input control, and virtual touch captures |
 | `python3 blackwall report --help` | Show firmware, output, and other options |
 | `python3 blackwall post-screen-report --help` | Audit a private paired post-screen touch run and render its [comparison report](docs/bootloader/post-screen-touch.md) |
 | `python3 blackwall faceclaw38 --main-image /path/to/main.bin --output /path/to/new-folder` | Run the reviewed Faceclaw 38 main-reset test |

@@ -57,3 +57,48 @@ byte-identical to the retained final report (28,561,107 logical bytes removed;
 physical savings not measured).
 One superseded secure intermediate was removed after the same comparison
 (5,712,355 logical bytes; physical savings not measured).
+
+## Run from a prepared Docker volume
+
+Prepare the stock volume and pinned Docker image using the
+[setup instructions](../../README.md#getting-started). Supply your own matching boot and
+main images; the repository does not distribute them. The default volume is
+`blackwall-assets`; pass `--volume NAME` to use a different prepared volume.
+
+The integrated command creates a new owner-private workspace, extracts and
+checks the pinned inputs from the selected Docker volume, and runs three new
+captures: an untouched normal boot, a no-input control, and a post-screen
+touch. It independently audits the captures and only renders the report when
+the paired audit passes. The workspace retains the absolute capture and asset
+locations needed for later audits.
+
+```sh
+python3 blackwall report --scenario post-screen-touch --serve
+```
+
+The source gate checks the canonical stock24 component pins, the hashes and
+sizes of boot, main, SRAM, and ITCM inputs, and the asset basenames required by
+the pinned Renode script before launching a container. The command prints the
+new workspace and report locations. The loopback server serves only the report
+directory; the report's content security policy blocks external scripts and
+connections. Stop serving with Ctrl-C. Failed or interrupted emulator runs
+retain their private evidence for independent inspection.
+
+This command starts fresh captures from the volume. It does not use the older
+research capture directories as inputs. No physical device or private firmware
+is added to the repository.
+
+On 2026-12-03, a clean macOS ARM64 checkout ran this command with a newly
+prepared stock volume. All three captures and the paired re-audit passed. The
+new touch capture measured 32 nearest-frame and 3,790 final-frame changed pixels;
+the control measured zero. These are observations from that run, not expected
+values or pass thresholds. Safari loaded the comparison text and six images
+from the loopback server. This does not verify physical hardware, Windows,
+Linux hosts, or the disabled 3D viewer.
+
+To reopen a retained report without starting another experiment, serve its
+report directory on loopback and stop the server with Ctrl-C:
+
+```sh
+python3 -m http.server --bind 127.0.0.1 --directory /path/to/workspace/run/report 8000
+```

@@ -32,6 +32,20 @@ class PostScreenTouchTest(unittest.TestCase):
             self.assertEqual(probe.main(), 0)
         audit.assert_called_once_with(probe.PRIVATE, None)
 
+    def test_explicit_workspace_does_not_depend_on_legacy_private_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory) / 'workspace'
+            output = workspace / 'pair'
+            output.mkdir(parents=True)
+            profile = workspace / 'profile.json'
+            profile.write_text('{}')
+            with patch.object(probe, 'PRIVATE', Path(directory) / 'missing-private-root'), \
+                    patch.object(probe, 'make_variant') as make_variant, \
+                    patch('run_original_boot_screen.run', return_value=True):
+                probe.execute_pair(output, profile, workspace)
+            self.assertEqual([call.args[2] for call in make_variant.call_args_list], ['control', 'touch'])
+            self.assertTrue(all(call.args[3] == workspace.resolve() for call in make_variant.call_args_list))
+
     def test_observation_window_rejects_matching_endpoints_with_bad_interior_timing(self):
         start = 1_400_000_000
         settled = {'ticks': start}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run pinned G2 emulator scenarios using a Docker asset volume."""
 import argparse
+import copy
 import hashlib
 import http.server
 import json
@@ -21,6 +22,7 @@ DEFAULT_VOLUME = 'blackwall-assets'
 SCENARIOS = {
     'normal': 'Stock 2.4 bootloader -> main -> virtual touch and screen',
     'unknown-boot-marker': 'Expected rejection at the virtual boot metadata boundary',
+    'post-screen-touch': 'Untouched stock baseline, matched no-input control, and post-screen virtual touch',
 }
 
 
@@ -66,6 +68,8 @@ def inspect_volume(args):
 
 
 def report(args):
+    if args.scenario == 'post-screen-touch' and (args.capture or args.scenario_file):
+        raise ValueError('post-screen-touch requires a fresh pinned volume, not --capture or --scenario-file')
     if args.capture and (args.scenario or args.scenario_file or args.boot_image or args.main_image):
         raise ValueError('--capture cannot be combined with a new scenario or firmware input')
     if args.scenario and args.scenario_file:
@@ -76,6 +80,20 @@ def report(args):
     if output.exists() or output.is_relative_to(ROOT):
         raise ValueError('Output must be a new directory outside the repository')
     output.mkdir(mode=0o700, parents=True)
+    if args.scenario == 'post-screen-touch' and not args.capture:
+        try:
+            profile_file = extract_volume(args.volume, output)
+            profile = json.loads(profile_file.read_text())
+            apply_images(output, profile, args.boot_image, args.main_image)
+            pinned_inputs(output, profile_file)
+            from run_original_boot_screen import write_json
+            write_json(profile_file, profile)
+            validate_post_screen_source(profile, output)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError,
+                KeyError, TypeError, AttributeError):
+            shutil.rmtree(output)
+            raise
+        return run_post_screen_report(args, output, profile_file)
     command = [sys.executable, '-B', str(ROOT / 'tools/blackwall_report.py'), '--workspace', str(output), '--output', str(output / 'run')]
     try:
         if args.capture:
@@ -113,6 +131,80 @@ def report(args):
             finally:
                 server.server_close()
     return result.returncode
+
+
+def validate_post_screen_source(profile, workspace):
+    """Check all source pins and runner basenames before any emulator starts."""
+    from run_original_boot_screen import PROFILE, PINNED_IMAGES, checked_asset, validate_profile
+    from volume_storage import INITIAL_MEMORY
+    validate_profile(profile)
+    canonical = json.loads(PROFILE.read_text())
+    # Docker volume paths may differ, but every other canonical profile field is pinned.
+    canonical = copy.deepcopy(canonical)
+    for key in ('boot', 'main', 'sram', 'itcm'):
+        canonical['assets'][key]['path'] = profile['assets'][key]['path']
+    if profile != canonical:
+        raise ValueError('Post-screen scenario requires the canonical stock24 profile and component pins')
+    if profile['assets']['main']['path'].split('/')[-1] != 'main.bin':
+        raise ValueError('Pinned runner requires main.bin in the reference directory')
+    for key, basename in (('sram', 'sram-fill.bin'), ('itcm', 'itcm-fill.bin')):
+        if profile['assets'][key]['path'].split('/')[-1] != basename:
+            raise ValueError('Pinned runner requires ' + basename + ' in the reference directory')
+    pins = {**PINNED_IMAGES, **{key: dict(bytes=value[0], sha256=value[1]) for key, value in INITIAL_MEMORY.items()}}
+    for key in ('boot', 'main', 'sram', 'itcm'):
+        path = checked_asset(workspace, profile['assets'][key])
+        pin = pins[key]
+        if path.stat().st_size != pin['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != pin['sha256']:
+            raise ValueError('Post-screen scenario source asset failed its hash/size pin: ' + key)
+    return True
+
+
+def run_post_screen_report(args, workspace, profile_file):
+    """Run the untouched baseline and paired variants, then securely render evidence."""
+    from run_original_boot_screen import derive, run as run_boot
+    from probe_post_screen_touch import audit_pair, execute_pair
+    from post_screen_report import render_post_screen_report
+
+    baseline = workspace / 'run' / 'baseline'
+    pair = workspace / 'run' / 'pair'
+    report_dir = workspace / 'run' / 'report'
+    baseline.parent.mkdir(mode=0o700, parents=True)
+    derive(profile_file, workspace, baseline, 'normal')
+    if not run_boot(baseline):
+        raise RuntimeError('Untouched stock baseline failed; private evidence was preserved')
+    pair.mkdir(mode=0o700)
+    execute_pair(pair, profile_file, workspace)
+    paired = audit_pair(pair, baseline)
+    (pair / 'post-screen-touch-audit.json').write_text(json.dumps(paired, indent=2) + '\n')
+    if paired.get('passed') is not True:
+        raise ValueError('Post-screen paired audit failed; private evidence was preserved')
+    from run_original_boot_screen import audit as audit_boot
+    baseline_audit = workspace / 'run' / 'baseline-independent-audit'
+    baseline_result = audit_boot(baseline, baseline_audit)
+    if baseline_result.get('passed') is not True:
+        raise ValueError('Untouched stock baseline independent audit failed; private evidence was preserved')
+    touch_audit = workspace / 'run' / 'touch-independent-audit'
+    touch_capture_audit = audit_boot(pair / 'touch', touch_audit)
+    if touch_capture_audit.get('passed') is not True:
+        raise ValueError('Touch boot independent audit failed; private evidence was preserved')
+    model = render_post_screen_report(pair / 'touch', touch_audit, report_dir, paired)
+    print('Output:', workspace, flush=True)
+    print('Report:', report_dir / 'index.html', flush=True)
+    print('Nearest / final changed pixels:', model['touch_comparison']['different_pixels'],
+          '/', model['touch_comparison']['final_different_pixels'], flush=True)
+    if args.serve:
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=str(report_dir), **kw)
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+        try:
+            print(f'Open http://127.0.0.1:{args.port}/ (Ctrl-C to stop)', flush=True)
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+    return 0
 
 
 def main():
