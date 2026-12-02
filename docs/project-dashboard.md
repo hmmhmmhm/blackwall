@@ -64,6 +64,9 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0622 · post-screen-touch-comparison · done: Verified a bounded stock 2.4 virtual touch and no-input pair after the first screen; see [the experiment](bootloader/post-screen-touch.md). This does not change scope-v3 acceptance scores.
+- bw-0623 · post-screen-report-hardening · done: Reaudited pinned components and timing, and restricted the private report to local resources.
+
 - bw-0615 · translate-project-documents · in-progress: User requested English throughout, translated individually
 - bw-0620 · touch-frame-comparison-report · done: Added strict raw-tick alignment and capped manual frame-pair comparison. E16 wording, denominator, and the dashboard's empty-private-evidence caveat remain unchanged; see [verification notes](research/virtual-touch-frame-comparison.md).
 - bw-0621 · touch-frame-comparison-report · done: Added common-scale enhanced frame preview; changed-pixel counts and masks remain based on raw frames.
