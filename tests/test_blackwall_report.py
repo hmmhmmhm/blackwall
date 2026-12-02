@@ -1,15 +1,67 @@
 import importlib.util
+import hashlib
 import json
 import struct
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 spec = importlib.util.spec_from_file_location('blackwall_report', Path(__file__).resolve().parents[1] / 'tools/blackwall_report.py')
 report = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report)
 
 class ReportTests(unittest.TestCase):
+    def test_accepted_touch_without_frame_history_uses_manual_fallback(self):
+        with tempfile.TemporaryDirectory() as root:
+            root=Path(root);exports=root/'capture'/'exports';exports.mkdir(parents=True)
+            audit=root/'audit';audit.mkdir()
+            (audit/'report.json').write_text(json.dumps({'schema':2,'scenario':'normal','boundary_kind':'bounded-capture','passed':True,'execution_passed':True,'observed':{'virtual_ticks':100,'events':[]},'semantic_validation':{'checks':[]}}))
+            (exports/'wire-activation.json').write_text(json.dumps({'touch':{'accepted':True,'before':{'ticks':50}}}))
+            model=report.build(root/'capture',audit,root/'out')
+            comparison=model['touch_comparison']
+            self.assertFalse(comparison['available'])
+            self.assertTrue(comparison['manual_fallback'])
+            self.assertEqual(comparison['tick'],50)
+            self.assertIsNone(comparison['before'])
+            self.assertIsNone(comparison['after'])
+            self.assertIsNone(comparison['different_pixels'])
+            self.assertFalse(comparison['firmware_handling_proven'])
+
+    def test_report_uses_raw_strict_ticks_and_excludes_equal_tick_frame(self):
+        with tempfile.TemporaryDirectory() as root:
+            root=Path(root);capture=root/'capture';exports=capture/'exports';exports.mkdir(parents=True)
+            audit=root/'audit';audit.mkdir()
+            integrity=['profile_pin','component_pins','component_contract','host_source_pins','no_forced_guest_state','assets_still_pinned','launcher_contract','execution_exit_zero','retained_artifact_pins','native_log_records_match']
+            result={'schema':2,'scenario':'normal','boundary_kind':'bounded-capture','passed':True,'execution_passed':True,
+                    'facts':dict.fromkeys(integrity,True),'observed':{'virtual_ticks':20,'events':[]},'semantic_validation':{'checks':[]}}
+            (audit/'report.json').write_text(json.dumps(result))
+            (exports/'wire-activation.json').write_text(json.dumps({'touch':{'accepted':True,'before':{'ticks':10}}}))
+            raw=[bytes([i])*(576*288) for i in (1,2,3,4)]
+            frames=[];pins={}
+            for i,(tick,data) in enumerate(zip((9,10,11,12),raw)):
+                name=f'observed-frame-{i:02d}.bin';(exports/name).write_bytes(data)
+                frames.append({'file':name,'ticks':tick});pins['exports/'+name]=hashlib.sha256(data).hexdigest()
+            (exports/'observed-frames.json').write_text(json.dumps({'frames':frames,'dropped':0}))
+            (exports/'screen.json').write_text(json.dumps({'captures':4}))
+            (exports/'complete-screen.bin').write_bytes(raw[-1])
+            (capture/'artifacts.json').write_text(json.dumps(pins))
+            model=report.build(capture,audit,root/'out')
+            comparison=model['touch_comparison']
+            self.assertTrue(comparison['available'])
+            self.assertEqual(comparison['tick'],10)
+            self.assertEqual(comparison['before'],{'ticks':9,'sequence':0,'image':'touch-before.png','enhanced':'frame-00-enhanced.png'})
+            self.assertEqual(comparison['after'],{'ticks':11,'sequence':2,'image':'touch-after.png','enhanced':'frame-02-enhanced.png'})
+            self.assertEqual(comparison['different_pixels'],576*288)
+            self.assertTrue((root/'out'/'touch-difference.png').is_file())
+            saved=(root/'out'/'report-data.js').read_text()
+            self.assertIn('touch-manual-0-1.png',saved)
+            self.assertEqual(len(model['manual_comparisons']),3)
+            self.assertEqual([f['sequence'] for f in model['manual_frames']],[0,1,2])
+            for i,j in ((0,1),(0,2),(1,2)):
+                self.assertTrue((root/'out'/f'touch-manual-{i}-{j}.png').is_file())
+
     def test_order_and_timed_data_remain_distinct(self):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root); exports = root/'capture'/'exports'; exports.mkdir(parents=True)

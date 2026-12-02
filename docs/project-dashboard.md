@@ -65,6 +65,8 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 ## Current work and next steps
 
 - bw-0615 · translate-project-documents · in-progress: User requested English throughout, translated individually
+- bw-0620 · touch-frame-comparison-report · done: Added strict raw-tick alignment and capped manual frame-pair comparison. E16 wording, denominator, and the dashboard's empty-private-evidence caveat remain unchanged; see [verification notes](research/virtual-touch-frame-comparison.md).
+- bw-0621 · touch-frame-comparison-report · done: Added common-scale enhanced frame preview; changed-pixel counts and masks remain based on raw frames.
 
 - bw490: Final comparison of scope v3's 16 acceptance conditions, actual file pins, semantic reaudit, and current candidate CLI execution/comparison. Judgments and limits follow docs/emulator-final-audit.md and private:simulator/final-completion-audit-bw490/report.json.
 - The current goal is complete within the declared one-temple functional verification scope. Proceed with additional features, long-duration execution, and fidelity expansion after separately defining scope/acceptance with the user.

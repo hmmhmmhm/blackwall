@@ -11,6 +11,7 @@ import sys
 import struct
 import zlib
 from pathlib import Path
+from touch_frame_comparison import MAX_MANUAL_FRAME_CHOICES, compare_raw_frames, select_pre_post
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / 'tools/run_original_boot_screen.py'
@@ -66,12 +67,26 @@ def build(capture, audit, dest, custom=None):
             ticks=frame['ticks']
             if type(ticks) is not int or ticks<0 or ticks>observed.get('virtual_ticks',0): raise ValueError('Invalid frame timestamp')
             if history and ticks<history[-1]['ticks']: raise ValueError('Frame timestamps out of order')
-            history.append(dict(ticks=ticks, raw=raw))
+            history.append(dict(ticks=ticks, sequence=i, raw=raw))
         if history and history[-1]['raw'] != (exports/'complete-screen.bin').read_bytes(): raise ValueError('Last observed frame differs from final verified frame')
     timed = []
     touch = wire.get('touch', {})
+    touch_comparison = dict(accepted=touch.get('accepted') is True, available=False,
+        manual_fallback=True, firmware_handling_proven=False,
+        note='Virtual input acceptance records emulator admission; it does not prove firmware handling. Tick co-occurrence does not establish causation.')
     if touch.get('accepted') and 'ticks' in touch.get('before', {}):
-        timed.append(dict(time_us=touch['before']['ticks'] // 1000, text='[INPUT] Touch accepted'))
+        touch_tick = touch['before']['ticks']
+        if type(touch_tick) is not int or touch_tick < 0 or touch_tick > observed.get('virtual_ticks', 0):
+            raise ValueError('Invalid touch acceptance tick')
+        touch_comparison['tick'] = touch_tick
+        before, after = select_pre_post(history, touch_tick)
+        touch_comparison['available'] = before is not None and after is not None
+        touch_comparison['manual_fallback'] = not touch_comparison['available']
+        touch_comparison['before'] = ({'ticks': before['ticks'], 'sequence': before['sequence'], 'image': 'touch-before.png', 'enhanced': f"frame-{before['sequence']:02d}-enhanced.png"} if before else None)
+        touch_comparison['after'] = ({'ticks': after['ticks'], 'sequence': after['sequence'], 'image': 'touch-after.png', 'enhanced': f"frame-{after['sequence']:02d}-enhanced.png"} if after else None)
+        touch_comparison['different_pixels'] = compare_raw_frames(before['raw'], after['raw']) if before and after else None
+        touch_comparison['difference_image'] = 'touch-difference.png' if before and after else None
+        timed.append(dict(time_us=touch_tick // 1000, text='[INPUT] Touch accepted'))
     cadence = wire.get('cadence', {})
     if cadence.get('before', {}).get('registers', [None]*16)[15] == 0x4456e8:
         timed.append(dict(time_us=cadence['before']['ticks'] // 1000, text='[UI] Dispatch observer checkpoint'))
@@ -143,14 +158,36 @@ def build(capture, audit, dest, custom=None):
         virtual_us=observed.get('virtual_ticks', 0) // 1000, points=points, replies=replies, requests=requests, timed=timed,
         untimed_packets=[f"{r['channel']} TX / time unavailable: {r['data']} (identifier {r['identifier']})" for r in requests],
         checks=checks, device_events=device_events, failure=wire.get('error'), firmware_events=firmware_events, uart_tx=uart_tx, trace_quality=trace_quality, identity=result.get('identity', {}),
-        limitations=result.get('semantic_validation', {}).get('unresolved_differences', []),
+        limitations=result.get('semantic_validation', {}).get('unresolved_differences', []), touch_comparison=touch_comparison,
+        manual_frames=[dict(ticks=f['ticks'], sequence=f['sequence'], image=f"frame-{f['sequence']:02d}.png", enhanced=f"frame-{f['sequence']:02d}-enhanced.png")
+            for f in history[:MAX_MANUAL_FRAME_CHOICES]],
+        manual_comparisons=[],
         screen=(exports/'complete-screen.png').exists(), enhanced=(exports/'contrast-preview.png').exists(), screenshot='screen.png', frames=[dict(time_us=f['ticks']//1000,raw=f'frame-{i:02d}.png',enhanced=f'frame-{i:02d}-enhanced.png') for i,f in enumerate(history)])
+    manual_pairs=[]
+    options=history[:MAX_MANUAL_FRAME_CHOICES]
+    for i in range(len(options)):
+        for j in range(i+1,len(options)):
+            first,second=options[i],options[j]
+            image=f'touch-manual-{i}-{j}.png'
+            changed=compare_raw_frames(first['raw'],second['raw'])
+            model['manual_comparisons'].append(dict(first_sequence=first['sequence'],second_sequence=second['sequence'],
+                different_pixels=changed,difference_image=image))
+            manual_pairs.append((image,first,second))
     write_report(model, dest, exports/'complete-screen.png' if model['screen'] else None, exports/'contrast-preview.png' if model['enhanced'] else None)
     if history:
         peak=max(max(frame['raw']) for frame in history) or 1
         for i, frame in enumerate(history):
             save_frame(dest/f'frame-{i:02d}.png', frame['raw'])
             save_frame(dest/f'frame-{i:02d}-enhanced.png', bytes(v*255//peak for v in frame['raw']))
+        for image,first,second in manual_pairs:
+            save_frame(dest/image,bytes(255 if a!=b else 0 for a,b in zip(first['raw'],second['raw'])))
+    if touch_comparison['available']:
+        selected = {f['sequence']: f for f in history}
+        before = selected[touch_comparison['before']['sequence']]['raw']
+        after = selected[touch_comparison['after']['sequence']]['raw']
+        save_frame(dest/'touch-before.png', before)
+        save_frame(dest/'touch-after.png', after)
+        save_frame(dest/'touch-difference.png', bytes(255 if a != b else 0 for a, b in zip(before, after)))
     return model
 
 
