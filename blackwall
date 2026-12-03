@@ -173,7 +173,7 @@ def validate_post_screen_source(profile, workspace):
     for key in ('boot', 'main', 'sram', 'itcm'):
         canonical['assets'][key]['path'] = profile['assets'][key]['path']
     if profile != canonical:
-        raise ValueError('Post-screen scenario requires the canonical stock24 profile and component pins')
+        raise ValueError('Comparison scenarios require the canonical stock24 profile and component pins. Create a new volume with the current stock profile; see docs/architecture/docker-volume-workflow.md')
     if profile['assets']['main']['path'].split('/')[-1] != 'main.bin':
         raise ValueError('Pinned runner requires main.bin in the reference directory')
     for key, basename in (('sram', 'sram-fill.bin'), ('itcm', 'itcm-fill.bin')):

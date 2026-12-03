@@ -41,6 +41,16 @@ class BlackwallPostScreenScenarioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'canonical stock24 profile'):
             blackwall.validate_post_screen_source(profile, Path('/tmp'))
 
+    def test_stale_profile_error_explains_new_volume_recovery(self):
+        profile = self.profile()
+        profile['components']['run.py']['sha256'] = '0' * 64
+        with self.assertRaises(ValueError) as raised:
+            blackwall.validate_post_screen_source(profile, Path('/tmp'))
+        message = str(raised.exception)
+        self.assertIn('canonical stock24 profile', message)
+        self.assertIn('new volume', message)
+        self.assertIn('docs/architecture/docker-volume-workflow.md', message)
+
     def test_rejects_noncanonical_provenance_and_scope_notes_before_asset_access(self):
         for key in ('provenance', 'scope_notes'):
             with self.subTest(field=key):

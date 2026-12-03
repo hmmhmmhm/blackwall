@@ -1,5 +1,20 @@
 # Docker volume workflow
 
+## Using an older volume for comparison scenarios
+
+`post-screen-touch` and `imu-stock` require the current canonical stock profile and model pins. A volume created with an older or different profile can fail this check even when its firmware hashes match. The check stops before the emulator starts. Existing volumes are not modified.
+
+Create a separate volume with the current stock profile and your original pinned firmware files. Replace the paths and choose an unused volume name:
+
+```sh
+python3 blackwall setup --source . --profile stock --volume blackwall-stock-current \
+  --boot-image /path/to/boot.bin --main-image /path/to/main.bin
+python3 blackwall doctor --volume blackwall-stock-current
+python3 blackwall report --volume blackwall-stock-current --scenario imu-stock
+```
+
+Use `--scenario post-screen-touch` for the touch comparison. Keep the old volume until you decide it is no longer needed. The new volume and report contain firmware and must remain private.
+
 ## Design
 
 `blackwall setup` validates the pinned profile, original images, memory snapshots, and model from a user-specified source against their sizes, SHA-256 hashes, and vectors before storing them in a new named Docker volume. Model files supplied by the repository retain their existing paths. Existing volumes are not overwritten. The current execution path does not use the `BLACKWALL_HOME` environment variable or a fixed private host data directory.
