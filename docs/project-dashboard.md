@@ -64,6 +64,7 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0637 · pinned-test-wheel-recovery · done: Documented official wheel recovery with pinned hash verification for the offline contributor environment.
 - bw-0635 · spi-header-ready-shared-boot-diagnostic · done: Audited the existing virtual HCI peer's header-ready state and original CS transition; the candidate next reached the payload-ready model boundary. See [the diagnosis](research/original-boot-hci-header-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0634 · original-boot-stable-timer-v2 · done: Verified deterministic initial timing for fresh stock reports and preserved v1 capture re-auditing. See [boot reproduction](bootloader/original-boot-reproduction.md). This does not change scope-v3 acceptance scores.
 - bw-0633 · gpio117-reset-shared-boot-diagnostic · done: Audited the original GPIO93 reset and GPIO117 ready polling in matched boot lanes; the candidate next reached a separate SPI-header boundary. See [the diagnosis](research/original-boot-gpio117-reset-diagnosis.md). This does not change scope-v3 acceptance scores.
