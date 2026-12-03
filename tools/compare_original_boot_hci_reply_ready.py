@@ -118,9 +118,13 @@ def verify_commits(edges):
             and all(a[0]<b[0] and a[2]<b[2] for a,b in zip(edges,edges[1:])))
 
 
-def verify_reply(result, prior, native, header, ram, *, retained_command=None):
+def verify_reply(result, prior, native, header, ram, *, retained_command=None,version_confirmed=False):
     before, after = result['before'], result['after']
     events = [e for e in native['events'] if e['label'].startswith('hci-reply-ready-')]
+    if version_confirmed:
+        if len(events)!=len(POINTS)+1 or (events[-1]['label'],events[-1]['pc'])!=POINTS[0]:
+            raise ValueError('Missing separately guarded version reply readiness')
+        events = events[:-1]
     if before is None and after is None and native['pc']==PC:
         if tuple((e['label'],e['pc']) for e in events)==POINTS[:1]:
             return False
@@ -185,7 +189,7 @@ def verify_reply_header(native, header, peer, reply, ram):
 
 def audit(folder, profile, components, lane, *, reference, derive_lane=derive, later_payload=False,
           later_idle=False, verify_header=verify_reply_header, extra_samples=0, later_idle_sample=False,
-          verify_retention=confirm.verify_cleanup_retention, retained_command=None,later_write_sample=False):
+          verify_retention=confirm.verify_cleanup_retention, retained_command=None,later_write_sample=False,version_confirmed=False):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -196,7 +200,7 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, l
     native = boot.read_json(output/'boot-reset.json')
     header = confirm.read_logged(folder,idle.payload.header.NAME,idle.payload.header.RECORD)
     ram = (output/'main-state-sram.bin').read_bytes()
-    accepted = verify_reply(result,prior,native,header,ram,retained_command=retained_command)
+    accepted = verify_reply(result,prior,native,header,ram,retained_command=retained_command,version_confirmed=version_confirmed)
     if accepted:
         peer = confirm.read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
         verify_header(native,header,peer,result,ram)
@@ -204,7 +208,7 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, l
                            extra_samples=extra_samples+int(accepted)+int(later_payload),later_header=accepted,
                            later_payload=later_payload,later_idle=later_idle,later_idle_sample=later_idle_sample,
                            verify_retention=verify_retention,retained_command=retained_command,
-                           later_write_sample=later_write_sample)
+                           later_write_sample=later_write_sample,version_confirmed=version_confirmed)
     if accepted and report['outcome']!='modeled-boundary':
         raise ValueError('Competing stop at original reply payload')
     report['hci_reply_ready'] = dict(result,original_high=accepted,later_header_observed=accepted)

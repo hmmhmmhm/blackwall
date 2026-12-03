@@ -166,7 +166,8 @@ def verify_next_write_guard(native,header,peer,*,later_write_sample=False):
         raise ValueError('Next distinct write-ready guard lacks current original context')
 
 
-def audit(folder,profile,components,lane,*,reference,retained_command=None,derive_lane=derive,later_write_sample=False):
+def audit(folder,profile,components,lane,*,reference,retained_command=None,derive_lane=derive,later_write_sample=False,
+          version_confirmed=False,verify_retention=verify_fourth_retention):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -179,18 +180,21 @@ def audit(folder,profile,components,lane,*,reference,retained_command=None,deriv
     admitted = verify_idle(result,prior,native,header)
     if admitted:
         peer = confirm.read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
-        verify_next_write_guard(native,header,peer,later_write_sample=later_write_sample)
+        if not version_confirmed:
+            verify_next_write_guard(native,header,peer,later_write_sample=later_write_sample)
         if retained_command is None or hashlib.sha256(retained_command).hexdigest()!=ready.COMMAND_SHA:
             raise ValueError('Retained command expectation is unverified')
     report = payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                            later_idle_sample=admitted,
-                           verify_retention=verify_fourth_retention if admitted else confirm.verify_cleanup_retention,
+                           verify_retention=verify_retention if admitted else confirm.verify_cleanup_retention,
                            retained_command=retained_command if admitted else None,
-                           later_write_sample=later_write_sample,extra_samples=int(later_write_sample))
+                           later_write_sample=later_write_sample,extra_samples=int(later_write_sample)+int(version_confirmed),version_confirmed=version_confirmed)
     if admitted:
         if report['outcome']!='modeled-boundary':
             raise ValueError('Competing guard after original reply idle')
         report['hci_idle']['cleanup_retention'].update(fourth_epoch=None)
+        if version_confirmed:
+            report['hci_idle']['cleanup_retention'].update(fifth_epoch=None)
     ram = (output/'main-state-sram.bin').read_bytes()
     terminal_matches = hashlib.sha256(ram[0x48968:0x48968+15]).hexdigest()==prior['received']['reply_sha256']
     report['hci_reply_idle'] = dict(result,original_low=admitted,terminal_sram_reply_preserved=terminal_matches)

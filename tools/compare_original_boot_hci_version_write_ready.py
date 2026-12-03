@@ -91,7 +91,7 @@ def prepare(root,lane,profile,components,original_boot,main):
     return gpio.prepare(root,lane,profile,components,original_boot,main,derive=derive)
 
 
-def verify_version_sample(result,previous,native,header,ram):
+def verify_version_sample(result,previous,native,header,ram,*,version_confirmed=False):
     before,after = result['before'],result['after']
     low = [event['sequence'] for event in native['events'] if event['label']=='hci-idle-branch-low']
     if len(low)!=2 or previous['after'] is None:
@@ -110,8 +110,9 @@ def verify_version_sample(result,previous,native,header,ram):
         payloads=3,frames=3,payload_bytes=19,commands=1,write_headers=1,command_bytes=0,replies=1,
         aborts=0,runtime_events=0,pending=False,spi_quiescent=True,version_scenario=True,command_sha256=COMMAND_SHA)
     expected = (ready.POINTS[0],ready.POINTS[1],('hci-version-write-ready-high',HIGH),ready.POINTS[2])
-    if (before is None or after is None or native['pc']!=ready.CONFIRM
-            or guards!=[('guard',ready.ADDRESS,4,'read',1)]
+    if (before is None or after is None
+            or (not version_confirmed and (native['pc']!=ready.CONFIRM
+                or guards!=[('guard',ready.ADDRESS,4,'read',1)]))
             or any(not boot.same(s[key],value) for s in (before,after) for key,value in common.items())
             or tuple((e['label'],e['pc']) for e in events)!=expected
             or [e['r0'] for e in events]!=[ready.ADDRESS,1<<21,1,ready.ADDRESS]
@@ -124,6 +125,8 @@ def verify_version_sample(result,previous,native,header,ram):
             or not previous['after']['ticks']<=before['ticks']<=after['ticks']<=native['virtual_ticks']):
         raise ValueError('Version write-ready does not show one original HIGH and distinct strict confirmation')
     rows = header['chip_select']
+    if version_confirmed:
+        rows = [row for row in rows if row[2]<=after['instructions']]
     if (len(rows)!=9 or not reply.verify_commits(rows[:6])
             or [row[3] for row in rows[-3:]]!=[0,1,0]
             or [row[1] for row in rows[-3:]]!=[0x48A804,0x48A81C,0x48A804]
@@ -133,15 +136,18 @@ def verify_version_sample(result,previous,native,header,ram):
         raise ValueError('Version write-ready lacks the ninth ordered original LOW commit')
     start = COMMAND-0x20000000
     stack = STACK-0x20000000
-    saved = ((4,0x42),(0x44,0x54A1A9),(0x1AC,0x54A687),(0x1CC,0x54AB05))
+    saved = ((0x1AC,0x54A687,4),(0x1CC,0x54AB05,4))
+    if not version_confirmed:
+        saved += ((4,0x42,2),(0x44,0x54A1A9,4))
     if (hashlib.sha256(ram[start:start+9]).hexdigest()!=COMMAND_SHA
             or any(int.from_bytes(ram[stack+offset:stack+offset+size],'little')!=value
-                   for (offset,value),size in zip(saved,(2,4,4,4)))):
+                   for offset,value,size in saved)):
         raise ValueError('Stopped original version command or saved caller words differ')
     return True
 
 
-def audit(folder,profile,components,lane,*,reference,retained_command=None):
+def audit(folder,profile,components,lane,*,reference,retained_command=None,derive_lane=derive,
+          version_confirmed=False,verify_retention=reply_idle.verify_fourth_retention):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -151,9 +157,11 @@ def audit(folder,profile,components,lane,*,reference,retained_command=None):
     previous = confirm.read_logged(folder,reply_idle.NAME,reply_idle.RECORD)
     native = boot.read_json(output/'boot-reset.json')
     header = confirm.read_logged(folder,idle.payload.header.NAME,idle.payload.header.RECORD)
-    accepted = verify_version_sample(record,previous,native,header,(output/'main-state-sram.bin').read_bytes())
+    accepted = verify_version_sample(record,previous,native,header,(output/'main-state-sram.bin').read_bytes(),
+                                     version_confirmed=version_confirmed)
     report = reply_idle.audit(folder,profile,components,lane,reference=reference,
-                             retained_command=retained_command,derive_lane=derive,later_write_sample=accepted)
+                             retained_command=retained_command,derive_lane=derive_lane,later_write_sample=accepted,
+                             version_confirmed=version_confirmed,verify_retention=verify_retention)
     if accepted and report['outcome']!='modeled-boundary':
         raise ValueError('Competing stop at the second original write confirmation')
     report['hci_version_write_ready'] = dict(record,original_high=accepted)
