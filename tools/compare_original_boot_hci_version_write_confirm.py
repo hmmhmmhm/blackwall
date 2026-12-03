@@ -99,7 +99,7 @@ def prepare(root,lane,profile,components,original_boot,main):
     return gpio.prepare(root,lane,profile,components,original_boot,main,derive=derive)
 
 
-def verify_sample(record, preceding, native, header, ram):
+def verify_sample(record, preceding, native, header, ram, *, final_stack_retained=True):
     before,after = record['before'],record['after']
     source = preceding['after']
     high = [event['sequence'] for event in native['events'] if event['label']=='hci-version-write-ready-high']
@@ -137,12 +137,13 @@ def verify_sample(record, preceding, native, header, ram):
             or [row[1] for row in edges[-3:]]!=[0x48A804,0x48A81C,0x48A804]
             or any(a[0]>b[0] or a[2]>=b[2] for a,b in zip(edges,edges[1:]))
             or not edges[-1][2]<source['instructions']
-            or hashlib.sha256(ram[start:start+9]).hexdigest()!=version.COMMAND_SHA):
+            or before['command_sha256']!=version.COMMAND_SHA or after['command_sha256']!=version.COMMAND_SHA
+            or (final_stack_retained and hashlib.sha256(ram[start:start+9]).hexdigest()!=version.COMMAND_SHA)):
         raise ValueError('Missing ordered exact version confirmation, raw guest bytes or ninth CS commit')
     return True
 
 
-def verify_fifth_retention(first_idle,native,peer):
+def verify_fifth_retention(first_idle,native,peer,*, subsequent_retained_reads=0):
     observations = native['events']
     calls = [e for e in observations if e['label'].startswith('iom6-retention-')]
     low = [e['sequence'] for e in observations if e['label']=='hci-idle-branch-low']
@@ -152,7 +153,7 @@ def verify_fifth_retention(first_idle,native,peer):
     if ([(e['label'],e['pc']) for e in calls]!=list(idle.IOM_POINTS)*5
             or [e['r0'] for e in calls]!=[idle.IOM_HANDLE,0]*5
             or any(len(group)!=2 for group in (low,confirm_high,write,next_reply))
-            or first_idle['after']['r0']!=0 or peer['retention_reads']!=5):
+            or first_idle['after']['r0']!=0 or peer['retention_reads']!=5+subsequent_retained_reads):
         raise ValueError('Missing five original IOM6 retention call/return pairs')
     s = [e['sequence'] for e in calls]
     if not (s[0]<s[1]<low[0]<s[2]<s[3]<confirm_high[0]<s[4]<s[5]<low[1]

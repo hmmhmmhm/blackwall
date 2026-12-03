@@ -64,6 +64,8 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0650 · Faceclaw original-boot version response: the synthetic 11-byte reply reached the original version slot and log; strict guards and physical limits remain.
+
 - bw-0648 · Faceclaw main-reset capture audit: historical and fresh evidence re-audited with explicit provenance limits; the pinned Python suite ran 664 tests, with 34 skipped.
 
 - bw-0646 · Faceclaw version write confirmation: synthetic peer accepted the second command; execution stopped at the distinct reply-ready guard. Stock capture re-audited; physical behavior remains unverified.
