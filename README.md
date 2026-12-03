@@ -88,6 +88,8 @@ Open the resulting `index.html` to see the captured frame and bounded execution 
 | --- | --- |
 | [normal](docs/scenarios/normal.md) | Observe boot, virtual input, and display output |
 | [unknown-boot-marker](docs/scenarios/unknown-boot-marker.md) | Verify rejection of an unknown boot marker |
+| [post-screen-touch](docs/bootloader/post-screen-touch.md) | Compare a fresh stock baseline, no-input control, and virtual touch |
+| [imu-stock](docs/research/stock24-natural-imu-scenario.md) | Compare virtual IMU input with a no-input control after stock boot |
 | [Custom scenarios](docs/scenarios/custom-scenarios.md) | Add JSON audit conditions to a built-in scenario |
 
 ```sh
