@@ -64,6 +64,8 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0655 · Faceclaw driver return: original initialization returned zero and skipped the force-DFU store in the bounded virtual run; later initialization remains unverified.
+
 - bw-0650 · Faceclaw original-boot version response: the synthetic 11-byte reply reached the original version slot and log; strict guards and physical limits remain.
 
 - bw-0648 · Faceclaw main-reset capture audit: historical and fresh evidence re-audited with explicit provenance limits; the pinned Python suite ran 664 tests, with 34 skipped.

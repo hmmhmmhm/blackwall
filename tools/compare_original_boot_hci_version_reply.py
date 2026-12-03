@@ -86,14 +86,21 @@ def prepare(root,lane,profile,components,original_boot,main):
 
 
 def verify_evidence(record,native,edges,ram,response,uart,configured):
-    keys={f'{prefix}{step}' for step in range(1,5) for prefix in ('before','after')}
-    if set(record)!=keys|{'received','copied','log_call','terminal'}:
+    if 'terminal' not in record:
         raise ValueError('Missing exact version reply read/delivery/copy/terminal witnesses')
     if (native['pc']!=TERMINAL or native['vtor']!=0x438000 or native['events_dropped']
             or native['halted'] is not True or native['cfsr'] or native['hfsr']
             or native['instructions']!=record['terminal']['instructions']
             or native['virtual_ticks']<record['terminal']['ticks']):
         raise ValueError('Version reply did not end at the original log boundary')
+    return verify_transaction(record,edges,int.from_bytes(ram[0x774ac:0x774b0],'little'),
+                              response,uart,configured)
+
+
+def verify_transaction(record,edges,version_at_boundary,response,uart,configured):
+    keys={f'{prefix}{step}' for step in range(1,5) for prefix in ('before','after')}
+    if set(record)!=keys|{'received','copied','log_call','terminal'}:
+        raise ValueError('Missing exact version reply read/delivery/copy/terminal witnesses')
     if (tuple(row[3] for row in edges)!=EDGE_LEVELS
             or any(row[1]!=(0x48a81c if row[3] else 0x48a804) for row in edges)
             or any(a[0]>b[0] or a[2]>=b[2] for a,b in zip(edges,edges[1:]))):
@@ -126,7 +133,7 @@ def verify_evidence(record,native,edges,ram,response,uart,configured):
             or copied['pc']!=0x549edc or copied['r0']!=0 or copied['version']!=version
             or log_call['pc']!=0x549f04 or log_call['version']!=version
             or terminal['pc']!=TERMINAL or terminal['version']!=version
-            or int.from_bytes(ram[0x774ac:0x774b0],'little')!=version
+            or version_at_boundary!=version
             or not any(b'BLE FW Ver: 1.2.3.4' in bytes(row['tx']) for row in uart['uarts'])
             or not edges[10][2]<record['before1']['instructions']<record['before2']['instructions']
                    <edges[11][2]<record['before3']['instructions']<received['instructions']
