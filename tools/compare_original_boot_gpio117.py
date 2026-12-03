@@ -85,7 +85,7 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_reset(result, native):
+def verify_reset(result, native, *, extra_samples=0):
     if (result['profile'], result['minimum_us'], result['busy_us'], result['ready_us']) != (
         'nominal-reset-hypothesis', 1, 10, 1000
     ):
@@ -123,7 +123,7 @@ def verify_reset(result, native):
     if len(events) == len(POINTS):
         if ([event['r0'] for event in events[2:]] != [0, 1]
                 or 'busy-low' not in result['fall'] or 'ready-high' not in result['rise']
-                or result['samples'] != result['fall_reads'] + result['rise_reads']
+                or result['samples'] != result['fall_reads'] + result['rise_reads'] + extra_samples
                 or result['fall']['busy-low']['samples'] >= result['rise']['ready-high']['samples']):
             raise ValueError('GPIO117 did not observe the original low-then-high transition')
         return True
@@ -148,8 +148,8 @@ def verify_abort_clock(timer, native):
 
 
 
-def audit(folder, profile, components, lane, *, reference):
-    report = iom.audit(folder, profile, components, lane, reference=reference, derive_lane=derive)
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0):
+    report = iom.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane)
     output = folder / 'exports'
     for prefix in ('initial-', ''):
         check_windows((output / f'{prefix}guest-main.bin').read_bytes(),
@@ -163,7 +163,7 @@ def audit(folder, profile, components, lane, *, reference):
     timer = report['initial_stop']
     if timer['aborted'] or timer['halted']:
         verify_abort_clock(timer, native)
-    result['original_handshake_observed'] = verify_reset(result, native)
+    result['original_handshake_observed'] = verify_reset(result, native, extra_samples=extra_samples)
     report['gpio117_reset'] = result
     return report
 
