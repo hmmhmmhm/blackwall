@@ -11,3 +11,5 @@ These patches preserve tracked, uncommitted drafts found during the 2026-12-03 c
 `private-capture-summary.json.gz` contains allowlisted scalar results extracted from 4207 of 5000 bounded local audit/report JSON files (scan status: bounded). Paths are relative, and raw payloads, memory, firmware, identifiers, and free text are omitted. It cannot reconstruct or independently authenticate the original captures.
 
 `retention-record-summary.json.gz` contains allowlisted scalar facts from 32 of 586 bounded retention reports (scan status: completed). It omits paths outside the archive, free text, private material, and raw captures; it is not a full backup.
+
+`cold-test-selected-scripts.tar.gz` contains 1594 distinct historical test, audit, observer, or model source files selected from a compressed local test archive. Known private-path, credential, and large embedded-data patterns were excluded. These files are historical evidence, not a verified runnable workspace; the original raw captures and firmware are not included.
