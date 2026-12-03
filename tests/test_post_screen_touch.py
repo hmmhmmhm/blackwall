@@ -27,10 +27,14 @@ class PostScreenTouchTest(unittest.TestCase):
         self.assertIn(probe.IOM_COMPONENT.read_text(), revised)
 
     def test_existing_private_capture_can_reach_the_audit(self):
-        with patch.object(sys, 'argv', ['probe', '--output', str(probe.PRIVATE), '--audit-existing']), \
+        with tempfile.TemporaryDirectory() as directory:
+            private = Path(directory) / 'Blackwall'
+            private.mkdir()
+            with patch.object(probe, 'PRIVATE', private), \
+                 patch.object(sys, 'argv', ['probe', '--output', str(private), '--audit-existing']), \
                 patch.object(probe, 'audit_pair', return_value={'passed': True}) as audit:
-            self.assertEqual(probe.main(), 0)
-        audit.assert_called_once_with(probe.PRIVATE, None)
+                self.assertEqual(probe.main(), 0)
+            audit.assert_called_once_with(private.resolve(), None)
 
     def test_explicit_workspace_does_not_depend_on_legacy_private_root(self):
         with tempfile.TemporaryDirectory() as directory:

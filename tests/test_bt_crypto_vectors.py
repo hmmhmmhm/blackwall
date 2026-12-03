@@ -7,10 +7,12 @@ from bt_crypto_vectors import aes128_be, hci_encrypt, cmac128_be
 
 
 class CryptoVectors(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == 'darwin', 'requires macOS CommonCrypto')
     def test_fips197_block(self):
         self.assertEqual(aes128_be(bytes(range(16)),bytes.fromhex('00112233445566778899aabbccddeeff')),
                          bytes.fromhex('69c4e0d86a7b0430d8cdb78070b4c55a'))
 
+    @unittest.skipUnless(sys.platform == 'darwin', 'requires macOS CommonCrypto')
     def test_hci_little_endian_fields(self):
         self.assertEqual(hci_encrypt(bytes(range(16))[::-1],bytes.fromhex('00112233445566778899aabbccddeeff')[::-1]),
                          bytes.fromhex('69c4e0d86a7b0430d8cdb78070b4c55a')[::-1])
@@ -22,6 +24,7 @@ class CryptoVectors(unittest.TestCase):
                     with self.assertRaises(ValueError):function(bytes(size),bytes(16))
                     with self.assertRaises(ValueError):function(bytes(16),bytes(size))
 
+    @unittest.skipUnless(sys.platform == 'darwin', 'requires macOS CommonCrypto')
     def test_rfc4493_cmac_examples(self):
         key=bytes.fromhex('2b7e151628aed2a6abf7158809cf4f3c')
         message=bytes.fromhex('6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411')

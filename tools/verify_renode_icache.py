@@ -2,11 +2,17 @@
 import argparse
 import json
 from pathlib import Path
+import platform
 import shutil
 import subprocess
 from run_renode_m55_probe import execute
 
 ROOT=Path(__file__).resolve().parents[1]
+LLVM=Path('/opt/homebrew/opt/llvm@21/bin')
+LLD=Path('/opt/homebrew/opt/lld@21/bin')
+def tool(name, fallback):
+ if platform.system()=='Darwin':return str(fallback)
+ return shutil.which(name) or name
 LINKER='ENTRY(reset)\nSECTIONS { . = 0x438000; .vectors : { KEEP(*(.vectors)) } .text : { *(.text*) *(.rodata*) } /DISCARD/ : { *(.ARM.exidx*) *(.comment*) } }\n'
 CASES={
  'enable':(1,True,None,True,1,[0x20000,0]),
@@ -58,9 +64,9 @@ def data_cache_enabled(name):
 
 def compile_fixture(directory,mode):
  (directory/'fixture.ld').write_text(LINKER)
- execute(['/opt/homebrew/opt/llvm@21/bin/clang','--target=arm-none-eabi','-mcpu='+('cortex-m4' if mode>=100 else 'cortex-m55'),'-mthumb',
+ execute([tool('clang',LLVM/'clang'),'--target=arm-none-eabi','-mcpu='+('cortex-m4' if mode>=100 else 'cortex-m55'),'-mthumb',
   '-O1','-Wl,--nmagic','-ffreestanding','-fno-builtin','-nostdlib','-DMODE='+str(mode),
-  '-fuse-ld=/opt/homebrew/opt/lld@21/bin/ld.lld','-Wl,-T,'+str(directory/'fixture.ld'),
+  '-fuse-ld='+tool('ld.lld',LLD/'ld.lld'),'-Wl,-T,'+str(directory/'fixture.ld'),
   str(ROOT/'tests/fixtures'/('renode-dcache-probe.c' if mode>=100 else 'renode-icache-probe.c')),'-o',str(directory/'fixture.elf')],directory,'compiler')
 
 def main():

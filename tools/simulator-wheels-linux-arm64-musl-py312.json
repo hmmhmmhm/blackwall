@@ -1,0 +1,22 @@
+{
+  "schema": "blackwall-simulator-wheels/1",
+  "platform": "linux-aarch64-musl",
+  "python": [3, 12],
+  "musl_minimum": [1, 2, 0],
+  "packages": [
+    {
+      "name": "unicorn",
+      "version": "2.1.4",
+      "wheel": "unicorn-2.1.4-cp37-abi3-musllinux_1_2_aarch64.whl",
+      "url": "https://files.pythonhosted.org/packages/70/38/ba5a051c844026e59ab6e0017db8cec77dbe20ab5f1d6edae1ce9d885b06/unicorn-2.1.4-cp37-abi3-musllinux_1_2_aarch64.whl",
+      "sha256": "01d744ba01c5cc68f1d7afe3d183f1868720fd440ec4eaedc4d1d5d9bf54b84c"
+    },
+    {
+      "name": "capstone",
+      "version": "5.0.9",
+      "wheel": "capstone-5.0.9-py3-none-musllinux_1_2_aarch64.whl",
+      "url": "https://files.pythonhosted.org/packages/b9/74/c178ac241892bb3668b633065bdbe6dc719c2aa54668d68a8e23a6753525/capstone-5.0.9-py3-none-musllinux_1_2_aarch64.whl",
+      "sha256": "69064219c814ad64af35469a7c4ddd19b730cacb96a1a796435ccde0e1567d05"
+    }
+  ]
+}

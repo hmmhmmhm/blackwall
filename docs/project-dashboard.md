@@ -64,6 +64,8 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0639 · Linux ARM64 contributor tests: pinned offline setup and Docker Desktop run verified (655 tests, 65 skipped); native Linux ownership mapping requires the documented preflight.
+
 - bw-0645 · hci-version-write-ready-boot-diagnostic · done: Audited the second original write-ready read and documented the following confirm boundary. See [the diagnosis](research/original-boot-hci-version-write-ready-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0644 · hci-reply-idle-shared-boot-diagnostic · done: Audited the original idle branch after a modeled reply and documented the next write-ready boundary. See [the diagnosis](research/original-boot-hci-reply-idle-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0643 · hci-reply-payload-shared-boot-diagnostic · done: Verified the original reply-payload receive and guest SRAM evidence before a separate idle-read boundary. See [the diagnosis](research/original-boot-hci-reply-payload-diagnosis.md). This does not change scope-v3 acceptance scores.

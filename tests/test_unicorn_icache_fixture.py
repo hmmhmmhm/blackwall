@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 import subprocess
+import platform
+import shutil
 import sys
 import tempfile
 import unittest
@@ -11,13 +13,19 @@ import firmware_runner
 from firmware_runner import run_main
 from verify_renode_icache import CASES,DATA_EXPECTED,compile_fixture,data_cache_enabled
 
+LLVM_OBJCOPY = ('/opt/homebrew/opt/llvm@21/bin/llvm-objcopy' if platform.system() == 'Darwin'
+                else shutil.which('llvm-objcopy'))
+LINUX_TOOLCHAIN_MISSING = any(shutil.which(name) is None for name in ('clang','ld.lld','llvm-objcopy'))
+
 class UnicornICacheTests(unittest.TestCase):
+ @unittest.skipIf(platform.system() == 'Linux' and LINUX_TOOLCHAIN_MISSING,
+                  'requires LLVM clang, ld.lld, and llvm-objcopy (optional on Linux)')
  def test_native_fixture_behaviors_also_hold_in_unicorn(self):
   for name,(mode,functional,violation,enabled,invalidations,results) in CASES.items():
    with self.subTest(name=name):
     with tempfile.TemporaryDirectory() as tmp:
      d=Path(tmp);compile_fixture(d,mode)
-     subprocess.run(['/opt/homebrew/opt/llvm@21/bin/llvm-objcopy','-O','binary',str(d/'fixture.elf'),str(d/'fixture.bin')],check=True,capture_output=True)
+     subprocess.run([LLVM_OBJCOPY,'-O','binary',str(d/'fixture.elf'),str(d/'fixture.bin')],check=True,capture_output=True)
      instances=[];original=firmware_runner.u.Uc
      def make_cpu(*args):
       cpu=original(*args);instances.append(cpu);return cpu
