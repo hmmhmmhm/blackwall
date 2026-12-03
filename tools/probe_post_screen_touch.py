@@ -296,11 +296,11 @@ def input_profile(mode):
 
 
 def make_variant(run_dir, profile_path, mode, private_root=None):
-    from run_original_boot_screen import derive, read_json, write_json, validate_profile
+    from run_original_boot_screen import canonical_profile, derive, read_json, write_json, validate_profile
     private_root = Path(private_root or PRIVATE).expanduser().resolve()
     profile = read_json(profile_path)
     validate_profile(profile)
-    components = variant_components(read_json(BASE))
+    components = variant_components(canonical_profile(profile['profile_id']))
 
     # Derive through the reviewed original boot launcher, then replace only private copies.
     derive(profile_path, private_root, run_dir, 'normal')
@@ -401,9 +401,13 @@ def audit_untouched_baseline(baseline, audit_output, base):
 
 
 def _audit_pair(output, baseline, audit_root):
-    from run_original_boot_screen import audit as audit_boot, decode_frame, logged_json
+    from run_original_boot_screen import V1_ID, audit as audit_boot, canonical_profile, decode_frame, logged_json
     results = {}
-    base = json.loads(BASE.read_text())
+    manifests = [output / mode / 'manifest.json' for mode in ('control', 'touch')]
+    versions = {json.loads(path.read_text())['profile']['profile_id'] for path in manifests if path.is_file()}
+    if len(versions)>1:
+        raise ValueError('Post-screen pair must use the same stock profile version')
+    base = canonical_profile(next(iter(versions), V1_ID))
     expected = {name: sha_bytes(data) for name, data in variant_components(base).items()}
     baseline_verified = audit_untouched_baseline(baseline, audit_root / 'untouched-baseline', base) if baseline else None
     for mode in ('control', 'touch'):

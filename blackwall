@@ -109,6 +109,8 @@ def report(args):
             from run_original_boot_screen import write_json
             write_json(profile_file, profile)
             validate_post_screen_source(profile, output)
+            from run_original_boot_screen import effective_stock_profile
+            profile_file = effective_stock_profile(profile, output) or profile_file
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError,
                 KeyError, TypeError, AttributeError):
             shutil.rmtree(output)
@@ -123,6 +125,9 @@ def report(args):
             profile = json.loads(profile_file.read_text())
             apply_images(output, profile, args.boot_image, args.main_image)
             pinned_inputs(output, profile_file)
+            if args.scenario in (None, 'normal') and not args.scenario_file:
+                from run_original_boot_screen import effective_stock_profile
+                profile_file = effective_stock_profile(profile, output) or profile_file
             command += ['--profile', str(profile_file), '--scenario', args.scenario or 'normal']
             if args.scenario_file:
                 command += ['--scenario-file', str(args.scenario_file.expanduser().resolve())]

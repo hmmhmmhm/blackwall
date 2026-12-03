@@ -26,7 +26,7 @@ Existing output is not overwritten. `--derive-only` stops after validation and p
 
 `execution_passed` means the Renode process exited successfully. `semantic_validation.passed` and the final `passed` separately check original boot/main order, stack-bank lineage, virtual wire ID/CRC correlation, UI/rendering, same-time guest RAM/frame equality, and all captured guards. The CLI exits with status 1 if display validation fails, even when the process exited normally.
 
-The initial observation is limited to 20 virtual seconds or 300 host seconds, with a 420-second container limit. It then applies a 1 ms virtual GPIO27 pulse, handles original UART requests and responses, and applies the existing functional cadence change from 10 to 167 MIPS at HP mode 22 during actual UI dispatch. It does not directly write the original PC, branches, TCB, queue/readiness, or memory. CPU, time, and all SRAM are compared before and after the cadence change. Read-only observation stops at post-store PC `0x560f6a` in the original GPU register writer at the first nonuniform completed frame.
+A fresh normal stock run uses the [timed v2 profile](../data/original-boot-stock24-timed-profile.json). A one-shot Renode virtual timer requests a pause at 20.0875 seconds. A monotonic 300-second host watchdog and the 420-second container limit remain independent. A clean early first frame can also stop the initial observation if its raw bytes, same-time guest SRAM and paused CPU state agree. The runner checks the stop before it applies a 1 ms virtual GPIO27 pulse, handles original UART requests and responses, and applies the existing functional cadence change from 10 to 167 MIPS at HP mode 22 during actual UI dispatch. It does not directly write the original PC, branches, TCB, queue/readiness, or memory. CPU, time, and all SRAM are compared before and after the cadence change. Read-only observation stops at post-store PC `0x560f6a` in the original GPU register writer at the first nonuniform completed frame.
 
 ## Independent audit without rerunning
 
@@ -38,7 +38,9 @@ The initial observation is limited to 20 virtual seconds or 300 host seconds, wi
 
 The audit writes a report to a new directory without modifying the original execution directory. It rechecks source/asset/retained-artifact SHA, consistency between the original native log and exported JSON, raw frame/guest RAM byte equality, and protection violations. For removed image dumps and pre/post-cadence copies, it uses per-original SHA/equality evidence calculated before cleanup; it does not claim to reread missing raw files.
 
-Input timing and fade values can vary slightly because of initial host polling. Repeated runs independently validate boot/main/UI/frame conditions with the same profile, sources, and initial assets. No claim is made that the complete CPU/time/raw-frame SHA is always identical. Each frame must match the actual guest RAM from the same time.
+The v1 profile remains available by passing `--profile docs/data/original-boot-stock24-profile.json`. Its initial endpoint depended on host polling. In a retained failure the touch started at 20.2482035 virtual seconds and the first five-millisecond window included an additional channel 4 UART request. The original request check stopped before a frame. The v2 20.0875-second endpoint was selected from successful virtual observations. It is a fixture for these exact inputs and provides no general firmware or hardware timing claim. Each reported frame must match the guest RAM from the same time.
+
+The public `blackwall report` command validates the extracted canonical stock v1 volume profile before creating a separate v2 effective profile in the private output for fresh normal or post-screen runs. Existing volumes are never updated. Saved captures are audited against their recorded version. The explicit unknown-marker, custom and IMU paths retain their own profiles and timing contracts.
 
 ## Failure input
 

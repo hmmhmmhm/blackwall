@@ -131,7 +131,10 @@ def build(capture, audit, dest, custom=None):
             raise ValueError('Initial pause and touch witness differ')
         if reason=='virtual-limit':
             metadata=read(capture/'manifest.json')['profile']
-            target_us=metadata.get('experiment',{}).get('observation_window_us',metadata['budgets']['initial_virtual_ms']*1000)
+            target_us=metadata.get('experiment',{}).get('observation_window_us')
+            if target_us is None:
+                budgets=metadata['budgets']
+                target_us=budgets['initial_virtual_us'] if 'initial_virtual_us' in budgets else budgets['initial_virtual_ms']*1000
             if stop-start<target_us*1000: raise ValueError('Initial window ended before its limit')
             timed.append(dict(time_us=stop//1000,text=f'[RUNNER] {target_us/1e6:g}s initial observation window reached; virtual input follows'))
     if uart_tx:
