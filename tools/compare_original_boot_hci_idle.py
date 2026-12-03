@@ -113,7 +113,7 @@ def verify_idle(record,native,report):
     return len(events)==3 and events[-1]['r0']==0
 
 
-def cleanup_retention_count(record,native,peer):
+def cleanup_retention_count(record,native,peer,*,write_boundary=0x549fce):
     if peer['retention_reads']==1:
         return 0
     low=[event for event in native['events'] if event['label']=='hci-idle-branch-low']
@@ -127,14 +127,15 @@ def cleanup_retention_count(record,native,peer):
         raise ValueError('Missing distinct original IOM6 cleanup call/return after idle LOW')
     if (peer['retention_reads']!=2 or record['after'] is None or record['after']['r0']!=0
             or len(low)!=1 or low[0]['pc']!=0x54a4d0 or low[0]['r0']!=0
-            or native['pc']!=0x549fce or native['registers'][0]!=ADDRESS
+            or native['pc']!=write_boundary or native['registers'][0]!=ADDRESS
             or guards!=[('guard',ADDRESS,4,'read',1)]
             or peer['final_peer']!=dict(state='WriteHeaderReady',headers=1,payloads=1,payload_bytes=4,frames=1,aborts=0)):
         raise ValueError('Later retention count lacks this original idle cleanup and write-ready stop')
     return 1
 
 
-def audit(folder,profile,components,lane,*,reference):
+def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
+          retention_count=cleanup_retention_count,extra_samples=0):
     output=folder/'exports'
     result=None
     later_retention=0
@@ -142,7 +143,7 @@ def audit(folder,profile,components,lane,*,reference):
         result=boot.read_json(output/NAME)
         if not boot.same(result,boot.logged_json((folder/'renode.log').read_text(),RECORD)):
             raise ValueError('HCI idle evidence differs from its native log')
-        later_retention=cleanup_retention_count(result,boot.read_json(output/'boot-reset.json'),
+        later_retention=retention_count(result,boot.read_json(output/'boot-reset.json'),
                                                  boot.read_json(output/payload.NAME))
 
     def verify_previous(record,native,report,ram):
@@ -150,8 +151,8 @@ def audit(folder,profile,components,lane,*,reference):
             return payload.verify_received_payload(record,native,report,ram)
         return verify_idle(result,native,report)
 
-    report=payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive,
-                        extra_samples=int(result is not None and result['after'] is not None),verify_received=verify_previous,
+    report=payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
+                        extra_samples=extra_samples+int(result is not None and result['after'] is not None),verify_received=verify_previous,
                         later_retention=later_retention)
     for prefix in ('initial-',''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
