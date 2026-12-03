@@ -130,14 +130,14 @@ def verify_header(record, native, report):
     return 'peer-readiness-sampled'
 
 
-def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0):
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_retention=0):
     output = folder / 'exports'
     record = None
     if lane == 'faceclaw38':
         record = boot.read_json(output / NAME)
         if not boot.same(record, boot.logged_json((folder / 'renode.log').read_text(), RECORD)):
             raise ValueError('HCI header evidence differs from its native log')
-    report = reset.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane,
+    report = reset.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane, later_retention=later_retention,
                          extra_samples=extra_samples+int(record is not None and record['after'] is not None))
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))

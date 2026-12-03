@@ -85,7 +85,7 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_reset(result, native, *, extra_samples=0):
+def verify_reset(result, native, *, extra_samples=0, later_retention=0):
     if (result['profile'], result['minimum_us'], result['busy_us'], result['ready_us']) != (
         'nominal-reset-hypothesis', 1, 10, 1000
     ):
@@ -97,7 +97,8 @@ def verify_reset(result, native, *, extra_samples=0):
     if assert_edge is None or release is None:
         return False
     earlier = [event['sequence'] for event in native['events'] if event['label'] == 'iom6-retention-return']
-    if (len(events) < 2 or len(earlier) != 1 or earlier[0] >= events[0]['sequence']
+    if (len(events) < 2 or len(earlier) != 1 + later_retention or earlier[0] >= events[0]['sequence']
+            or (later_retention and earlier[1] <= events[-1]['sequence'])
             or any(a['sequence'] >= b['sequence'] for a, b in zip(events, events[1:]))):
         raise ValueError('GPIO117 reset lacks original retention and GPIO93 call lineage')
     if ([event['r0'] for event in events[:2]] != [93, 93]
@@ -148,8 +149,8 @@ def verify_abort_clock(timer, native):
 
 
 
-def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0):
-    report = iom.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane)
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_retention=0):
+    report = iom.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane, later_retention=later_retention)
     output = folder / 'exports'
     for prefix in ('initial-', ''):
         check_windows((output / f'{prefix}guest-main.bin').read_bytes(),
@@ -163,7 +164,7 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, e
     timer = report['initial_stop']
     if timer['aborted'] or timer['halted']:
         verify_abort_clock(timer, native)
-    result['original_handshake_observed'] = verify_reset(result, native, extra_samples=extra_samples)
+    result['original_handshake_observed'] = verify_reset(result, native, extra_samples=extra_samples, later_retention=later_retention)
     report['gpio117_reset'] = result
     return report
 

@@ -77,12 +77,15 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_retention(result, native, raw_ram):
+def verify_retention(result, native, raw_ram, *, later_retention=0):
     if result['global_input'] != -1 or result['per_disable'] is not True or result['budget'] != 1:
         raise ValueError('IOM6 diagnostic changes global inputs or existing retention policy')
     before, after = result['before'], result['after']
     events = [event for event in native['events'] if event['label'].startswith('iom6-retention-')]
-    if [(event['label'], event['pc']) for event in events] != list(POINTS[:len(events)]):
+    expected_calls = POINTS * (1 + later_retention)
+    if (later_retention not in (0,1)
+            or [(event['label'], event['pc']) for event in events] != list(expected_calls[:len(events)])
+            or (later_retention and len(events)!=len(expected_calls))):
         raise ValueError('Original IOM6 retention execution differs from the pinned call')
     if after is None:
         return False
@@ -90,10 +93,10 @@ def verify_retention(result, native, raw_ram):
     if (not events or len(earlier) != 1 or earlier[0] >= events[0]['sequence']
             or any(a['sequence'] >= b['sequence'] for a, b in zip(events, events[1:]))):
         raise ValueError('IOM6 copy lacks ordered original startup lineage')
-    if (result['read_hits'] != 1 or result['store_hits'] != 1
+    if (result['read_hits'] != 1 + later_retention or result['store_hits'] != 1 + later_retention
             or before['sequence'] != events[0]['sequence'] or before['sequence'] != after['sequence']
             or before['instructions'] >= after['instructions']):
-        raise ValueError('Original IOM6 read and store were not observed once inside the pinned call')
+        raise ValueError('Original IOM6 read/store witnesses differ from the pinned calls')
     expected = dict(sp=0x200489a0, handle=HANDLE, module=6, vtor=0x438000, lr=CALL + 5,
                     global_input=-1, power_on=1, clock=0x1201, spi=0, dma_trigger=2,
                     submodule=0x20, config=2, software=64, pause_enable=0, irq_mask=0,
@@ -103,16 +106,16 @@ def verify_retention(result, native, raw_ram):
     if (before['pc'] != PC or before['r1'] != 0x40056000 or before['reads'] != 0
             or before['epoch'] == before['last_epoch'] or after['pc'] != STORE_AFTER
             or after['r1'] != REPRESENTATIVE or after['saved'] != REPRESENTATIVE
-            or after['flags'] != REPRESENTATIVE or after['reads'] != 1 or result['reads'] != 1
+            or after['flags'] != REPRESENTATIVE or after['reads'] != 1 or result['reads'] != 1 + later_retention
             or after['epoch'] != before['epoch'] or after['last_epoch'] != after['epoch']):
         raise ValueError('Original IOM6 copy or retention epoch differs from the model response')
     saved = HANDLE + 0x884 - 0x20000000
     if raw_ram[saved:saved + 4] != struct.pack('<I', REPRESENTATIVE):
         raise ValueError('Original retained CQFLAGS word differs from the stopped SRAM export')
-    return len(events) == len(POINTS)
+    return len(events) == len(expected_calls)
 
 
-def audit(folder, profile, components, lane, *, reference, derive_lane=derive):
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, later_retention=0):
     report = gpio27.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane)
     output = folder / 'exports'
     for prefix in ('initial-', ''):
@@ -126,7 +129,7 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive):
     if not boot.same(result, boot.logged_json((folder / 'renode.log').read_text(), RECORD)):
         raise ValueError('IOM6 retention export differs from its native log')
     result['original_return_observed'] = verify_retention(
-        result, boot.read_json(output / 'boot-reset.json'), (output / 'main-state-sram.bin').read_bytes())
+        result, boot.read_json(output / 'boot-reset.json'), (output / 'main-state-sram.bin').read_bytes(), later_retention=later_retention)
     report['iom6_retention'] = result
     return report
 

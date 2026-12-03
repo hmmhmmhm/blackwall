@@ -151,23 +151,24 @@ def verify_received_payload(record,native,report,ram):
     return True
 
 
-def audit(folder,profile,components,lane,*,reference):
+def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_samples=0,verify_received=verify_received_payload,later_retention=0):
     exports=folder/'exports'
     result=None
     if lane=='faceclaw38':
         result=boot.read_json(exports/NAME)
         if not boot.same(result,boot.logged_json((folder/'renode.log').read_text(),RECORD)):
             raise ValueError('HCI payload evidence differs from its native log')
-        if result['retention_reads']!=1:
+        if result['retention_reads']!=1+later_retention:
             raise ValueError('Unexpected later IOM6 retention count')
-    report=header.audit(folder,profile,components,lane,reference=reference,derive_lane=derive,
-                        extra_samples=int(result is not None and result['after'] is not None))
+    report=header.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
+                        extra_samples=extra_samples+int(result is not None and result['after'] is not None),
+                        later_retention=later_retention)
     for prefix in ('initial-',''):
         check_windows((exports/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
     if result is not None:
         native=boot.read_json(exports/'boot-reset.json')
         result['payload_ready_observed']=verify_payload(result,native,report)
-        result['payload_received']=verify_received_payload(result,native,report,(exports/'main-state-sram.bin').read_bytes())
+        result['payload_received']=verify_received(result,native,report,(exports/'main-state-sram.bin').read_bytes())
         report['hci_payload']=result
     return report
 
