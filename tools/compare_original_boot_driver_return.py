@@ -71,6 +71,15 @@ def prepare(root,profile,components,original_boot,main):
 
 
 def verify_observations(result,native):
+    points=verify_trace(result,native)
+    if points and points[-1]['pc']==END:
+        if (native['pc']!=END or native['instructions']!=points[-1]['instructions']
+                or native['halted'] is not True or native['cfsr'] or native['hfsr']):
+            raise ValueError('Caller decision lacks an exact clean terminal halt')
+    return points
+
+
+def verify_trace(result,native):
     if result['dropped'] or native['events_dropped']:
         raise ValueError('Driver observations dropped')
     points=[dict(zip(FIELDS,row,strict=True)) for row in result['rows']]
@@ -106,9 +115,6 @@ def verify_observations(result,native):
         if pc in rows and rows[pc]['r0']!=int(rows[pc]['reset_status']==0x0301ff04):
             raise ValueError('Original reset-status return disagrees with the sampled word')
     if END in rows:
-        if (native['pc']!=END or native['instructions']!=rows[END]['instructions']
-                or native['halted'] is not True or native['cfsr'] or native['hfsr']):
-            raise ValueError('Caller decision lacks an exact clean terminal halt')
         dfu=rows[0x4c96f2]['r0']
         if (bool(dfu)!=(0x4c9704 in rows)
                 or dfu and (rows[0x4c9704]['r0']!=1 or rows[0x4c9704]['r1']!=0x20078462
@@ -137,10 +143,27 @@ def audit(folder,profile,components):
     for prefix in ('initial-',''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),'faceclaw38',original.main_pin(profile,'faceclaw38'))
     report=gpio.audit(folder,profile,components,'faceclaw38',derive=derive)
+    trace,native,observation,points,ram,transaction_result=audit_trace(folder,report,verify_observations)
+    if trace is not None:
+        return trace
+    completed=points[-1]['pc']==END
+    if completed:
+        if report['outcome']!='unknown-stop' or observation['stop_reason']!='halted':
+            raise ValueError('Competing boundary at the proposed driver endpoint')
+        verify_terminal_memory(points[-1],native,ram)
+        report['outcome']='driver-return-complete'
+    elif report['outcome'] not in ('modeled-boundary','cpu-fault','watchdog-boundary'):
+        raise ValueError('First stop after version checkpoint is ambiguous')
+    return dict(report,hci_version_reply=transaction_result,
+                driver_return=dict(completed=completed,checkpoints=points))
+
+
+def audit_trace(folder,report,verify):
+    output=folder/'exports'
     read=previous.confirm.read_logged
     native=boot.read_json(output/'boot-reset.json')
     observation=read(folder,NAME,RECORD)
-    points=verify_observations(observation,native)
+    points=verify(observation,native)
     wire=read(folder,'wire-activation.json','BLACKWALL_BOOT_WIRE ')
     if (wire['requests'] or wire['replies'] or wire['stages'] or 'touch' in wire
             or wire['error']!='driver observation ends before wire activation'):
@@ -150,7 +173,7 @@ def audit(folder,profile,components):
         report['watchdog']=observation['stop_reason']
     if not points:
         if report['outcome'] in ('modeled-boundary','cpu-fault','watchdog-boundary'):
-            return dict(report,driver_return=dict(completed=False,checkpoints=[]))
+            return dict(report,driver_return=dict(completed=False,checkpoints=[])),native,observation,points,None,None
         raise ValueError('Driver checkpoint not observed and first stop is ambiguous')
     checkpoint=points[0]
     transaction=read(folder,version.NAME,version.RECORD)
@@ -172,16 +195,7 @@ def audit(folder,profile,components):
     preceding=read(folder,previous.version.NAME,previous.version.RECORD)
     if not previous.verify_sample(before,preceding,prefix,header,ram,final_stack_retained=False):
         raise ValueError('Missing original version confirmation before driver return')
-    completed=points[-1]['pc']==END
-    if completed:
-        if report['outcome']!='unknown-stop' or observation['stop_reason']!='halted':
-            raise ValueError('Competing boundary at the proposed driver endpoint')
-        verify_terminal_memory(points[-1],native,ram)
-        report['outcome']='driver-return-complete'
-    elif report['outcome'] not in ('modeled-boundary','cpu-fault','watchdog-boundary'):
-        raise ValueError('First stop after version checkpoint is ambiguous')
-    return dict(report,hci_version_reply=transaction_result,
-                driver_return=dict(completed=completed,checkpoints=points))
+    return None,native,observation,points,ram,transaction_result
 
 
 def main():

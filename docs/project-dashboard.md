@@ -64,6 +64,8 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0656 · Faceclaw BLE initialization: the original function returned after virtual receive-ring and IRQ setup; the file-open failure cause and IRQ delivery remain unverified.
+
 - bw-0654 · Stock IMU saved-pair audit: users can independently recheck private input/control captures without rerunning the emulator.
 
 - bw-0655 · Faceclaw driver return: original initialization returned zero and skipped the force-DFU store in the bounded virtual run; later initialization remains unverified.
