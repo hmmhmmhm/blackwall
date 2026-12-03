@@ -65,6 +65,12 @@ def inspect_volume(args):
         pinned_inputs(root, profile_file)
         print('Verified Docker volume:', args.volume)
         show_assets(profile)
+        try:
+            validate_post_screen_source(profile, root)
+        except ValueError:
+            print('Stock comparison scenarios: unavailable for this profile; see docs/architecture/docker-volume-workflow.md')
+        else:
+            print('Stock comparison scenarios: compatible (post-screen-touch, imu-stock)')
     return 0
 
 

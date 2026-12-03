@@ -2,7 +2,7 @@
 
 ## Using an older volume for comparison scenarios
 
-`post-screen-touch` and `imu-stock` require the current canonical stock profile and model pins. A volume created with an older or different profile can fail this check even when its firmware hashes match. The check stops before the emulator starts. Existing volumes are not modified.
+`post-screen-touch` and `imu-stock` require the current canonical stock profile and model pins. A volume created with an older or different profile can fail this check even when its firmware hashes match. The check stops before the emulator starts. Existing volumes are not modified. `blackwall doctor --volume <name>` also reports whether the volume is compatible with these comparison scenarios; this compatibility check does not run the emulator.
 
 Create a separate volume with the current stock profile and your original pinned firmware files. Replace the paths and choose an unused volume name:
 
