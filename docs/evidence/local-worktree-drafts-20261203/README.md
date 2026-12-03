@@ -5,3 +5,5 @@ These patches preserve tracked, uncommitted drafts found during the 2026-12-03 c
 `original-main-11-commits.patch.gz` contains the 11 local commits that were ahead of the old checkout’s recorded remote reference. Author email headers were removed. It is a text patch archive, not firmware or raw captures. The old checkout also contained additional modified and untracked files, some unavailable locally; this archive does not claim to preserve those files.
 
 `old-checkout-selected-documents.tar.gz` preserves 5 additional text documents and 78 sanitized historical JSON summaries found in the old checkout. Potential secrets, memory or payload fields, long data, and identifying paths were excluded or redacted. These are lossy summaries and do not replace original captures, firmware, or a complete checkout.
+
+`old-checkout-sanitized-test-logs.tar.gz` contains 0 additional historical text test logs with potentially sensitive lines and paths redacted. The logs are incomplete historical records, not executable tests or raw captures.
