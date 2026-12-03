@@ -5,8 +5,10 @@ import copy
 import hashlib
 import http.server
 import json
+import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -284,7 +286,151 @@ def run_imu_stock_report(workspace, profile_file):
     return 0
 
 
-def main():
+MAX_IMU_CAPTURE_FILE_BYTES = 64 * 1024 * 1024
+MAX_IMU_CAPTURE_TOTAL_BYTES = 512 * 1024 * 1024
+
+
+def _validate_imu_capture_tree(capture):
+    """Reject links, special files, and unreasonable input sizes before auditing."""
+    capture = Path(capture)
+    root_stat = capture.lstat()
+    if stat.S_ISLNK(root_stat.st_mode) or not stat.S_ISDIR(root_stat.st_mode):
+        raise ValueError('Each IMU lane must contain a real capture directory')
+    total = 0
+
+    def walk_error(error):
+        raise ValueError('Could not inspect every IMU capture file safely') from error
+
+    for directory, dirnames, filenames in os.walk(capture, followlinks=False, onerror=walk_error):
+        base = Path(directory)
+        for name in dirnames:
+            child = base / name
+            mode = child.lstat().st_mode
+            if stat.S_ISLNK(mode) or not stat.S_ISDIR(mode):
+                raise ValueError('IMU captures cannot contain symlinks or special files')
+        for name in filenames:
+            child = base / name
+            metadata = child.lstat()
+            if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
+                raise ValueError('IMU captures can contain regular files only; symlinks and special files are rejected')
+            if metadata.st_size > MAX_IMU_CAPTURE_FILE_BYTES:
+                raise ValueError('IMU capture file exceeds the 64 MiB size limit')
+            total += metadata.st_size
+    return total
+
+
+def _validate_imu_capture_reference(capture, name):
+    """Ensure manifest-derived filenames stay inside a captured lane."""
+    relative = Path(name) if isinstance(name, str) else None
+    if (relative is None or not name or not relative.parts or relative.is_absolute()
+            or '..' in relative.parts):
+        raise ValueError('IMU capture manifest contains an unsafe relative file reference')
+    current = capture
+    for index, part in enumerate(relative.parts):
+        current = current / part
+        metadata = current.lstat()
+        if stat.S_ISLNK(metadata.st_mode):
+            raise ValueError('IMU capture manifest cannot reference symlinks')
+        if index < len(relative.parts) - 1:
+            if not stat.S_ISDIR(metadata.st_mode):
+                raise ValueError('IMU capture manifest reference has a non-directory parent')
+        elif not stat.S_ISREG(metadata.st_mode):
+            raise ValueError('IMU capture manifest must reference regular files')
+        elif metadata.st_size > MAX_IMU_CAPTURE_FILE_BYTES:
+            raise ValueError('IMU capture manifest references a file above the 64 MiB size limit')
+
+
+def _validate_imu_manifest_references(capture, workspace):
+    """Bound files opened through saved manifests to the private run workspace."""
+    import run_original_boot_screen as boot
+
+    try:
+        manifest = json.loads((capture / 'manifest.json').read_text())
+        boot.validate_profile(manifest['profile'])
+        assets = manifest['assets']
+        if not isinstance(assets, dict) or set(assets) != set(manifest['profile']['assets']):
+            raise ValueError('IMU manifest asset set differs from its reviewed profile')
+        for spec in assets.values():
+            raw_path = spec['path']
+            if not isinstance(raw_path, str):
+                raise ValueError('IMU manifest asset path must be text')
+            path = Path(raw_path).expanduser()
+            if (not path.is_absolute() or '..' in path.parts
+                    or not path.is_relative_to(workspace)):
+                raise ValueError('IMU manifest assets must stay inside the private run workspace')
+            current = path
+            while current != workspace:
+                metadata = current.lstat()
+                if stat.S_ISLNK(metadata.st_mode):
+                    raise ValueError('IMU manifest assets cannot traverse symlinks')
+                if current == path:
+                    if not stat.S_ISREG(metadata.st_mode):
+                        raise ValueError('IMU manifest assets must be regular files')
+                    if metadata.st_size > MAX_IMU_CAPTURE_FILE_BYTES:
+                        raise ValueError('IMU manifest asset exceeds the 64 MiB size limit')
+                elif not stat.S_ISDIR(metadata.st_mode):
+                    raise ValueError('IMU manifest asset parent must be a real directory')
+                current = current.parent
+
+        components = manifest['components']
+        if not isinstance(components, dict) or set(components) != set(manifest['profile']['components']):
+            raise ValueError('IMU manifest component set differs from its reviewed profile')
+        for name in components:
+            _validate_imu_capture_reference(capture, name)
+
+        host_sources = manifest['host_sources']
+        expected_sources = {'runner-source.py', 'execute-source.py', 'process-source.py'}
+        if not isinstance(host_sources, dict) or set(host_sources) != expected_sources:
+            raise ValueError('IMU manifest host-source set is invalid')
+        for name in host_sources:
+            _validate_imu_capture_reference(capture, name)
+
+        artifact_manifest = capture / 'artifacts.json'
+        if artifact_manifest.exists():
+            artifacts = json.loads(artifact_manifest.read_text())
+            if not isinstance(artifacts, dict):
+                raise ValueError('IMU artifact manifest must be an object')
+            for name in artifacts:
+                _validate_imu_capture_reference(capture, name)
+    except (KeyError, TypeError, OSError, json.JSONDecodeError) as error:
+        raise ValueError('Could not validate all IMU manifest file references safely') from error
+
+
+def audit_imu_stock_pair(pair, output):
+    """Re-audit an existing private pair without launching the emulator."""
+    from imu_stock_scenario import audit_pair, private_report_workspace
+
+    supplied_pair = Path(pair).expanduser().absolute()
+    if supplied_pair.is_symlink():
+        raise ValueError('Pair directory cannot be a symlink')
+    pair = private_report_workspace(supplied_pair)
+    workspace = private_report_workspace(pair.parent.parent)
+    captures = (pair / 'input' / 'capture', pair / 'control' / 'capture')
+    total = 0
+    for lane, capture in zip(('input', 'control'), captures):
+        lane_dir = pair / lane
+        lane_mode = lane_dir.lstat().st_mode
+        if stat.S_ISLNK(lane_mode) or not stat.S_ISDIR(lane_mode):
+            raise ValueError('Each IMU lane must be a real directory')
+        if not capture.is_relative_to(pair):
+            raise ValueError('Both captures must be inside the pair directory')
+        total += _validate_imu_capture_tree(capture)
+        _validate_imu_manifest_references(capture, workspace)
+    if total > MAX_IMU_CAPTURE_TOTAL_BYTES:
+        raise ValueError('IMU pair exceeds the 512 MiB combined size limit')
+
+    supplied_output = Path(output).expanduser().absolute()
+    if supplied_output.is_symlink() or supplied_output.exists() or supplied_output.parent.resolve() != pair:
+        raise ValueError('Use a new output directory directly inside the pair directory')
+    result = audit_pair(captures[0], captures[1], supplied_output, workspace=pair)
+    if result.get('passed') is not True:
+        print('Stock IMU pair audit failed; the audit JSON was preserved.', file=sys.stderr)
+        return 1
+    print('Audit:', supplied_output / 'imu-paired-audit.json', flush=True)
+    return 0
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(prog='blackwall', description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('scenarios', help='List built-in scenarios')
@@ -305,6 +451,9 @@ def main():
     post_report.add_argument('--pair', type=Path, required=True, help='Private paired experiment directory')
     post_report.add_argument('--baseline', type=Path, required=True, help='Untouched private stock boot capture')
     post_report.add_argument('--output', type=Path, required=True, help='New private report directory')
+    imu_audit = sub.add_parser('imu-stock-audit', help='Re-audit a saved private stock IMU pair without rerunning')
+    imu_audit.add_argument('--pair', type=Path, required=True, help='Existing private pair directory containing input/capture and control/capture')
+    imu_audit.add_argument('--output', type=Path, required=True, help='New private audit directory directly inside the pair')
     init = sub.add_parser('setup', help='Import verified inputs into a new Docker volume')
     init.add_argument('--source', type=Path, required=True, help='Directory containing pinned model and snapshot inputs')
     init.add_argument('--profile', choices=['auto', 'imu', 'detailed', 'timed', 'stock'], default='auto')
@@ -325,7 +474,7 @@ def main():
     run.add_argument('--output', type=Path, help='New output directory outside the repository')
     run.add_argument('--serve', action='store_true')
     run.add_argument('--port', type=int, default=8765)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.command == 'scenarios':
             for name, description in SCENARIOS.items():
@@ -359,6 +508,8 @@ def main():
             print('Nearest / final changed pixels:', model['touch_comparison']['different_pixels'],
                   '/', model['touch_comparison']['final_different_pixels'], flush=True)
             return 0
+        if args.command == 'imu-stock-audit':
+            return audit_imu_stock_pair(args.pair, args.output)
         volume_name(args.volume)
         if args.command == 'setup':
             return setup(args)

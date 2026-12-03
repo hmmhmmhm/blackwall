@@ -29,6 +29,16 @@ The paired audit requires both original boot audits to pass, identical stock ass
 
 The paired audit saves its lane reports in its own directory and preserves the reports generated during the live run. The private report contains a summary only. Raw captures and firmware remain in the private output tree and are not copied into the report. The report has no external scripts or network connections.
 
+To re-audit an existing pair without starting Renode, point the command at its `run/pair` directory and choose a new output directory directly inside that pair:
+
+```sh
+python3 -B blackwall imu-stock-audit \
+  --pair "$HOME/Library/Application Support/Blackwall/<run>/run/pair" \
+  --output "$HOME/Library/Application Support/Blackwall/<run>/run/pair/independent-audit-again"
+```
+
+The command reads `input/capture` and `control/capture` in place and writes the usual `input-audit.json`, `control-audit.json`, `imu-paired-audit.json`, and lane boot-audit directories under the new output directory. Keep the enclosing private run workspace, because the saved manifests point to the pinned boot, main, SRAM, and ITCM inputs there. The pair and enclosing workspace must be owner-private and outside the repository. Captures and referenced inputs must be regular files only and stay within the 64 MiB per-file and 512 MiB combined capture limits. The command rejects references outside the workspace, symlinks, special files, and an existing output path before auditing. Exit status is `0` for a passing audit, `1` when the saved audit reports semantic failure (the JSON is retained), and `2` for invalid paths or an audit error. The command never runs or changes the captured emulator inputs.
+
 ## Verified run
 
 On 2026-12-03, a fresh run with the fixed initial stop completed both lanes and all nine paired audit checks. Both machines stopped at exactly 20.0875 virtual seconds for the original touch step. At 20.703627 virtual seconds, both reached the original first-screen checkpoint with gate 1, an empty ring, and the FIFO ready. Over the following 100 ms, the input lane consumed ten packets and the control lane consumed none. The control ring remained empty. Both windows ended without CPU, memory-policy, system-control, GPU, or protected-guard faults.
