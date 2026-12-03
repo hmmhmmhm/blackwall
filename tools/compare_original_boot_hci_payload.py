@@ -88,7 +88,7 @@ def prepare(root,lane,profile,components,original_boot,main):
     return gpio.prepare(root,lane,profile,components,original_boot,main,derive=derive)
 
 
-def verify_payload(record,native,report,*,later_header=False):
+def verify_payload(record,native,report,*,later_header=False,later_payload=False):
     before,after=record['before'],record['after']
     events=[event for event in native['events'] if event['label'].startswith('hci-payload-')]
     expected=[('hci-payload-check',PAYLOAD)]
@@ -96,6 +96,8 @@ def verify_payload(record,native,report,*,later_header=False):
         expected.append(('hci-payload-return',PAYLOAD+4))
     if later_header:
         expected.append(('hci-payload-check',PAYLOAD))
+    if later_payload:
+        expected.append(('hci-payload-return',PAYLOAD+4))
     if [(event['label'],event['pc']) for event in events]!=expected:
         raise ValueError('Unexpected original HCI payload read observations')
     if before is None or after is None:
@@ -153,7 +155,7 @@ def verify_received_payload(record,native,report,ram):
     return True
 
 
-def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_samples=0,verify_received=verify_received_payload,later_retention=0,later_header=False):
+def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_samples=0,verify_received=verify_received_payload,later_retention=0,later_header=False,later_payload=False):
     exports=folder/'exports'
     result=None
     if lane=='faceclaw38':
@@ -169,7 +171,7 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_sa
         check_windows((exports/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
     if result is not None:
         native=boot.read_json(exports/'boot-reset.json')
-        result['payload_ready_observed']=verify_payload(result,native,report,later_header=later_header)
+        result['payload_ready_observed']=verify_payload(result,native,report,later_header=later_header,later_payload=later_payload)
         result['payload_received']=verify_received(result,native,report,(exports/'main-state-sram.bin').read_bytes())
         report['hci_payload']=result
     return report

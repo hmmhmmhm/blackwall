@@ -174,7 +174,7 @@ def verify_cleanup_retention(record, native, peer):
     return 2
 
 
-def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_header=False):
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_header=False, later_payload=False, later_idle=False):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -196,7 +196,7 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, e
         return idle.cleanup_retention_count(record,raw,peer,write_boundary=CONFIRM)
     report = idle.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                         retention_count=retention_count,extra_samples=extra_samples+int(first_high)+int(confirmed),
-                        later_header=later_header)
+                        later_header=later_header,later_payload=later_payload,later_idle=later_idle)
     if confirmed and report['stop_pc'] == 0x54A6A0:
         peer = read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
         inputs = read_logged(folder,'main-input-state.json','BLACKWALL_MAIN_INPUT_STATE ')
