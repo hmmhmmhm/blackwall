@@ -1,0 +1,174 @@
+diff --git a/README.md b/README.md
+index 38813f7..f6dae16 100644
+--- a/README.md
++++ b/README.md
+@@ -11,7 +11,7 @@ Explore firmware boot, display changes, and virtual hardware events in one place
+ ![Python](https://img.shields.io/badge/CLI-Python%203-3776AB?style=flat-square&logo=python&logoColor=white)
+ ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-555?style=flat-square)
+
+-[Getting started](#getting-started) · [Booting stock firmware](#booting-stock-firmware) · [Scenarios](#scenarios) · [Commands](#commands) · [Video](docs/media/desktop-emulator-demo.mp4)
++[Getting started](#getting-started) · [Booting stock firmware](#booting-stock-firmware) · [Scenarios](#scenarios) · [Commands](#commands) · [Tests](#contributor-tests) · [Video](docs/media/desktop-emulator-demo.mp4)
+
+ [![Blackwall desktop emulator replay](docs/media/desktop-emulator-demo.gif)](docs/media/desktop-emulator-demo.mp4)
+
+@@ -117,6 +117,10 @@ python3 blackwall report --scenario-file scenarios/screen-boot.json --serve
+
+ Report timestamps use virtual time; some component locations in the 3D board model are estimates. No physical flashing or OTA is performed.
+
++## Contributor tests
++
++Set up the offline, hash-pinned Python environment and run the Python test suite with the [contributor test guide](docs/project/testing.md).
++
+ [Documentation](docs/README.md) · [Boot reproduction](docs/bootloader/original-boot-reproduction.md) · [Upstream projects and licenses](NOTICE.md) · [Work log](docs/data/work-log.tsv)
+
+ ## Verified so far
+diff --git a/docs/README.md b/docs/README.md
+index cc6a068..6b4984c 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -8,6 +8,7 @@
+ - [Firmware](firmware/README.md): image analysis and execution
+ - [Research](research/README.md): upstream projects and technical investigations
+ - [Project records](project/README.md): scope and progress
++- [Contributor tests](project/testing.md): offline pinned Python environment and test command
+ - [Data files](data/README.md): configuration, validation data, and work log
+ - [Dashboard](project-dashboard.md): generated progress status
+ - [Previous proposals](archive/README.md): ideas from before the current objective
+diff --git a/docs/data/work-log.tsv b/docs/data/work-log.tsv
+index 3df315e..f5ad3ad 100644
+--- a/docs/data/work-log.tsv
++++ b/docs/data/work-log.tsv
+@@ -1757,3 +1757,5 @@ ts	phase	decision	why	evidence	result	task_key	input_sha256	event	scope_ids	inpu
+ 2026-12-02T23:53:56.028798+00:00	bw-0629	Record work results	Restored the shared private-root export used by existing boot tools; the simulator venv full suite passed in an isolated checkout with 564 tests and 8 skips.	tools/run_original_boot_screen.py	done	boot-runner-private-api	ddd69592ce53422835b4feb7a75972cd76f4cbe2d21b235c8bea87e045944a76	finish	E16	"[""tools/run_boot_validation.py"", ""tools/run_original_boot_screen.py""]"
+ 2026-12-02T23:54:27.989440+00:00	bw-0630	Verify the original startup GPIO27 HIGH read in matched boot lanes	Use pinned consumer lineage to investigate the next modeled boundary without changing later touch input behavior		in-progress	startup-gpio27-shared-boot-diagnostic	d179a0cb61b32c2a41eb507ac317e96709ad69fc6329f933a03e06eda4e02436	start	E15	"[""docs/hardware/sensors-input/touch-gpio-event-request.md"", ""tools/compare_original_boot_xip.py""]"
+ 2026-12-02T23:59:19.440059+00:00	bw-0630	Record work results	Verified one matched startup GPIO27 HIGH read with pinned call lineage, preserving the stock frame and later touch budget; Faceclaw reached the next IOM6 CQFLAGS modeled boundary.	docs/research/original-boot-gpio27-startup-diagnosis.md	done	startup-gpio27-shared-boot-diagnostic	3d4433513130551100b21b77110f3aef8bd3e5958b17bb06edf431ffae173769	finish	E15	"[""docs/hardware/sensors-input/touch-gpio-event-request.md"", ""tools/compare_original_boot_xip.py""]"
++2026-12-03T00:01:54.968547+00:00	bw-0631	Document and verify offline full-suite setup	The repository supports offline hash-pinned simulator environments, but contributor-facing full test setup and one-command execution are difficult to find		in-progress	contributor-test-workflow	7e553fc3f8d0c8ab1c7a4e8322cc70a175f4e9ad8348e8fd357eaad1250b8bc2	start	E16	"[""README.md"", ""tests/test_setup_simulator.py"", ""tools/setup_simulator.py"", ""tools/simulator-wheels.json""]"
++2026-12-03T00:06:02.744856+00:00	bw-0631	Record work results	Added a discoverable contributor guide using the existing offline wheel-hash-enforcing setup tool; verified a fresh Python 3.14.4 macOS arm64 venv from the pinned local bundle and ran the full Python unittest suite (575 passed, 13 skipped). Documentation link checks passed (4 tests).	docs/project/testing.md; README.md	done	contributor-test-workflow	e40fa3d9767c94e7a2be9aa1a77ed48439ca1c7579d25eb4ad54089771139eb3	finish	E16	"[""README.md"", ""tests/test_setup_simulator.py"", ""tools/setup_simulator.py"", ""tools/simulator-wheels.json""]"
+diff --git a/docs/project-dashboard.md b/docs/project-dashboard.md
+index e6c200f..204ca49 100644
+--- a/docs/project-dashboard.md
++++ b/docs/project-dashboard.md
+@@ -1,82 +1,65 @@
+ # Blackwall Functional Verification Dashboard
+
+-> This published assessment used an empty private evidence root. Its 0/16
+-> score means the pinned private evidence was unavailable to the checker; it
+-> does not mean all emulator features failed. See the [clean main validation](project/clean-main-validation-2026-12-02.md)
+-> for the separately rerun stock scenarios and their limits.
+-
+ This dashboard assesses recorded evidence in the environment where it was generated. It does not rerun emulator scenarios or establish current behavior on other machines. Historical completion records do not establish full chipset precision.
+
+ See the [project entry document](../README.md) for the project overview.
+
+ Complete a G2 hardware emulator and development tools for functional verification that can execute original stock, Faceclaw, and new CFW candidates and reproduce and compare screen, input, sensor, communication, storage, reset, and failure behavior.
+
+-**Emulator acceptance conditions met: 0.0% (0/16) — scope v3**
++**Emulator acceptance conditions met: 62.5% (10/16) — scope v3**
+
+ Operational requirements: 0/0 (excluded from product progress).
+
+ This percentage counts verified acceptance criteria; it does not estimate workload or remaining time. Partial and unverified criteria are excluded from the numerator.
+ Each criterion has equal weight. More small tests do not increase progress until the corresponding acceptance criterion is met.
+-Natural app behavior: Evidence changed or missing: review required · Integrated screen: Evidence changed or missing: review required · New CFW registration: Evidence changed or missing: review required · Integrated execution tool: Evidence changed or missing: review required. Hardware approval boundaries remain separate.
++Natural app behavior: Evidence changed or missing: review required · Integrated screen: Done · New CFW registration: Done · Integrated execution tool: Evidence changed or missing: review required. Hardware approval boundaries remain separate.
+
+ | Area | Acceptance criteria | Completion |
+ | --- | ---: | ---: |
+-| Inputs and execution foundation | 0/4 | 0.0% |
+-| Services, storage, and reset | 0/4 | 0.0% |
+-| Screen, input, and sensors | 0/4 | 0.0% |
+-| Peer communication, comparison, and development workflow | 0/4 | 0.0% |
++| Inputs and execution foundation | 4/4 | 100.0% |
++| Services, storage, and reset | 2/4 | 50.0% |
++| Screen, input, and sensors | 2/4 | 50.0% |
++| Peer communication, comparison, and development workflow | 2/4 | 50.0% |
+
+ ## All acceptance criteria
+
+ | ID | Acceptance criteria | Status | Evidence |
+ | --- | --- | --- | --- |
+-| E01 | Pin inputs, assets, and models and reject unsuitable inputs | Evidence changed or missing: review required | [docs/offline-asset-revalidation.md](research/offline-asset-revalidation.md) |
+-| E02 | Reproduce original M55 reset execution and stop in a pinned environment | Evidence changed or missing: review required | [docs/simulator-environment.md](getting-started/simulator-environment.md) |
+-| E03 | Declared basic set of M55 exceptions, IRQ, and memory protection | Evidence changed or missing: review required | [docs/renode-memory-policy.md](architecture/renode-memory-policy.md) |
+-| E04 | Register new CFW candidate and check layout/compatibility profile | Evidence changed or missing: review required | [docs/firmware-candidate-registration.md](firmware/firmware-candidate-registration.md) |
++| E01 | Pin inputs, assets, and models and reject unsuitable inputs | Done | [docs/offline-asset-revalidation.md](research/offline-asset-revalidation.md) |
++| E02 | Reproduce original M55 reset execution and stop in a pinned environment | Done | [docs/simulator-environment.md](getting-started/simulator-environment.md) |
++| E03 | Declared basic set of M55 exceptions, IRQ, and memory protection | Done | [docs/renode-memory-policy.md](architecture/renode-memory-policy.md) |
++| E04 | Register new CFW candidate and check layout/compatibility profile | Done | [docs/firmware-candidate-registration.md](firmware/firmware-candidate-registration.md) |
+ | E05 | Process service and app events from original main reset | Evidence changed or missing: review required | [docs/native-main-boot-acceptance.md](firmware/native-main-boot-acceptance.md) |
+ | E06 | Virtual reset during execution and restart state | Evidence changed or missing: review required | [docs/active-board-reset-acceptance.md](hardware/power/active-board-reset-acceptance.md) |
+-| E07 | Guest persistent writes, restart reads, and range preservation | Evidence changed or missing: review required | [docs/kvtime-persistent-restart.md](hardware/cpu-memory/kvtime-persistent-restart.md) |
+-| E08 | Assess storage failures, interruptions, and version mismatches | Evidence changed or missing: review required | [docs/storage-failure-acceptance.md](research/storage-failure-acceptance.md) |
+-| E09 | Natural main UI → render → submit → 576×288 viewer | Evidence changed or missing: review required | [docs/first-native-dashboard-frame.md](hardware/display-gpu/first-native-dashboard-frame.md) |
+-| E10 | Continuous screen refresh according to firmware time and events | Evidence changed or missing: review required | [docs/post-screen-boot-lifecycle.md](bootloader/post-screen-boot-lifecycle.md) |
++| E07 | Guest persistent writes, restart reads, and range preservation | Done | [docs/kvtime-persistent-restart.md](hardware/cpu-memory/kvtime-persistent-restart.md) |
++| E08 | Assess storage failures, interruptions, and version mismatches | Done | [docs/storage-failure-acceptance.md](research/storage-failure-acceptance.md) |
++| E09 | Natural main UI → render → submit → 576×288 viewer | Done | [docs/first-native-dashboard-frame.md](hardware/display-gpu/first-native-dashboard-frame.md) |
++| E10 | Continuous screen refresh according to firmware time and events | Done | [docs/post-screen-boot-lifecycle.md](bootloader/post-screen-boot-lifecycle.md) |
+ | E11 | Virtual touch/input → original consumption → state/screen change | Evidence changed or missing: review required | [docs/input-acceptance.md](research/input-acceptance.md) |
+ | E12 | Virtual sensor samples → FIFO/IRQ → original consumption | Evidence changed or missing: review required | [docs/sensor-task-consumption.md](hardware/sensors-input/sensor-task-consumption.md) |
+-| E13 | Virtual phone/peer messages → app behavior | Evidence changed or missing: review required | [docs/runtime-att-time-device-ingress.md](architecture/runtime-att-time-device-ingress.md) |
++| E13 | Virtual phone/peer messages → app behavior | Done | [docs/runtime-att-time-device-ingress.md](architecture/runtime-att-time-device-ingress.md) |
+ | E14 | Disconnect, delay, malformed messages, and reconnect/failure | Evidence changed or missing: review required | [docs/runtime-peer-failure-contract.md](architecture/runtime-peer-failure-contract.md) |
+-| E15 | Compare stock/new CFW in the same scenarios and assess regressions | Evidence changed or missing: review required | [docs/firmware-comparison-acceptance.md](firmware/firmware-comparison-acceptance.md) |
++| E15 | Compare stock/new CFW in the same scenarios and assess regressions | Done | [docs/firmware-comparison-acceptance.md](firmware/firmware-comparison-acceptance.md) |
+ | E16 | One-command execution, scenarios, frame/events, and comparison report | Evidence changed or missing: review required | [docs/development-tools-acceptance.md](project/development-tools-acceptance.md) |
+
+ ## Current integration stage
+
+-**First-screen verification checklist (including API diagnostics): 0/6 (0.0%)**
++**First-screen verification checklist (including API diagnostics): 5/6 (83.3%)**
+
+ This stage percentage is not added to overall acceptance progress. Stage completion is verified using evidence hashes and verdicts.
+
+ | Stage | Acceptance criteria | Status |
+ | --- | --- | --- |
+-| M1 | Pin three originals' reset execution, saved context, RTOS waits, and provenance | Evidence changed or missing: review required |
+-| M2 | Establish causality between display activation producer and UI initialization input at API diagnostic boundary | Evidence changed or missing: review required |
++| M1 | Pin three originals' reset execution, saved context, RTOS waits, and provenance | Done |
++| M2 | Establish causality between display activation producer and UI initialization input at API diagnostic boundary | Done |
+ | M3 | Execute preparation helpers and state transitions in original code to replace stub diagnostics | Evidence changed or missing: review required |
+-| M4 | Original scheduler resumes actual display task and invokes UI/render | Evidence changed or missing: review required |
+-| M5 | Generate and capture full guest frame from original render/submission | Evidence changed or missing: review required |
+-| M6 | Reproduce first screen from reset under same profile and compare pixels/failures | Evidence changed or missing: review required |
++| M4 | Original scheduler resumes actual display task and invokes UI/render | Done |
++| M5 | Generate and capture full guest frame from original render/submission | Done |
++| M6 | Reproduce first screen from reset under same profile and compare pixels/failures | Done |
+
+ ## Current work and next steps
+
+-- bw-0630 · startup-gpio27-shared-boot-diagnostic · done: Verified a bounded startup HIGH read in matched original-boot lanes; Faceclaw next reached the IOM6 CQFLAGS boundary. See [the diagnosis](research/original-boot-gpio27-startup-diagnosis.md). This does not change scope-v3 acceptance scores.
+-- bw-0629 · boot-runner-private-api · done: Restored the private-root export used by legacy boot tools; targeted imports and the simulator-venv test suite were verified.
+-- bw-0628 · font-missing-shared-boot-diagnostic · done: Tested the existing invalid-font-header diagnostic in matched boot lanes; Faceclaw reached a GPIO27 model boundary. See [the diagnosis](research/original-boot-xip-diagnosis.md). This does not change scope-v3 acceptance scores.
+-- bw-0627 · gpio156-common-boot-contract · done: Reaudited competing stops and verified a bounded virtual LOW input in both original-boot lanes; the candidate then reached a separate XIP model boundary. See [the comparison](research/original-boot-gpio156-comparison.md). This does not change scope-v3 acceptance scores.
+-- bw-0626 · candidate-original-boot-comparison · done: Compared stock and a pinned Faceclaw candidate under the same original boot and model. The candidate reached its reset, then stopped at a modeled GPIO boundary before a screen; see [the diagnostic](research/original-boot-candidate-comparison.md). This does not change scope-v3 acceptance scores.
+-- bw-0625 · imu-original-boot-scenario · done: Verified a virtual IMU input and matched no-input control after original stock boot from a prepared volume; see [the scenario](research/stock24-natural-imu-scenario.md). This does not change scope-v3 acceptance scores.
+-- bw-0624 · post-screen-cli-scenario · done: Ran a fresh baseline, control, and touch comparison from a prepared stock volume in a clean checkout; see [the experiment](bootloader/post-screen-touch.md). This does not change scope-v3 acceptance scores.
+-- bw-0622 · post-screen-touch-comparison · done: Verified a bounded stock 2.4 virtual touch and no-input pair after the first screen; see [the experiment](bootloader/post-screen-touch.md). This does not change scope-v3 acceptance scores.
+-- bw-0623 · post-screen-report-hardening · done: Reaudited pinned components and timing, and restricted the private report to local resources.
+-
+ - bw-0615 · translate-project-documents · in-progress: User requested English throughout, translated individually
+-- bw-0620 · touch-frame-comparison-report · done: Added strict raw-tick alignment and capped manual frame-pair comparison. E16 wording, denominator, and the dashboard's empty-private-evidence caveat remain unchanged; see [verification notes](research/virtual-touch-frame-comparison.md).
+-- bw-0621 · touch-frame-comparison-report · done: Added common-scale enhanced frame preview; changed-pixel counts and masks remain based on raw frames.
+
+ - bw490: Final comparison of scope v3's 16 acceptance conditions, actual file pins, semantic reaudit, and current candidate CLI execution/comparison. Judgments and limits follow docs/emulator-final-audit.md and private:simulator/final-completion-audit-bw490/report.json.
+ - The current goal is complete within the declared one-temple functional verification scope. Proceed with additional features, long-duration execution, and fidelity expansion after separately defining scope/acceptance with the user.
+diff --git a/docs/project/README.md b/docs/project/README.md
+index 52310b0..7ca45d2 100644
+--- a/docs/project/README.md
++++ b/docs/project/README.md
+@@ -1,6 +1,6 @@
+ # Project goals and progress records
+
+-This directory contains 12 documents.
++This directory contains 13 documents.
+
+ [Documentation index](../README.md)
+
+@@ -16,5 +16,6 @@ This directory contains 12 documents.
+ - [portable emulator progress](portable-emulator-progress.md)
+ - [progress tracking](progress-tracking.md)
+ - [project brief](project-brief.md)
++- [testing](testing.md)
+ - [document reorganization](document-reorganization.md)
+ - [English translation progress](english-translation-progress.md)

@@ -1,0 +1,42 @@
+diff --git a/docs/data/work-log.tsv b/docs/data/work-log.tsv
+index b298448..4a267e8 100644
+--- a/docs/data/work-log.tsv
++++ b/docs/data/work-log.tsv
+@@ -1751,3 +1751,5 @@ ts	phase	decision	why	evidence	result	task_key	input_sha256	event	scope_ids	inpu
+ 2026-12-02T23:04:55.353592+00:00	bw-0626	Record work results	Compared exact stock and Faceclaw images under the same original boot and model; stock reached a verified screen, while candidate handoff reached a bounded GPIO156 model restriction before screen; re-audited saved evidence and negative controls.	docs/research/original-boot-candidate-comparison.md	done	candidate-original-boot-comparison	0b318918c1628df3b8bef154c352de48e41ed35797125a5753ea706c14b998f0	finish	E15	"[""docs/research/current-model-comparison.md"", ""tools/run_original_boot_screen.py""]"
+ 2026-12-02T23:29:32.579126+00:00	bw-0627	Audit stop classification and test a bounded common GPIO156 consumer contract	Separate competing stops and evaluate previously evidenced GPIO behavior after original boot without weakening the default model		in-progress	gpio156-common-boot-contract	5edc59701747d225083763cb9d71263a47f06a6a23190cd8178aca3bc949a49b	start	E15	"[""docs/research/original-boot-candidate-comparison.md"", ""tools/compare_original_boot_candidate.py""]"
+ 2026-12-02T23:40:15.975080+00:00	bw-0627	Record work results	Reaudited ambiguous stops and verified a matched LOW GPIO156 contract in fresh stock and Faceclaw boot lanes; stock frame was preserved and candidate reached the next XIP model boundary without relaxing it.	docs/research/original-boot-gpio156-comparison.md	done	gpio156-common-boot-contract	0050797bcfcfcc7f8dfe35ba9fdd13cdd5938df43f0011a4c2f1d6dcc85142f7	finish	E15	"[""docs/research/original-boot-candidate-comparison.md"", ""tools/compare_original_boot_candidate.py""]"
++2026-12-02T23:51:23.745136+00:00	bw-0628	Restore the original boot runner private-root API and verify the full suite	The base checkout exports runner internals used by multiple boot, restore, probe, and CLI callers; imports now fail because PRIVATE is missing		in-progress	boot-runner-private-api	4682e8c466b09236bf998577e8d2cd2262c9a87e9a2f63fa874728da7afd8a4b	start	E16	"[""tools/run_boot_validation.py"", ""tools/run_original_boot_screen.py"", ""tools/run_restored_boot.py""]"
++2026-12-02T23:52:49.360753+00:00	bw-0628	Record work results	Restored the shared PRIVATE export; targeted caller regressions passed (42 tests) and the complete venv-02 suite passed (564 tests, 8 skipped). No private report file was created by the suite.	tools/run_original_boot_screen.py; tests/test_original_boot_screen.py	done	boot-runner-private-api	90caa62be0552a2fbbf4dcf02100b7583de56311c0e0fa5112eb214c5b9469e4	finish	E16	"[""tools/run_boot_validation.py"", ""tools/run_original_boot_screen.py"", ""tools/run_restored_boot.py""]"
+diff --git a/tests/test_original_boot_screen.py b/tests/test_original_boot_screen.py
+index a96edb3..26eacae 100644
+--- a/tests/test_original_boot_screen.py
++++ b/tests/test_original_boot_screen.py
+@@ -9,11 +9,14 @@ import unittest
+ import zlib
+
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+-from run_original_boot_screen import assess, checked_asset, checked_path, valid_frame, decode_frame, scenario_component, validate_runtime, derive, PROFILE, render_preview
++from run_original_boot_screen import assess, checked_asset, checked_path, valid_frame, decode_frame, scenario_component, validate_runtime, derive, PROFILE, PRIVATE, render_preview
+
+ FIXTURE=Path(__file__).parent/'fixtures/original-boot-screen-observation.json'
+
+ class OriginalBootScreenTests(unittest.TestCase):
++    def test_private_root_keeps_shared_application_support_contract(self):
++        self.assertEqual(PRIVATE, Path.home()/'Library/Application Support/Blackwall')
++
+     def fixture(self):return json.loads(FIXTURE.read_text())
+     def passed(self,value):return all(assess(value).values())
+     def test_real_record_shape(self):self.assertTrue(self.passed(self.fixture()))
+diff --git a/tools/run_original_boot_screen.py b/tools/run_original_boot_screen.py
+index 2ae4803..4daff53 100644
+--- a/tools/run_original_boot_screen.py
++++ b/tools/run_original_boot_screen.py
+@@ -16,6 +16,7 @@ import zlib
+ from run_renode_m55_probe import execute
+
+ ROOT=Path(__file__).resolve().parents[1]
++PRIVATE=Path.home()/'Library/Application Support/Blackwall'
+ PROFILE=ROOT/'docs/data/original-boot-stock24-profile.json'
+ COMPONENTS={'strict.cs','board.repl','probe.resc','run.py','input-delay.cs','screen-observer.cs'}
+ BOOT_POINTS=[('boot-reset',0x432cb2),('boot-crt',0x432cd4),('boot-fpu',0x432cf0),('boot-c-init',0x432d14),('boot-data-init',0x432d34),('boot-main',0x41b862),('boot-init-dispatch',0x41fa08),('boot-board-init',0x430536),('boot-manager',0x42e650),('stock-handoff',0x42dfe8),('main-reset',0x5fbe3e)]
