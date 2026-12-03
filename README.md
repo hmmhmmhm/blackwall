@@ -122,7 +122,7 @@ Report timestamps use virtual time; some component locations in the 3D board mod
 
 ## Contributor tests
 
-Set up the offline, hash-pinned Python environment and run the Python test suite with the [contributor test guide](docs/project/testing.md).
+Set up the offline, hash-pinned Python environment and run the Python test suite with the [contributor test guide](docs/project/testing.md). To reconstruct stock inputs after cleanup, see [workspace restoration](docs/getting-started/restore-after-cleanup.md).
 
 [Documentation](docs/README.md) · [Boot reproduction](docs/bootloader/original-boot-reproduction.md) · [Upstream projects and licenses](NOTICE.md) · [Work log](docs/data/work-log.tsv)
 

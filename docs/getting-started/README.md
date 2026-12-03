@@ -9,3 +9,5 @@ This directory contains three documents.
 - [Emulator report quickstart](emulator-report-quickstart.md)
 - [Fresh simulator workspace](fresh-simulator-workspace.md)
 - [Simulator environment](simulator-environment.md)
+
+- [Restore a workspace after cleanup](restore-after-cleanup.md)

@@ -15,3 +15,5 @@ The original tool files remain in `tools/` to preserve existing commands, Python
 | [support](support/README.md) | Common tools and helper scripts | 101 |
 
 See the [project README](../README.md) and [execution guide](../docs/getting-started/emulator-report-quickstart.md) for startup commands.
+
+- [Blackwall fast triage](blackwall-triage/README.md): read-only classification report from an existing private ledger.
