@@ -7,3 +7,5 @@ These patches preserve tracked, uncommitted drafts found during the 2026-12-03 c
 `old-checkout-selected-documents.tar.gz` preserves 5 additional text documents and 78 sanitized historical JSON summaries found in the old checkout. Potential secrets, memory or payload fields, long data, and identifying paths were excluded or redacted. These are lossy summaries and do not replace original captures, firmware, or a complete checkout.
 
 `old-checkout-sanitized-test-logs.tar.gz` contains 21 additional historical text test logs with potentially sensitive lines and paths redacted. The logs are incomplete historical records, not executable tests or raw captures.
+
+`private-capture-summary.json.gz` contains allowlisted scalar results extracted from 4207 of 5000 bounded local audit/report JSON files (scan status: bounded). Paths are relative, and raw payloads, memory, firmware, identifiers, and free text are omitted. It cannot reconstruct or independently authenticate the original captures.
