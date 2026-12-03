@@ -8,6 +8,7 @@
 - [Firmware](firmware/README.md): image analysis and execution
 - [Research](research/README.md): upstream projects and technical investigations
 - [Project records](project/README.md): scope and progress
+- [Contributor tests](project/testing.md): offline pinned Python environment and test command
 - [Data files](data/README.md): configuration, validation data, and work log
 - [Dashboard](project-dashboard.md): generated progress status
 - [Previous proposals](archive/README.md): ideas from before the current objective

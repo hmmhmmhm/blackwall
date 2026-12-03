@@ -1,6 +1,6 @@
 # Project goals and progress records
 
-This directory contains 12 documents.
+This directory contains 13 documents.
 
 [Documentation index](../README.md)
 
@@ -16,5 +16,6 @@ This directory contains 12 documents.
 - [portable emulator progress](portable-emulator-progress.md)
 - [progress tracking](progress-tracking.md)
 - [project brief](project-brief.md)
+- [testing](testing.md)
 - [document reorganization](document-reorganization.md)
 - [English translation progress](english-translation-progress.md)

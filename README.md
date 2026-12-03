@@ -11,7 +11,7 @@ Explore firmware boot, display changes, and virtual hardware events in one place
 ![Python](https://img.shields.io/badge/CLI-Python%203-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-555?style=flat-square)
 
-[Getting started](#getting-started) · [Booting stock firmware](#booting-stock-firmware) · [Scenarios](#scenarios) · [Commands](#commands) · [Video](docs/media/desktop-emulator-demo.mp4)
+[Getting started](#getting-started) · [Booting stock firmware](#booting-stock-firmware) · [Scenarios](#scenarios) · [Commands](#commands) · [Tests](#contributor-tests) · [Video](docs/media/desktop-emulator-demo.mp4)
 
 [![Blackwall desktop emulator replay](docs/media/desktop-emulator-demo.gif)](docs/media/desktop-emulator-demo.mp4)
 
@@ -116,6 +116,10 @@ python3 blackwall report --scenario-file scenarios/screen-boot.json --serve
 | `python3 blackwall faceclaw38 --main-image /path/to/main.bin --output /path/to/new-folder` | Run the reviewed Faceclaw 38 main-reset test |
 
 Report timestamps use virtual time; some component locations in the 3D board model are estimates. No physical flashing or OTA is performed.
+
+## Contributor tests
+
+Set up the offline, hash-pinned Python environment and run the Python test suite with the [contributor test guide](docs/project/testing.md).
 
 [Documentation](docs/README.md) · [Boot reproduction](docs/bootloader/original-boot-reproduction.md) · [Upstream projects and licenses](NOTICE.md) · [Work log](docs/data/work-log.tsv)
 
