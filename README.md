@@ -115,6 +115,7 @@ python3 blackwall report --scenario-file scenarios/screen-boot.json --serve
 | `python3 blackwall report --scenario imu-stock --serve` | Compare virtual IMU input with a no-input control after original stock boot; see [the scenario](docs/research/stock24-natural-imu-scenario.md) |
 | `python3 blackwall report --help` | Show firmware, output, and other options |
 | `python3 blackwall post-screen-report --help` | Audit a private paired post-screen touch run and render its [comparison report](docs/bootloader/post-screen-touch.md) |
+| `python3 blackwall imu-stock-audit --help` | Re-audit a saved private IMU input/control pair without rerunning the emulator |
 | `python3 blackwall faceclaw38 --main-image /path/to/main.bin --output /path/to/new-folder` | Run the reviewed Faceclaw 38 main-reset test |
 
 Report timestamps use virtual time; some component locations in the 3D board model are estimates. No physical flashing or OTA is performed.
