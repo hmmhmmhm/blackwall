@@ -112,8 +112,8 @@ def verify_retention(result, native, raw_ram):
     return len(events) == len(POINTS)
 
 
-def audit(folder, profile, components, lane, *, reference):
-    report = gpio27.audit(folder, profile, components, lane, reference=reference, derive_lane=derive)
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive):
+    report = gpio27.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane)
     output = folder / 'exports'
     for prefix in ('initial-', ''):
         check_windows((output / f'{prefix}guest-main.bin').read_bytes(),
