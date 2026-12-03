@@ -141,7 +141,13 @@ def expected_spec(mode):
                 packet_count=10, window_slices=20, slice_ms=5, pulse_microseconds=8)
 
 
+def require_private_workspace_owner_support():
+    if not callable(getattr(os, 'getuid', None)):
+        raise ValueError('The imu-stock workflow requires os.getuid support (Unix); native Windows is not supported')
+
+
 def private_report_workspace(workspace):
+    require_private_workspace_owner_support()
     workspace = Path(workspace).expanduser().resolve()
     metadata = workspace.stat()
     if (workspace.is_relative_to(ROOT) or not stat.S_ISDIR(metadata.st_mode)

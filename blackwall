@@ -87,6 +87,9 @@ def report(args):
         raise ValueError('--scenario and --scenario-file cannot be combined')
     if not 1 <= args.port <= 65535:
         raise ValueError('--port must be 1..65535')
+    if args.scenario == 'imu-stock':
+        from imu_stock_scenario import require_private_workspace_owner_support
+        require_private_workspace_owner_support()
     output = args.output.expanduser().resolve() if args.output else Path(tempfile.gettempdir()) / ('blackwall-report-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid4().hex[:8])
     if output.exists() or output.is_relative_to(ROOT):
         raise ValueError('Output must be a new directory outside the repository')

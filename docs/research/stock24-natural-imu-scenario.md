@@ -2,6 +2,8 @@
 
 The `imu-stock` scenario runs two fresh stock 2.4 boots from the original bootloader reset through the first complete virtual screen. It checks the natural sensor-ready state before the input lane enqueues any samples.
 
+The fresh scenario and saved-pair audit require a host Python with `os.getuid()` support so the workflow can verify POSIX owner identity and private directory permissions. Native Windows is currently unsupported for these two commands; they fail before creating output or extracting the volume. This check does not establish platform support for other Blackwall commands.
+
 ## Run
 
 Prepare a dedicated Blackwall volume with the pinned stock 2.4 bootloader and main image. Then run:
