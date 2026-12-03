@@ -117,8 +117,8 @@ def verify_startup(result, native):
     return len(observed) == len(expected)
 
 
-def audit(folder, profile, components, lane, *, reference):
-    report = xip.audit(folder, profile, components, lane, reference=reference, derive_lane=derive)
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive):
+    report = xip.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane)
     for prefix in ('initial-', ''):
         check_windows((folder / 'exports' / f'{prefix}guest-main.bin').read_bytes(),
                       lane, original.main_pin(profile, lane))

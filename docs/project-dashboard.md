@@ -64,6 +64,7 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0631 · iom6-retention-shared-boot-diagnostic · done: Verified a bounded synthetic IOM6 retention copy in the candidate, which next reached a GPIO117 model boundary. See [the diagnosis](research/original-boot-iom6-retention-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0632 · contributor-offline-tests · done: Documented the offline Python contributor test workflow and verified it with a newly created pinned environment.
 - bw-0630 · startup-gpio27-shared-boot-diagnostic · done: Verified a bounded startup HIGH read in matched original-boot lanes; Faceclaw next reached the IOM6 CQFLAGS boundary. See [the diagnosis](research/original-boot-gpio27-startup-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0629 · boot-runner-private-api · done: Restored the private-root export used by legacy boot tools; targeted imports and the simulator-venv test suite were verified.
