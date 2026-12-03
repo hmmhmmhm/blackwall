@@ -135,7 +135,7 @@ def cleanup_retention_count(record,native,peer,*,write_boundary=0x549fce):
 
 
 def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
-          retention_count=cleanup_retention_count,extra_samples=0):
+          retention_count=cleanup_retention_count,extra_samples=0,later_header=False):
     output=folder/'exports'
     result=None
     later_retention=0
@@ -153,7 +153,7 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
 
     report=payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                         extra_samples=extra_samples+int(result is not None and result['after'] is not None),verify_received=verify_previous,
-                        later_retention=later_retention)
+                        later_retention=later_retention,later_header=later_header)
     for prefix in ('initial-',''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
     if result is not None:
@@ -162,7 +162,7 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
             raise ValueError('Original idle sample does not follow the accepted payload readiness sample')
         result['original_low_branch']=verify_idle(result,boot.read_json(output/'boot-reset.json'),report)
         if later_retention:
-            result['cleanup_retention']=dict(later_reads=1,distinct_eligible_epoch_inferred=True,second_epoch=None)
+            result['cleanup_retention']=dict(later_reads=later_retention,distinct_eligible_epoch_inferred=True,second_epoch=None)
         report['hci_idle']=result
     return report
 

@@ -64,6 +64,7 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0641 and bw-0642 · HCI write-confirm and reply-ready diagnostics · done: Audited the original confirmation, modeled command acceptance and second header; the candidate next reached the reply-payload boundary. See [write confirmation](research/original-boot-hci-write-confirm-diagnosis.md) and [reply readiness](research/original-boot-hci-reply-ready-diagnosis.md). These do not change scope-v3 acceptance scores.
 - bw-0640 · hci-write-ready-shared-boot-diagnostic · done: Audited the original prepared command and modeled write-ready read before a separate confirm-read boundary. See [the diagnosis](research/original-boot-hci-write-ready-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0638 · hci-idle-shared-boot-diagnostic · done: Verified the original idle read after the modeled HCI payload and documented the subsequent write-ready boundary. See [the diagnosis](research/original-boot-hci-idle-diagnosis.md). This does not change scope-v3 acceptance scores.
 - bw-0636 · hci-payload-ready-shared-boot-diagnostic · done: Audited the modeled header-to-payload transition and original receive before a separate idle-read boundary. See [the diagnosis](research/original-boot-hci-payload-diagnosis.md). This does not change scope-v3 acceptance scores.

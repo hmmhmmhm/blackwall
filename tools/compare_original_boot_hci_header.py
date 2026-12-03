@@ -69,13 +69,16 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_header(record, native, report):
+def verify_header(record, native, report, *, later_header=False):
     before, after = record['before'], record['after']
     events = [event for event in native['events'] if event['label'].startswith('hci-header-')]
     expected = [('hci-header-check', HEADER)]
     if after is not None:
         expected.append(('hci-header-accepted-read', HEADER + 4))
-    if (record['read_hits'] != 1 or record['return_hits'] != int(after is not None)
+    if later_header:
+        expected.extend((('hci-header-check', HEADER), ('hci-header-accepted-read', HEADER + 4)))
+    if (record['read_hits'] != 1+int(later_header)
+            or record['return_hits'] != int(after is not None)+int(later_header)
             or [(event['label'], event['pc']) for event in events] != expected):
         raise ValueError('HCI initial header read lacks exact guest instruction evidence')
     prior = [event['sequence'] for event in native['events'] if event['label'] == 'gpio117-exit-high-wait']
@@ -130,7 +133,7 @@ def verify_header(record, native, report):
     return 'peer-readiness-sampled'
 
 
-def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_retention=0):
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_retention=0, later_header=False):
     output = folder / 'exports'
     record = None
     if lane == 'faceclaw38':
@@ -138,11 +141,11 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, e
         if not boot.same(record, boot.logged_json((folder / 'renode.log').read_text(), RECORD)):
             raise ValueError('HCI header evidence differs from its native log')
     report = reset.audit(folder, profile, components, lane, reference=reference, derive_lane=derive_lane, later_retention=later_retention,
-                         extra_samples=extra_samples+int(record is not None and record['after'] is not None))
+                         extra_samples=extra_samples+int(record is not None and record['after'] is not None)+int(later_header))
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
     if record is not None:
-        record['disposition'] = verify_header(record, boot.read_json(output/'boot-reset.json'), report)
+        record['disposition'] = verify_header(record, boot.read_json(output/'boot-reset.json'), report, later_header=later_header)
         report['hci_header'] = record
     return report
 

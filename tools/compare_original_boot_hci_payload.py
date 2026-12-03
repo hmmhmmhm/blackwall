@@ -88,12 +88,14 @@ def prepare(root,lane,profile,components,original_boot,main):
     return gpio.prepare(root,lane,profile,components,original_boot,main,derive=derive)
 
 
-def verify_payload(record,native,report):
+def verify_payload(record,native,report,*,later_header=False):
     before,after=record['before'],record['after']
     events=[event for event in native['events'] if event['label'].startswith('hci-payload-')]
     expected=[('hci-payload-check',PAYLOAD)]
     if after is not None:
         expected.append(('hci-payload-return',PAYLOAD+4))
+    if later_header:
+        expected.append(('hci-payload-check',PAYLOAD))
     if [(event['label'],event['pc']) for event in events]!=expected:
         raise ValueError('Unexpected original HCI payload read observations')
     if before is None or after is None:
@@ -101,7 +103,7 @@ def verify_payload(record,native,report):
             raise ValueError('Missing payload sample without the original modeled boundary')
         return False
     earlier=[event['sequence'] for event in native['events'] if event['label']=='hci-header-accepted-read']
-    if len(earlier)!=1 or not earlier[0]<events[0]['sequence']<events[1]['sequence']:
+    if len(earlier)!=1+int(later_header) or not earlier[0]<events[0]['sequence']<events[1]['sequence']:
         raise ValueError('Original payload read lacks ordered header lineage')
     hci_header=report['hci_header']
     if hci_header['after'] is None or before['samples']!=hci_header['after']['samples']:
@@ -151,7 +153,7 @@ def verify_received_payload(record,native,report,ram):
     return True
 
 
-def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_samples=0,verify_received=verify_received_payload,later_retention=0):
+def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_samples=0,verify_received=verify_received_payload,later_retention=0,later_header=False):
     exports=folder/'exports'
     result=None
     if lane=='faceclaw38':
@@ -162,12 +164,12 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,extra_sa
             raise ValueError('Unexpected later IOM6 retention count')
     report=header.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                         extra_samples=extra_samples+int(result is not None and result['after'] is not None),
-                        later_retention=later_retention)
+                        later_retention=later_retention,later_header=later_header)
     for prefix in ('initial-',''):
         check_windows((exports/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
     if result is not None:
         native=boot.read_json(exports/'boot-reset.json')
-        result['payload_ready_observed']=verify_payload(result,native,report)
+        result['payload_ready_observed']=verify_payload(result,native,report,later_header=later_header)
         result['payload_received']=verify_received(result,native,report,(exports/'main-state-sram.bin').read_bytes())
         report['hci_payload']=result
     return report

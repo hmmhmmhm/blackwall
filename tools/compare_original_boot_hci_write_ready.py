@@ -116,7 +116,7 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_sample(result, native, header, ram, idle_record):
+def verify_sample(result, native, header, ram, idle_record, *, continued=False):
     before, after = result['before'], result['after']
     events = [event for event in native['events'] if event['label'].startswith('hci-write-ready-')]
     guards = [(row['name'], row['address'], row['width'], row['operation'], row['accesses'])
@@ -125,8 +125,8 @@ def verify_sample(result, native, header, ram, idle_record):
         if tuple((event['label'], event['pc']) for event in events) != POINTS[:1]:
             raise ValueError('Missing original strict write-ready check')
         return False
-    if (before is None or after is None or native['pc'] != CONFIRM
-            or guards != [('guard', ADDRESS, 4, 'read', 1)]
+    if (before is None or after is None
+            or (not continued and (native['pc'] != CONFIRM or guards != [('guard', ADDRESS, 4, 'read', 1)]))
             or tuple((event['label'], event['pc']) for event in events) != POINTS
             or not events[0]['sequence'] < events[1]['sequence'] < events[2]['sequence']
             or events[0]['r0'] != ADDRESS or events[1]['r0'] != 1 << 21 or events[2]['r0'] != ADDRESS):
@@ -138,6 +138,8 @@ def verify_sample(result, native, header, ram, idle_record):
     if any(not boot.same(snapshot[key], value) for snapshot in (before, after) for key,value in required.items()):
         raise ValueError('HCI write-ready live peer or original caller differs')
     rows = header['chip_select']
+    if continued:
+        rows = [row for row in rows if row[2] <= before['instructions']]
     offset = COMMAND - 0x20000000
     if (before['pc'] != PC or before['r0'] != ADDRESS or after['pc'] != AFTER_LOAD or after['r0'] != 1 << 21
             or before['last_read_pc'] != idle.IDLE or after['last_read_pc'] != PC
