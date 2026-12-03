@@ -64,6 +64,8 @@ This stage percentage is not added to overall acceptance progress. Stage complet
 
 ## Current work and next steps
 
+- bw-0648 · Faceclaw main-reset capture audit: historical and fresh evidence re-audited with explicit provenance limits; the pinned Python suite ran 664 tests, with 34 skipped.
+
 - bw-0646 · Faceclaw version write confirmation: synthetic peer accepted the second command; execution stopped at the distinct reply-ready guard. Stock capture re-audited; physical behavior remains unverified.
 
 - bw-0639 · Linux ARM64 contributor tests: pinned offline setup and Docker Desktop run verified (655 tests, 65 skipped); native Linux ownership mapping requires the documented preflight.

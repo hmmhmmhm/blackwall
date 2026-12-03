@@ -288,7 +288,9 @@ def main():
     assets.add_argument('--source', type=Path, help='Source directory containing a pinned profile')
     assets.add_argument('--profile', choices=['auto', 'imu', 'detailed', 'timed', 'stock'], default='auto')
     faceclaw = sub.add_parser('faceclaw38', help='Run the reviewed Faceclaw 38 main-reset-to-frame profile')
-    faceclaw.add_argument('--main-image', type=Path, required=True, help='Pinned Faceclaw 38 main firmware image')
+    faceclaw_input = faceclaw.add_mutually_exclusive_group(required=True)
+    faceclaw_input.add_argument('--main-image', type=Path, help='Pinned Faceclaw 38 main firmware image')
+    faceclaw_input.add_argument('--capture', type=Path, help='Audit a saved private Faceclaw 38 capture without rerunning')
     faceclaw.add_argument('--output', type=Path, required=True, help='New private output directory outside the repository')
     frame_report = sub.add_parser('frame-report', help='Render a retained frame scenario in the workbench dashboard')
     frame_report.add_argument('--capture', type=Path, required=True, help='Private frame scenario output directory')
@@ -335,8 +337,10 @@ def main():
             show_assets(json.loads(profile_file.read_text()))
             return 0
         if args.command == 'faceclaw38':
-            from faceclaw_main import run as run_faceclaw
-            print('Report:', run_faceclaw(args.main_image, args.output), flush=True)
+            from faceclaw_main import audit_report, run as run_faceclaw
+            report_path = (audit_report(args.capture, args.output) if args.capture
+                           else run_faceclaw(args.main_image, args.output))
+            print('Report:', report_path, flush=True)
             return 0
         if args.command == 'frame-report':
             from frame_workbench import build

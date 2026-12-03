@@ -62,3 +62,34 @@ python3 blackwall report --capture /path/to/old-report/run/capture --output /pat
 Re-auditing requires the inputs retained in the original report directory. **The report directory contains copies of firmware and model inputs.** Do not add it to Git or share it; manually remove a run directory only when it is no longer needed. The original inputs and Docker volume are not deleted automatically.
 
 [Normal scenario](../scenarios/normal.md) · [Rejection scenario](../scenarios/unknown-boot-marker.md) · [Custom scenarios](../scenarios/custom-scenarios.md) · [Original boot reproduction](../bootloader/original-boot-reproduction.md)
+
+## Re-audit a Faceclaw 38 main-reset capture
+
+The existing Faceclaw command runs the pinned main-reset profile with
+explicit virtual touch and UART input. Fresh runs place the raw files,
+including a copy of the main image, in the private `capture/` subdirectory.
+The output root contains `index.html`, `audit.json` and the captured
+`screen.png`. Treat the report and screenshot as private as well.
+
+```sh
+python3 blackwall faceclaw38 --main-image "$faceclaw_main" --output "$private_run"
+python3 blackwall faceclaw38 --capture "$private_run/capture" --output "$private_reaudit"
+```
+
+Use a new output directory outside the repository and the existing capture.
+The second command audits saved evidence and does not start Renode. For
+historical captures that store raw files at the run root, pass that root
+directly to `--capture`.
+
+The versioned audit checks the recorded pinned launch and completion
+status, firmware and initial memory pins, native input and frame records,
+and exact frame bytes in stopped SRAM. Historical captures can establish
+the retained model inputs, native touch record, recorded fault and guard
+fields and the raw frame's match to stopped SRAM. Launcher and initial
+input provenance and the actual framebuffer source address remain
+unrecorded for those captures.
+
+This checks evidence consistency against the pinned profile. The profile
+starts at main reset and observes the stock fallback screen of the Faceclaw
+image. It does not establish bootloader execution, custom HUD operation,
+physical device behavior or authenticated capture provenance.
