@@ -83,12 +83,14 @@ def prepare(root,lane,profile,components,original_boot,main):
     return gpio.prepare(root,lane,profile,components,original_boot,main,derive=derive)
 
 
-def verify_idle(record,native,report,*,later_idle=False):
+def verify_idle(record,native,report,*,later_idle=False,later_idle_sample=False):
     before,after=record['before'],record['after']
     events=[event for event in native['events'] if event['label'].startswith('hci-idle-')]
     expected=[('hci-idle-check',IDLE),('hci-idle-return',IDLE+4),('hci-idle-branch-low',0x54a4d0)]
     if later_idle:
         expected.append(('hci-idle-check',IDLE))
+    if later_idle_sample:
+        expected.extend((('hci-idle-return',IDLE+4),('hci-idle-branch-low',0x54a4d0)))
     if [(event['label'],event['pc']) for event in events]!=expected[:len(events)]:
         raise ValueError('Unexpected original HCI idle read observations')
     if before is None or after is None:
@@ -97,7 +99,7 @@ def verify_idle(record,native,report,*,later_idle=False):
         return False
     earlier=[event['sequence'] for event in native['events'] if event['label']=='hci-payload-return']
     if (len(earlier)!=1+int(later_idle) or len(events)<2 or earlier[0]>=events[0]['sequence']
-            or (later_idle and (len(events)!=4 or not events[2]['sequence']<earlier[1]<events[3]['sequence']))
+            or (later_idle and (len(events)!=4+2*int(later_idle_sample) or not events[2]['sequence']<earlier[1]<events[3]['sequence']))
             or any(a['sequence']>=b['sequence'] for a,b in zip(events,events[1:]))):
         raise ValueError('Original idle read lacks ordered payload lineage')
     rows=report['hci_header']['chip_select']
@@ -113,7 +115,7 @@ def verify_idle(record,native,report,*,later_idle=False):
             or after['samples']!=before['samples']+1 or not before['instructions']<after['instructions']<=native['instructions']
             or not before['ticks']<=after['ticks']<=native['virtual_ticks']):
         raise ValueError('Original HCI idle GPIO word or one-read budget differs')
-    return len(events)==3+int(later_idle) and events[2]['r0']==0
+    return len(events)==3+int(later_idle)+2*int(later_idle_sample) and events[2]['r0']==0
 
 
 def cleanup_retention_count(record,native,peer,*,write_boundary=0x549fce):
@@ -138,7 +140,7 @@ def cleanup_retention_count(record,native,peer,*,write_boundary=0x549fce):
 
 
 def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
-          retention_count=cleanup_retention_count,extra_samples=0,later_header=False,later_payload=False,later_idle=False):
+          retention_count=cleanup_retention_count,extra_samples=0,later_header=False,later_payload=False,later_idle=False,later_idle_sample=False):
     output=folder/'exports'
     result=None
     later_retention=0
@@ -152,7 +154,7 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
     def verify_previous(record,native,report,ram):
         if result['after'] is None:
             return payload.verify_received_payload(record,native,report,ram)
-        return verify_idle(result,native,report,later_idle=later_idle)
+        return verify_idle(result,native,report,later_idle=later_idle,later_idle_sample=later_idle_sample)
 
     report=payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                         extra_samples=extra_samples+int(result is not None and result['after'] is not None),verify_received=verify_previous,
@@ -163,7 +165,7 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,
         if (result['before'] is not None
                 and result['before']['samples']!=report['hci_payload']['after']['samples']):
             raise ValueError('Original idle sample does not follow the accepted payload readiness sample')
-        result['original_low_branch']=verify_idle(result,boot.read_json(output/'boot-reset.json'),report,later_idle=later_idle)
+        result['original_low_branch']=verify_idle(result,boot.read_json(output/'boot-reset.json'),report,later_idle=later_idle,later_idle_sample=later_idle_sample)
         if later_retention:
             result['cleanup_retention']=dict(later_reads=later_retention,distinct_eligible_epoch_inferred=True,second_epoch=None)
         report['hci_idle']=result

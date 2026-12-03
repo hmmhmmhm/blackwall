@@ -116,7 +116,7 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_sample(result, native, header, ram, idle_record, *, continued=False):
+def verify_sample(result, native, header, ram, idle_record, *, continued=False, retained_command=None):
     before, after = result['before'], result['after']
     events = [event for event in native['events'] if event['label'].startswith('hci-write-ready-')]
     guards = [(row['name'], row['address'], row['width'], row['operation'], row['accesses'])
@@ -125,6 +125,11 @@ def verify_sample(result, native, header, ram, idle_record, *, continued=False):
         if tuple((event['label'], event['pc']) for event in events) != POINTS[:1]:
             raise ValueError('Missing original strict write-ready check')
         return False
+    if retained_command is not None:
+        if (len(events)!=4 or events[-1]['label']!=POINTS[0][0] or events[-1]['pc']!=PC
+                or events[-1]['r0']!=ADDRESS or events[-1]['sequence']<=events[2]['sequence']):
+            raise ValueError('Missing separately guarded later original write-ready check')
+        events = events[:3]
     if (before is None or after is None
             or (not continued and (native['pc'] != CONFIRM or guards != [('guard', ADDRESS, 4, 'read', 1)]))
             or tuple((event['label'], event['pc']) for event in events) != POINTS
@@ -141,6 +146,7 @@ def verify_sample(result, native, header, ram, idle_record, *, continued=False):
     if continued:
         rows = [row for row in rows if row[2] <= before['instructions']]
     offset = COMMAND - 0x20000000
+    command = ram[offset:offset + 9] if retained_command is None else retained_command
     if (before['pc'] != PC or before['r0'] != ADDRESS or after['pc'] != AFTER_LOAD or after['r0'] != 1 << 21
             or before['last_read_pc'] != idle.IDLE or after['last_read_pc'] != PC
             or after['samples'] != before['samples']+1
@@ -150,7 +156,7 @@ def verify_sample(result, native, header, ram, idle_record, *, continued=False):
             or [row[3] for row in rows] != [1,0,1,0] or rows[-1][1] != 0x48A804
             or not idle_record['after']['instructions'] < rows[-1][2] <= before['instructions']
             or not idle_record['after']['ticks'] <= rows[-1][0] <= before['ticks']
-            or hashlib.sha256(ram[offset:offset + 9]).hexdigest() != COMMAND_SHA):
+            or hashlib.sha256(command).hexdigest() != COMMAND_SHA):
         raise ValueError('HCI write-ready raw SRAM, original CS edge or bounded sample differs')
     return True
 

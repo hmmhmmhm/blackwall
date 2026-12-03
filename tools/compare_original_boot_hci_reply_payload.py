@@ -106,7 +106,7 @@ def prepare(root,lane,profile,components,original_boot,main):
     return gpio.prepare(root,lane,profile,components,original_boot,main,derive=derive)
 
 
-def verify_payload(result, predecessor, native, header, ram, expected_reply):
+def verify_payload(result, predecessor, native, header, ram, expected_reply, *, continued=False):
     before, after, received = (result[key] for key in ('before','after','received'))
     events = native['events']
     prior = [event for event in events if event['label']=='hci-reply-ready-high']
@@ -154,7 +154,7 @@ def verify_payload(result, predecessor, native, header, ram, expected_reply):
             or received['spi_bytes']!=after['spi_bytes']+15
             or not after['instructions']<received['instructions']<=native['instructions']
             or not after['ticks']<=received['ticks']<=native['virtual_ticks']
-            or hashlib.sha256(raw_reply).hexdigest()!=digest):
+            or (not continued and hashlib.sha256(raw_reply).hexdigest()!=digest)):
         raise ValueError('Original receive did not deliver the full configured synthetic reply into guest SRAM')
     return True,True
 
@@ -173,7 +173,8 @@ def verify_later_header(native,header,peer,previous,ram,*,result):
         raise ValueError('Missing actual second header exchange and original reply readiness sequence')
 
 
-def audit(folder,profile,components,lane,*,reference):
+def audit(folder,profile,components,lane,*,reference,derive_lane=derive,later_idle_sample=False,
+          verify_retention=confirm.verify_cleanup_retention,retained_command=None):
     output = folder/'exports'
     for prefix in ('initial-',''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -187,12 +188,14 @@ def audit(folder,profile,components,lane,*,reference):
     orig_board = reply.derive(profile,components,'faceclaw38')['board.repl']
     data, = re.findall(rb'^    readDataHex: "([0-9a-f]{16})"$',orig_board,re.MULTILINE)
     expected_reply = bytes((4,14,12,1,1,253,0))+bytes.fromhex(data.decode())
-    accepted,delivered = verify_payload(result,predecessor,native,header,ram,expected_reply)
-    later_idle = native['pc']==idle.IDLE and delivered
+    accepted,delivered = verify_payload(result,predecessor,native,header,ram,expected_reply,continued=later_idle_sample)
+    later_idle = (native['pc']==idle.IDLE or later_idle_sample) and delivered
     verifier = partial(verify_later_header,result=result) if accepted else reply.verify_reply_header
-    report = reply.audit(folder,profile,components,lane,reference=reference,derive_lane=derive,
-                         later_payload=accepted,later_idle=later_idle,verify_header=verifier)
-    if later_idle:
+    report = reply.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
+                         later_payload=accepted,later_idle=later_idle,verify_header=verifier,
+                         extra_samples=int(later_idle_sample),later_idle_sample=later_idle_sample,
+                         verify_retention=verify_retention,retained_command=retained_command)
+    if later_idle and not later_idle_sample:
         stopped_peer = confirm.read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
         if (report['outcome']!='modeled-boundary'
                 or [(g['name'],g['address'],g['width'],g['operation'],g['accesses']) for g in report['boundary']]

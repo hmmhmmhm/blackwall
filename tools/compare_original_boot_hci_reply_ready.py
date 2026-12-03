@@ -118,7 +118,7 @@ def verify_commits(edges):
             and all(a[0]<b[0] and a[2]<b[2] for a,b in zip(edges,edges[1:])))
 
 
-def verify_reply(result, prior, native, header, ram):
+def verify_reply(result, prior, native, header, ram, *, retained_command=None):
     before, after = result['before'], result['after']
     events = [e for e in native['events'] if e['label'].startswith('hci-reply-ready-')]
     if before is None and after is None and native['pc']==PC:
@@ -127,7 +127,7 @@ def verify_reply(result, prior, native, header, ram):
     if before is None or after is None:
         raise ValueError('Missing initial or final admitted reply-ready sample')
     pos = ready.COMMAND-0x20000000
-    command = ram[pos:pos+9]
+    command = ram[pos:pos+9] if retained_command is None else retained_command
     # Compare the captured peer's actual TX history with the modeled byte sequence.
     # This hashes outbound bytes only and makes no assertion about returned SPI bytes.
     expected_tx = bytes.fromhex('8100') + bytes(4) + bytes.fromhex('4200') + command
@@ -140,8 +140,8 @@ def verify_reply(result, prior, native, header, ram):
         accepted_command_matches=True)
     if (not prior['after'] or any(not boot.same(w[k],v) for w in (before,after) for k,v in required.items())
             or hashlib.sha256(command).hexdigest()!=ready.COMMAND_SHA
-            or int.from_bytes(ram[0x4895c:0x48960],'little')!=0x54B113
-            or int.from_bytes(ram[0x48960:0x48964],'little')!=0x20048964):
+            or (retained_command is None and (int.from_bytes(ram[0x4895c:0x48960],'little')!=0x54B113
+                or int.from_bytes(ram[0x48960:0x48964],'little')!=0x20048964))):
         raise ValueError('Original reply-ready caller, command or observed SPI TX differs')
     edges = [edge for edge in header['chip_select'] if edge[2]<=after['instructions']]
     if (not verify_commits(edges)
@@ -184,7 +184,8 @@ def verify_reply_header(native, header, peer, reply, ram):
 
 
 def audit(folder, profile, components, lane, *, reference, derive_lane=derive, later_payload=False,
-          later_idle=False, verify_header=verify_reply_header):
+          later_idle=False, verify_header=verify_reply_header, extra_samples=0, later_idle_sample=False,
+          verify_retention=confirm.verify_cleanup_retention, retained_command=None):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -195,13 +196,14 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, l
     native = boot.read_json(output/'boot-reset.json')
     header = confirm.read_logged(folder,idle.payload.header.NAME,idle.payload.header.RECORD)
     ram = (output/'main-state-sram.bin').read_bytes()
-    accepted = verify_reply(result,prior,native,header,ram)
+    accepted = verify_reply(result,prior,native,header,ram,retained_command=retained_command)
     if accepted:
         peer = confirm.read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
         verify_header(native,header,peer,result,ram)
     report = confirm.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
-                           extra_samples=int(accepted)+int(later_payload),later_header=accepted,
-                           later_payload=later_payload,later_idle=later_idle)
+                           extra_samples=extra_samples+int(accepted)+int(later_payload),later_header=accepted,
+                           later_payload=later_payload,later_idle=later_idle,later_idle_sample=later_idle_sample,
+                           verify_retention=verify_retention,retained_command=retained_command)
     if accepted and report['outcome']!='modeled-boundary':
         raise ValueError('Competing stop at original reply payload')
     report['hci_reply_ready'] = dict(result,original_high=accepted,later_header_observed=accepted)

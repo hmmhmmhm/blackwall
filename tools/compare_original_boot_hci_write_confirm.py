@@ -174,7 +174,8 @@ def verify_cleanup_retention(record, native, peer):
     return 2
 
 
-def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_header=False, later_payload=False, later_idle=False):
+def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_header=False, later_payload=False, later_idle=False, later_idle_sample=False,
+          verify_retention=verify_cleanup_retention, retained_command=None):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -186,17 +187,17 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, e
     native = boot.read_json(output/'boot-reset.json')
     header = read_logged(folder,idle.payload.header.NAME,idle.payload.header.RECORD)
     first_high = ready.verify_sample(initial,native,header,(output/'main-state-sram.bin').read_bytes(),
-                                     prior_idle,continued=True)
+                                     prior_idle,continued=True,retained_command=retained_command)
     confirmed = verify_confirm(result,initial,native,header)
     if confirmed and not first_high:
         raise ValueError('Write confirmation lacks first qualified HIGH')
     def retention_count(record, raw, peer):
         if confirmed:
-            return verify_cleanup_retention(record,raw,peer)
+            return verify_retention(record,raw,peer)
         return idle.cleanup_retention_count(record,raw,peer,write_boundary=CONFIRM)
     report = idle.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                         retention_count=retention_count,extra_samples=extra_samples+int(first_high)+int(confirmed),
-                        later_header=later_header,later_payload=later_payload,later_idle=later_idle)
+                        later_header=later_header,later_payload=later_payload,later_idle=later_idle,later_idle_sample=later_idle_sample)
     if confirmed and report['stop_pc'] == 0x54A6A0:
         peer = read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
         inputs = read_logged(folder,'main-input-state.json','BLACKWALL_MAIN_INPUT_STATE ')

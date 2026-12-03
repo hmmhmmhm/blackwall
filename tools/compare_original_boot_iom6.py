@@ -83,7 +83,7 @@ def verify_retention(result, native, raw_ram, *, later_retention=0):
     before, after = result['before'], result['after']
     events = [event for event in native['events'] if event['label'].startswith('iom6-retention-')]
     expected_calls = POINTS * (1 + later_retention)
-    if (later_retention not in (0,1,2)
+    if (later_retention not in (0,1,2,3)
             or [(event['label'], event['pc']) for event in events] != list(expected_calls[:len(events)])
             or (later_retention and len(events)!=len(expected_calls))):
         raise ValueError('Original IOM6 retention execution differs from the pinned call')
