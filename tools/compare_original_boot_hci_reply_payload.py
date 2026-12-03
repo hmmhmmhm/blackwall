@@ -174,7 +174,7 @@ def verify_later_header(native,header,peer,previous,ram,*,result):
 
 
 def audit(folder,profile,components,lane,*,reference,derive_lane=derive,later_idle_sample=False,
-          verify_retention=confirm.verify_cleanup_retention,retained_command=None):
+          verify_retention=confirm.verify_cleanup_retention,retained_command=None,later_write_sample=False,extra_samples=0):
     output = folder/'exports'
     for prefix in ('initial-',''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -193,8 +193,9 @@ def audit(folder,profile,components,lane,*,reference,derive_lane=derive,later_id
     verifier = partial(verify_later_header,result=result) if accepted else reply.verify_reply_header
     report = reply.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                          later_payload=accepted,later_idle=later_idle,verify_header=verifier,
-                         extra_samples=int(later_idle_sample),later_idle_sample=later_idle_sample,
-                         verify_retention=verify_retention,retained_command=retained_command)
+                         extra_samples=extra_samples+int(later_idle_sample),later_idle_sample=later_idle_sample,
+                         verify_retention=verify_retention,retained_command=retained_command,
+                           later_write_sample=later_write_sample)
     if later_idle and not later_idle_sample:
         stopped_peer = confirm.read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
         if (report['outcome']!='modeled-boundary'

@@ -123,7 +123,7 @@ def read_logged(folder, name, marker):
     return result
 
 
-def verify_confirm(result, initial, native, header):
+def verify_confirm(result, initial, native, header, *, later_write_sample=False):
     before, after = result['before'], result['after']
     events = [event for event in native['events'] if event['label'].startswith('hci-write-confirm-')]
     guards = [(row['name'], row['address'], row['width'], row['operation'], row['accesses'])
@@ -147,7 +147,7 @@ def verify_confirm(result, initial, native, header):
     edges = [row for row in header['chip_select'] if row[2] <= after['instructions']]
     if (tuple((event['label'],event['pc']) for event in events) != POINTS
             or [event['r0'] for event in events] != [1<<21,1,1]
-            or len(first_confirm)!=1 or first_confirm[0]['sequence']+1!=events[0]['sequence']
+            or len(first_confirm)!=1+int(later_write_sample) or first_confirm[0]['sequence']+1!=events[0]['sequence']
             or any(a['sequence']+1!=b['sequence'] for a,b in zip(events,events[1:]))
             or before['instructions']!=initial['after']['instructions']+4
             or after['instructions']!=before['instructions']+1
@@ -175,7 +175,7 @@ def verify_cleanup_retention(record, native, peer):
 
 
 def audit(folder, profile, components, lane, *, reference, derive_lane=derive, extra_samples=0, later_header=False, later_payload=False, later_idle=False, later_idle_sample=False,
-          verify_retention=verify_cleanup_retention, retained_command=None):
+          verify_retention=verify_cleanup_retention, retained_command=None,later_write_sample=False):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -187,8 +187,8 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, e
     native = boot.read_json(output/'boot-reset.json')
     header = read_logged(folder,idle.payload.header.NAME,idle.payload.header.RECORD)
     first_high = ready.verify_sample(initial,native,header,(output/'main-state-sram.bin').read_bytes(),
-                                     prior_idle,continued=True,retained_command=retained_command)
-    confirmed = verify_confirm(result,initial,native,header)
+                                     prior_idle,continued=True,retained_command=retained_command,later_write_sample=later_write_sample)
+    confirmed = verify_confirm(result,initial,native,header,later_write_sample=later_write_sample)
     if confirmed and not first_high:
         raise ValueError('Write confirmation lacks first qualified HIGH')
     def retention_count(record, raw, peer):

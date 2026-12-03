@@ -116,7 +116,7 @@ def prepare(root, lane, profile, components, original_boot, main):
     return gpio.prepare(root, lane, profile, components, original_boot, main, derive=derive)
 
 
-def verify_sample(result, native, header, ram, idle_record, *, continued=False, retained_command=None):
+def verify_sample(result, native, header, ram, idle_record, *, continued=False, retained_command=None,later_write_sample=False):
     before, after = result['before'], result['after']
     events = [event for event in native['events'] if event['label'].startswith('hci-write-ready-')]
     guards = [(row['name'], row['address'], row['width'], row['operation'], row['accesses'])
@@ -126,9 +126,10 @@ def verify_sample(result, native, header, ram, idle_record, *, continued=False, 
             raise ValueError('Missing original strict write-ready check')
         return False
     if retained_command is not None:
-        if (len(events)!=4 or events[-1]['label']!=POINTS[0][0] or events[-1]['pc']!=PC
-                or events[-1]['r0']!=ADDRESS or events[-1]['sequence']<=events[2]['sequence']):
-            raise ValueError('Missing separately guarded later original write-ready check')
+        later = POINTS if later_write_sample else POINTS[:1]
+        if (tuple((event['label'],event['pc']) for event in events[3:])!=later
+                or events[3]['r0']!=ADDRESS or events[3]['sequence']<=events[2]['sequence']):
+            raise ValueError('Missing separately bounded later original write-ready check')
         events = events[:3]
     if (before is None or after is None
             or (not continued and (native['pc'] != CONFIRM or guards != [('guard', ADDRESS, 4, 'read', 1)]))

@@ -185,7 +185,7 @@ def verify_reply_header(native, header, peer, reply, ram):
 
 def audit(folder, profile, components, lane, *, reference, derive_lane=derive, later_payload=False,
           later_idle=False, verify_header=verify_reply_header, extra_samples=0, later_idle_sample=False,
-          verify_retention=confirm.verify_cleanup_retention, retained_command=None):
+          verify_retention=confirm.verify_cleanup_retention, retained_command=None,later_write_sample=False):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -203,7 +203,8 @@ def audit(folder, profile, components, lane, *, reference, derive_lane=derive, l
     report = confirm.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                            extra_samples=extra_samples+int(accepted)+int(later_payload),later_header=accepted,
                            later_payload=later_payload,later_idle=later_idle,later_idle_sample=later_idle_sample,
-                           verify_retention=verify_retention,retained_command=retained_command)
+                           verify_retention=verify_retention,retained_command=retained_command,
+                           later_write_sample=later_write_sample)
     if accepted and report['outcome']!='modeled-boundary':
         raise ValueError('Competing stop at original reply payload')
     report['hci_reply_ready'] = dict(result,original_high=accepted,later_header_observed=accepted)

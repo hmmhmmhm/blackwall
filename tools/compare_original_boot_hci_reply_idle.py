@@ -150,12 +150,13 @@ def verify_fourth_retention(initial_idle,native,peer):
     return 3
 
 
-def verify_next_write_guard(native,header,peer):
+def verify_next_write_guard(native,header,peer,*,later_write_sample=False):
     guards = [(row['name'],row['address'],row['width'],row['operation'],row['accesses'])
               for row in native['guards'] if row['accesses']]
     regs = native['registers']
     rows = header['chip_select']
-    if (native['pc']!=ready.PC or guards!=[('guard',ready.ADDRESS,4,'read',1)]
+    stop_pc = ready.CONFIRM if later_write_sample else ready.PC
+    if (native['pc']!=stop_pc or guards!=[('guard',ready.ADDRESS,4,'read',1)]
             or native['cfsr'] or native['hfsr'] or native['events_dropped']
             or regs[0]!=ready.ADDRESS or regs[8]!=9 or regs[10]!=0x20048894 or regs[13]!=0x200485B8
             or regs[14]!=0x549FB7 or native['vtor']!=0x438000
@@ -165,7 +166,7 @@ def verify_next_write_guard(native,header,peer):
         raise ValueError('Next distinct write-ready guard lacks current original context')
 
 
-def audit(folder,profile,components,lane,*,reference,retained_command=None):
+def audit(folder,profile,components,lane,*,reference,retained_command=None,derive_lane=derive,later_write_sample=False):
     output = folder/'exports'
     for prefix in ('initial-', ''):
         check_windows((output/f'{prefix}guest-main.bin').read_bytes(),lane,original.main_pin(profile,lane))
@@ -178,13 +179,14 @@ def audit(folder,profile,components,lane,*,reference,retained_command=None):
     admitted = verify_idle(result,prior,native,header)
     if admitted:
         peer = confirm.read_logged(folder,idle.payload.NAME,idle.payload.RECORD)['final_peer']
-        verify_next_write_guard(native,header,peer)
+        verify_next_write_guard(native,header,peer,later_write_sample=later_write_sample)
         if retained_command is None or hashlib.sha256(retained_command).hexdigest()!=ready.COMMAND_SHA:
             raise ValueError('Retained command expectation is unverified')
-    report = payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive,
+    report = payload.audit(folder,profile,components,lane,reference=reference,derive_lane=derive_lane,
                            later_idle_sample=admitted,
                            verify_retention=verify_fourth_retention if admitted else confirm.verify_cleanup_retention,
-                           retained_command=retained_command if admitted else None)
+                           retained_command=retained_command if admitted else None,
+                           later_write_sample=later_write_sample,extra_samples=int(later_write_sample))
     if admitted:
         if report['outcome']!='modeled-boundary':
             raise ValueError('Competing guard after original reply idle')
